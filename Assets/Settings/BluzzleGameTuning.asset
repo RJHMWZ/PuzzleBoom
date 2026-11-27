@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d625569272d9b24098466490312f0cc, type: 3}
+  m_Name: BluzzleGameTuning
+  m_EditorClassIdentifier: 
+  visuals: {fileID: 11400000, guid: b638ef974318893448c9d70dfac6480a, type: 2}
+  blockMesh: {fileID: 4300000, guid: 33ce79c0e3a89a14ab52d340db97eaa7, type: 2}
+  tileMesh: {fileID: 4300000, guid: b16b5daf2f4eb5b47ab6fa377c5dd8b0, type: 2}
+  frameMesh: {fileID: 4300000, guid: 35c66d655f8f0f545a3c248d506341f6, type: 2}
+  floorMesh: {fileID: 4300000, guid: 762e47c417d64e2409aa3b84008d4c2b, type: 2}
+  blockMaterial: {fileID: 2100000, guid: 41af22a74d40d2e49a7843f394391bf0, type: 2}
+  backgroundMaterial: {fileID: 2100000, guid: f8d5c32016560be4eb5dcf4af8aec5cb, type: 2}
+  font: {fileID: 11400000, guid: 14592ac63862e4b4bacc0a11488f0108, type: 2}
+  music:
+  - {fileID: 8300000, guid: dfb35a6de6ed71f409ec0871eb9c4d1f, type: 3}
+  - {fileID: 8300000, guid: 58d6115a8a269384aa1f2afdd70a3846, type: 3}
+  - {fileID: 8300000, guid: b528c1474c2712d43a2bd6b360356bb2, type: 3}
+  - {fileID: 8300000, guid: 29b5358e8c421724a8efe944f8964e15, type: 3}
+  - {fileID: 8300000, guid: 75893b8fc2c93f94e95bdd019073d0cf, type: 3}
+  - {fileID: 8300000, guid: bae763400fe9a2f4da65ec02210b3bd1, type: 3}
+  - {fileID: 8300000, guid: f2be7abdd2bbcd2499030e38925346f3, type: 3}
+  sounds:
+  - {fileID: 8300000, guid: d19597fa7c6a77741bc6bb9ef793dc93, type: 3}
+  - {fileID: 8300000, guid: f37654815c7bf5246b14751c11f3bc7f, type: 3}
+  - {fileID: 8300000, guid: e3ce7356191c61745b565c2c39355bd5, type: 3}
+  - {fileID: 8300000, guid: b236325fa75d6b245b32e076d6e2d718, type: 3}
+  - {fileID: 8300000, guid: c242dcf8781126b49a00612cf79aa885, type: 3}
+  - {fileID: 8300000, guid: 946136aef6de54242abc4ed030bc7ce9, type: 3}
+  - {fileID: 8300000, guid: 1268038761ffbaa48b1ad0c91e559e2a, type: 3}
+  - {fileID: 8300000, guid: 3a51b669ad85ee14ba248acfb624f978, type: 3}
+  - {fileID: 8300000, guid: f88f8140998ec5b4f8115393c6fd8d88, type: 3}
+  - {fileID: 8300000, guid: 6bf362d24ef81c241ad96aada5fa84cc, type: 3}
+  - {fileID: 8300000, guid: 413c791e19d7cfb46804c0f9bfe737ad, type: 3}
+  - {fileID: 8300000, guid: 74568203bf9e0db46a26f12ad45b3fbe, type: 3}
+  - {fileID: 8300000, guid: e4e45894914f5314bb40f82663c6d304, type: 3}
+  - {fileID: 8300000, guid: 34781ce8d45d4b540a540b0835d5c958, type: 3}
+  - {fileID: 8300000, guid: 81fedc7e5f0e87d4d90aa1f673b3f3fe, type: 3}
+  - {fileID: 8300000, guid: 875541d71c8a91743a10cb3b420fdbbd, type: 3}
+  - {fileID: 8300000, guid: 05735060d5841694e8b55c5e3af257bd, type: 3}
+  - {fileID: 8300000, guid: d215bec93cd15f042b684329ccb40e26, type: 3}
+  - {fileID: 8300000, guid: 4db9646a8f746ad49a4ae559d626a83e, type: 3}
+  - {fileID: 8300000, guid: 2251c2efb86408b42be5af2e0d645888, type: 3}
+  - {fileID: 8300000, guid: 056cc8c104382ba4698265027dc57d46, type: 3}
+  - {fileID: 8300000, guid: 800ffef082fc9f849bdd4d8c006b2573, type: 3}
+  - {fileID: 8300000, guid: 3371141209bacaf4883d000a8bae8ecd, type: 3}
+  initialRotations: 3
+  rushSeconds: 120
+  singleLinePoints: 10
+  stageScoreStep: 150
+  multiLineRotationReward: 1
+  allClearBonus: 100
+  comboLineBonus: 5
+  rushSecondsPerLine: 5
+  goldenLifetime: 18
+  goldenEveryMoves: 9
+  stoneHits: 2
+  risingRowsFromStage: 5
+  risingEveryMoves: 12
+  shapeCatalogue:
+  - X
+  - XX
+  - XXX
+  - XXXX
+  - XXXXX
+  - XX/XX
+  - XX/XX/XX
+  - X./XX
+  - X./X./XX
+  - XXX/.X.
+  - XX./.XX
+  - X../XXX
+  - X../X../XXX
+  - X.X/XXX
+  - XXX/.X./.X.

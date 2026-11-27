@@ -1,0 +1,100 @@
+[
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-menu.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-menu.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-menu.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  },
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-classic.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-classic.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-classic.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  },
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-pause.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-pause.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-pause.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  },
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-rush.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-rush.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-rush.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  },
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-puzzles.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-puzzles.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-puzzles.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  },
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-flip.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-flip.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-flip.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  },
+  {
+    "status": "success",
+    "result": {
+      "success": true,
+      "message": "Screenshot requested to 'Documentation/Verification/game-settings.png'.",
+      "data": {
+        "path": "Documentation/Verification/game-settings.png",
+        "fullPath": "D:/workspace/PuzzleBoom/Documentation/Verification/game-settings.png",
+        "superSize": 1,
+        "isAsync": true,
+        "captureSource": "game_view"
+      }
+    }
+  }
+]

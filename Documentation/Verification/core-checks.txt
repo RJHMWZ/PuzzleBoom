@@ -1,0 +1,1 @@
+PASS: bounds, occupancy, atomic preview, crossing lines, bonded groups, single-piece isolation, rotation, rotation budget, live/expired gold, flip XOR/undo, puzzle overlap/undo, board growth/rising rows.

@@ -1,0 +1,234 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Bluzzle.Game
+{
+    public readonly struct Cell : IEquatable<Cell>
+    {
+        public readonly int X, Y;
+        public Cell(int x, int y) { X=x; Y=y; }
+        public bool Equals(Cell c) => X==c.X && Y==c.Y;
+        public override bool Equals(object value) => value is Cell c && Equals(c);
+        public override int GetHashCode() => X*397^Y;
+        public static Cell operator +(Cell a,Cell b) => new Cell(a.X+b.X,a.Y+b.Y);
+        public static bool operator ==(Cell a,Cell b)=>a.Equals(b);
+        public static bool operator !=(Cell a,Cell b)=>!a.Equals(b);
+    }
+
+    public sealed class Piece
+    {
+        public Cell[] Cells { get; private set; }
+        public int Color { get; }
+        public int Width => Cells.Max(c=>c.X)+1;
+        public int Height => Cells.Max(c=>c.Y)+1;
+        public Piece(IEnumerable<Cell> cells,int color)
+        {
+            var points=cells.Distinct().ToArray();
+            if(points.Length==0) throw new ArgumentException("A piece must contain cells");
+            int x=points.Min(c=>c.X), y=points.Min(c=>c.Y);
+            Cells=points.Select(c=>new Cell(c.X-x,c.Y-y)).ToArray(); Color=color;
+        }
+        public void Rotate()
+        {
+            int height=Height;
+            Cells=Cells.Select(c=>new Cell(height-1-c.Y,c.X)).ToArray();
+        }
+        public Piece Copy() => new Piece(Cells,Color);
+        public static Piece FromRows(string rows,int color)
+        {
+            var cells=new List<Cell>(); var lines=rows.Split('/');
+            for(int y=0;y<lines.Length;y++) for(int x=0;x<lines[y].Length;x++)
+                if(lines[y][x]=='X') cells.Add(new Cell(x,y));
+            return new Piece(cells,color);
+        }
+    }
+
+    public readonly struct Tile
+    {
+        public readonly int Color, PieceId, StoneHits;
+        public readonly float GoldUntil;
+        public bool Occupied => PieceId!=0;
+        public bool Stone => StoneHits>0;
+        public Tile(int color,int pieceId,int stoneHits=0,float goldUntil=0)
+        { Color=color; PieceId=pieceId; StoneHits=stoneHits; GoldUntil=goldUntil; }
+    }
+
+    public sealed class Placement
+    {
+        public readonly List<Cell> Placed=new List<Cell>();
+        public readonly List<Cell> Cleared=new List<Cell>();
+        public readonly List<Cell> Damaged=new List<Cell>();
+        public readonly Dictionary<Cell,Tile> Removed=new Dictionary<Cell,Tile>();
+        public int Lines, Groups, Gold, Points, Combo;
+        public bool AllClear;
+    }
+
+    /// <summary>Pure board data. All affected cells are resolved atomically before presentation starts.</summary>
+    public sealed class BoardModel
+    {
+        private Tile[,] tiles;
+        private int nextPiece=1;
+        private static readonly Cell[] Neighbours={new Cell(-1,0),new Cell(1,0),new Cell(0,-1),new Cell(0,1)};
+        public int Width => tiles.GetLength(0);
+        public int Height => tiles.GetLength(1);
+        public Tile this[int x,int y] => tiles[x,y];
+        public int Count { get { int n=0; foreach(var t in tiles) if(t.Occupied)n++; return n; } }
+        public BoardModel(int width,int height)
+        {
+            if(width<1||height<1)throw new ArgumentOutOfRangeException();
+            tiles=new Tile[width,height];
+        }
+        public bool Contains(Cell c) => c.X>=0&&c.Y>=0&&c.X<Width&&c.Y<Height;
+        public bool CanPlace(Piece piece,Cell origin)
+        {
+            if(piece==null)return false;
+            foreach(var offset in piece.Cells)
+            { var c=origin+offset; if(!Contains(c)||tiles[c.X,c.Y].Occupied)return false; }
+            return true;
+        }
+        public bool Fits(Piece piece,int rotations=0)
+        {
+            if(piece==null)return false;
+            var candidate=piece.Copy();
+            for(int r=0;r<Math.Min(4,Math.Max(0,rotations)+1);r++)
+            {
+                for(int y=0;y<=Height-candidate.Height;y++)for(int x=0;x<=Width-candidate.Width;x++)
+                    if(CanPlace(candidate,new Cell(x,y)))return true;
+                candidate.Rotate();
+            }
+            return false;
+        }
+        public HashSet<Cell> Preview(Piece piece,Cell origin)
+        {
+            if(!CanPlace(piece,origin))return new HashSet<Cell>();
+            foreach(var c in piece.Cells.Select(c=>c+origin))tiles[c.X,c.Y]=new Tile(piece.Color,-1);
+            try { return ResolveLines(out _,out _); }
+            finally { foreach(var c in piece.Cells.Select(c=>c+origin))tiles[c.X,c.Y]=default; }
+        }
+        public Placement Place(Piece piece,Cell origin,float time,int previousCombo,int lineValue=10)
+        {
+            if(!CanPlace(piece,origin))return null;
+            var result=new Placement(); int id=nextPiece++;
+            foreach(var offset in piece.Cells)
+            { var c=origin+offset; tiles[c.X,c.Y]=new Tile(piece.Color,id); result.Placed.Add(c); }
+            var cleared=ResolveLines(out int lines,out int groups);
+            result.Lines=lines; result.Groups=groups;
+            result.Combo=lines>0?previousCombo+1:0;
+            foreach(var c in cleared)
+            {
+                var tile=tiles[c.X,c.Y];
+                if(tile.Stone&&tile.StoneHits>1)
+                { tiles[c.X,c.Y]=new Tile(tile.Color,tile.PieceId,tile.StoneHits-1); result.Damaged.Add(c); continue; }
+                result.Cleared.Add(c); result.Removed.Add(c,tile);
+                if(tile.GoldUntil>time)result.Gold++;
+                tiles[c.X,c.Y]=default;
+            }
+            result.AllClear=lines>0&&Count==0;
+            result.Points=piece.Cells.Length+lines*lineValue;
+            return result;
+        }
+        private HashSet<Cell> ResolveLines(out int lines,out int groups)
+        {
+            var clear=new HashSet<Cell>(); lines=groups=0;
+            for(int y=0;y<Height;y++)
+            {
+                bool full=true; for(int x=0;x<Width;x++)if(!tiles[x,y].Occupied){full=false;break;}
+                if(full){lines++;for(int x=0;x<Width;x++)clear.Add(new Cell(x,y));}
+            }
+            for(int x=0;x<Width;x++)
+            {
+                bool full=true; for(int y=0;y<Height;y++)if(!tiles[x,y].Occupied){full=false;break;}
+                if(full){lines++;for(int y=0;y<Height;y++)clear.Add(new Cell(x,y));}
+            }
+            if(clear.Count==0)return clear;
+            var visited=new HashSet<Cell>(); var extra=new HashSet<Cell>();
+            for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)
+            {
+                var start=new Cell(x,y); var tile=tiles[x,y];
+                if(!tile.Occupied||tile.Stone||!visited.Add(start))continue;
+                var queue=new Queue<Cell>();var group=new List<Cell>();var ids=new HashSet<int>(); bool touched=false;
+                queue.Enqueue(start);
+                while(queue.Count>0)
+                {
+                    var c=queue.Dequeue(); group.Add(c); ids.Add(tiles[c.X,c.Y].PieceId); touched|=clear.Contains(c);
+                    foreach(var d in Neighbours)
+                    { var n=c+d; if(Contains(n)&&tiles[n.X,n.Y].Occupied&&!tiles[n.X,n.Y].Stone&&tiles[n.X,n.Y].Color==tile.Color&&visited.Add(n))queue.Enqueue(n); }
+                }
+                if(touched&&ids.Count>=2){groups++;foreach(var c in group)extra.Add(c);}
+            }
+            clear.UnionWith(extra);return clear;
+        }
+        public void SetGold(Cell c,float expires)
+        {
+            if(!Contains(c)||!tiles[c.X,c.Y].Occupied||tiles[c.X,c.Y].Stone)return;
+            var t=tiles[c.X,c.Y];tiles[c.X,c.Y]=new Tile(t.Color,t.PieceId,0,expires);
+        }
+        public void AddStone(Cell c,int hits)
+        {
+            if(!Contains(c)||tiles[c.X,c.Y].Occupied)return;
+            tiles[c.X,c.Y]=new Tile(7,nextPiece++,Math.Max(1,hits));
+        }
+        public void RestoreCell(Cell c,Tile tile)
+        {if(!Contains(c))throw new ArgumentOutOfRangeException();tiles[c.X,c.Y]=tile;nextPiece=Math.Max(nextPiece,tile.PieceId+1);}
+        public bool Rise(int gap,int color)
+        {
+            bool overflow=false;
+            for(int x=0;x<Width;x++)if(tiles[x,0].Occupied)overflow=true;
+            for(int y=0;y<Height-1;y++)for(int x=0;x<Width;x++)tiles[x,y]=tiles[x,y+1];
+            int id=nextPiece++;
+            for(int x=0;x<Width;x++)tiles[x,Height-1]=x==gap?default:new Tile(color,id);
+            return overflow;
+        }
+        public void Expand(int width,int height)
+        {
+            if(width<Width||height<Height)throw new ArgumentException("Board growth cannot discard cells");
+            var expanded=new Tile[width,height];int dx=(width-Width)/2,dy=height-Height;
+            for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)expanded[x+dx,y+dy]=tiles[x,y];
+            tiles=expanded;
+        }
+    }
+
+    public sealed class PuzzleModel
+    {
+        public readonly HashSet<Cell> Target;
+        public readonly Piece[] Pieces;
+        private readonly Dictionary<int,Cell> placed=new Dictionary<int,Cell>();
+        private sealed class Snapshot {public Dictionary<int,Cell> Placed;public Piece[] Pieces;}
+        private readonly Stack<Snapshot> history=new Stack<Snapshot>();
+        public IReadOnlyDictionary<int,Cell> Placed => placed;
+        public bool Solved => placed.Count==Pieces.Length;
+        public PuzzleModel(IEnumerable<Cell> target,Piece[] pieces){Target=new HashSet<Cell>(target);Pieces=pieces;}
+        public bool CanPlace(int index,Cell origin)
+        {
+            var used=new HashSet<Cell>();
+            foreach(var entry in placed)if(entry.Key!=index)foreach(var c in Pieces[entry.Key].Cells)used.Add(c+entry.Value);
+            return Pieces[index].Cells.All(c=>Target.Contains(c+origin)&&!used.Contains(c+origin));
+        }
+        public bool Place(int index,Cell origin)
+        {if(!CanPlace(index,origin))return false;Remember();placed[index]=origin;return true;}
+        public void TakeBack(int index){if(placed.ContainsKey(index)){Remember();placed.Remove(index);}}
+        public void Rotate(int index){if(placed.ContainsKey(index))return;Remember();Pieces[index].Rotate();}
+        public bool Undo(){if(history.Count==0)return false;var previous=history.Pop();placed.Clear();foreach(var e in previous.Placed)placed.Add(e.Key,e.Value);for(int i=0;i<Pieces.Length;i++)Pieces[i]=previous.Pieces[i];return true;}
+        private void Remember(){history.Push(new Snapshot{Placed=new Dictionary<int,Cell>(placed),Pieces=Pieces.Select(p=>p.Copy()).ToArray()});}
+    }
+
+    public sealed class FlipModel
+    {
+        private bool[,] lit;
+        private readonly Stack<bool[,]> history=new Stack<bool[,]>();
+        public int Width=>lit.GetLength(0);public int Height=>lit.GetLength(1);
+        public int Moves {get;private set;}
+        public int Lit {get{int n=0;foreach(bool b in lit)if(b)n++;return n;}}
+        public bool this[int x,int y]=>lit[x,y];
+        public FlipModel(int width,int height){lit=new bool[width,height];}
+        public bool CanStamp(Piece stamp,Cell origin)=>stamp.Cells.All(c=>c.X+origin.X>=0&&c.Y+origin.Y>=0&&c.X+origin.X<Width&&c.Y+origin.Y<Height);
+        public bool Stamp(Piece stamp,Cell origin,bool record=true)
+        {
+            if(!CanStamp(stamp,origin))return false;
+            if(record){history.Push((bool[,])lit.Clone());Moves++;}
+            foreach(var c in stamp.Cells){var n=c+origin;lit[n.X,n.Y]=!lit[n.X,n.Y];}return true;
+        }
+        public bool Undo(){if(history.Count==0)return false;lit=history.Pop();Moves--;return true;}
+    }
+}

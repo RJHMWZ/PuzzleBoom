@@ -1,0 +1,363 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bluzzle.Game;
+using UnityEngine;
+using UnityEngine.EventSystems;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem.UI;
+#endif
+
+namespace Bluzzle.Presentation
+{
+    public enum GameMode { Classic,Rush,Puzzle,Flip }
+    public enum GameScreen { Menu,Playing,Paused,Panel,Over,Won }
+    public sealed class BluzzleSession : MonoBehaviour
+    {
+        [SerializeField] private GameTuning tuning;
+        [SerializeField] private Camera mainCamera;
+        [SerializeField] private Renderer floor;
+        public Camera Camera=>mainCamera;
+        public GameAudio Audio {get;private set;}
+        public BoardView View {get;private set;}
+        public BoardModel Board {get;private set;}
+        public PuzzleModel Puzzle {get;private set;}
+        public FlipModel Flip {get;private set;}
+        public GameMode Mode {get;private set;}
+        public GameScreen ScreenState {get;private set;}
+        public int Score {get;private set;}
+        public int Stage {get;private set;}=1;
+        public int Rotations {get;private set;}
+        public float Remaining {get;private set;}
+        public int HintsUsed {get;private set;}
+        public int Level=>Mode==GameMode.Puzzle?PuzzleLevel:FlipLevel;
+        public int Par {get;private set;}
+        public int BestClassic=>PlayerPrefs.GetInt("Bluzzle.Best.Classic",0);
+        public int BestRush=>PlayerPrefs.GetInt("Bluzzle.Best.Rush",0);
+        public int PuzzleLevel=>PlayerPrefs.GetInt("Bluzzle.PuzzleLevel",1);
+        public int FlipLevel=>PlayerPrefs.GetInt("Bluzzle.FlipLevel",1);
+        public int AvailablePieces=>pieces?.Count(p=>p!=null)??0;
+        public bool ReducedMotion {get;private set;}
+        public Piece[] TrayPieces=>pieces;
+        private Motion motion;private BlockEffects effects;private GameHud hud;
+        private Piece[] pieces;
+        private int seed,deal,moves,combo;
+        private float elapsed,lockUntil,nextGlint;
+        private GameScreen previousScreen;
+        private int selected=-1;private bool dragging;
+        private Vector2 pressPosition;private Transform dragged;
+        private Cell candidate;private bool candidateValid;
+        private Vector3 draggedCenter;
+        private Cell previewAt;private int previewSlot;private bool hasPreview;
+        private Material background;
+        private Transform logo;private readonly List<Transform> letters=new List<Transform>();
+        private LineRenderer goldenRing;
+        private readonly List<RaycastResult> raycasts=new List<RaycastResult>();
+        private int screenWidth,screenHeight;
+        private float lastClock=-1;
+
+        private void Awake()
+        {
+            if(!tuning||!tuning.visuals||!tuning.font){Debug.LogError("Bluzzle: GameTuning is incomplete",this);enabled=false;return;}
+            Application.targetFrameRate=60;Application.runInBackground=true;QualitySettings.vSyncCount=0;
+            motion=gameObject.AddComponent<Motion>();Audio=gameObject.AddComponent<GameAudio>();Audio.Initialize(tuning.music,tuning.sounds);
+            View=gameObject.AddComponent<BoardView>();View.Initialize(tuning,motion);effects=gameObject.AddComponent<BlockEffects>();effects.Initialize(View,tuning.glowMaterial);
+            ReducedMotion=PlayerPrefs.GetInt("Bluzzle.ReduceMotion",0)!=0;effects.ReducedMotion=ReducedMotion;
+            if(!FindObjectOfType<EventSystem>())
+            {
+                var node=new GameObject("Event system",typeof(EventSystem));
+#if ENABLE_INPUT_SYSTEM
+                node.AddComponent<InputSystemUIInputModule>();
+#else
+                node.AddComponent<StandaloneInputModule>();
+#endif
+            }
+            var ui=new GameObject("Bluzzle interface",typeof(RectTransform));ui.transform.SetParent(transform,false);
+            hud=ui.AddComponent<GameHud>();hud.Initialize(this,tuning,motion,mainCamera);
+            background=new Material(tuning.backgroundMaterial);floor.sharedMaterial=background;
+            goldenRing=new GameObject("Golden countdown",typeof(LineRenderer)).GetComponent<LineRenderer>();goldenRing.transform.SetParent(transform,false);
+            goldenRing.sharedMaterial=tuning.blockMaterial;goldenRing.useWorldSpace=true;goldenRing.startWidth=goldenRing.endWidth=.026f;goldenRing.numCapVertices=2;goldenRing.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            var props=new MaterialPropertyBlock();props.SetColor("_Tint",new Color(1,.75f,.2f));props.SetFloat("_Emission",1);props.SetColor("_EmissionColor",new Color(1,.55f,.05f));goldenRing.SetPropertyBlock(props);
+            Menu();
+        }
+        public void Configure(GameTuning config,Camera camera,Renderer backdrop){tuning=config;mainCamera=camera;floor=backdrop;}
+        private void Update()
+        {
+            if(!hud)return;
+            if(screenWidth!=UnityEngine.Screen.width||screenHeight!=UnityEngine.Screen.height){screenWidth=UnityEngine.Screen.width;screenHeight=UnityEngine.Screen.height;hud.ApplySafeArea();}
+            PointerReader.Read(out var pointer,out bool down,out bool held,out bool up,out bool back);
+            if(back){if(ScreenState==GameScreen.Playing)Pause();else if(ScreenState==GameScreen.Paused)Resume();else if(ScreenState==GameScreen.Panel)ClosePanel();else if(ScreenState==GameScreen.Menu)Settings();else Menu();}
+            if(ScreenState==GameScreen.Menu)
+            {if(logo&&!ReducedMotion){for(int i=0;i<letters.Count;i++)letters[i].localRotation=Quaternion.Euler(Mathf.Sin(Time.unscaledTime*1.5f+i*.7f)*2,0,Mathf.Sin(Time.unscaledTime*1.3f+i*.5f)*2);}return;}
+            effects.Paused=ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel;
+            if(ScreenState!=GameScreen.Playing)return;
+            elapsed+=Time.deltaTime;
+            if(Mode==GameMode.Rush){Remaining=Mathf.Max(0,Remaining-Time.deltaTime);if(Mathf.Ceil(Remaining)!=lastClock){lastClock=Mathf.Ceil(Remaining);hud.Stats();if(Remaining<10)Audio.Sfx("pluck_001",.8f+.03f*Remaining,.3f);}if(Remaining<=0){Finish(false);return;}}
+            UpdateGold();
+            if(elapsed>nextGlint){nextGlint=elapsed+8;View.Sweep();}
+            if(down&&elapsed>=lockUntil&&!OverUi(pointer))BeginPointer(pointer);
+            if(selected>=0&&held)MovePointer(pointer);
+            if(selected>=0&&up)ReleasePointer(pointer);
+        }
+        private bool OverUi(Vector2 pointer)
+        {
+            if(!EventSystem.current)return false;raycasts.Clear();var data=new PointerEventData(EventSystem.current){position=pointer};EventSystem.current.RaycastAll(data,raycasts);return raycasts.Count>0;
+        }
+        private Vector3 World(Vector2 pointer,float planeHeight=0)
+        {
+            var ray=mainCamera.ScreenPointToRay(pointer);var plane=new Plane(Vector3.up,new Vector3(0,planeHeight,0));return plane.Raycast(ray,out float distance)?ray.GetPoint(distance):Vector3.zero;
+        }
+        private void BeginPointer(Vector2 pointer)
+        {
+            selected=View.HitTray(World(pointer),pieces);pressPosition=pointer;dragging=false;hasPreview=false;
+            if(selected<0&&Mode==GameMode.Puzzle)
+            {
+                var cell=View.At(World(pointer));var found=Puzzle.Placed.FirstOrDefault(e=>Puzzle.Pieces[e.Key].Cells.Any(c=>c+e.Value==cell));
+                if(Puzzle.Placed.ContainsKey(found.Key)&&Puzzle.Pieces[found.Key].Cells.Any(c=>c+found.Value==cell))
+                {Puzzle.TakeBack(found.Key);selected=found.Key;View.ShowPuzzle(Puzzle);RefreshTray();}
+            }
+            if(selected<0)return;dragged=View.Tray(selected);if(!dragged){selected=-1;return;}motion.Cancel(dragged);Audio.Sfx("card-fan-1",1,.65f);
+        }
+        private void MovePointer(Vector2 pointer)
+        {
+            if(!dragging&&(pointer-pressPosition).sqrMagnitude>Mathf.Pow(12*UnityEngine.Screen.width/900f,2))
+            {dragging=true;effects.Burst(dragged.position,View.Paint(pieces[selected].Color),3,.4f);}
+            if(!dragging||!dragged)return;
+            var lifted=pointer+Vector2.up*(165*UnityEngine.Screen.width/900f);
+            draggedCenter=World(lifted,.048f);var piece=pieces[selected];candidate=View.PieceOrigin(piece,draggedCenter);
+            candidateValid=CanPlace(selected,candidate);
+            var end=draggedCenter+Vector3.up*.35f;dragged.position=Vector3.Lerp(dragged.position,end,1-Mathf.Exp(-Time.deltaTime*28));dragged.localScale=Vector3.Lerp(dragged.localScale,Vector3.one*View.Pitch,1-Mathf.Exp(-Time.deltaTime*24));
+            if(!hasPreview||previewAt!=candidate||previewSlot!=selected)
+            {previewAt=candidate;previewSlot=selected;hasPreview=true;View.Preview(piece,candidate,candidateValid,Board!=null?Board.Preview(piece,candidate):new HashSet<Cell>());}
+        }
+        private void ReleasePointer(Vector2 pointer)
+        {
+            int slot=selected;selected=-1;hasPreview=false;View.ClearPreview();
+            if(!dragging)
+            {
+                if(Mode==GameMode.Classic||Mode==GameMode.Rush)
+                {if(Rotations<=0){Invalid("NO ROTATIONS LEFT");ReturnTray(slot);return;}Rotations--;pieces[slot].Rotate();}
+                else if(Mode==GameMode.Puzzle)Puzzle.Rotate(slot);
+                else pieces[slot].Rotate();
+                Audio.Sfx("switch_003",1,.7f);RefreshTray(false);
+                var node=View.Tray(slot);if(node&&!ReducedMotion){var rotation=Quaternion.Euler(0,-90,0);node.localRotation=rotation;motion.Animate(node,.22f,t=>node.localRotation=Quaternion.SlerpUnclamped(rotation,Quaternion.identity,Motion.Back(t)));}
+                hud.Stats();SaveRun();return;
+            }
+            dragging=false;
+            if(candidateValid)Place(slot,candidate);else{Audio.Sfx("back_002",.9f,.65f);ReturnTray(slot);}
+        }
+        private void ReturnTray(int slot)
+        {
+            var node=View.Tray(slot);if(!node)return;var start=node.localPosition;var scale=node.localScale;var destination=View.SlotCenter(slot,pieces.Length);
+            motion.Animate(node,.22f,t=>{node.localPosition=Vector3.LerpUnclamped(start,destination,Motion.Cubic(t));node.localScale=Vector3.LerpUnclamped(scale,Vector3.one*.4f,Motion.Back(t));});
+        }
+        private void CancelPointer(){if(selected>=0){ReturnTray(selected);selected=-1;}dragging=false;hasPreview=false;View?.ClearPreview();}
+        public bool CanPlace(int slot,Cell at)
+        {if(pieces==null||slot<0||slot>=pieces.Length||pieces[slot]==null)return false;return Mode==GameMode.Puzzle?Puzzle.CanPlace(slot,at):Mode==GameMode.Flip?Flip.CanStamp(pieces[slot],at):Board.CanPlace(pieces[slot],at);}
+        public bool Place(int slot,Cell at)
+        {
+            if(ScreenState!=GameScreen.Playing||!CanPlace(slot,at))return false;
+            if(Mode==GameMode.Puzzle)
+            {
+                Puzzle.Place(slot,at);View.ShowPuzzle(Puzzle);Audio.Sfx("chip-lay-1");RefreshTray();hud.Stats();if(Puzzle.Solved)Finish(true);return true;
+            }
+            if(Mode==GameMode.Flip)
+            {
+                var removed=new List<Cell>();foreach(var c in pieces[slot].Cells){var n=c+at;if(Flip[n.X,n.Y])removed.Add(n);}
+                var old=View.Detach(removed);effects.Clear(old,View.Pitch,true,0);Flip.Stamp(pieces[slot],at);View.Flip(Flip);Audio.Sfx("glass_002");hud.Stats();if(Flip.Lit==0)Finish(true);return true;
+            }
+            var result=Board.Place(pieces[slot],at,elapsed,combo,tuning.singleLinePoints);if(result==null)return false;
+            combo=result.Combo;moves++;int points=result.Points;
+            if(result.Lines>1){Rotations+=Mathf.Max(1,result.Lines-1)*tuning.multiLineRotationReward;points+=result.Lines*(result.Lines-1)*tuning.singleLinePoints;}
+            if(combo>1)points+=(combo-1)*tuning.comboLineBonus*result.Lines;
+            if(result.Gold>0)points*=2;if(result.AllClear)points+=tuning.allClearBonus;
+            Score+=points;pieces[slot]=null;
+            var leaving=View.DetachCleared(result);View.Sync(Board,elapsed,result,draggedCenter);effects.Clear(leaving,View.Pitch,result.Gold>0,combo);
+            lockUntil=elapsed+.16f;
+            Audio.Sfx("chip-lay-"+(1+moves%3),1,.85f);
+            if(result.Lines>0)
+            {
+                lockUntil=elapsed+.48f;hud.Float("+"+points,View.Center(at)+Vector3.up,.9f*GameHud.White);
+                Audio.Sfx(result.Gold>0?"impactBell_heavy_000":"impactGlass_heavy_000",Mathf.Min(1.6f,1+(combo-1)*.08f),.85f);
+                if(combo>1)hud.Float("COMBO x"+combo,new Vector3(0,1,2),GameHud.Gold,65);
+                if(result.AllClear){hud.Float("ALL CLEAR!",Vector3.up,GameHud.Gold,88);Audio.Sfx("jingles_PIZZI01");effects.Burst(Vector3.up,GameHud.Gold,45,1,true);}
+                if(result.Gold>0){hud.Float("GOLD x2!",View.Center(at),GameHud.Gold,64);Audio.Sfx("powerUp7");}
+                if(Mode==GameMode.Rush)Remaining+=tuning.rushSecondsPerLine*result.Lines;
+                if(result.Gold>0||result.AllClear||combo>=3)hud.Flash(result.Gold>0?GameHud.Gold:Color.white,.12f);
+                Audio.Haptic();
+            }
+            if(moves%Mathf.Max(1,tuning.goldenEveryMoves)==0&&Board.Count>0)
+            {
+                var occupied=new List<Cell>();for(int y=0;y<Board.Height;y++)for(int x=0;x<Board.Width;x++)if(Board[x,y].Occupied&&!Board[x,y].Stone)occupied.Add(new Cell(x,y));
+                if(occupied.Count>0){Board.SetGold(occupied[(moves*13)%occupied.Count],elapsed+tuning.goldenLifetime);Audio.Sfx("confirmation_004");}
+            }
+            if(AvailablePieces==0)Deal();else RefreshTray(false);
+            if(Mode==GameMode.Classic)AdvanceStage();
+            if(ScreenState!=GameScreen.Playing)return true;
+            string bestKey=Mode==GameMode.Rush?"Bluzzle.Best.Rush":"Bluzzle.Best.Classic";if(Score>PlayerPrefs.GetInt(bestKey))PlayerPrefs.SetInt(bestKey,Score);
+            hud.Stats();SaveRun();
+            if(!pieces.Any(p=>Board.Fits(p,Rotations)))Finish(false);
+            return true;
+        }
+        private void AdvanceStage()
+        {
+            int stage=1+Score/Mathf.Max(1,tuning.stageScoreStep);
+            if(stage>Stage)
+            {
+                Stage=stage;PlayerPrefs.SetInt("Bluzzle.Stage",Mathf.Max(Stage,PlayerPrefs.GetInt("Bluzzle.Stage",1)));
+                int width=Mathf.Min(10,6+(Stage-1)/2),height=Mathf.Min(12,8+(Stage-1)/2);
+                if(width!=Board.Width||height!=Board.Height){effects.ResetEffects();Board.Expand(width,height);View.Layout(width,height);View.Sync(Board,elapsed);RefreshTray();}
+                if(Stage>=3)
+                {var r=new System.Random(seed+Stage);for(int i=0;i<Mathf.Min(3,Stage-2);i++){var c=new Cell(r.Next(Board.Width),r.Next(Board.Height));Board.AddStone(c,tuning.stoneHits);}View.Sync(Board,elapsed);}
+                hud.Float("STAGE "+Stage,new Vector3(0,1,2),GameHud.Gold,84);Audio.Sfx("maximize_008");Audio.Music("scifi_ingame_"+(1+(Stage-1)%3));SetTheme();
+            }
+            if(Stage>=tuning.risingRowsFromStage&&moves%Mathf.Max(1,tuning.risingEveryMoves)==0)
+            {bool overflow=Board.Rise((moves*7)%Board.Width,moves%7);View.ClearBlocks();View.Sync(Board,elapsed);if(overflow)Finish(false);}
+        }
+        private void Deal()
+        {
+            if(deal==0&&Mode==GameMode.Rush)pieces=new[]{Piece.FromRows("XX/XX/XX",1),Piece.FromRows("X/X",1),Piece.FromRows("XX/XX",4)};
+            else if(deal==0)pieces=new[]{Piece.FromRows("XXXX",4),Piece.FromRows("X",0),Piece.FromRows("XX",1)};
+            else if(deal==1)pieces=new[]{Piece.FromRows("XXXXX",4),Piece.FromRows("X",3),Piece.FromRows("X/X",1)};
+            else
+            {
+                var random=new System.Random(seed+deal*7919);pieces=new Piece[3];
+                for(int i=0;i<3;i++){pieces[i]=Piece.FromRows(tuning.shapeCatalogue[random.Next(tuning.shapeCatalogue.Length)],random.Next(7));for(int r=0;r<random.Next(4);r++)pieces[i].Rotate();}
+            }
+            deal++;RefreshTray();Audio.Sfx("card-fan-1",1,.45f);
+        }
+        private void RefreshTray(bool pop=true)
+        {
+            if(Mode==GameMode.Puzzle)pieces=Puzzle.Pieces.Select((p,i)=>Puzzle.Placed.ContainsKey(i)?null:p).ToArray();
+            View.ShowTray(pieces,pop);
+        }
+        public void StartGame(GameMode mode){StartGame(mode,true);}
+        private void StartGame(GameMode mode,bool resume)
+        {
+            CancelPointer();effects.ResetEffects();if(logo)logo.gameObject.SetActive(false);Mode=mode;ScreenState=GameScreen.Playing;Audio.SetPaused(false);
+            Score=0;Stage=1;moves=combo=deal=0;elapsed=0;lockUntil=0;nextGlint=6;HintsUsed=0;lastClock=-1;seed=Environment.TickCount;
+            Remaining=tuning.rushSeconds;Rotations=tuning.initialRotations;Puzzle=null;Flip=null;Board=null;
+            if(mode==GameMode.Puzzle)
+            {
+                Puzzle=LevelFactory.Puzzle(PuzzleLevel,out _);int w=Puzzle.Target.Max(c=>c.X)+1,h=Puzzle.Target.Max(c=>c.Y)+1;
+                View.Layout(w,h,Puzzle.Target,.625f,new Vector3(-.4f,0,-1.2f));RefreshTray();
+            }
+            else if(mode==GameMode.Flip)
+            {Flip=LevelFactory.Flip(FlipLevel,out int par);Par=par;pieces=new[]{Piece.FromRows("XXX/.X.",3)};View.Layout(Flip.Width,Flip.Height,origin:new Vector3(0,0,.15f));View.Flip(Flip);RefreshTray();}
+            else
+            {
+                Board=new BoardModel(mode==GameMode.Rush?8:6,mode==GameMode.Rush?10:8);
+                if(!resume||!LoadRun())Deal();View.Layout(Board.Width,Board.Height);View.Sync(Board,elapsed);RefreshTray();
+            }
+            hud.Play();SetTheme();Audio.Music(mode==GameMode.Puzzle||mode==GameMode.Flip?"scifi_stage_select":"scifi_ingame_"+(1+(Stage-1)%3));
+        }
+        public void Restart(){PlayerPrefs.DeleteKey("Bluzzle.Run."+Mode);StartGame(Mode,false);}
+        public void Menu()
+        {
+            if(ScreenState==GameScreen.Playing||ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel)SaveRun();
+            CancelPointer();effects.ResetEffects();ScreenState=GameScreen.Menu;Audio.SetPaused(false);goldenRing.positionCount=0;
+            Board=null;pieces=Array.Empty<Piece>();View.Layout(8,7);if(!logo)BuildLogo();logo.gameObject.SetActive(true);hud.Menu();SetTheme();Audio.Music("scifi_title",true,.8f);
+        }
+        public void Pause(){if(ScreenState!=GameScreen.Playing)return;CancelPointer();ScreenState=GameScreen.Paused;Audio.SetPaused(true);hud.Pause();SaveRun();}
+        public void Resume(){ScreenState=GameScreen.Playing;Audio.SetPaused(false);hud.CloseOverlay();}
+        public void Settings(){previousScreen=ScreenState;ScreenState=GameScreen.Panel;Audio.SetPaused(true);hud.Settings();}
+        public void Scores(){previousScreen=ScreenState;ScreenState=GameScreen.Panel;hud.Scores();}
+        public void Tutorial(int page){if(ScreenState!=GameScreen.Panel)previousScreen=ScreenState;ScreenState=GameScreen.Panel;hud.Tutorial(page);}
+        public void ClosePanel()
+        {
+            if(ScreenState==GameScreen.Paused){Resume();return;}
+            if(ScreenState==GameScreen.Over||ScreenState==GameScreen.Won){Menu();return;}
+            ScreenState=previousScreen;Audio.SetPaused(ScreenState==GameScreen.Paused);hud.CloseOverlay();if(ScreenState==GameScreen.Menu)hud.Menu();
+        }
+        public void SetReducedMotion(bool value){ReducedMotion=value;effects.ReducedMotion=value;PlayerPrefs.SetInt("Bluzzle.ReduceMotion",value?1:0);}
+        private void Finish(bool won)
+        {
+            CancelPointer();ScreenState=won?GameScreen.Won:GameScreen.Over;
+            if(!won){PlayerPrefs.DeleteKey("Bluzzle.Run."+Mode);Audio.Sfx("lowDown");}
+            else{Audio.Music("scifi_clear_jingle",false,.2f);Audio.Sfx("confirmation_004");effects.Burst(new Vector3(0,1,0),GameHud.Gold,55,1,true);}
+            hud.End(won);PlayerPrefs.Save();
+        }
+        public void NextLevel()
+        {PlayerPrefs.SetInt(Mode==GameMode.Puzzle?"Bluzzle.PuzzleLevel":"Bluzzle.FlipLevel",Level+1);StartGame(Mode,false);}
+        public void Undo()
+        {
+            CancelPointer();bool changed=Mode==GameMode.Puzzle?Puzzle.Undo():Mode==GameMode.Flip&&Flip.Undo();
+            if(!changed){Audio.Sfx("back_002");return;}Audio.Sfx("minimize_008");
+            if(Mode==GameMode.Puzzle){View.ShowPuzzle(Puzzle);RefreshTray(false);}else View.Flip(Flip);hud.Stats();
+        }
+        public void Hint()
+        {
+            CancelPointer();
+            if(Mode==GameMode.Puzzle)
+            {
+                if(LevelFactory.PuzzleHint(Puzzle,out int slot,out var at,out int rotations))
+                {for(int i=0;i<rotations;i++)Puzzle.Rotate(slot);RefreshTray(false);View.Preview(pieces[slot],at,true,new HashSet<Cell>());HintsUsed++;hud.Stats();hud.Float("TRY HERE",View.PieceCenter(pieces[slot],at),GameHud.Gold,43);}
+                else Invalid("UNDO A PIECE TO MAKE ROOM");
+            }
+            else if(Mode==GameMode.Flip&&LevelFactory.FlipHint(Flip,pieces[0],out var hint))
+            {for(int i=0;i<hint.Rotation;i++)pieces[0].Rotate();RefreshTray(false);View.Preview(pieces[0],hint.Origin,true,new HashSet<Cell>());HintsUsed++;hud.Float("STAMP HERE",View.PieceCenter(pieces[0],hint.Origin),GameHud.Gold,43);}
+            Audio.Sfx("select_002");
+        }
+        private void Invalid(string message){Audio.Sfx("back_002",.85f);hud.Float(message,new Vector3(0,1,-3.5f),GameHud.Muted,34);}
+        private void UpdateGold()
+        {
+            if(Board==null){if(goldenRing.positionCount!=0)goldenRing.positionCount=0;return;}
+            for(int y=0;y<Board.Height;y++)for(int x=0;x<Board.Width;x++)
+            {
+                if(Board[x,y].GoldUntil>0)View.GoldLook(new Cell(x,y),Board[x,y].GoldUntil>elapsed,elapsed);
+                if(Board[x,y].GoldUntil<=elapsed)continue;
+                float fraction=Mathf.Clamp01((Board[x,y].GoldUntil-elapsed)/tuning.goldenLifetime);int segments=Mathf.Max(2,Mathf.CeilToInt(fraction*44));goldenRing.positionCount=segments;
+                var center=View.Center(new Cell(x,y))+Vector3.up*(.7f*View.Pitch);for(int i=0;i<segments;i++){float a=(90-fraction*360*i/(segments-1))*Mathf.Deg2Rad;goldenRing.SetPosition(i,center+new Vector3(Mathf.Cos(a),0,Mathf.Sin(a))*(.56f*View.Pitch));}
+                return;
+            }
+            if(goldenRing.positionCount!=0)goldenRing.positionCount=0;
+        }
+        private void SetTheme()
+        {
+            Color top=tuning.visuals.top,bottom=tuning.visuals.bottom,glow=tuning.visuals.glow;
+            if(ScreenState==GameScreen.Menu){top=new Color32(14,15,35,255);bottom=new Color32(10,11,26,255);glow=new Color32(35,37,70,255);}
+            else if(Mode==GameMode.Puzzle){top=new Color32(25,44,68,255);glow=new Color32(53,90,124,255);}
+            else if(Mode==GameMode.Flip){top=new Color32(47,24,77,255);glow=new Color32(79,46,126,255);}
+            else if(Mode==GameMode.Rush){top=new Color32(64,13,37,255);glow=new Color32(102,33,61,255);}
+            var a=background.GetColor("_Top");var b=background.GetColor("_Bottom");var c=background.GetColor("_Glow");motion.Cancel(background);
+            motion.Animate(background,.4f,t=>{background.SetColor("_Top",Color.Lerp(a,top,Motion.Cubic(t)));background.SetColor("_Bottom",Color.Lerp(b,bottom,t));background.SetColor("_Glow",Color.Lerp(c,glow,Motion.Cubic(t)));});
+        }
+        private void BuildLogo()
+        {
+            logo=new GameObject("Animated BLUZZLE logo").transform;logo.SetParent(transform,false);
+            string[] lettersBits={"XX./X.X/XX./X.X/XX.","X../X../X../X../XXX","X.X/X.X/X.X/X.X/XXX","XXX/..X/.X./X../XXX","XXX/..X/.X./X../XXX","X../X../X../X../XXX","XXX/X../XX./X../XXX"};
+            for(int i=0;i<lettersBits.Length;i++)
+            {
+                var letter=new GameObject("Letter "+i).transform;letter.SetParent(logo,false);letter.localPosition=new Vector3((i-3)*1.03f,.06f,5.12f);letters.Add(letter);
+                var shape=Piece.FromRows(lettersBits[i],i);foreach(var cell in shape.Cells){var b=View.Acquire(View.Paint(i),letter);b.Transform.localPosition=new Vector3((cell.X-1)*.26f,0,(2-cell.Y)*.26f);b.Transform.localScale=Vector3.one*.235f;}
+            }
+        }
+        [Serializable] private sealed class TileSave {public int x,y,color,id,stone;public float gold;}
+        [Serializable] private sealed class PieceSave {public int color;public int[] xy;}
+        [Serializable] private sealed class RunSave {public int version=1,width,height,score,stage,rotations,seed,deal,moves,combo;public float remaining;public TileSave[] tiles;public PieceSave[] pieces;}
+        private void SaveRun()
+        {
+            if(Board==null||(Mode!=GameMode.Classic&&Mode!=GameMode.Rush)||ScreenState==GameScreen.Over)return;
+            var tiles=new List<TileSave>();for(int y=0;y<Board.Height;y++)for(int x=0;x<Board.Width;x++){var t=Board[x,y];if(t.Occupied)tiles.Add(new TileSave{x=x,y=y,color=t.Color,id=t.PieceId,stone=t.StoneHits,gold=Mathf.Max(0,t.GoldUntil-elapsed)});}
+            var run=new RunSave{width=Board.Width,height=Board.Height,score=Score,stage=Stage,rotations=Rotations,seed=seed,deal=deal,moves=moves,combo=combo,remaining=Remaining,tiles=tiles.ToArray(),pieces=pieces.Select(p=>p==null?null:new PieceSave{color=p.Color,xy=p.Cells.SelectMany(c=>new[]{c.X,c.Y}).ToArray()}).ToArray()};
+            PlayerPrefs.SetString("Bluzzle.Run."+Mode,JsonUtility.ToJson(run));
+        }
+        private bool LoadRun()
+        {
+            var key="Bluzzle.Run."+Mode;if(!PlayerPrefs.HasKey(key))return false;
+            try
+            {
+                var run=JsonUtility.FromJson<RunSave>(PlayerPrefs.GetString(key));
+                if(run==null||run.version!=1||run.width<1||run.width>12||run.height<1||run.height>16||run.pieces==null||run.pieces.Length!=3)return false;
+                var restoredBoard=new BoardModel(run.width,run.height);foreach(var t in run.tiles)restoredBoard.RestoreCell(new Cell(t.x,t.y),new Tile(t.color,t.id,t.stone,t.gold));
+                var restoredPieces=run.pieces.Select(p=>{if(p==null||p.xy==null||p.xy.Length<2)return null;var cells=new List<Cell>();for(int i=0;i<p.xy.Length;i+=2)cells.Add(new Cell(p.xy[i],p.xy[i+1]));return new Piece(cells,p.color);}).ToArray();
+                if(restoredPieces.All(p=>p==null))return false;Board=restoredBoard;pieces=restoredPieces;
+                Score=run.score;Stage=run.stage;Rotations=run.rotations;seed=run.seed;deal=run.deal;moves=run.moves;combo=run.combo;Remaining=run.remaining;return true;
+            }
+            catch(Exception error){Debug.LogWarning("Bluzzle: invalid saved run was ignored: "+error.Message);PlayerPrefs.DeleteKey(key);return false;}
+        }
+        private void OnApplicationFocus(bool focused){if(!focused&&ScreenState==GameScreen.Playing)Pause();}
+        private void OnApplicationPause(bool paused){if(paused&&ScreenState==GameScreen.Playing)Pause();if(paused){SaveRun();PlayerPrefs.Save();}}
+        private void OnDestroy(){if(background)Destroy(background);PlayerPrefs.Save();}
+    }
+}
