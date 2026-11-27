@@ -1,0 +1,212 @@
+[
+  {
+    "path": "Assets/Audio/Music/scifi_clear_jingle.ogg",
+    "seconds": 4.918,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/Music/scifi_clear_loop.ogg",
+    "seconds": 62.9508,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/Music/scifi_ingame_1.ogg",
+    "seconds": 139.1406,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/Music/scifi_ingame_2.ogg",
+    "seconds": 141.4737,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/Music/scifi_ingame_3.ogg",
+    "seconds": 163.2,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/Music/scifi_stage_select.ogg",
+    "seconds": 63.9898,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/Music/scifi_title.ogg",
+    "seconds": 79.9898,
+    "sample_rate": 48000,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/back_002.ogg",
+    "seconds": 0.0698,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/card-fan-1.ogg",
+    "seconds": 0.7208,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/chip-lay-1.ogg",
+    "seconds": 0.1725,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/chip-lay-2.ogg",
+    "seconds": 0.23,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/chip-lay-3.ogg",
+    "seconds": 0.2444,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/click_002.ogg",
+    "seconds": 0.01,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/confirmation_001.ogg",
+    "seconds": 0.2898,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/confirmation_004.ogg",
+    "seconds": 0.4904,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/glass_002.ogg",
+    "seconds": 0.1253,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/impactBell_heavy_000.ogg",
+    "seconds": 1.4802,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/impactGlass_heavy_000.ogg",
+    "seconds": 0.2412,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/impactPunch_heavy_000.ogg",
+    "seconds": 0.649,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/jingles_PIZZI01.ogg",
+    "seconds": 1.0024,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/lowDown.ogg",
+    "seconds": 0.7837,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/maximize_006.ogg",
+    "seconds": 0.38,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/maximize_008.ogg",
+    "seconds": 0.2254,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/minimize_008.ogg",
+    "seconds": 0.2254,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/pluck_001.ogg",
+    "seconds": 0.1024,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/powerUp7.ogg",
+    "seconds": 0.5224,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/select_002.ogg",
+    "seconds": 0.0433,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/switch_003.ogg",
+    "seconds": 0.5,
+    "sample_rate": 44100,
+    "channels": 2,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/threeTone1.ogg",
+    "seconds": 0.8271,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  },
+  {
+    "path": "Assets/Audio/SFX/toggle_002.ogg",
+    "seconds": 0.1393,
+    "sample_rate": 44100,
+    "channels": 1,
+    "encoding": "VORBIS"
+  }
+]

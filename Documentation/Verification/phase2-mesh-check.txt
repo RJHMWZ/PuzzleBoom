@@ -1,0 +1,2 @@
+All scene mesh triangles are nondegenerate and agree with normals.
+Shader states rendered during actual Play: matte, gloss/rim, flash, dim, gold emission, glint center/away.

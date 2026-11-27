@@ -1,0 +1,17 @@
+Background music. CC0 1.0 (public domain dedication), from OpenGameArt.org.
+"Sci-fi Puzzle" set by MintoDog (credit not required; given with thanks). Re-encoded for the game
+(Ogg Vorbis q2, 48 kHz stereo); the music itself is unchanged.
+
+scifi_title.ogg          "Sci-fi Puzzle Title" (120 BPM)
+                         https://opengameart.org/content/sci-fi-puzzle-title
+scifi_ingame_1.ogg       "Sci-fi Puzzle In-Game 1" (138 BPM)
+                         https://opengameart.org/content/sci-fi-puzzle-in-game-1
+scifi_ingame_2.ogg       "Sci-fi Puzzle In-Game 2" (95 BPM)
+                         https://opengameart.org/content/sci-fi-puzzle-in-game-2
+scifi_ingame_3.ogg       "Sci-fi Puzzle In-Game 3" (100 BPM)
+                         https://opengameart.org/content/sci-fi-puzzle-in-game-3
+scifi_stage_select.ogg   "Sci-fi Puzzle Stage Select" (105 BPM)
+                         https://opengameart.org/content/sci-fi-puzzle-stage-select
+scifi_clear_jingle.ogg   "Sci-fi Puzzle Clear (Jingle)" and "Clear (Loop)" (122 BPM),
+scifi_clear_loop.ogg     from "Sci-fi Puzzle Jingle & Result"
+                         https://opengameart.org/content/sci-fi-puzzle-jingle-result

@@ -58,6 +58,7 @@ ExportedObj/
 sysinfo.txt
 
 # Builds
+/LocalReference/
 *.apk
 *.aab
 *.unitypackage
