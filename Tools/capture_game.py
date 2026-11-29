@@ -11,8 +11,8 @@ for state in ['Menu','Classic','Pause','Rush','Puzzles','Flip','Settings']:
     time.sleep(.5)
     result=command('execute_menu_item',{'menuPath':'Bluzzle/Preview/'+state})
     time.sleep(.75)
-    result=command('manage_scene',{'action':'screenshot','fileName':'game-'+state.lower(),
-        'outputFolder':'Documentation/Verification','includeImage':False})
+    result=command('manage_camera',{'action':'screenshot','screenshot_file_name':'game-'+state.lower(),
+        'output_folder':'Documentation/Verification','include_image':False})
     print(json.dumps(result))
     captures.append(result)
     time.sleep(.3)

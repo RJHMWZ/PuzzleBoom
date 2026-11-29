@@ -1,0 +1,5 @@
+Real Windows click: PASS, rotated bar and consumed one rotation.
+Input System queued press/move/release on separate frames: PASS, single cell at (1,4), score=1, tray=2.
+Windows automation drag: INCONCLUSIVE; editor delivered mouse-down at the destination after collapsing intermediate events.
+Android MuMu API 32: PASS, same-frame quick tap rotates (both down/up observed); 100ms drag clears two rows and refills tray. Persisted score=60, rotations=2, occupied cells=8, tray pieces=3. Puzzle solved by three rotated drags; Flip solved by two reusable stamp drags. See android-device-checks.txt.
+Touch cancellation: cancels selection without placing; native cancellation not injected on a physical device.

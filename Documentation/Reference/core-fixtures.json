@@ -1,0 +1,1070 @@
+{
+  "cases": [
+    {
+      "name": "single row",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 11,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "cross",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 1,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "color": 2,
+          "id": 12,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "color": 3,
+          "id": 13,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "color": 4,
+          "id": 14,
+          "stone": 0
+        }
+      ],
+      "x": 1,
+      "y": 1,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 41,
+      "linePoints": 40,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 4,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 0,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "name": "bond",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 4,
+      "height": 4,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "color": 0,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "color": 0,
+          "id": 11,
+          "stone": 0
+        }
+      ],
+      "x": 3,
+      "y": 1,
+      "color": 1,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 427,
+      "linePoints": 10,
+      "bondPoints": 16,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 6,
+      "stage": 2,
+      "after": []
+    },
+    {
+      "name": "streak clear",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 3,
+      "grace": 2,
+      "gold": [],
+      "points": 51,
+      "linePoints": 50,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 4,
+      "nextGrace": 2,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "grace first miss",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [],
+      "x": 0,
+      "y": 0,
+      "color": 6,
+      "combo": 3,
+      "grace": 2,
+      "gold": [],
+      "points": 1,
+      "linePoints": 0,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 3,
+      "nextGrace": 1,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 0,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "name": "grace last miss",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [],
+      "x": 0,
+      "y": 0,
+      "color": 6,
+      "combo": 3,
+      "grace": 0,
+      "gold": [],
+      "points": 1,
+      "linePoints": 0,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 0,
+      "nextGrace": 0,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 0,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "name": "gold row",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [
+        0,
+        0
+      ],
+      "points": 22,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 4,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "all clear",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 411,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 6,
+      "stage": 2,
+      "after": []
+    },
+    {
+      "name": "stone first hit",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 7,
+          "id": 10,
+          "stone": 2
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 11,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 0,
+          "value": 9
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "stone second hit",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 7,
+          "id": 10,
+          "stone": 1
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 11,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "color symmetry",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 6,
+      "height": 8,
+      "tiles": [
+        {
+          "x": 2,
+          "y": 2,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        }
+      ],
+      "x": 1,
+      "y": 2,
+      "color": 0,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 145,
+      "linePoints": 0,
+      "bondPoints": 0,
+      "colorPoints": 144,
+      "nextCombo": 0,
+      "nextGrace": 0,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 1,
+          "y": 2,
+          "value": 1
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "value": 1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "value": 1
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "value": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "value": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "value": 1
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "value": 1
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "value": 1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "value": 1
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "value": 1
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "value": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "name": "shape symmetry",
+      "rush": false,
+      "seconds": 0.0,
+      "width": 6,
+      "height": 8,
+      "tiles": [
+        {
+          "x": 2,
+          "y": 2,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "color": 1,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "color": 1,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "color": 1,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "color": 1,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "color": 1,
+          "id": 10,
+          "stone": 0
+        }
+      ],
+      "x": 1,
+      "y": 2,
+      "color": 1,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 73,
+      "linePoints": 0,
+      "bondPoints": 0,
+      "colorPoints": 72,
+      "nextCombo": 0,
+      "nextGrace": 0,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 1,
+          "y": 2,
+          "value": 2
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "value": 1
+        },
+        {
+          "x": 3,
+          "y": 2,
+          "value": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "value": 1
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "value": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "value": 2
+        },
+        {
+          "x": 1,
+          "y": 4,
+          "value": 2
+        },
+        {
+          "x": 4,
+          "y": 4,
+          "value": 1
+        },
+        {
+          "x": 1,
+          "y": 5,
+          "value": 1
+        },
+        {
+          "x": 2,
+          "y": 5,
+          "value": 2
+        },
+        {
+          "x": 3,
+          "y": 5,
+          "value": 1
+        },
+        {
+          "x": 4,
+          "y": 5,
+          "value": 2
+        }
+      ]
+    },
+    {
+      "name": "Rush single row",
+      "rush": true,
+      "seconds": 2.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 11,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "Rush streak",
+      "rush": true,
+      "seconds": 5.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 3,
+      "grace": 2,
+      "gold": [],
+      "points": 51,
+      "linePoints": 50,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 4,
+      "nextGrace": 2,
+      "rotations": 3,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "Rush gold",
+      "rush": true,
+      "seconds": 7.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "color": 5,
+          "id": 12,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [
+        0,
+        0
+      ],
+      "points": 11,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 4,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 2,
+          "value": 6
+        }
+      ]
+    },
+    {
+      "name": "Rush all clear",
+      "rush": true,
+      "seconds": 2.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        }
+      ],
+      "x": 2,
+      "y": 0,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 311,
+      "linePoints": 10,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 5,
+      "stage": 1,
+      "after": []
+    },
+    {
+      "name": "Rush cross",
+      "rush": true,
+      "seconds": 4.0,
+      "width": 3,
+      "height": 3,
+      "tiles": [
+        {
+          "x": 1,
+          "y": 0,
+          "color": 0,
+          "id": 10,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 1,
+          "color": 1,
+          "id": 11,
+          "stone": 0
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "color": 2,
+          "id": 12,
+          "stone": 0
+        },
+        {
+          "x": 1,
+          "y": 2,
+          "color": 3,
+          "id": 13,
+          "stone": 0
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "color": 4,
+          "id": 14,
+          "stone": 0
+        }
+      ],
+      "x": 1,
+      "y": 1,
+      "color": 6,
+      "combo": 0,
+      "grace": 0,
+      "gold": [],
+      "points": 41,
+      "linePoints": 40,
+      "bondPoints": 0,
+      "colorPoints": 0,
+      "nextCombo": 1,
+      "nextGrace": 2,
+      "rotations": 4,
+      "stage": 1,
+      "after": [
+        {
+          "x": 0,
+          "y": 0,
+          "value": 5
+        }
+      ]
+    }
+  ]
+}

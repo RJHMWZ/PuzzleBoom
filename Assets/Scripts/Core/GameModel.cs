@@ -60,7 +60,7 @@ namespace Bluzzle.Game
         public readonly List<Cell> Cleared=new List<Cell>();
         public readonly List<Cell> Damaged=new List<Cell>();
         public readonly Dictionary<Cell,Tile> Removed=new Dictionary<Cell,Tile>();
-        public int Lines, Groups, Gold, Points, Combo;
+        public int Lines, Groups, Gold, Points, Combo, BondCells,SymmetryPoints;
         public bool AllClear;
     }
 
@@ -112,8 +112,9 @@ namespace Bluzzle.Game
             var result=new Placement(); int id=nextPiece++;
             foreach(var offset in piece.Cells)
             { var c=origin+offset; tiles[c.X,c.Y]=new Tile(piece.Color,id); result.Placed.Add(c); }
-            var cleared=ResolveLines(out int lines,out int groups);
+            var cleared=ResolveLines(out int lines,out int groups,out int bondCells);
             result.Lines=lines; result.Groups=groups;
+            result.BondCells=bondCells;
             result.Combo=lines>0?previousCombo+1:0;
             foreach(var c in cleared)
             {
@@ -125,12 +126,34 @@ namespace Bluzzle.Game
                 tiles[c.X,c.Y]=default;
             }
             result.AllClear=lines>0&&Count==0;
+            result.SymmetryPoints=SymmetryPoints();
             result.Points=piece.Cells.Length+lines*lineValue;
             return result;
         }
-        private HashSet<Cell> ResolveLines(out int lines,out int groups)
+        private int SymmetryPoints()
         {
-            var clear=new HashSet<Cell>(); lines=groups=0;
+            int count=Count;if(count<12)return 0;int matches=0;bool colorMatch=true;
+            for(int symmetry=0;symmetry<7;symmetry++)
+            {
+                if(Width!=Height&&(symmetry==0||symmetry==2||symmetry==5||symmetry==6))continue;
+                bool shape=true,colors=true;
+                for(int y=0;y<Height&&shape;y++)for(int x=0;x<Width;x++)
+                {
+                    int nx=x,ny=y;
+                    switch(symmetry)
+                    {case 0:nx=Width-1-y;ny=x;break;case 1:nx=Width-1-x;ny=Height-1-y;break;case 2:nx=y;ny=Height-1-x;break;case 3:nx=Width-1-x;break;case 4:ny=Height-1-y;break;case 5:nx=y;ny=x;break;case 6:nx=Width-1-y;ny=Height-1-x;break;}
+                    var a=tiles[x,y];var b=tiles[nx,ny];if(a.Occupied!=b.Occupied){shape=false;break;}
+                    if(a.Occupied&&(a.Color!=b.Color||a.StoneHits!=b.StoneHits))colors=false;
+                }
+                if(shape){matches++;colorMatch&=colors;}
+            }
+            return count*matches*2*(colorMatch?2:1);
+        }
+        private HashSet<Cell> ResolveLines(out int lines,out int groups)
+        {return ResolveLines(out lines,out groups,out _);}
+        private HashSet<Cell> ResolveLines(out int lines,out int groups,out int bondCells)
+        {
+            var clear=new HashSet<Cell>(); lines=groups=bondCells=0;
             for(int y=0;y<Height;y++)
             {
                 bool full=true; for(int x=0;x<Width;x++)if(!tiles[x,y].Occupied){full=false;break;}
@@ -157,11 +180,13 @@ namespace Bluzzle.Game
                 }
                 if(touched&&ids.Count>=2){groups++;foreach(var c in group)extra.Add(c);}
             }
-            clear.UnionWith(extra);return clear;
+            bondCells=extra.Count(c=>!clear.Contains(c));clear.UnionWith(extra);return clear;
         }
         public void SetGold(Cell c,float expires)
         {
             if(!Contains(c)||!tiles[c.X,c.Y].Occupied||tiles[c.X,c.Y].Stone)return;
+            for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)
+            {var old=tiles[x,y];if(old.GoldUntil>0)tiles[x,y]=new Tile(old.Color,old.PieceId,old.StoneHits);}
             var t=tiles[c.X,c.Y];tiles[c.X,c.Y]=new Tile(t.Color,t.PieceId,0,expires);
         }
         public void AddStone(Cell c,int hits)
@@ -180,10 +205,14 @@ namespace Bluzzle.Game
             for(int x=0;x<Width;x++)tiles[x,Height-1]=x==gap?default:new Tile(color,id);
             return overflow;
         }
+        public void ShiftUp()
+        {for(int y=0;y<Height-1;y++)for(int x=0;x<Width;x++)tiles[x,y]=tiles[x,y+1];for(int x=0;x<Width;x++)tiles[x,Height-1]=default;}
+        public void FillRisingCell(int x,int color)
+        {if(x>=0&&x<Width)tiles[x,Height-1]=new Tile(color,nextPiece++);}
         public void Expand(int width,int height)
         {
             if(width<Width||height<Height)throw new ArgumentException("Board growth cannot discard cells");
-            var expanded=new Tile[width,height];int dx=(width-Width)/2,dy=height-Height;
+            var expanded=new Tile[width,height];int dx=(width-Width)/2,dy=(height-Height)/2;
             for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)expanded[x+dx,y+dy]=tiles[x,y];
             tiles=expanded;
         }
@@ -221,7 +250,7 @@ namespace Bluzzle.Game
         public int Moves {get;private set;}
         public int Lit {get{int n=0;foreach(bool b in lit)if(b)n++;return n;}}
         public bool this[int x,int y]=>lit[x,y];
-        public FlipModel(int width,int height){lit=new bool[width,height];}
+        public FlipModel(int width,int height,IEnumerable<Cell> initial=null){lit=new bool[width,height];if(initial!=null)foreach(var c in initial)lit[c.X,c.Y]=true;}
         public bool CanStamp(Piece stamp,Cell origin)=>stamp.Cells.All(c=>c.X+origin.X>=0&&c.Y+origin.Y>=0&&c.X+origin.X<Width&&c.Y+origin.Y<Height);
         public bool Stamp(Piece stamp,Cell origin,bool record=true)
         {

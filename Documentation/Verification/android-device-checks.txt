@@ -1,0 +1,2 @@
+PASS on MuMu Android, 900x1600: installation and launch; same-frame quick tap rotation; 100ms drag; two-row clear; tray refill; score 60 / rotations 2 / 8 occupied cells / 3 new pieces verified in persisted PlayerPrefs; pause/menu and save-resume; Puzzle level 1 completed by three rotated drags; Flip level 1 completed by two successive reusable stamp drags; Rush mode switch preserves three rotations; Rush clock advanced 3.484s during controlled active test.
+Not a physical-device, performance, audio-sync or exhaustive lifecycle certification.

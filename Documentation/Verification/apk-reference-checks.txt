@@ -1,0 +1,2 @@
+PASS: 23 native-generated puzzle fixtures (targets, ordered pieces, initial orientations), 23 Flip fixtures (dimensions, lit cells, stamps, par), 17 native Classic/Rush scoring fixtures, 21 native dealer fixtures (shapes, colors, RNG continuation), 9 board event fixtures (stones, rise, gold, RNG continuation), Fibonacci streak multipliers, native stage thresholds.
+Levels: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 25, 50, 100

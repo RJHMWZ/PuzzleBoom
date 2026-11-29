@@ -1,0 +1,1 @@
+No Unity/AndroidRuntime error logs in the tested application process.

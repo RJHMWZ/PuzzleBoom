@@ -28,11 +28,14 @@ namespace Bluzzle.Presentation
         private readonly Stack<Transform> trayRoots=new Stack<Transform>();
         private readonly List<BlockVisual> trayBlocks=new List<BlockVisual>();
         private Transform boardRoot;
-        private int width,height;
+        private int width,height,trayCount;
         private float pitch=1;
         private Vector3 offset;
         private float shake;
         private float glint=-100;
+        public bool PuzzleTray {get;set;}
+        public Color BoardPaint {get;set;}=new Color32(50,50,86,255);
+        public float TrayScale=>PuzzleTray?(trayCount>=5?.27f:.32f):.4f;
         public float Pitch=>pitch;
         public int ActiveBlocks=>blocks.Count;
         public void Initialize(GameTuning value,Motion animator){tuning=value;motion=animator;boardRoot=new GameObject("Board visuals").transform;boardRoot.SetParent(transform,false);}
@@ -59,23 +62,32 @@ namespace Bluzzle.Presentation
         public Cell At(Vector3 world)=>new Cell(Mathf.RoundToInt((world.x-offset.x)/pitch+(width-1)*.5f),Mathf.RoundToInt((height-1)*.5f-(world.z-offset.z)/pitch));
         public Vector3 PieceCenter(Piece piece,Cell origin)=>Center(origin)+new Vector3((piece.Width-1)*pitch*.5f,0,-(piece.Height-1)*pitch*.5f);
         public Cell PieceOrigin(Piece piece,Vector3 center)=>At(center-new Vector3((piece.Width-1)*pitch*.5f,0,-(piece.Height-1)*pitch*.5f));
-        public void Layout(int columns,int rows,HashSet<Cell> target=null,float scale=1,Vector3 origin=default)
+        public void Layout(int columns,int rows,HashSet<Cell> target=null,float scale=1,Vector3 origin=default,bool frame=true,float dim=0)
         {
             ClearBlocks();ClearPreview();ClearTray();foreach(var node in surface)Destroy(node);surface.Clear();
             width=columns;height=rows;pitch=Mathf.Min(6.4f/columns,8f/rows)*scale;offset=origin;
             if(target==null)
             {
-                var frame=MeshNode("Board frame",tuning.frameMesh,tuning.blockMaterial,boardRoot);
-                frame.transform.localPosition=offset+new Vector3(0,-.22f,0);
-                frame.transform.localScale=new Vector3((width*pitch+.48f)/6.48f,1,(height*pitch+.48f)/8.48f);
-                frame.GetComponent<BlockSurface>().SetLook(tuning.visuals.frame,0,0);surface.Add(frame);
+                var backing=MeshNode("Dark board channels",tuning.tileMesh,tuning.blockMaterial,boardRoot);
+                backing.transform.localPosition=offset-Vector3.up*.025f;
+                backing.transform.localScale=new Vector3(width*pitch/.96f,1,height*pitch/.96f);
+                backing.GetComponent<BlockSurface>().SetLook(new Color32(15,15,32,255),0,0,dim:dim);
+                backing.GetComponent<MeshRenderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;surface.Add(backing);
+            }
+            if(target==null&&frame)
+            {
+                var border=MeshNode("Board frame",tuning.frameMesh,tuning.blockMaterial,boardRoot);
+                border.transform.localPosition=offset+new Vector3(0,-.22f,0);
+                border.transform.localScale=new Vector3((width*pitch+.48f)/6.48f,1,(height*pitch+.48f)/8.48f);
+                border.GetComponent<BlockSurface>().SetLook(tuning.visuals.frame,0,0,dim:dim);surface.Add(border);
             }
             for(int y=0;y<height;y++)for(int x=0;x<width;x++)
             {
                 var cell=new Cell(x,y);if(target!=null&&!target.Contains(cell))continue;
                 var tile=MeshNode("Tile "+x+","+y,tuning.tileMesh,tuning.blockMaterial,boardRoot);
+                tile.GetComponent<MeshRenderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 tile.transform.localPosition=Center(cell)-Vector3.up*.043f;tile.transform.localScale=new Vector3(pitch,1,pitch);
-                tile.GetComponent<BlockSurface>().SetLook(tuning.visuals.board,0,0);surface.Add(tile);
+                tile.GetComponent<BlockSurface>().SetLook(BoardPaint,0,0,dim:dim);surface.Add(tile);
             }
         }
         public void ClearBlocks(){foreach(var block in blocks.Values)Release(block);blocks.Clear();}
@@ -129,17 +141,23 @@ namespace Bluzzle.Presentation
         }
         public void ShowTray(Piece[] pieces,bool pop=true)
         {
-            ClearTray();for(int slot=0;slot<pieces.Length;slot++)
+            ClearTray();trayCount=pieces.Length;for(int slot=0;slot<pieces.Length;slot++)
             {
                 if(pieces[slot]==null)continue;var piece=pieces[slot];
                 var root=trayRoots.Count>0?trayRoots.Pop():new GameObject("Tray "+slot).transform;root.SetParent(transform,false);root.gameObject.SetActive(true);root.localRotation=Quaternion.identity;
-                root.localPosition=SlotCenter(slot,pieces.Length);root.localScale=Vector3.one*.4f;tray.Add(slot,root);
+                root.localPosition=SlotCenter(slot,pieces.Length);root.localScale=Vector3.one*TrayScale;tray.Add(slot,root);
                 foreach(var c in piece.Cells)
                 {var b=Acquire(Paint(piece.Color),root);b.Transform.localPosition=new Vector3(c.X-(piece.Width-1)*.5f,0,(piece.Height-1)*.5f-c.Y);trayBlocks.Add(b);}
-                if(pop){float delay=slot*.06f;motion.Animate(root,.28f,t=>{if(root)root.localScale=Vector3.one*(.4f*Motion.Back(t));},delay:delay);}
+                if(pop){float delay=slot*.06f;motion.Animate(root,.28f,t=>{if(root)root.localScale=Vector3.one*(TrayScale*Motion.Back(t));},delay:delay);}
             }
         }
-        public Vector3 SlotCenter(int slot,int count)=>new Vector3(count==1?0:(slot-(count-1)*.5f)*2.33f,-.1f,-5.46f);
+        public Vector3 SlotCenter(int slot,int count)
+        {
+            if(!PuzzleTray)return new Vector3(count==1?0:(slot-(count-1)*.5f)*2.33f,-.1f,-5.46f);
+            int columns=count<5?count:(count+1)/2,row=slot/columns,column=slot%columns;
+            int rowCount=row==0?columns:count-columns;
+            return new Vector3((column-(rowCount-1)*.5f)*1.72f,-.1f,-5.18f+(count>=5?1f-row*1.56f:0));
+        }
         public Transform Tray(int slot)=>tray.TryGetValue(slot,out var item)?item:null;
         public int HitTray(Vector3 point,Piece[] pieces)
         {

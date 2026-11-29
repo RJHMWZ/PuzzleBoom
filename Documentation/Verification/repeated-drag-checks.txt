@@ -1,0 +1,1 @@
+PASS in Unity Play across real frames: repeated Begin/Move/Release gestures, reusable stamp returns to tray position/scale after each placement, level 1 solved in two drags.

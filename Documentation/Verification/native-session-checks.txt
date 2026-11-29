@@ -1,0 +1,2 @@
+PASS: 120 consecutive native Classic moves, including save/resume after move 60. Compared every board cell, score, stage, rotations, tray shape/color, combo/grace, rise/gold countdown and RNG state after every move.
+Final stage=7, score=13544.

@@ -14,7 +14,10 @@ namespace Bluzzle.Presentation
         private BluzzleSession game;private Motion motion;private GameTuning tuning;private RectTransform root,page,overlay,modal;
         private TextMeshProUGUI score,best,badge,charge,subtitle;
         private int displayedScore;private string displayedClock;
-        private Material inkMaterial;
+        private Material inkMaterial,outlinedMaterial;
+        private CanvasScaler scaler;
+        private Rect lastSafeArea;
+        private Vector2Int lastScreenSize;
         private ArcGraphic badgeRing;
         private RectTransform bestIcon;
         private SoftGraphic screenFlash;
@@ -22,16 +25,33 @@ namespace Bluzzle.Presentation
         public void Initialize(BluzzleSession session,GameTuning config,Motion animator,Camera camera)
         {
             game=session;tuning=config;motion=animator;
-            inkMaterial=new Material(tuning.font.material);inkMaterial.SetFloat("_OutlineWidth",0);inkMaterial.DisableKeyword("UNDERLAY_ON");
+            outlinedMaterial=new Material(tuning.font.material);
+            outlinedMaterial.SetFloat("_OutlineWidth",.30f);
+            outlinedMaterial.SetFloat("_UnderlayOffsetY",-1f);
+            outlinedMaterial.SetFloat("_UnderlayDilate",.25f);
+            outlinedMaterial.SetColor("_OutlineColor",((Color)new Color32(15,17,33,255)).linear);
+            outlinedMaterial.SetColor("_UnderlayColor",new Color(0,0,.02f,.8f).linear);
+            inkMaterial=new Material(outlinedMaterial);inkMaterial.SetFloat("_OutlineWidth",0);inkMaterial.DisableKeyword("UNDERLAY_ON");
             var canvas=gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.planeDistance=.5f;canvas.sortingOrder=100;
-            var scaler=gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(900,1600);scaler.matchWidthOrHeight=0;
+            scaler=gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(900,1600);
             gameObject.AddComponent<GraphicRaycaster>();
             root=Stretch("Safe area",transform);ApplySafeArea();
         }
         public void ApplySafeArea()
         {
-            if(!root)return;var safe=Screen.safeArea;root.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);root.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);root.offsetMin=root.offsetMax=Vector2.zero;
+            if(!root||Screen.width<=0||Screen.height<=0)return;
+            var safe=Screen.safeArea;
+            // Some editor/device-simulator transitions report the previous display's safe area.
+            // An invalid rectangle must never move the entire interface off screen.
+            if(safe.width<=0||safe.height<=0||safe.xMin<0||safe.yMin<0||safe.xMax>Screen.width+.5f||safe.yMax>Screen.height+.5f)
+                safe=new Rect(0,0,Screen.width,Screen.height);
+            scaler.matchWidthOrHeight=Screen.width/(float)Screen.height>900f/1600f?1:0;
+            root.anchorMin=new Vector2(safe.xMin/Screen.width,safe.yMin/Screen.height);
+            root.anchorMax=new Vector2(safe.xMax/Screen.width,safe.yMax/Screen.height);root.offsetMin=root.offsetMax=Vector2.zero;
+            lastSafeArea=Screen.safeArea;lastScreenSize=new Vector2Int(Screen.width,Screen.height);
         }
+        private void Update()
+        {if(lastScreenSize.x!=Screen.width||lastScreenSize.y!=Screen.height||lastSafeArea!=Screen.safeArea)ApplySafeArea();}
         private RectTransform Stretch(string title,Transform parent)
         {var node=new GameObject(title,typeof(RectTransform)).GetComponent<RectTransform>();node.SetParent(parent,false);node.anchorMin=Vector2.zero;node.anchorMax=Vector2.one;node.offsetMin=node.offsetMax=Vector2.zero;return node;}
         private RectTransform Rect(string title,Transform parent,float x,float y,float width,float height,bool bottom=false)
@@ -44,7 +64,7 @@ namespace Bluzzle.Presentation
         private TextMeshProUGUI Label(Transform parent,string value,float x,float y,float size,Color color,float width=850,float height=130,bool bottom=false)
         {
             var text=Rect(value,parent,x,y,width,height,bottom).gameObject.AddComponent<TextMeshProUGUI>();
-            text.font=tuning.font;text.fontSharedMaterial=color==Ink?inkMaterial:tuning.font.material;text.text=value;text.fontSize=size;text.color=color;text.alignment=TextAlignmentOptions.Center;text.raycastTarget=false;
+            text.font=tuning.font;text.fontSharedMaterial=color==Ink?inkMaterial:outlinedMaterial;text.text=value;text.fontSize=size;text.color=color==Gold?new Color32(255,214,73,255):color;text.alignment=TextAlignmentOptions.Center;text.raycastTarget=false;
             text.enableWordWrapping=true;text.overflowMode=TextOverflowModes.Overflow;return text;
         }
         private RectTransform Icon(Transform parent,Symbol symbol,float x,float y,float size,Color color,bool bottom=false)
@@ -60,8 +80,19 @@ namespace Bluzzle.Presentation
             var button=buttonRoot.gameObject.AddComponent<Button>();button.targetGraphic=face;button.transition=Selectable.Transition.None;
             button.onClick.AddListener(()=>{game.Audio.Sfx("click_002");action();});
             var feel=buttonRoot.gameObject.AddComponent<ButtonFeel>();feel.Motion=motion;
-            if(!string.IsNullOrEmpty(title))Label(buttonRoot,title,icon.HasValue?485:450,height*.5f,textSize,color==Gold?Ink:White,width-40,height);
-            if(icon.HasValue)Icon(buttonRoot,icon.Value,string.IsNullOrEmpty(title)?450:450-width*.23f,height*.5f,height*.38f,color==Gold?Ink:White);
+            float iconSize=height*.38f;
+            if(!string.IsNullOrEmpty(title))
+            {
+                var label=Label(buttonRoot,title,450,height*.5f,textSize,color==Gold?Ink:White,width-40,height);
+                if(icon.HasValue)
+                {
+                    float textWidth=label.GetPreferredValues(title).x;
+                    float gap=Mathf.Min(25,height*.18f);
+                    label.rectTransform.anchoredPosition+=Vector2.right*((iconSize+gap)*.5f);
+                    Icon(buttonRoot,icon.Value,450-(textWidth+gap)*.5f,height*.5f,iconSize,color==Gold?Ink:White);
+                }
+            }
+            else if(icon.HasValue)Icon(buttonRoot,icon.Value,450,height*.5f,iconSize,color==Gold?Ink:White);
             return buttonRoot;
         }
         private void Circle(Transform parent,Symbol symbol,float x,float y,float size,UnityAction action)
@@ -71,22 +102,41 @@ namespace Bluzzle.Presentation
         public void Menu()
         {
             NewPage();Circle(page,Symbol.Trophy,90,91,120,game.Scores);Circle(page,Symbol.Settings,810,91,120,game.Settings);
-            Label(page,"BEST "+game.BestClassic,290,420,37,White,350);Icon(page,Symbol.Trophy,182,420,39,Gold);
-            Label(page,"STAGE "+PlayerPrefs.GetInt("Bluzzle.Stage",1),600,420,37,White,350);
-            Button(page,"PLAY",450,750,640,196,Gold,()=>game.StartGame(GameMode.Classic),Symbol.Play,textSize:76);
+            Label(page,"BEST "+game.BestClassic,340,420,37,White,280);Icon(page,Symbol.Trophy,246,420,39,Gold);
+            Label(page,"STAGE "+PlayerPrefs.GetInt("Bluzzle.Stage",1),615,420,37,White,280);Icon(page,Symbol.Star,512,420,46,Gold);
+            bool resume=game.HasClassicRun;
+            Button(page,resume?"CONTINUE":"PLAY",450,752,644,196,Gold,()=>game.StartGame(GameMode.Classic),Symbol.Play,textSize:76);
+            if(resume)
+            {
+                Label(page,$"STAGE {game.SavedClassicStage} - {game.SavedClassicScore} POINTS",450,920,45,Muted);
+                TextButton(page,"NEW GAME",450,1025,440,95,45,game.NewClassicGame);
+            }
             Label(page,"MORE WAYS TO PLAY",450,1140,36,Muted);
-            ModeCard(164,"PUZZLES","LEVEL "+game.PuzzleLevel,new Color32(25,167,174,255),GameMode.Puzzle,0);
+            ModeCard(164,"PUZZLES","LEVEL "+game.PuzzleLevel,new Color32(25,151,155,255),GameMode.Puzzle,0);
             ModeCard(450,"FLIP","LEVEL "+game.FlipLevel,new Color32(133,83,221,255),GameMode.Flip,1);
             ModeCard(736,"RUSH","2 MINUTES",new Color32(233,91,69,255),GameMode.Rush,2);
         }
+        private void TextButton(Transform parent,string title,float x,float y,float width,float height,float size,UnityAction action)
+        {
+            var label=Label(parent,title,x,y,size,Muted,width,height);label.raycastTarget=true;
+            var button=label.gameObject.AddComponent<Button>();button.targetGraphic=label;button.transition=Selectable.Transition.None;
+            button.onClick.AddListener(()=>{game.Audio.Sfx("click_002");action();});
+            label.gameObject.AddComponent<ButtonFeel>().Motion=motion;
+        }
         private void ModeCard(float x,string title,string sub,Color color,GameMode mode,int art)
         {
-            var card=Button(page,"",x,1360,260,360,color,()=>game.StartGame(mode),bottom:true);
-            Box(card,450,132,225,212,Color.Lerp(color,Ink,.4f),30);
+            var card=Button(page,"",x,1370,260,360,color,()=>game.StartGame(mode),bottom:true);
+            Box(card,450,112,225,187,Color.Lerp(color,Ink,.4f),25);
             if(art==2)Icon(card,Symbol.Clock,450,132,139,White);
             else for(int y=0;y<3;y++)for(int col=0;col<3;col++)
-            {var paint=art==0?tuning.visuals.palette[(col+y)%5]:(col+y)%2==0?new Color(1,.9f,.45f):new Color(.26f,.22f,.4f);Box(card,395+col*55,74+y*55,49,49,paint,9);}
-            Label(card,title,450,258,42,White,260,60);Label(card,sub,450,316,33,Muted,260,55);
+            {
+                Color[] paints={new Color32(26,69,218,255),new Color32(237,25,66,255),new Color32(255,216,51,255),new Color32(51,66,84,255)};
+                int[] pattern={0,1,1,0,0,2,3,2,2};
+                Color paint=art==0?paints[pattern[y*3+col]]:(Color)((col+y)%2==0?new Color32(255,242,151,255):new Color32(70,62,113,255));
+                Box(card,395+col*54,61+y*53,49,49,Color.Lerp(paint,Ink,.3f),9);
+                Box(card,395+col*54,54+y*53,49,39,paint,9);
+            }
+            Label(card,title,450,258,48,White,260,60);Label(card,sub,450,316,36,Muted,260,55);
         }
         public void Play()
         {
@@ -124,7 +174,7 @@ namespace Bluzzle.Presentation
                 else label.text=target.ToString();
             }
             if(best){best.text="BEST "+(game.Mode==GameMode.Rush?game.BestRush:game.BestClassic);if(bestIcon)bestIcon.anchoredPosition=new Vector2(20-best.GetPreferredValues().x*.5f-30,-230);}
-            if(badgeRing)badgeRing.Value=game.Mode==GameMode.Rush?game.Remaining/tuning.rushSeconds:(game.Score%Mathf.Max(1,tuning.stageScoreStep))/(float)Mathf.Max(1,tuning.stageScoreStep);
+            if(badgeRing)badgeRing.Value=game.Mode==GameMode.Rush?game.Remaining/tuning.rushSeconds:ReferenceRules.StageProgress(game.Stage,game.Score);
             if(charge)charge.text=game.Rotations.ToString();
             if(badge)
             {
@@ -136,11 +186,12 @@ namespace Bluzzle.Presentation
         private void Modal(string title,float height=900)
         {
             CloseOverlay();overlay=Stretch("Modal overlay",root);Box(overlay,450,800,3000,5000,new Color(0,0,.03f,.65f),0);
-            modal=Stretch("Modal content",overlay);Box(modal,450,800+12,710,height,new Color32(8,9,23,255),60);
-            Box(modal,450,800,710,height,new Color32(32,37,61,255),60);
-            Box(modal,450,800-height*.5f+80,666,128,new Color32(42,47,73,255),40);
+            float panelWidth=title=="SETTINGS"?756:710;
+            modal=Stretch("Modal content",overlay);Box(modal,450,800+12,panelWidth,height,new Color32(8,9,23,255),60);
+            Box(modal,450,800,panelWidth,height,new Color32(32,37,61,255),60);
+            Box(modal,450,800-height*.5f+80,panelWidth-44,128,new Color32(42,47,73,255),40);
             Label(modal,title,450,800-height*.5f+80,70,Gold);
-            Circle(modal,Symbol.Close,775,800-height*.5f+32,110,game.ClosePanel);
+            Button(modal,"",450+panelWidth*.5f-31,800-height*.5f+32,110,110,new Color32(237,79,92,255),game.ClosePanel,Symbol.Close,radius:55);
             var content=modal;content.localScale=Vector3.one*.9f;motion.Animate(content,.22f,t=>content.localScale=Vector3.one*Mathf.LerpUnclamped(.9f,1,Motion.Back(t)));
         }
         public void CloseOverlay()
@@ -176,13 +227,15 @@ namespace Bluzzle.Presentation
             SettingRow("MUSIC",550,Symbol.Music,game.Audio.MusicEnabled,()=>{game.Audio.SetMusic(!game.Audio.MusicEnabled);Settings();});
             SettingRow("SOUND",705,Symbol.Sound,game.Audio.SoundEnabled,()=>{game.Audio.SetSound(!game.Audio.SoundEnabled);Settings();});
             SettingRow("VIBRATION",860,Symbol.Vibrate,game.Audio.Vibration,()=>{game.Audio.SetVibration(!game.Audio.Vibration);Settings();});
-            SettingRow("REDUCE MOTION",1015,Symbol.Play,game.ReducedMotion,()=>{game.SetReducedMotion(!game.ReducedMotion);Settings();});
-            Button(modal,"HOW TO PLAY",450,1170,666,128,Slate,()=>game.Tutorial(0),Symbol.Hint,textSize:40);
+            SettingRow("REDUCE MOTION",1015,Symbol.ReduceMotion,game.ReducedMotion,()=>{game.SetReducedMotion(!game.ReducedMotion);Settings();});
+            Button(modal,"",450,1170,666,128,new Color32(47,55,86,255),()=>game.Tutorial(0));
+            Box(modal,181,1170,88,88,Slate,25);Icon(modal,Symbol.Help,181,1170,50,White);
+            var help=Label(modal,"HOW TO PLAY",482,1170,40,White,465,80);help.alignment=TextAlignmentOptions.Left;Icon(modal,Symbol.Forward,727,1170,40,Muted);
         }
         private void SettingRow(string title,float y,Symbol symbol,bool value,UnityAction action)
         {
             Button(modal,"",450,y,666,128,new Color32(47,55,86,255),action);
-            Icon(modal,symbol,187,y,55,White);var label=Label(modal,title,420,y,39,White,360,80);label.alignment=TextAlignmentOptions.Left;
+            Box(modal,181,y,88,88,Slate,25);Icon(modal,symbol,181,y,55,White);var label=Label(modal,title,482,y,39,White,465,80);label.alignment=TextAlignmentOptions.Left;
             Box(modal,695,y,128,70,value?new Color32(80,207,111,255):Ink,35);
             Box(modal,value?722:668,y,58,58,White,29);
         }
@@ -191,8 +244,9 @@ namespace Bluzzle.Presentation
             Modal(won?"LEVEL CLEAR!":"GAME OVER",870);
             Label(modal,won?"BEAUTIFULLY DONE":game.Mode==GameMode.Rush?"TIME'S UP":"NO MOVES LEFT",450,600,41,Muted);
             Label(modal,won?$"{game.Level}":game.Score.ToString(),450,735,110,White);
-            Button(modal,won?"NEXT":"TRY AGAIN",450,940,622,136,Gold,won?(UnityAction)game.NextLevel:game.Restart,Symbol.Play);
-            Button(modal,"MENU",450,1110,622,136,Slate,game.Menu,Symbol.Home);
+            if(!won&&game.CanRevive)Button(modal,"REVIVE",450,900,622,120,Gold,game.Revive,Symbol.Play);
+            Button(modal,won?"NEXT":"TRY AGAIN",450,!won&&game.CanRevive?1040:940,622,!won&&game.CanRevive?110:136,won?Gold:Slate,won?(UnityAction)game.NextLevel:game.Restart,Symbol.Play);
+            Button(modal,"MENU",450,!won&&game.CanRevive?1170:1110,622,!won&&game.CanRevive?110:136,Slate,game.Menu,Symbol.Home);
         }
         public void Scores()
         {
@@ -224,6 +278,6 @@ namespace Bluzzle.Presentation
             text.rectTransform.anchorMin=text.rectTransform.anchorMax=new Vector2(.5f,.5f);text.rectTransform.anchoredPosition=local;
             motion.Animate(text,.85f,t=>{text.rectTransform.anchoredPosition=local+Vector2.up*(Motion.Cubic(t)*95);text.color=new Color(color.r,color.g,color.b,1-Mathf.Pow(t,3));text.transform.localScale=Vector3.one*Mathf.LerpUnclamped(.6f,1,Motion.Back(Mathf.Min(1,t*4)));},()=>{text.gameObject.SetActive(false);floatPool.Enqueue(text);});
         }
-        private void OnDestroy(){if(inkMaterial)Destroy(inkMaterial);}
+        private void OnDestroy(){if(inkMaterial)Destroy(inkMaterial);if(outlinedMaterial)Destroy(outlinedMaterial);}
     }
 }

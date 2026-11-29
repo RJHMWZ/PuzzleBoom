@@ -13,8 +13,8 @@ namespace Bluzzle.EditorTools
         public static void ConfigureInput()
         {
             var settings=new SerializedObject(Resources.FindObjectsOfTypeAll<PlayerSettings>().First());
-            var input=settings.FindProperty("activeInputHandler");input.intValue=2;settings.ApplyModifiedPropertiesWithoutUndo();
-            AssetDatabase.SaveAssets();Debug.Log("Bluzzle: Input System configured (Both); editor restart activates the native input backend.");
+            var input=settings.FindProperty("activeInputHandler");input.intValue=1;settings.ApplyModifiedPropertiesWithoutUndo();
+            AssetDatabase.SaveAssets();Debug.Log("Bluzzle: Input System configured; Android requires a single input backend.");
         }
         [MenuItem("Bluzzle/Restart editor for Input System")]
         public static void Restart()
@@ -27,6 +27,7 @@ namespace Bluzzle.EditorTools
         public static void Android()
         {
             if(EditorApplication.isPlaying)throw new System.InvalidOperationException("Stop Play before Android build");
+            ConfigureInput();
             Directory.CreateDirectory("Builds");Directory.CreateDirectory("Documentation/Verification");
             PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel24;
             PlayerSettings.Android.targetSdkVersion=AndroidSdkVersions.AndroidApiLevel34;

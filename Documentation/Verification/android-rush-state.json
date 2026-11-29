@@ -1,0 +1,10 @@
+{
+  "width": 8,
+  "height": 10,
+  "rotations": 3,
+  "moves": 0,
+  "timer_before": 118.6663818359375,
+  "timer_after": 115.18230438232422,
+  "elapsed_during_active_test": 3.4840774536132812,
+  "passed": true
+}

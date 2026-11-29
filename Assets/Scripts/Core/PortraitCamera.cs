@@ -21,7 +21,8 @@ namespace Bluzzle.Art
             width = Screen.width;
             height = Screen.height;
             target.orthographic = true;
-            float aspect = Mathf.Max(.1f, target.aspect);
+            // Camera.aspect may still describe the previous render target during a resize.
+            float aspect = Mathf.Max(.1f, (float)width / Mathf.Max(1, height));
             target.orthographicSize = profile.referenceWidth * .5f / Mathf.Min(aspect, profile.referenceAspect);
         }
     }

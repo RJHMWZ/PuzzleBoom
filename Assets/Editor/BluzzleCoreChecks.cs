@@ -50,8 +50,8 @@ namespace Bluzzle.EditorTools
             Check(puzzle.Place(0,new Cell(0,0))&&!puzzle.CanPlace(1,new Cell(0,0)),"puzzle overlap rejected");
             Check(puzzle.Place(1,new Cell(1,0))&&puzzle.Solved,"puzzle solved");Check(puzzle.Undo()&&!puzzle.Solved,"puzzle undo");
             var growth=new BoardModel(2,2);growth.Place(one,new Cell(0,1),0,0);growth.Expand(4,3);
-            Check(growth[1,2].Occupied&&growth.Count==1,"board growth preserves cells");
-            Check(!growth.Rise(1,2)&&growth[1,1].Occupied,"rising row shifts toward top");
+            Check(growth[1,1].Occupied&&growth.Count==1,"board growth preserves cells at centered offset");
+            Check(!growth.Rise(1,2)&&growth[1,0].Occupied,"rising row shifts toward top");
             for(int level=1;level<=20;level++)
             {
                 var levelPuzzle=LevelFactory.Puzzle(level,out _);int steps=0;
@@ -61,9 +61,9 @@ namespace Bluzzle.EditorTools
                     for(int i=0;i<turns;i++)levelPuzzle.Rotate(slot);Check(levelPuzzle.Place(slot,at),"puzzle hint legal");
                 }
                 Check(levelPuzzle.Solved,"puzzle completed");
-                var levelFlip=LevelFactory.Flip(level,out _);var t=Piece.FromRows("XXX/.X.",3);steps=0;
+                var levelFlip=LevelFactory.Flip(level,out _,out var stamps);steps=0;
                 while(levelFlip.Lit>0&&steps++<80)
-                {Check(LevelFactory.FlipHint(levelFlip,t,out var hint),"flip solution exists");for(int i=0;i<hint.Rotation;i++)t.Rotate();levelFlip.Stamp(t,hint.Origin);}
+                {Check(LevelFactory.FlipHint(levelFlip,stamps,out var hint),"flip solution exists");levelFlip.Stamp(stamps[hint.Slot],hint.Origin);}
                 Check(levelFlip.Lit==0,"flip level "+level+" solved");
             }
             Directory.CreateDirectory("Documentation/Verification");
