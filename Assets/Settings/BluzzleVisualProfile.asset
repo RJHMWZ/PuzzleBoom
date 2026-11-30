@@ -16,12 +16,12 @@ MonoBehaviour:
   cameraTilt: 21
   referenceWidth: 8.4
   referenceAspect: 0.5625
-  blockSize: {x: 0.9, y: 0.65, z: 0.9}
+  blockSize: {x: 0.9, y: 0.9, z: 0.9}
   bevel: 0.1
   bevelSegments: 1
-  top: {r: 0.16862745, g: 0.11372549, b: 0.3137255, a: 1}
-  bottom: {r: 0.047058824, g: 0.047058824, b: 0.12156863, a: 1}
-  glow: {r: 0.24705882, g: 0.1882353, b: 0.45490196, a: 1}
+  top: {r: 0.14901961, g: 0.1372549, b: 0.33333333, a: 1}
+  bottom: {r: 0.047058824, g: 0.050980392, b: 0.1254902, a: 1}
+  glow: {r: 0.23529412, g: 0.23921569, b: 0.51372549, a: 1}
   board: {r: 0.20784314, g: 0.20784314, b: 0.36078432, a: 1}
   frame: {r: 0.17254902, g: 0.17254902, b: 0.28235295, a: 1}
   palette:
@@ -34,6 +34,6 @@ MonoBehaviour:
   - {r: 0.23921569, g: 0.80784315, b: 0.84705883, a: 1}
   gloss: 0.17
   rim: 0.12
-  ambient: 0.65
+  ambient: 0.45
   glossBand: {x: 0.13, y: 0.16}
-  poolRadii: {x: 6, y: 10}
+  poolRadii: {x: 4.75, y: 6.75}

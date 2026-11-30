@@ -41,6 +41,23 @@ namespace Bluzzle.EditorTools
             catch (Exception error) { Debug.LogException(error); File.WriteAllText("Temp/BluzzleVisualFailure.txt", error.ToString()); }
         }
 
+        [MenuItem("Bluzzle/Rebuild presentation meshes")]
+        public static void RebuildMeshes()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Exit Play before rebuilding meshes.");
+            var profile = AssetDatabase.LoadAssetAtPath<VisualProfile>(ProfilePath);
+            if (!profile) throw new InvalidOperationException("Visual profile is missing.");
+            MeshAsset("Block", BeveledBlockMesh.Create(profile.blockSize, profile.bevel, profile.bevelSegments));
+            MeshAsset("Tile", BeveledBlockMesh.Create(new Vector3(.96f,.04f,.96f), .006f, 1));
+            MeshAsset("Frame", BeveledBlockMesh.Create(new Vector3(6.48f,.22f,8.48f), .1f, 1));
+            var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/Block.mat");
+            if (!material) throw new InvalidOperationException("Block material is missing.");
+            material.SetFloat("_Ambient", profile.ambient);
+            EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssets();
+            Debug.Log("Bluzzle: validated planar meshes rebuilt in place; scenes preserved.");
+        }
+
         [MenuItem("Bluzzle/Build visual calibration")]
         public static void Build()
         {
@@ -148,7 +165,25 @@ namespace Bluzzle.EditorTools
             ValidateMesh(mesh);
             string path = $"Assets/Art/Models/{name}.asset";
             var saved = AssetDatabase.LoadAssetAtPath<Mesh>(path);
-            if (saved) { EditorUtility.CopySerialized(mesh,saved); UnityEngine.Object.DestroyImmediate(mesh); return saved; }
+            if (saved)
+            {
+                // CopySerialized can leave the native render buffer using the old
+                // vertex layout after topology changes. Rebuild through Mesh's API
+                // so both the CPU data and GPU buffers are invalidated together.
+                saved.Clear(false);
+                saved.indexFormat=mesh.indexFormat;
+                saved.SetVertices(mesh.vertices);
+                saved.SetNormals(mesh.normals);
+                saved.SetColors(mesh.colors);
+                saved.SetTriangles(mesh.triangles,0);
+                saved.bounds=mesh.bounds;
+                saved.name=mesh.name;
+                saved.UploadMeshData(false);
+                ValidateMesh(saved);
+                EditorUtility.SetDirty(saved);
+                UnityEngine.Object.DestroyImmediate(mesh);
+                return saved;
+            }
             AssetDatabase.CreateAsset(mesh,path);
             return mesh;
         }

@@ -90,11 +90,15 @@ Shader "Bluzzle/Block"
                 float3 environment=lerp(_Ground.rgb,_Sky.rgb,smoothstep(-0.3,0.5,reflected.y));
                 color=lerp(color,environment,saturate(fresnel*UNITY_ACCESS_INSTANCED_PROP(Wear,_Rim)));
                 float across=dot(input.offset,float2(-0.707107,0.707107));
-                float band=exp(-pow((across-_Band.x)/max(_Band.y,0.001),2));
+                // pow has undefined results for negative bases on some GPUs,
+                // even with an integer exponent; square distances explicitly.
+                float bandDistance=(across-_Band.x)/max(_Band.y,0.001);
+                float band=exp(-bandDistance*bandDistance);
                 float sheen=0.25*smoothstep(-0.2,0.5,across);
                 color+=float3(1,.98,.94)*UNITY_ACCESS_INSTANCED_PROP(Wear,_Gloss)*(band+sheen)*upward*lerp(.3,1,sun.shadowAttenuation);
                 float4 sweep=UNITY_ACCESS_INSTANCED_PROP(Wear,_Glint);
-                float glint=exp(-pow((dot(input.positionWS.xz,float2(.894427,-.447214))-sweep.x)/max(sweep.y,.001),2));
+                float sweepDistance=(dot(input.positionWS.xz,float2(.894427,-.447214))-sweep.x)/max(sweep.y,.001);
+                float glint=exp(-sweepDistance*sweepDistance);
                 color+=float3(1,.98,.92)*sweep.z*glint*lerp(.5,1,upward);
                 color*=1-saturate(UNITY_ACCESS_INSTANCED_PROP(Wear,_Dim));
                 float3 emission=UNITY_ACCESS_INSTANCED_PROP(Wear,_EmissionColor).rgb;

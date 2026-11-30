@@ -103,18 +103,19 @@ namespace Bluzzle.Presentation
         {
             NewPage();Circle(page,Symbol.Trophy,90,91,120,game.Scores);Circle(page,Symbol.Settings,810,91,120,game.Settings);
             Label(page,"BEST "+game.BestClassic,340,420,37,White,280);Icon(page,Symbol.Trophy,246,420,39,Gold);
-            Label(page,"STAGE "+PlayerPrefs.GetInt("Bluzzle.Stage",1),615,420,37,White,280);Icon(page,Symbol.Star,512,420,46,Gold);
+            Label(page,"LEVEL "+game.LevelFor(GameMode.Classic)+" / 5",615,420,37,White,280);Icon(page,Symbol.Star,512,420,46,Gold);
             bool resume=game.HasClassicRun;
             Button(page,resume?"CONTINUE":"PLAY",450,752,644,196,Gold,()=>game.StartGame(GameMode.Classic),Symbol.Play,textSize:76);
             if(resume)
             {
-                Label(page,$"STAGE {game.SavedClassicStage} - {game.SavedClassicScore} POINTS",450,920,45,Muted);
-                TextButton(page,"NEW GAME",450,1025,440,95,45,game.NewClassicGame);
+                Label(page,$"LEVEL {game.SavedClassicStage} / 5 - {game.SavedClassicScore} POINTS",450,920,45,Muted);
+                TextButton(page,"NEW GAME",450,980,440,80,39,game.NewClassicGame);
             }
-            Label(page,"MORE WAYS TO PLAY",450,1140,36,Muted);
-            ModeCard(164,"PUZZLES","LEVEL "+game.PuzzleLevel,new Color32(25,151,155,255),GameMode.Puzzle,0);
-            ModeCard(450,"FLIP","LEVEL "+game.FlipLevel,new Color32(133,83,221,255),GameMode.Flip,1);
-            ModeCard(736,"RUSH","2 MINUTES",new Color32(233,91,69,255),GameMode.Rush,2);
+            TextButton(page,"SELECT LEVEL",450,1060,440,80,39,()=>game.ShowLevels(GameMode.Classic));
+            Label(page,"MORE WAYS TO PLAY - 5 LEVELS EACH",450,1140,32,Muted);
+            ModeCard(164,"PUZZLES","LEVEL "+game.PuzzleLevel+" / 5",new Color32(25,151,155,255),GameMode.Puzzle,0);
+            ModeCard(450,"FLIP","LEVEL "+game.FlipLevel+" / 5",new Color32(133,83,221,255),GameMode.Flip,1);
+            ModeCard(736,"RUSH","5 LEVELS",new Color32(233,91,69,255),GameMode.Rush,2);
         }
         private void TextButton(Transform parent,string title,float x,float y,float width,float height,float size,UnityAction action)
         {
@@ -125,7 +126,7 @@ namespace Bluzzle.Presentation
         }
         private void ModeCard(float x,string title,string sub,Color color,GameMode mode,int art)
         {
-            var card=Button(page,"",x,1370,260,360,color,()=>game.StartGame(mode),bottom:true);
+            var card=Button(page,"",x,1370,260,360,color,()=>game.ShowLevels(mode),bottom:true);
             Box(card,450,112,225,187,Color.Lerp(color,Ink,.4f),25);
             if(art==2)Icon(card,Symbol.Clock,450,132,139,White);
             else for(int y=0;y<3;y++)for(int col=0;col<3;col++)
@@ -144,7 +145,7 @@ namespace Bluzzle.Presentation
             if(game.Mode==GameMode.Puzzle||game.Mode==GameMode.Flip)
             {
                 Circle(page,Symbol.Back,90,91,120,game.Menu);
-                Label(page,(game.Mode==GameMode.Flip?"FLIP ":"LEVEL ")+game.Level,450,110,80,Gold);
+                Label(page,(game.Mode==GameMode.Flip?"FLIP ":"LEVEL ")+game.Level+" / 5",450,110,80,Gold);
                 subtitle=Label(page,"",450,195,40,Muted);
                 Label(page,game.Mode==GameMode.Flip?"Stamps flip lit and dark. Make it all dark.":"Fill the shape. Tap a piece to turn it.",450,265,36,Muted,850,70);
                 Button(page,"UNDO",164,1503,272,125,Slate,game.Undo,Symbol.Restart,true,43);
@@ -158,8 +159,9 @@ namespace Bluzzle.Presentation
                 Box(page,803,96,140,140,Ink,70);Box(page,803,96,124,124,Slate,62);Box(page,803,96,108,108,Ink,54);
                 badgeRing=Rect("Progress ring",page,803,96,124,124).gameObject.AddComponent<ArcGraphic>();badgeRing.raycastTarget=false;badgeRing.color=game.Mode==GameMode.Rush?new Color32(77,199,237,255):Gold;
                 badge=Label(page,"",803,92,game.Mode==GameMode.Rush?44:53,White,140,80);
-                Label(page,game.Mode==GameMode.Rush?"RUSH":"STAGE",803,134,23,Muted,140,40);
-                best=Label(page,"",470,230,39,Muted,480,80);bestIcon=Icon(page,Symbol.Trophy,392,230,36,Muted);
+                Label(page,game.Mode==GameMode.Rush?"RUSH":"LEVEL / 5",803,134,23,Muted,140,40);
+                subtitle=Label(page,"",450,180,32,Gold,580,50);
+                best=Label(page,"",470,250,39,Muted,480,80);bestIcon=Icon(page,Symbol.Trophy,392,230,36,Muted);
                 Box(page,450,1505,164,98,Gold,49,true);Box(page,450,1505,154,88,new Color32(54,48,34,255),44,true);
                 Icon(page,Symbol.Rotate,426,1505,46,Gold,true);charge=Label(page,"",487,1505,48,White,60,80,true);
             }
@@ -173,15 +175,15 @@ namespace Bluzzle.Presentation
                 if(animate)motion.Animate(label,.3f,t=>{label.text=Mathf.RoundToInt(Mathf.Lerp(start,target,Motion.Cubic(t))).ToString();label.transform.localScale=Vector3.one*(1+.12f*Mathf.Sin(t*Mathf.PI));});
                 else label.text=target.ToString();
             }
-            if(best){best.text="BEST "+(game.Mode==GameMode.Rush?game.BestRush:game.BestClassic);if(bestIcon)bestIcon.anchoredPosition=new Vector2(20-best.GetPreferredValues().x*.5f-30,-230);}
-            if(badgeRing)badgeRing.Value=game.Mode==GameMode.Rush?game.Remaining/tuning.rushSeconds:ReferenceRules.StageProgress(game.Stage,game.Score);
+            if(best){best.text="BEST "+(game.Mode==GameMode.Rush?game.BestRush:game.BestClassic);if(bestIcon)bestIcon.anchoredPosition=new Vector2(20-best.GetPreferredValues().x*.5f-30,-250);}
+            if(badgeRing)badgeRing.Value=game.Mode==GameMode.Rush?game.Remaining/tuning.rushSeconds:Mathf.Clamp01(game.Score/(float)game.ScoreGoal);
             if(charge)charge.text=game.Rotations.ToString();
             if(badge)
             {
                 string value=game.Mode==GameMode.Rush?TimeSpan.FromSeconds(Mathf.Max(0,Mathf.CeilToInt(game.Remaining))).ToString(@"m\:ss"):game.Stage.ToString();
                 if(displayedClock!=value){badge.text=value;displayedClock=value;}
             }
-            if(subtitle)subtitle.text=game.Mode==GameMode.Flip?$"{game.Flip.Moves} stamps - par {game.Par} - {game.Flip.Lit} lit":$"{game.AvailablePieces} pieces - {game.HintsUsed} hints used";
+            if(subtitle)subtitle.text=game.Board!=null?$"LEVEL {game.Level} / 5 - GOAL {game.ScoreGoal}":game.Mode==GameMode.Flip?$"{game.Flip.Moves} stamps - par {game.Par} - {game.Flip.Lit} lit":$"{game.AvailablePieces} pieces - {game.HintsUsed} hints used";
         }
         private void Modal(string title,float height=900)
         {
@@ -241,12 +243,23 @@ namespace Bluzzle.Presentation
         }
         public void End(bool won)
         {
-            Modal(won?"LEVEL CLEAR!":"GAME OVER",870);
-            Label(modal,won?"BEAUTIFULLY DONE":game.Mode==GameMode.Rush?"TIME'S UP":"NO MOVES LEFT",450,600,41,Muted);
-            Label(modal,won?$"{game.Level}":game.Score.ToString(),450,735,110,White);
+            Modal(won?(game.DemoComplete?"DEMO COMPLETE!":"LEVEL CLEAR!"):"GAME OVER",870);
+            Label(modal,won?(game.DemoComplete?"ALL 5 LEVELS CLEARED":"BEAUTIFULLY DONE"):game.Mode==GameMode.Rush?"TIME'S UP":"NO MOVES LEFT",450,600,41,Muted);
+            Label(modal,won?$"{game.Level} / 5":game.Score.ToString(),450,735,110,White);
             if(!won&&game.CanRevive)Button(modal,"REVIVE",450,900,622,120,Gold,game.Revive,Symbol.Play);
-            Button(modal,won?"NEXT":"TRY AGAIN",450,!won&&game.CanRevive?1040:940,622,!won&&game.CanRevive?110:136,won?Gold:Slate,won?(UnityAction)game.NextLevel:game.Restart,Symbol.Play);
+            Button(modal,won?(game.DemoComplete?"PLAY AGAIN":"NEXT"):"TRY AGAIN",450,!won&&game.CanRevive?1040:940,622,!won&&game.CanRevive?110:136,won?Gold:Slate,won?(UnityAction)game.NextLevel:game.Restart,Symbol.Play);
             Button(modal,"MENU",450,!won&&game.CanRevive?1170:1110,622,!won&&game.CanRevive?110:136,Slate,game.Menu,Symbol.Home);
+        }
+        public void Levels(GameMode mode)
+        {
+            Modal(mode.ToString().ToUpperInvariant()+" LEVELS",1010);
+            Label(modal,"CHOOSE A DEMO LEVEL",450,460,36,Muted);
+            for(int i=1;i<=DemoProgression.LevelCount;i++)
+            {
+                int level=i;
+                string detail=mode==GameMode.Classic||mode==GameMode.Rush?" - "+DemoProgression.ScoreGoal(i)+" POINTS":"";
+                Button(modal,"LEVEL "+i+detail,450,565+(i-1)*140,622,112,i==game.LevelFor(mode)?Gold:Slate,()=>game.SelectLevel(mode,level),textSize:43);
+            }
         }
         public void Scores()
         {
@@ -257,7 +270,7 @@ namespace Bluzzle.Presentation
         public void Tutorial(int index)
         {
             string[] titles={"DRAG PIECES ONTO THE BOARD","TAP A PIECE TO TURN IT","SAME COLOURS BOND","GOLDEN BLOCKS","CLIMB THE STAGES"};
-            string[] copy={"Fill a whole row or column\nand it clears.","Each turn uses a charge (under the tray).\nClear 2+ lines at once to earn more.","A clear that touches a same-colour group\nbuilt from 2+ pieces shatters all of it.","Clear a line through a gold block\nbefore its ring runs out: double points!","The board grows, stones and rising rows\nappear, the dealer gets meaner. How far?"};
+            string[] copy={"Fill a whole row or column\nand it clears.","Each turn uses a charge (under the tray).\nClear 2+ lines at once to earn more.","A clear that touches a same-colour group\nbuilt from 2+ pieces shatters all of it.","Clear a line through a gold block\nbefore its ring runs out: double points!","Clear each score goal to advance.\nFive levels, with larger boards and new obstacles."};
             Modal("HOW TO PLAY",950);Label(modal,titles[index],450,485,47,Gold,820,100);Label(modal,copy[index],450,955,39,White,800,160);
             for(int i=0;i<5;i++)Box(modal,370+i*40,1065,22,22,i==index?Gold:Muted,11);
             for(int x=0;x<7;x++)

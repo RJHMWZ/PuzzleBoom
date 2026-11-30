@@ -9,9 +9,10 @@ namespace Bluzzle.Presentation
     {
         public readonly Transform Transform;
         public readonly BlockSurface Surface;
+        public readonly MeshRenderer Renderer;
         public Color Color;
         public float Gloss,Rim;
-        public BlockVisual(GameObject node){Transform=node.transform;Surface=node.GetComponent<BlockSurface>();}
+        public BlockVisual(GameObject node){Transform=node.transform;Surface=node.GetComponent<BlockSurface>();Renderer=node.GetComponent<MeshRenderer>();}
         public void Look(float flash=0,float dim=0,float emission=0,Vector4 sweep=default)
         {if(Transform)Surface.SetLook(Color,Gloss,Rim,sweep,flash,dim,emission,emission>0?new Color(1,.55f,.06f):default);}
     }
@@ -24,6 +25,7 @@ namespace Bluzzle.Presentation
         private readonly Dictionary<Cell,BlockVisual> blocks=new Dictionary<Cell,BlockVisual>();
         private readonly List<BlockVisual> ghost=new List<BlockVisual>();
         private readonly List<GameObject> surface=new List<GameObject>();
+        private readonly Stack<GameObject> surfacePool=new Stack<GameObject>();
         private readonly Dictionary<int,Transform> tray=new Dictionary<int,Transform>();
         private readonly Stack<Transform> trayRoots=new Stack<Transform>();
         private readonly List<BlockVisual> trayBlocks=new List<BlockVisual>();
@@ -43,13 +45,24 @@ namespace Bluzzle.Presentation
         {
             var node=new GameObject(title,typeof(MeshFilter),typeof(MeshRenderer),typeof(BlockSurface));
             node.transform.SetParent(parent,false);node.GetComponent<MeshFilter>().sharedMesh=mesh;node.GetComponent<MeshRenderer>().sharedMaterial=mat;
+            var renderer=node.GetComponent<MeshRenderer>();
+            renderer.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.Off;
+            renderer.reflectionProbeUsage=UnityEngine.Rendering.ReflectionProbeUsage.Off;
             return node;
+        }
+        private GameObject SurfaceNode(string title,Mesh mesh,bool castsShadow=false)
+        {
+            var node=surfacePool.Count>0?surfacePool.Pop():MeshNode(title,mesh,tuning.blockMaterial,boardRoot);
+            node.name=title;node.GetComponent<MeshFilter>().sharedMesh=mesh;
+            node.GetComponent<MeshRenderer>().shadowCastingMode=castsShadow?UnityEngine.Rendering.ShadowCastingMode.On:UnityEngine.Rendering.ShadowCastingMode.Off;
+            node.transform.localRotation=Quaternion.identity;node.SetActive(true);surface.Add(node);return node;
         }
         public BlockVisual Acquire(Color paint,Transform parent=null)
         {
             var item=pool.Count>0?pool.Pop():new BlockVisual(MeshNode("Painted block",tuning.blockMesh,tuning.blockMaterial,transform));
             item.Transform.SetParent(parent?parent:boardRoot,false);item.Transform.gameObject.SetActive(true);
             item.Transform.localScale=Vector3.one;item.Transform.localRotation=Quaternion.identity;
+            item.Renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
             item.Color=paint;item.Gloss=tuning.visuals.gloss;item.Rim=tuning.visuals.rim;item.Look();return item;
         }
         public void Release(BlockVisual item)
@@ -64,33 +77,41 @@ namespace Bluzzle.Presentation
         public Cell PieceOrigin(Piece piece,Vector3 center)=>At(center-new Vector3((piece.Width-1)*pitch*.5f,0,-(piece.Height-1)*pitch*.5f));
         public void Layout(int columns,int rows,HashSet<Cell> target=null,float scale=1,Vector3 origin=default,bool frame=true,float dim=0)
         {
-            ClearBlocks();ClearPreview();ClearTray();foreach(var node in surface)Destroy(node);surface.Clear();
+            ClearBlocks();ClearPreview();ClearTray();foreach(var node in surface){node.SetActive(false);surfacePool.Push(node);}surface.Clear();
             width=columns;height=rows;pitch=Mathf.Min(6.4f/columns,8f/rows)*scale;offset=origin;
             if(target==null)
             {
-                var backing=MeshNode("Dark board channels",tuning.tileMesh,tuning.blockMaterial,boardRoot);
+                var backing=SurfaceNode("Dark board channels",tuning.tileMesh);
                 backing.transform.localPosition=offset-Vector3.up*.025f;
                 backing.transform.localScale=new Vector3(width*pitch/.96f,1,height*pitch/.96f);
                 backing.GetComponent<BlockSurface>().SetLook(new Color32(15,15,32,255),0,0,dim:dim);
-                backing.GetComponent<MeshRenderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;surface.Add(backing);
             }
             if(target==null&&frame)
             {
-                var border=MeshNode("Board frame",tuning.frameMesh,tuning.blockMaterial,boardRoot);
+                var border=SurfaceNode("Board frame",tuning.frameMesh,true);
                 border.transform.localPosition=offset+new Vector3(0,-.22f,0);
                 border.transform.localScale=new Vector3((width*pitch+.48f)/6.48f,1,(height*pitch+.48f)/8.48f);
-                border.GetComponent<BlockSurface>().SetLook(tuning.visuals.frame,0,0,dim:dim);surface.Add(border);
+                border.GetComponent<BlockSurface>().SetLook(tuning.visuals.frame,0,0,dim:dim);
             }
             for(int y=0;y<height;y++)for(int x=0;x<width;x++)
             {
                 var cell=new Cell(x,y);if(target!=null&&!target.Contains(cell))continue;
-                var tile=MeshNode("Tile "+x+","+y,tuning.tileMesh,tuning.blockMaterial,boardRoot);
-                tile.GetComponent<MeshRenderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                var tile=SurfaceNode("Tile "+x+","+y,tuning.tileMesh);
                 tile.transform.localPosition=Center(cell)-Vector3.up*.043f;tile.transform.localScale=new Vector3(pitch,1,pitch);
-                tile.GetComponent<BlockSurface>().SetLook(BoardPaint,0,0,dim:dim);surface.Add(tile);
+                tile.GetComponent<BlockSurface>().SetLook(BoardPaint,0,0,dim:dim);
             }
         }
         public void ClearBlocks(){foreach(var block in blocks.Values)Release(block);blocks.Clear();}
+        public void ShowMenuBoard()
+        {
+            // A quiet, fixed demonstration arrangement from the supplied menu capture.
+            // It shares the block pool and never runs the gameplay dealer or solver.
+            var demo=new BoardModel(8,9);
+            int[,] cells={{7,0,3},{7,1,3},{7,2,1},{7,3,1},{2,3,0},{3,3,4},
+                {1,5,4},{2,5,4},{3,5,4},{0,6,2},{0,7,2},{5,6,4},{4,7,4},{5,7,4}};
+            for(int i=0;i<cells.GetLength(0);i++)demo.RestoreCell(new Cell(cells[i,0],cells[i,1]),new Tile(cells[i,2],i+1,0,0));
+            Sync(demo,0);foreach(var block in blocks.Values)block.Look(dim:.5f);
+        }
         public void Sync(BoardModel model,float time,Placement placed=null,Vector3? dragCenter=null)
         {
             for(int y=0;y<model.Height;y++)for(int x=0;x<model.Width;x++)
@@ -127,8 +148,14 @@ namespace Bluzzle.Presentation
         }
         public void Flip(FlipModel model)
         {
-            ClearBlocks();for(int y=0;y<model.Height;y++)for(int x=0;x<model.Width;x++)if(model[x,y])
-            {var c=new Cell(x,y);var b=Acquire(Paint(1));b.Transform.localPosition=Center(c);b.Transform.localScale=Vector3.one*pitch;blocks.Add(c,b);}
+            // XOR only changes the stamped cells. Preserve every unaffected visual and animation.
+            for(int y=0;y<model.Height;y++)for(int x=0;x<model.Width;x++)
+            {
+                var c=new Cell(x,y);bool exists=blocks.TryGetValue(c,out var b);
+                if(!model[x,y]){if(exists){blocks.Remove(c);Release(b);}continue;}
+                if(exists)continue;
+                b=Acquire(Paint(1));b.Transform.localPosition=Center(c);b.Transform.localScale=Vector3.one*pitch;blocks.Add(c,b);
+            }
         }
         public void ShowPuzzle(PuzzleModel model)
         {

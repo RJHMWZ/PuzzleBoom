@@ -10,12 +10,13 @@ namespace Bluzzle.Art
         [Range(10, 40)] public float cameraTilt = 21;
         public float referenceWidth = 8.4f;
         public float referenceAspect = 900f / 1600f;
-        public Vector3 blockSize = new Vector3(.90f, .65f, .90f);
+        public Vector3 blockSize = new Vector3(.90f, .90f, .90f);
         [Range(.01f, .15f)] public float bevel = .10f;
         [Range(1, 4)] public int bevelSegments = 1;
-        public Color top = new Color32(43, 29, 80, 255);
-        public Color bottom = new Color32(12, 12, 31, 255);
-        public Color glow = new Color32(63, 48, 116, 255);
+        // Fitted against unobstructed pixels in the supplied first-stage capture.
+        public Color top = new Color32(38, 35, 85, 255);
+        public Color bottom = new Color32(12, 13, 32, 255);
+        public Color glow = new Color32(60, 61, 131, 255);
         public Color board = new Color32(53, 53, 92, 255);
         public Color frame = new Color32(44, 44, 72, 255);
         public Color[] palette = {
@@ -26,8 +27,8 @@ namespace Bluzzle.Art
         };
         [Range(0, 1)] public float gloss = .17f;
         [Range(0, 1)] public float rim = .12f;
-        [Range(0, 1)] public float ambient = .65f;
+        [Range(0, 1)] public float ambient = .45f;
         public Vector2 glossBand = new Vector2(.13f, .16f);
-        public Vector2 poolRadii = new Vector2(6, 10);
+        public Vector2 poolRadii = new Vector2(4.75f, 6.75f);
     }
 }

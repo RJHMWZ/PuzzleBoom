@@ -1,0 +1,1 @@
+PASS in Unity Play: 40 warmed board rebuilds keep mesh object count stable; unchanged Flip cell retains visual; burst of 500 limited to 72 sparks; effects reset.

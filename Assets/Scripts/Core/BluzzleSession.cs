@@ -30,12 +30,17 @@ namespace Bluzzle.Presentation
         public int Rotations {get;private set;}
         public float Remaining {get;private set;}
         public int HintsUsed {get;private set;}
-        public int Level=>Mode==GameMode.Puzzle?PuzzleLevel:FlipLevel;
+        public int Level=>LevelFor(Mode);
+        public int ScoreGoal=>DemoProgression.ScoreGoal(Level);
+        public bool DemoComplete=>ScreenState==GameScreen.Won&&Level==DemoProgression.LevelCount;
+        public int LevelFor(GameMode mode)=>DemoProgression.Clamp(PlayerPrefs.GetInt(LevelKey(mode),1));
+        private static string LevelKey(GameMode mode)=>mode==GameMode.Puzzle?"Bluzzle.PuzzleLevel":mode==GameMode.Flip?"Bluzzle.FlipLevel":"Bluzzle.DemoLevel."+mode;
+        private string RunKey=>"Bluzzle.DemoRun."+Mode;
         public int Par {get;private set;}
         public int BestClassic=>PlayerPrefs.GetInt("Bluzzle.Best.Classic",0);
         public int BestRush=>PlayerPrefs.GetInt("Bluzzle.Best.Rush",0);
-        public int PuzzleLevel=>PlayerPrefs.GetInt("Bluzzle.PuzzleLevel",1);
-        public int FlipLevel=>PlayerPrefs.GetInt("Bluzzle.FlipLevel",1);
+        public int PuzzleLevel=>LevelFor(GameMode.Puzzle);
+        public int FlipLevel=>LevelFor(GameMode.Flip);
         public bool HasClassicRun=>TryRunSummary(out _,out _);
         public int SavedClassicScore {get{TryRunSummary(out int score,out _);return score;}}
         public int SavedClassicStage {get{TryRunSummary(out _,out int stage);return stage;}}
@@ -203,7 +208,8 @@ namespace Bluzzle.Presentation
             // Native order: move scoring, rising row, stage entry, stone drop/deal, golden countdown.
             if(Mode==GameMode.Classic&&riseCountdown>0&&--riseCountdown==0)
             {ReferenceEvents.Rise(Board,ref random);riseCountdown=ReferenceRules.At(Stage).RiseInterval;View.ClearBlocks();View.Sync(Board,elapsed);}
-            if(Mode==GameMode.Classic)AdvanceStage();
+            // Demo rounds retain placement/scoring rules, with a short explicit score goal.
+            if(Score>=ScoreGoal){RecordBest();hud.Stats();Finish(true);return true;}
             if(AvailablePieces==0)
             {
                 int chance=Mode==GameMode.Classic?ReferenceRules.At(Stage).StonesPerDeal:0;
@@ -218,23 +224,15 @@ namespace Bluzzle.Presentation
                 goldCountdown=spawned?(Mode==GameMode.Classic?ReferenceRules.At(Stage).GoldInterval:4):1;
             }
             if(ScreenState!=GameScreen.Playing)return true;
-            string bestKey=Mode==GameMode.Rush?"Bluzzle.Best.Rush":"Bluzzle.Best.Classic";if(Score>PlayerPrefs.GetInt(bestKey))PlayerPrefs.SetInt(bestKey,Score);
+            RecordBest();
             hud.Stats();SaveRun();
             if(!pieces.Any(p=>Board.Fits(p,Rotations)))Finish(false);
             return true;
         }
-        private void AdvanceStage()
+        private void RecordBest()
         {
-            while(Score>=ReferenceRules.At(Stage).Threshold)
-            {
-                Stage++;Score+=Stage*50;Rotations=Mathf.Min(ReferenceRules.MaxRotations,Rotations+1);
-                PlayerPrefs.SetInt("Bluzzle.Stage",Mathf.Max(Stage,PlayerPrefs.GetInt("Bluzzle.Stage",1)));
-                var rules=ReferenceRules.At(Stage);int width=Mathf.Max(Board.Width,rules.Width),height=Mathf.Max(Board.Height,rules.Height);
-                if(width!=Board.Width||height!=Board.Height){effects.ResetEffects();Board.Expand(width,height);View.Layout(width,height);View.Sync(Board,elapsed);RefreshTray();}
-                riseCountdown=rules.RiseInterval;
-                if(rules.GoldInterval==0)goldCountdown=0;else if(goldCountdown<=0||goldCountdown>rules.GoldInterval)goldCountdown=rules.GoldInterval;
-                hud.Float("STAGE "+Stage,new Vector3(0,1,2),GameHud.Gold,84);Audio.Sfx("maximize_008");Audio.Music("scifi_ingame_"+(1+(Stage-1)%3));SetTheme();
-            }
+            string key=Mode==GameMode.Rush?"Bluzzle.Best.Rush":"Bluzzle.Best.Classic";
+            if(Score>PlayerPrefs.GetInt(key))PlayerPrefs.SetInt(key,Score);
         }
         private void Deal()
         {
@@ -255,7 +253,7 @@ namespace Bluzzle.Presentation
             View.BoardPaint=mode==GameMode.Puzzle?new Color32(45,58,82,255):mode==GameMode.Flip?new Color32(57,50,92,255):new Color32(50,50,86,255);
             // The menu button's release can arrive after its new tray has been created.
             // Keep gameplay input locked through the tray's entrance animation.
-            Score=0;Stage=1;moves=combo=deal=comboGrace=riseCountdown=goldCountdown=0;elapsed=0;lockUntil=.28f;nextGlint=6;HintsUsed=0;lastClock=-1;seed=Environment.TickCount;
+            Score=0;Stage=Level;moves=combo=deal=comboGrace=riseCountdown=goldCountdown=0;elapsed=0;lockUntil=.28f;nextGlint=6;HintsUsed=0;lastClock=-1;seed=Environment.TickCount;
             random=new ReferenceRandom(unchecked((ulong)(uint)seed));
             if(mode==GameMode.Rush)goldCountdown=4;
             Remaining=tuning.rushSeconds;Rotations=tuning.initialRotations;Puzzle=null;Flip=null;Board=null;
@@ -269,19 +267,27 @@ namespace Bluzzle.Presentation
             {Flip=LevelFactory.Flip(FlipLevel,out int par,out pieces);Par=par;View.Layout(Flip.Width,Flip.Height,origin:new Vector3(0,0,.15f));View.Flip(Flip);RefreshTray();}
             else
             {
-                Board=new BoardModel(mode==GameMode.Rush?8:6,mode==GameMode.Rush?10:8);
-                if(!resume||!LoadRun())Deal();View.Layout(Board.Width,Board.Height);View.Sync(Board,elapsed);RefreshTray();
+                var rules=ReferenceRules.At(Stage);
+                Board=new BoardModel(mode==GameMode.Rush?8:rules.Width,mode==GameMode.Rush?10:rules.Height);
+                if(mode==GameMode.Classic){riseCountdown=rules.RiseInterval;goldCountdown=rules.GoldInterval;}
+                // Build the board before dealing so the initial tray entrance is scheduled once.
+                bool restored=resume&&LoadRun();View.Layout(Board.Width,Board.Height);View.Sync(Board,elapsed);
+                if(restored)RefreshTray();else Deal();
             }
             hud.Play();SetTheme();Audio.Music(mode==GameMode.Puzzle||mode==GameMode.Flip?"scifi_stage_select":"scifi_ingame_"+(1+(Stage-1)%3));
         }
-        public void Restart(){PlayerPrefs.DeleteKey("Bluzzle.Run."+Mode);StartGame(Mode,false);}
+        public void Restart(){PlayerPrefs.DeleteKey(RunKey);StartGame(Mode,false);}
         public void Menu()
         {
             if(ScreenState==GameScreen.Playing||ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel)SaveRun();
             CancelPointer();effects.ResetEffects();ScreenState=GameScreen.Menu;Audio.SetPaused(false);goldenRing.positionCount=0;
-            Board=null;pieces=Array.Empty<Piece>();View.BoardPaint=new Color32(50,50,86,255);View.Layout(8,9,origin:new Vector3(0,0,.4f),frame:false,dim:.5f);if(!logo)BuildLogo();logo.gameObject.SetActive(true);hud.Menu();SetTheme();Audio.Music("scifi_title",true,.8f);
+            Board=null;pieces=Array.Empty<Piece>();View.BoardPaint=new Color32(50,50,86,255);View.Layout(8,9,origin:new Vector3(0,0,.4f),frame:false,dim:.5f);View.ShowMenuBoard();if(!logo)BuildLogo();logo.gameObject.SetActive(true);hud.Menu();SetTheme();Audio.Music("scifi_title",true,.8f);
         }
-        public void NewClassicGame(){Mode=GameMode.Classic;Restart();}
+        public void NewClassicGame(){SelectLevel(GameMode.Classic,1);}
+        public void ShowLevels(GameMode mode)
+        {if(ScreenState!=GameScreen.Panel)previousScreen=ScreenState;ScreenState=GameScreen.Panel;hud.Levels(mode);}
+        public void SelectLevel(GameMode mode,int level)
+        {PlayerPrefs.SetInt(LevelKey(mode),DemoProgression.Clamp(level));Mode=mode;Restart();}
         public void Pause(){if(ScreenState!=GameScreen.Playing)return;CancelPointer();ScreenState=GameScreen.Paused;Audio.SetPaused(true);hud.Pause();SaveRun();}
         public void Resume(){ScreenState=GameScreen.Playing;Audio.SetPaused(false);hud.CloseOverlay();}
         public void Settings(){if(ScreenState!=GameScreen.Panel)previousScreen=ScreenState;ScreenState=GameScreen.Panel;Audio.SetPaused(true);hud.Settings();}
@@ -296,13 +302,16 @@ namespace Bluzzle.Presentation
         public void SetReducedMotion(bool value){ReducedMotion=value;effects.ReducedMotion=value;PlayerPrefs.SetInt("Bluzzle.ReduceMotion",value?1:0);}
         private void Finish(bool won)
         {
-            CancelPointer();ScreenState=won?GameScreen.Won:GameScreen.Over;
-            if(!won){PlayerPrefs.DeleteKey("Bluzzle.Run."+Mode);Audio.Sfx("lowDown");}
+            CancelPointer();ScreenState=won?GameScreen.Won:GameScreen.Over;PlayerPrefs.DeleteKey(RunKey);
+            if(!won){Audio.Sfx("lowDown");}
             else{Audio.Music("scifi_clear_jingle",false,.2f);Audio.Sfx("confirmation_004");effects.Burst(new Vector3(0,1,0),GameHud.Gold,55,1,true);}
             hud.End(won);PlayerPrefs.Save();
         }
         public void NextLevel()
-        {PlayerPrefs.SetInt(Mode==GameMode.Puzzle?"Bluzzle.PuzzleLevel":"Bluzzle.FlipLevel",Level+1);StartGame(Mode,false);}
+        {
+            if(ScreenState!=GameScreen.Won)return;
+            PlayerPrefs.SetInt(LevelKey(Mode),DemoProgression.Next(Level));StartGame(Mode,false);
+        }
         public void Revive()
         {
             if(!CanRevive)return;var tray=ReferenceDealer.Revive(Board,ref random);if(tray==null)return;
@@ -346,9 +355,9 @@ namespace Bluzzle.Presentation
         {
             Color top=tuning.visuals.top,bottom=tuning.visuals.bottom,glow=tuning.visuals.glow;
             if(ScreenState==GameScreen.Menu){top=new Color32(14,15,35,255);bottom=new Color32(10,11,26,255);glow=new Color32(35,37,70,255);}
-            else if(Mode==GameMode.Puzzle){top=new Color32(25,44,68,255);glow=new Color32(53,90,124,255);}
-            else if(Mode==GameMode.Flip){top=new Color32(47,24,77,255);glow=new Color32(79,46,126,255);}
-            else if(Mode==GameMode.Rush){top=new Color32(64,13,37,255);glow=new Color32(102,33,61,255);}
+            else if(Mode==GameMode.Puzzle){top=new Color32(28,47,73,255);bottom=new Color32(8,5,13,255);glow=new Color32(48,82,118,255);}
+            else if(Mode==GameMode.Flip){top=new Color32(54,29,91,255);bottom=new Color32(3,8,16,255);glow=new Color32(90,57,150,255);}
+            else if(Mode==GameMode.Rush){top=new Color32(73,20,50,255);bottom=new Color32(13,9,21,255);glow=new Color32(119,41,84,255);}
             else if(Stage>1)
             {
                 var theme=stageThemes[Mathf.Clamp(Stage-1,0,stageThemes.Length-1)];top=theme[0];bottom=theme[1];glow=theme[2];
@@ -377,35 +386,34 @@ namespace Bluzzle.Presentation
         [Serializable] private sealed class TileSave {public int x,y,color,id,stone;public float gold;}
         [Serializable] private sealed class PieceSave {public int color;public int[] xy;}
         private float GoldLifetime=>Mode==GameMode.Rush?ReferenceRules.RushGoldLifetime:ReferenceRules.ClassicGoldLifetime;
-        [Serializable] private sealed class RunSave {public int version=3,width,height,score,stage,rotations,seed,deal,moves,combo,comboGrace,riseCountdown,goldCountdown;public bool revived;public string randomState;public float remaining;public TileSave[] tiles;public PieceSave[] pieces;}
+        [Serializable] private sealed class RunSave {public int version=4,level,width,height,score,stage,rotations,seed,deal,moves,combo,comboGrace,riseCountdown,goldCountdown;public bool revived;public string randomState;public float remaining;public TileSave[] tiles;public PieceSave[] pieces;}
         private bool TryRunSummary(out int score,out int stage)
         {
-            score=0;stage=1;var key="Bluzzle.Run.Classic";if(!PlayerPrefs.HasKey(key))return false;
-            try{var run=JsonUtility.FromJson<RunSave>(PlayerPrefs.GetString(key));if(run==null||run.version<1||run.version>3||run.pieces==null||run.pieces.Length!=3)return false;score=run.score;stage=run.version==1?ReferenceRules.NumberForScore(score):run.stage;return true;}
+            score=0;stage=1;var key="Bluzzle.DemoRun.Classic";if(!PlayerPrefs.HasKey(key))return false;
+            try{var run=JsonUtility.FromJson<RunSave>(PlayerPrefs.GetString(key));if(run==null||run.version!=4||run.level!=LevelFor(GameMode.Classic)||run.score>=DemoProgression.ScoreGoal(run.level)||run.pieces==null||run.pieces.Length!=3)return false;score=run.score;stage=DemoProgression.Clamp(run.level);return true;}
             catch{return false;}
         }
         private void SaveRun()
         {
-            if(Board==null||(Mode!=GameMode.Classic&&Mode!=GameMode.Rush)||ScreenState==GameScreen.Over)return;
+            if(Board==null||(Mode!=GameMode.Classic&&Mode!=GameMode.Rush)||(ScreenState!=GameScreen.Playing&&ScreenState!=GameScreen.Paused&&ScreenState!=GameScreen.Panel))return;
             var tiles=new List<TileSave>();for(int y=0;y<Board.Height;y++)for(int x=0;x<Board.Width;x++){var t=Board[x,y];if(t.Occupied)tiles.Add(new TileSave{x=x,y=y,color=t.Color,id=t.PieceId,stone=t.StoneHits,gold=Mathf.Max(0,t.GoldUntil-elapsed)});}
-            var run=new RunSave{width=Board.Width,height=Board.Height,score=Score,stage=Stage,rotations=Rotations,seed=seed,deal=deal,moves=moves,combo=combo,comboGrace=comboGrace,riseCountdown=riseCountdown,goldCountdown=goldCountdown,randomState=random.State.ToString(),revived=revived,remaining=Remaining,tiles=tiles.ToArray(),pieces=pieces.Select(p=>p==null?null:new PieceSave{color=p.Color,xy=p.Cells.SelectMany(c=>new[]{c.X,c.Y}).ToArray()}).ToArray()};
-            PlayerPrefs.SetString("Bluzzle.Run."+Mode,JsonUtility.ToJson(run));
+            var run=new RunSave{level=Level,width=Board.Width,height=Board.Height,score=Score,stage=Stage,rotations=Rotations,seed=seed,deal=deal,moves=moves,combo=combo,comboGrace=comboGrace,riseCountdown=riseCountdown,goldCountdown=goldCountdown,randomState=random.State.ToString(),revived=revived,remaining=Remaining,tiles=tiles.ToArray(),pieces=pieces.Select(p=>p==null?null:new PieceSave{color=p.Color,xy=p.Cells.SelectMany(c=>new[]{c.X,c.Y}).ToArray()}).ToArray()};
+            PlayerPrefs.SetString(RunKey,JsonUtility.ToJson(run));
         }
         private bool LoadRun()
         {
-            var key="Bluzzle.Run."+Mode;if(!PlayerPrefs.HasKey(key))return false;
+            var key=RunKey;if(!PlayerPrefs.HasKey(key))return false;
             try
             {
                 var run=JsonUtility.FromJson<RunSave>(PlayerPrefs.GetString(key));
-                if(run==null||run.version<1||run.version>3||run.width<1||run.width>10||run.height<1||run.height>12||run.pieces==null||run.pieces.Length!=3||run.tiles==null)return false;
+                if(run==null||run.version!=4||run.level!=Level||run.stage!=Level||run.score>=ScoreGoal||run.width<1||run.width>10||run.height<1||run.height>12||run.pieces==null||run.pieces.Length!=3||run.tiles==null)return false;
                 var restoredBoard=new BoardModel(run.width,run.height);foreach(var t in run.tiles)restoredBoard.RestoreCell(new Cell(t.x,t.y),new Tile(t.color,t.id,t.stone,t.gold));
                 var restoredPieces=run.pieces.Select(p=>{if(p==null||p.xy==null||p.xy.Length<2)return null;var cells=new List<Cell>();for(int i=0;i<p.xy.Length;i+=2)cells.Add(new Cell(p.xy[i],p.xy[i+1]));return new Piece(cells,p.color);}).ToArray();
                 if(restoredPieces.All(p=>p==null))return false;Board=restoredBoard;pieces=restoredPieces;
-                Score=run.score;Stage=run.version==1?ReferenceRules.NumberForScore(Score):run.stage;Rotations=Mathf.Clamp(run.rotations,0,ReferenceRules.MaxRotations);seed=run.seed;deal=run.deal;moves=run.moves;combo=run.combo;Remaining=run.remaining;
+                Score=run.score;Stage=DemoProgression.Clamp(run.level);Rotations=Mathf.Clamp(run.rotations,0,ReferenceRules.MaxRotations);seed=run.seed;deal=run.deal;moves=run.moves;combo=run.combo;Remaining=run.remaining;
                 comboGrace=run.comboGrace;riseCountdown=run.riseCountdown;goldCountdown=run.goldCountdown;
                 revived=run.revived;
                 random=new ReferenceRandom(run.version>=3&&ulong.TryParse(run.randomState,out ulong state)?state:ReferenceRandom.Mix(unchecked((ulong)(uint)seed+(ulong)deal*7919)));
-                if(run.version==1){var stage=ReferenceRules.At(Stage);Board.Expand(Mathf.Max(Board.Width,stage.Width),Mathf.Max(Board.Height,stage.Height));riseCountdown=stage.RiseInterval;goldCountdown=stage.GoldInterval;}
                 return true;
             }
             catch(Exception error){Debug.LogWarning("Bluzzle: invalid saved run was ignored: "+error.Message);PlayerPrefs.DeleteKey(key);return false;}

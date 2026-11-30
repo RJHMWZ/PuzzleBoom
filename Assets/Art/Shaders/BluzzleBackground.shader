@@ -45,8 +45,12 @@ Shader "Bluzzle/Background"
                 color *= lerp(1.0,sun.shadowAttenuation,0.6);
                 // Triangular noise in display space: one 8-bit step, independent of resolution.
                 float2 p = input.positionCS.xy;
-                float a = frac(sin(dot(p,float2(12.9898,78.233)))*43758.5453);
-                float b = frac(sin(dot(p,float2(39.3468,11.1351)))*24634.6345);
+                // A small arithmetic hash avoids two transcendental operations for
+                // every background pixel while preserving the +/- one-step dither.
+                float3 noise = frac(float3(p.xyx) * .1031);
+                noise += dot(noise, noise.yzx + 33.33);
+                float a = frac((noise.x + noise.y) * noise.z);
+                float b = frac((noise.x + noise.z) * noise.y);
                 float3 display = LinearToSRGB(max(color,0));
                 color = SRGBToLinear(saturate(display+(a+b-1)/255.0));
                 return half4(color,1);

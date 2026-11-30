@@ -18,13 +18,13 @@ namespace Bluzzle.EditorTools
         public static void Run()
         {
             if(!EditorApplication.isPlaying||!Game)throw new InvalidOperationException("Open Bluzzle and enter Play");
-            var game=Game;var saves=new Dictionary<string,string>();
-            foreach(var key in new[]{"Bluzzle.Run.Classic","Bluzzle.Run.Rush","Bluzzle.Best.Classic","Bluzzle.Best.Rush","Bluzzle.Stage","Bluzzle.PuzzleLevel","Bluzzle.FlipLevel"})
+            var game=Game;game.Menu();var saves=new Dictionary<string,string>();
+            foreach(var key in new[]{"Bluzzle.DemoRun.Classic","Bluzzle.DemoRun.Rush","Bluzzle.DemoLevel.Classic","Bluzzle.DemoLevel.Rush","Bluzzle.Best.Classic","Bluzzle.Best.Rush","Bluzzle.Stage","Bluzzle.PuzzleLevel","Bluzzle.FlipLevel"})
                 saves[key]=PlayerPrefs.HasKey(key)?(key.Contains("Run.")?PlayerPrefs.GetString(key):PlayerPrefs.GetInt(key).ToString()):null;
             try
             {
                 PlayerPrefs.SetInt("Bluzzle.PuzzleLevel",1);PlayerPrefs.SetInt("Bluzzle.FlipLevel",1);
-                game.StartGame(GameMode.Classic);game.Restart();
+                game.SelectLevel(GameMode.Classic,1);
                 // Replay the observed opening explicitly; production now uses the native weighted dealer.
                 game.TrayPieces[0]=Piece.FromRows("XXXX",4);game.TrayPieces[1]=Piece.FromRows("X",0);game.TrayPieces[2]=Piece.FromRows("XX",1);
                 Check(game.Place(1,new Cell(0,5)),"single placement");Check(game.Score==1,"single score");
@@ -34,7 +34,7 @@ namespace Bluzzle.EditorTools
                 Check(game.TrayPieces.Length==3&&game.AvailablePieces==3,"tray refilled");
                 game.Pause();Check(game.ScreenState==GameScreen.Paused,"pause");game.Resume();Check(game.ScreenState==GameScreen.Playing,"resume");
                 game.Menu();game.StartGame(GameMode.Classic);Check(game.Score==17&&game.Board.Count==1,"resume saved run");
-                game.StartGame(GameMode.Rush);game.Restart();Check(game.Board.Width==8&&game.Board.Height==10&&game.Remaining>119,"rush dimensions and timer");
+                game.SelectLevel(GameMode.Rush,1);Check(game.Board.Width==8&&game.Board.Height==10&&game.Remaining>119,"rush dimensions and timer");
                 typeof(BluzzleSession).GetProperty("Remaining").SetValue(game,0f);
                 typeof(BluzzleSession).GetMethod("Finish",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(game,new object[]{false});
                 Check(game.CanRevive,"first revive offered");game.Revive();Check(game.ScreenState==GameScreen.Playing&&game.Remaining==20&&game.AvailablePieces==3,"Rush revive restores 20 seconds and fitting tray");
@@ -68,6 +68,7 @@ namespace Bluzzle.EditorTools
         public static void CheckRepeatedDrags(){Game.StartCoroutine(RepeatedDrags(Game));}
         private static IEnumerator RepeatedDrags(BluzzleSession game)
         {
+            game.Menu();
             const string key="Bluzzle.FlipLevel";bool had=PlayerPrefs.HasKey(key);int saved=PlayerPrefs.GetInt(key,1);
             string path="Documentation/Verification/repeated-drag-checks.txt";File.WriteAllText(path,"RUNNING\n");
             try

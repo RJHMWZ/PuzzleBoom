@@ -16,10 +16,19 @@ namespace Bluzzle.Art
         private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
         private MeshRenderer target;
         private MaterialPropertyBlock properties;
+        private Color lastPaint, lastEmissionColor;
+        private Vector4 lastSweep;
+        private float lastGloss, lastRim, lastFlash, lastDim, lastEmission;
+        private bool applied;
 
         public void SetLook(Color paint, float gloss, float rim, Vector4 sweep = default,
             float flash = 0, float dim = 0, float emission = 0, Color emissionColor = default)
         {
+            dim = Mathf.Clamp01(dim);
+            // Preview resets and expired gold used to upload identical instance data every frame.
+            if (applied && lastPaint.Equals(paint) && lastSweep.Equals(sweep) &&
+                lastGloss == gloss && lastRim == rim && lastFlash == flash &&
+                lastDim == dim && lastEmission == emission && lastEmissionColor.Equals(emissionColor)) return;
             if (!target) target = GetComponent<MeshRenderer>();
             if (properties == null) properties = new MaterialPropertyBlock();
             properties.SetColor(Tint, paint);
@@ -27,10 +36,12 @@ namespace Bluzzle.Art
             properties.SetFloat(Rim, rim);
             properties.SetVector(Glint, sweep);
             properties.SetFloat(Flash, flash);
-            properties.SetFloat(Dim, Mathf.Clamp01(dim));
+            properties.SetFloat(Dim, dim);
             properties.SetFloat(Emission, emission);
             properties.SetColor(EmissionColor, emissionColor);
             target.SetPropertyBlock(properties);
+            lastPaint=paint;lastSweep=sweep;lastGloss=gloss;lastRim=rim;lastFlash=flash;
+            lastDim=dim;lastEmission=emission;lastEmissionColor=emissionColor;applied=true;
         }
     }
 }
