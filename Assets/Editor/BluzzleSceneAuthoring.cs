@@ -1,0 +1,85 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using Bluzzle.Presentation;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+using Object=UnityEngine.Object;
+
+namespace Bluzzle.EditorTools
+{
+    public static class BluzzleSceneAuthoring
+    {
+        [MenuItem("Bluzzle/Generate editable scene content")]
+        public static void Generate()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play before generating scene content.");
+            var game=Object.FindObjectOfType<BluzzleSession>();
+            if(!game)throw new InvalidOperationException("Open the Bluzzle scene first.");
+            if(game.Presentation){Selection.activeGameObject=game.Presentation.gameObject;Debug.Log("Editable content already exists; preserving scene edits.");return;}
+            var root=new GameObject("Editable presentation");Undo.RegisterCreatedObjectUndo(root,"Generate editable presentation");
+            var presentation=root.AddComponent<ScenePresentation>();
+            var materials=new Dictionary<Material,Material>();
+            var staging=Object.Instantiate(game.gameObject);staging.name="Authoring staging";
+            var session=staging.GetComponent<BluzzleSession>();
+            var floor=Get<Renderer>(session,"floor");var originalMaterial=floor.sharedMaterial;
+            var oldEventSystem=Object.FindObjectOfType<UnityEngine.EventSystems.EventSystem>();
+            try
+            {
+                typeof(BluzzleSession).GetMethod("Awake",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(session,null);
+                var hud=staging.GetComponentInChildren<GameHud>();
+                void Capture(string key,Transform source,bool visible=false,bool ui=false)
+                {
+                    var copy=Object.Instantiate(source,root.transform,false);copy.name=key;
+                    if(ui)
+                    {
+                        var canvas=copy.gameObject.AddComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=game.Camera;canvas.planeDistance=.5f;canvas.sortingOrder=100;
+                        var scaler=copy.gameObject.AddComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(900,1600);scaler.matchWidthOrHeight=Screen.width/(float)Screen.height>900f/1600f?1:0;
+                    }
+                    foreach(var renderer in copy.GetComponentsInChildren<Renderer>(true))
+                    {var list=renderer.sharedMaterials;for(int i=0;i<list.Length;i++)list[i]=Persist(list[i],materials);renderer.sharedMaterials=list;}
+                    foreach(var text in copy.GetComponentsInChildren<TMP_Text>(true))text.fontSharedMaterial=Persist(text.fontSharedMaterial,materials);
+                    foreach(var behavior in copy.GetComponentsInChildren<ButtonFeel>(true))Object.DestroyImmediate(behavior);
+                    foreach(var behavior in copy.GetComponentsInChildren<MenuShowcase>(true))Object.DestroyImmediate(behavior);
+                    presentation.Capture(key,copy);copy.gameObject.SetActive(visible);
+                }
+                Capture("Menu UI",Get<RectTransform>(hud,"page"),true,true);
+                Capture("Logo",Get<Transform>(session,"logo"),true);
+                Capture(session.View.LayoutKey,session.View.BoardRoot,true);
+                Capture("Menu blocks",staging.GetComponentInChildren<MenuShowcase>().transform,true);
+                foreach(GameMode mode in Enum.GetValues(typeof(GameMode)))
+                {
+                    typeof(BluzzleSession).GetMethod("StartGame",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(session,new object[]{mode,false});
+                    Capture(mode+" UI",Get<RectTransform>(hud,"page"),ui:true);
+                    if(presentation.Find(session.View.LayoutKey)==null)Capture(session.View.LayoutKey,session.View.BoardRoot);
+                }
+                void Modal(string key,Action build){build();Capture(key,Get<RectTransform>(hud,"overlay"),ui:true);}
+                Modal("PAUSED",hud.Pause);Modal("SETTINGS",hud.Settings);Modal("SCORES",hud.Scores);
+                foreach(GameMode mode in Enum.GetValues(typeof(GameMode)))Modal(mode.ToString().ToUpperInvariant()+" LEVELS",()=>hud.Levels(mode));
+                Modal("HOW TO PLAY",()=>hud.Tutorial(0));Modal("GAME OVER",()=>hud.End(false));Modal("LEVEL CLEAR!",()=>hud.End(true));
+                Undo.RecordObject(game,"Connect editable presentation");game.SetPresentation(presentation);EditorUtility.SetDirty(game);
+                AssetDatabase.SaveAssets();
+                Selection.activeGameObject=root;
+                Debug.Log("Generated "+presentation.templates.Count+" editable presentation groups and saved scene.");
+            }
+            finally
+            {
+                Object.DestroyImmediate(staging);floor.sharedMaterial=originalMaterial;
+                if(!oldEventSystem){var events=Object.FindObjectOfType<UnityEngine.EventSystems.EventSystem>();if(events)Object.DestroyImmediate(events.gameObject);}
+            }
+            EditorSceneManager.MarkSceneDirty(game.gameObject.scene);EditorSceneManager.SaveScene(game.gameObject.scene);
+        }
+        private static T Get<T>(object source,string name)=>(T)source.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).GetValue(source);
+        private static Material Persist(Material source,Dictionary<Material,Material> map)
+        {
+            if(!source||EditorUtility.IsPersistent(source))return source;
+            if(map.TryGetValue(source,out var saved))return saved;
+            const string folder="Assets/Art/Materials/SceneUI";
+            if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/Art/Materials","SceneUI");
+            saved=new Material(source);AssetDatabase.CreateAsset(saved,AssetDatabase.GenerateUniqueAssetPath(folder+"/"+source.name.Replace('/','_')+".mat"));map.Add(source,saved);return saved;
+        }
+    }
+}

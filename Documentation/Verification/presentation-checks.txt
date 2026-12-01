@@ -1,0 +1,1 @@
+PASS in Unity Play: unchanged tray/Puzzle visuals retained, rotated tray updated, Undo reconciled, gold + preview + sweep compose, pause freezes sweep, reduced motion clears sweep, expired gold restores base paint.

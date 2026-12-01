@@ -13,9 +13,18 @@ namespace Bluzzle.Presentation
         public static readonly Color Gold=new Color32(255,199,60,255), White=new Color32(252,252,255,255), Muted=new Color32(164,174,212,255), Slate=new Color32(76,87,133,255), Ink=new Color32(18,20,38,255);
         private BluzzleSession game;private Motion motion;private GameTuning tuning;private RectTransform root,page,overlay,modal;
         private TextMeshProUGUI score,best,badge,charge,subtitle;
-        private int displayedScore;private string displayedClock;
+        private int displayedScore,displayedClock=-1,displayedBest=-1,displayedCharge=-1;
+        private int displayedPieces=-1,displayedHints=-1,displayedMoves=-1,displayedLit=-1;
         private Material inkMaterial,outlinedMaterial;
         private CanvasScaler scaler;
+        private string pageTemplate,overlayTemplate;
+        private bool applyPage,applyOverlay;
+        private void LateUpdate()
+        {
+            if(!game||!game.Presentation)return;
+            if(applyPage){game.Presentation.Apply(pageTemplate,page);applyPage=false;}
+            if(applyOverlay){game.Presentation.Apply(overlayTemplate,overlay);applyOverlay=false;}
+        }
         private Rect lastSafeArea;
         private Vector2Int lastScreenSize;
         private ArcGraphic badgeRing;
@@ -98,10 +107,10 @@ namespace Bluzzle.Presentation
         private void Circle(Transform parent,Symbol symbol,float x,float y,float size,UnityAction action)
         {Button(parent,"",x,y,size,size,Slate,action,symbol,radius:size*.5f);}
         private void NewPage()
-        {CloseOverlay();if(page){page.gameObject.SetActive(false);Destroy(page.gameObject);}page=Stretch("Page",root);score=best=badge=charge=subtitle=null;badgeRing=null;bestIcon=null;displayedClock=null;}
+        {CloseOverlay();if(page){page.gameObject.SetActive(false);Dispose(page.gameObject);}page=Stretch("Page",root);score=best=badge=charge=subtitle=null;badgeRing=null;bestIcon=null;displayedClock=displayedBest=displayedCharge=displayedPieces=displayedHints=displayedMoves=displayedLit=-1;}
         public void Menu()
         {
-            NewPage();Circle(page,Symbol.Trophy,90,91,120,game.Scores);Circle(page,Symbol.Settings,810,91,120,game.Settings);
+            NewPage();pageTemplate="Menu UI";applyPage=true;Circle(page,Symbol.Trophy,90,91,120,game.Scores);Circle(page,Symbol.Settings,810,91,120,game.Settings);
             Label(page,"BEST "+game.BestClassic,340,420,37,White,280);Icon(page,Symbol.Trophy,246,420,39,Gold);
             Label(page,"LEVEL "+game.LevelFor(GameMode.Classic)+" / 5",615,420,37,White,280);Icon(page,Symbol.Star,512,420,46,Gold);
             bool resume=game.HasClassicRun;
@@ -112,7 +121,7 @@ namespace Bluzzle.Presentation
                 TextButton(page,"NEW GAME",450,980,440,80,39,game.NewClassicGame);
             }
             TextButton(page,"SELECT LEVEL",450,1060,440,80,39,()=>game.ShowLevels(GameMode.Classic));
-            Label(page,"MORE WAYS TO PLAY - 5 LEVELS EACH",450,1140,32,Muted);
+            Label(page,"MORE WAYS TO PLAY",450,1140,40,Muted);
             ModeCard(164,"PUZZLES","LEVEL "+game.PuzzleLevel+" / 5",new Color32(25,151,155,255),GameMode.Puzzle,0);
             ModeCard(450,"FLIP","LEVEL "+game.FlipLevel+" / 5",new Color32(133,83,221,255),GameMode.Flip,1);
             ModeCard(736,"RUSH","5 LEVELS",new Color32(233,91,69,255),GameMode.Rush,2);
@@ -141,14 +150,14 @@ namespace Bluzzle.Presentation
         }
         public void Play()
         {
-            NewPage();displayedScore=game.Score;
+            NewPage();pageTemplate=game.Mode+" UI";applyPage=true;displayedScore=game.Score;
             if(game.Mode==GameMode.Puzzle||game.Mode==GameMode.Flip)
             {
                 Circle(page,Symbol.Back,90,91,120,game.Menu);
                 Label(page,(game.Mode==GameMode.Flip?"FLIP ":"LEVEL ")+game.Level+" / 5",450,110,80,Gold);
                 subtitle=Label(page,"",450,195,40,Muted);
                 Label(page,game.Mode==GameMode.Flip?"Stamps flip lit and dark. Make it all dark.":"Fill the shape. Tap a piece to turn it.",450,265,36,Muted,850,70);
-                Button(page,"UNDO",164,1503,272,125,Slate,game.Undo,Symbol.Restart,true,43);
+                Button(page,"UNDO",164,1503,272,125,Slate,game.Undo,Symbol.Undo,true,43);
                 Button(page,"HINT",450,1503,272,125,Gold,game.Hint,Symbol.Hint,true,43);
                 Button(page,"RESTART",736,1503,272,125,Slate,game.Restart,Symbol.Restart,true,41);
             }
@@ -160,7 +169,7 @@ namespace Bluzzle.Presentation
                 badgeRing=Rect("Progress ring",page,803,96,124,124).gameObject.AddComponent<ArcGraphic>();badgeRing.raycastTarget=false;badgeRing.color=game.Mode==GameMode.Rush?new Color32(77,199,237,255):Gold;
                 badge=Label(page,"",803,92,game.Mode==GameMode.Rush?44:53,White,140,80);
                 Label(page,game.Mode==GameMode.Rush?"RUSH":"LEVEL / 5",803,134,23,Muted,140,40);
-                subtitle=Label(page,"",450,180,32,Gold,580,50);
+                subtitle=Label(page,$"LEVEL {game.Level} / 5 - GOAL {game.ScoreGoal}",450,180,32,Gold,580,50);
                 best=Label(page,"",470,250,39,Muted,480,80);bestIcon=Icon(page,Symbol.Trophy,392,230,36,Muted);
                 Box(page,450,1505,164,98,Gold,49,true);Box(page,450,1505,154,88,new Color32(54,48,34,255),44,true);
                 Icon(page,Symbol.Rotate,426,1505,46,Gold,true);charge=Label(page,"",487,1505,48,White,60,80,true);
@@ -172,29 +181,39 @@ namespace Bluzzle.Presentation
             if(score&&displayedScore!=game.Score)
             {
                 int start=displayedScore,target=game.Score;var label=score;displayedScore=target;motion.Cancel(label);
-                if(animate)motion.Animate(label,.3f,t=>{label.text=Mathf.RoundToInt(Mathf.Lerp(start,target,Motion.Cubic(t))).ToString();label.transform.localScale=Vector3.one*(1+.12f*Mathf.Sin(t*Mathf.PI));});
-                else label.text=target.ToString();
+                if(animate&&!game.ReducedMotion)motion.Animate(label,.3f,t=>{label.SetText("{0}",Mathf.RoundToInt(Mathf.Lerp(start,target,Motion.Cubic(t))));label.transform.localScale=Vector3.one*(1+.12f*Mathf.Sin(t*Mathf.PI));});
+                else{label.SetText("{0}",target);label.transform.localScale=Vector3.one;}
             }
-            if(best){best.text="BEST "+(game.Mode==GameMode.Rush?game.BestRush:game.BestClassic);if(bestIcon)bestIcon.anchoredPosition=new Vector2(20-best.GetPreferredValues().x*.5f-30,-250);}
+            int highScore=game.Mode==GameMode.Rush?game.BestRush:game.BestClassic;
+            if(best&&displayedBest!=highScore){displayedBest=highScore;best.SetText("BEST {0}",highScore);if(bestIcon)bestIcon.anchoredPosition=new Vector2(20-best.GetPreferredValues().x*.5f-30,-250);}
             if(badgeRing)badgeRing.Value=game.Mode==GameMode.Rush?game.Remaining/tuning.rushSeconds:Mathf.Clamp01(game.Score/(float)game.ScoreGoal);
-            if(charge)charge.text=game.Rotations.ToString();
+            if(charge&&displayedCharge!=game.Rotations){displayedCharge=game.Rotations;charge.SetText("{0}",displayedCharge);}
             if(badge)
             {
-                string value=game.Mode==GameMode.Rush?TimeSpan.FromSeconds(Mathf.Max(0,Mathf.CeilToInt(game.Remaining))).ToString(@"m\:ss"):game.Stage.ToString();
-                if(displayedClock!=value){badge.text=value;displayedClock=value;}
+                int value=game.Mode==GameMode.Rush?Mathf.Max(0,Mathf.CeilToInt(game.Remaining)):game.Stage;
+                if(displayedClock!=value)
+                {
+                    displayedClock=value;
+                    if(game.Mode==GameMode.Rush)badge.SetText(value%60<10?"{0}:0{1}":"{0}:{1}",value/60,value%60);
+                    else badge.SetText("{0}",value);
+                }
             }
-            if(subtitle)subtitle.text=game.Board!=null?$"LEVEL {game.Level} / 5 - GOAL {game.ScoreGoal}":game.Mode==GameMode.Flip?$"{game.Flip.Moves} stamps - par {game.Par} - {game.Flip.Lit} lit":$"{game.AvailablePieces} pieces - {game.HintsUsed} hints used";
+            if(subtitle&&game.Mode==GameMode.Flip&&(displayedMoves!=game.Flip.Moves||displayedLit!=game.Flip.Lit))
+            {displayedMoves=game.Flip.Moves;displayedLit=game.Flip.Lit;subtitle.SetText("{0} stamps - par {1} - {2} lit",displayedMoves,game.Par,displayedLit);}
+            else if(subtitle&&game.Mode==GameMode.Puzzle&&(displayedPieces!=game.AvailablePieces||displayedHints!=game.HintsUsed))
+            {displayedPieces=game.AvailablePieces;displayedHints=game.HintsUsed;subtitle.SetText("{0} pieces - {1} hints used",displayedPieces,displayedHints);}
         }
         private void Modal(string title,float height=900)
         {
-            CloseOverlay();overlay=Stretch("Modal overlay",root);Box(overlay,450,800,3000,5000,new Color(0,0,.03f,.65f),0);
+            CloseOverlay();overlayTemplate=title;applyOverlay=true;overlay=Stretch("Modal overlay",root);Box(overlay,450,800,3000,5000,new Color(0,0,.03f,.65f),0);
             float panelWidth=title=="SETTINGS"?756:710;
             modal=Stretch("Modal content",overlay);Box(modal,450,800+12,panelWidth,height,new Color32(8,9,23,255),60);
             Box(modal,450,800,panelWidth,height,new Color32(32,37,61,255),60);
             Box(modal,450,800-height*.5f+80,panelWidth-44,128,new Color32(42,47,73,255),40);
-            Label(modal,title,450,800-height*.5f+80,70,Gold);
+            var heading=Label(modal,title,430,800-height*.5f+80,70,Gold,panelWidth-138,110);
+            heading.enableWordWrapping=false;heading.enableAutoSizing=true;heading.fontSizeMin=40;heading.fontSizeMax=70;
             Button(modal,"",450+panelWidth*.5f-31,800-height*.5f+32,110,110,new Color32(237,79,92,255),game.ClosePanel,Symbol.Close,radius:55);
-            var content=modal;content.localScale=Vector3.one*.9f;motion.Animate(content,.22f,t=>content.localScale=Vector3.one*Mathf.LerpUnclamped(.9f,1,Motion.Back(t)));
+            if(!game.ReducedMotion){var content=modal;content.localScale=Vector3.one*.9f;motion.Animate(content,.22f,t=>content.localScale=Vector3.one*Mathf.LerpUnclamped(.9f,1,Motion.Back(t)));}
         }
         public void CloseOverlay()
         {
@@ -202,8 +221,8 @@ namespace Bluzzle.Presentation
             {
                 var old=overlay;var content=modal;if(content)motion.Cancel(content);
                 var group=old.gameObject.AddComponent<CanvasGroup>();group.blocksRaycasts=false;group.interactable=false;
-                if(game.ReducedMotion){old.gameObject.SetActive(false);Destroy(old.gameObject);}
-                else motion.Animate(old,.13f,t=>{group.alpha=1-t;if(content)content.localScale=Vector3.one*(1-.06f*Motion.Cubic(t));},()=>Destroy(old.gameObject));
+                if(!Application.isPlaying||game.ReducedMotion){old.gameObject.SetActive(false);Dispose(old.gameObject);}
+                else motion.Animate(old,.13f,t=>{group.alpha=1-t;if(content)content.localScale=Vector3.one*(1-.06f*Motion.Cubic(t));},()=>Dispose(old.gameObject));
             }
             overlay=modal=null;
         }
@@ -253,7 +272,7 @@ namespace Bluzzle.Presentation
         public void Levels(GameMode mode)
         {
             Modal(mode.ToString().ToUpperInvariant()+" LEVELS",1010);
-            Label(modal,"CHOOSE A DEMO LEVEL",450,460,36,Muted);
+            Label(modal,"CHOOSE A LEVEL",450,460,36,Muted);
             for(int i=1;i<=DemoProgression.LevelCount;i++)
             {
                 int level=i;
@@ -291,6 +310,7 @@ namespace Bluzzle.Presentation
             text.rectTransform.anchorMin=text.rectTransform.anchorMax=new Vector2(.5f,.5f);text.rectTransform.anchoredPosition=local;
             motion.Animate(text,.85f,t=>{text.rectTransform.anchoredPosition=local+Vector2.up*(Motion.Cubic(t)*95);text.color=new Color(color.r,color.g,color.b,1-Mathf.Pow(t,3));text.transform.localScale=Vector3.one*Mathf.LerpUnclamped(.6f,1,Motion.Back(Mathf.Min(1,t*4)));},()=>{text.gameObject.SetActive(false);floatPool.Enqueue(text);});
         }
-        private void OnDestroy(){if(inkMaterial)Destroy(inkMaterial);if(outlinedMaterial)Destroy(outlinedMaterial);}
+        private static void Dispose(UnityEngine.Object value){if(Application.isPlaying)Destroy(value);else DestroyImmediate(value);}
+        private void OnDestroy(){if(inkMaterial)Dispose(inkMaterial);if(outlinedMaterial)Dispose(outlinedMaterial);}
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 namespace Bluzzle.Art
 {
     /// <summary>Presentation-only instance data. Shared materials are never mutated.</summary>
+    [ExecuteAlways]
     [RequireComponent(typeof(MeshRenderer))]
     public sealed class BlockSurface : MonoBehaviour
     {
@@ -14,6 +15,15 @@ namespace Bluzzle.Art
         private static readonly int Dim = Shader.PropertyToID("_Dim");
         private static readonly int Emission = Shader.PropertyToID("_Emission");
         private static readonly int EmissionColor = Shader.PropertyToID("_EmissionColor");
+        [SerializeField] private Color paint=Color.white;
+        [SerializeField] private float gloss=.5f,rim=.5f,dim,emission;
+        [SerializeField] private Color glowColor;
+        [Tooltip("Use this block's Inspector appearance in the running game.")]
+        public bool OverrideLook;
+        private void OnEnable(){applied=false;ApplySerializedLook();}
+        private void OnValidate(){applied=false;ApplySerializedLook();}
+        private void ApplySerializedLook(){SetLook(paint,gloss,rim,dim:dim,emission:emission,emissionColor:glowColor);}
+        public void CopyLook(BlockSurface source){SetLook(source.paint,source.gloss,source.rim,dim:source.dim,emission:source.emission,emissionColor:source.glowColor);}
         private MeshRenderer target;
         private MaterialPropertyBlock properties;
         private Color lastPaint, lastEmissionColor;
@@ -25,6 +35,7 @@ namespace Bluzzle.Art
             float flash = 0, float dim = 0, float emission = 0, Color emissionColor = default)
         {
             dim = Mathf.Clamp01(dim);
+            if(!Application.isPlaying){this.paint=paint;this.gloss=gloss;this.rim=rim;this.dim=dim;this.emission=emission;glowColor=emissionColor;}
             // Preview resets and expired gold used to upload identical instance data every frame.
             if (applied && lastPaint.Equals(paint) && lastSweep.Equals(sweep) &&
                 lastGloss == gloss && lastRim == rim && lastFlash == flash &&

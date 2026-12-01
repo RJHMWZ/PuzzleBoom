@@ -15,6 +15,9 @@ namespace Bluzzle.Presentation
     public sealed class BluzzleSession : MonoBehaviour
     {
         [SerializeField] private GameTuning tuning;
+        [SerializeField] private ScenePresentation scenePresentation;
+        public ScenePresentation Presentation=>scenePresentation;
+        public void SetPresentation(ScenePresentation value){scenePresentation=value;}
         [SerializeField] private Camera mainCamera;
         [SerializeField] private Renderer floor;
         public Camera Camera=>mainCamera;
@@ -49,6 +52,7 @@ namespace Bluzzle.Presentation
         public bool ReducedMotion {get;private set;}
         public Piece[] TrayPieces=>pieces;
         private Motion motion;private BlockEffects effects;private GameHud hud;
+        private MenuShowcase menuShowcase;
         private Piece[] pieces;
         private int seed,deal,moves,combo,comboGrace,riseCountdown,goldCountdown;
         private ReferenceRandom random;
@@ -70,9 +74,11 @@ namespace Bluzzle.Presentation
         private void Awake()
         {
             if(!tuning||!tuning.visuals||!tuning.font){Debug.LogError("Bluzzle: GameTuning is incomplete",this);enabled=false;return;}
+            if(scenePresentation)scenePresentation.HideTemplates();
             Application.targetFrameRate=60;Application.runInBackground=true;QualitySettings.vSyncCount=0;
             motion=gameObject.AddComponent<Motion>();Audio=gameObject.AddComponent<GameAudio>();Audio.Initialize(tuning.music,tuning.sounds);
             View=gameObject.AddComponent<BoardView>();View.Initialize(tuning,motion);effects=gameObject.AddComponent<BlockEffects>();effects.Initialize(View,tuning.glowMaterial);
+            var showcaseRoot=new GameObject("Menu demonstration");showcaseRoot.transform.SetParent(transform,false);menuShowcase=showcaseRoot.AddComponent<MenuShowcase>();
             ReducedMotion=PlayerPrefs.GetInt("Bluzzle.ReduceMotion",0)!=0;effects.ReducedMotion=ReducedMotion;
             if(!FindObjectOfType<EventSystem>())
             {
@@ -102,14 +108,15 @@ namespace Bluzzle.Presentation
 #endif
             if(PointerReader.Canceled)CancelPointer();
             if(back){if(ScreenState==GameScreen.Playing)Pause();else if(ScreenState==GameScreen.Paused)Resume();else if(ScreenState==GameScreen.Panel)ClosePanel();else if(ScreenState==GameScreen.Menu)Settings();else Menu();}
+            View.Paused=effects.Paused=ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel;
+            View.ReducedMotion=ReducedMotion;
             if(ScreenState==GameScreen.Menu)
-            {if(logo&&!ReducedMotion){for(int i=0;i<letters.Count;i++)letters[i].localRotation=Quaternion.Euler(Mathf.Sin(Time.unscaledTime*1.5f+i*.7f)*2,0,Mathf.Sin(Time.unscaledTime*1.3f+i*.5f)*2);}return;}
-            effects.Paused=ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel;
+            {menuShowcase.Tick(Time.unscaledDeltaTime);if(logo&&!ReducedMotion){for(int i=0;i<letters.Count;i++)letters[i].localRotation=Quaternion.Euler(Mathf.Sin(Time.unscaledTime*1.5f+i*.7f)*2,0,Mathf.Sin(Time.unscaledTime*1.3f+i*.5f)*2);}return;}
             if(ScreenState!=GameScreen.Playing)return;
             elapsed+=Time.deltaTime;
             if(Mode==GameMode.Rush){Remaining=Mathf.Max(0,Remaining-Time.deltaTime);if(Mathf.Ceil(Remaining)!=lastClock){lastClock=Mathf.Ceil(Remaining);hud.Stats();if(Remaining<10)Audio.Sfx("pluck_001",.8f+.03f*Remaining,.3f);}if(Remaining<=0){Finish(false);return;}}
             UpdateGold();
-            if(elapsed>nextGlint){nextGlint=elapsed+8;View.Sweep();}
+            if(elapsed>nextGlint){nextGlint=elapsed+8;if(!ReducedMotion)View.Sweep();}
             if(down&&Time.frameCount>gameStartFrame&&elapsed>=lockUntil&&!OverUi(PointerReader.PressPosition))BeginPointer(PointerReader.PressPosition);
             if(selected>=0&&held)MovePointer(pointer);
             if(selected>=0&&up)ReleasePointer(pointer);
@@ -247,7 +254,7 @@ namespace Bluzzle.Presentation
         public void StartGame(GameMode mode){StartGame(mode,true);}
         private void StartGame(GameMode mode,bool resume)
         {
-            CancelPointer();effects.ResetEffects();if(logo)logo.gameObject.SetActive(false);Mode=mode;ScreenState=GameScreen.Playing;Audio.SetPaused(false);
+            CancelPointer();menuShowcase.Stop();effects.ResetEffects();if(logo)logo.gameObject.SetActive(false);Mode=mode;ScreenState=GameScreen.Playing;Audio.SetPaused(false);
             gameStartFrame=Time.frameCount;
             View.PuzzleTray=mode==GameMode.Puzzle;
             View.BoardPaint=mode==GameMode.Puzzle?new Color32(45,58,82,255):mode==GameMode.Flip?new Color32(57,50,92,255):new Color32(50,50,86,255);
@@ -274,14 +281,14 @@ namespace Bluzzle.Presentation
                 bool restored=resume&&LoadRun();View.Layout(Board.Width,Board.Height);View.Sync(Board,elapsed);
                 if(restored)RefreshTray();else Deal();
             }
-            hud.Play();SetTheme();Audio.Music(mode==GameMode.Puzzle||mode==GameMode.Flip?"scifi_stage_select":"scifi_ingame_"+(1+(Stage-1)%3));
+            hud.Play();SetTheme();if(Application.isPlaying)Audio.Music(mode==GameMode.Puzzle||mode==GameMode.Flip?"scifi_stage_select":"scifi_ingame_"+(1+(Stage-1)%3));
         }
         public void Restart(){PlayerPrefs.DeleteKey(RunKey);StartGame(Mode,false);}
         public void Menu()
         {
             if(ScreenState==GameScreen.Playing||ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel)SaveRun();
             CancelPointer();effects.ResetEffects();ScreenState=GameScreen.Menu;Audio.SetPaused(false);goldenRing.positionCount=0;
-            Board=null;pieces=Array.Empty<Piece>();View.BoardPaint=new Color32(50,50,86,255);View.Layout(8,9,origin:new Vector3(0,0,.4f),frame:false,dim:.5f);View.ShowMenuBoard();if(!logo)BuildLogo();logo.gameObject.SetActive(true);hud.Menu();SetTheme();Audio.Music("scifi_title",true,.8f);
+            menuShowcase.Stop();Board=null;pieces=Array.Empty<Piece>();View.BoardPaint=new Color32(50,50,86,255);View.Layout(8,9,origin:new Vector3(0,0,.4f),frame:false,dim:.5f);menuShowcase.Begin(View,ReducedMotion);if(!logo)BuildLogo();logo.gameObject.SetActive(true);hud.Menu();SetTheme();if(Application.isPlaying)Audio.Music("scifi_title",true,.8f);
         }
         public void NewClassicGame(){SelectLevel(GameMode.Classic,1);}
         public void ShowLevels(GameMode mode)
@@ -299,7 +306,12 @@ namespace Bluzzle.Presentation
             if(ScreenState==GameScreen.Over||ScreenState==GameScreen.Won){Menu();return;}
             ScreenState=previousScreen;Audio.SetPaused(ScreenState==GameScreen.Paused);hud.CloseOverlay();if(ScreenState==GameScreen.Menu)hud.Menu();else if(ScreenState==GameScreen.Paused)hud.Pause();
         }
-        public void SetReducedMotion(bool value){ReducedMotion=value;effects.ReducedMotion=value;PlayerPrefs.SetInt("Bluzzle.ReduceMotion",value?1:0);}
+        public void SetReducedMotion(bool value)
+        {
+            ReducedMotion=value;effects.ReducedMotion=View.ReducedMotion=value;menuShowcase.SetReducedMotion(value);
+            if(value)foreach(var letter in letters)letter.localRotation=Quaternion.identity;
+            PlayerPrefs.SetInt("Bluzzle.ReduceMotion",value?1:0);
+        }
         private void Finish(bool won)
         {
             CancelPointer();ScreenState=won?GameScreen.Won:GameScreen.Over;PlayerPrefs.DeleteKey(RunKey);
@@ -375,6 +387,8 @@ namespace Bluzzle.Presentation
             new[]{new Color(.34f,.13f,.07f),new Color(.11f,.03f,.03f),new Color(.58f,.28f,.12f)}};
         private void BuildLogo()
         {
+            var authored=scenePresentation?scenePresentation.Find("Logo"):null;
+            if(authored!=null){logo=Instantiate(authored.root,transform,false);logo.name="Animated BLUZZLE logo";logo.gameObject.SetActive(true);foreach(Transform child in logo)letters.Add(child);return;}
             logo=new GameObject("Animated BLUZZLE logo").transform;logo.SetParent(transform,false);
             string[] lettersBits={"XXX./X..X/XXX./X..X/XXX.","X../X../X../X../XXX","X.X/X.X/X.X/X.X/XXX","XXX/..X/.X./X../XXX","XXX/..X/.X./X../XXX","X../X../X../X../XXX","XXX/X../XX./X../XXX"};
             for(int i=0;i<lettersBits.Length;i++)
@@ -425,6 +439,6 @@ namespace Bluzzle.Presentation
 #endif
         }
         private void OnApplicationPause(bool paused){if(paused&&ScreenState==GameScreen.Playing)Pause();if(paused){SaveRun();PlayerPrefs.Save();}}
-        private void OnDestroy(){if(background)Destroy(background);PlayerPrefs.Save();}
+        private void OnDestroy(){if(background){if(Application.isPlaying)Destroy(background);else DestroyImmediate(background);}if(Application.isPlaying)PlayerPrefs.Save();}
     }
 }

@@ -1,0 +1,2 @@
+PASS: 4440 fit comparisons, 5917 Puzzle target/overlap comparisons, 90 atomic previews; rotations and original array preserved.
+Allocation measurement unavailable: runtime counter calibration=0 bytes for a known 4096-byte allocation, allocating control=0 bytes. No measured zero-allocation claim is made. Unity 2022.3.62f2.

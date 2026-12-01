@@ -20,8 +20,10 @@ namespace Bluzzle.Game
     {
         public Cell[] Cells { get; private set; }
         public int Color { get; }
-        public int Width => Cells.Max(c=>c.X)+1;
-        public int Height => Cells.Max(c=>c.Y)+1;
+        // Cells remains an array for the generator API. Scanning it avoids LINQ
+        // enumerators while also honoring callers that modify an array entry.
+        public int Width {get{int max=Cells[0].X;for(int i=1;i<Cells.Length;i++)max=Math.Max(max,Cells[i].X);return max+1;}}
+        public int Height {get{int max=Cells[0].Y;for(int i=1;i<Cells.Length;i++)max=Math.Max(max,Cells[i].Y);return max+1;}}
         public Piece(IEnumerable<Cell> cells,int color)
         {
             var points=cells.Distinct().ToArray();
@@ -32,7 +34,9 @@ namespace Bluzzle.Game
         public void Rotate()
         {
             int height=Height;
-            Cells=Cells.Select(c=>new Cell(height-1-c.Y,c.X)).ToArray();
+            var rotated=new Cell[Cells.Length];
+            for(int i=0;i<rotated.Length;i++){var c=Cells[i];rotated[i]=new Cell(height-1-c.Y,c.X);}
+            Cells=rotated;
         }
         public Piece Copy() => new Piece(Cells,Color);
         public static Piece FromRows(string rows,int color)
@@ -90,21 +94,38 @@ namespace Bluzzle.Game
         public bool Fits(Piece piece,int rotations=0)
         {
             if(piece==null)return false;
-            var candidate=piece.Copy();
-            for(int r=0;r<Math.Min(4,Math.Max(0,rotations)+1);r++)
+            int minX=piece.Cells[0].X,minY=piece.Cells[0].Y,maxX=minX,maxY=minY;
+            foreach(var c in piece.Cells){minX=Math.Min(minX,c.X);minY=Math.Min(minY,c.Y);maxX=Math.Max(maxX,c.X);maxY=Math.Max(maxY,c.Y);}
+            int pieceWidth=maxX-minX+1,pieceHeight=maxY-minY+1;
+            int turns=Math.Min(3,Math.Max(0,rotations))+1;
+            // Transform the coordinates during the search, without copying or rotating
+            // the piece. This is queried by the dealer for many candidate pieces.
+            for(int r=0;r<turns;r++)
             {
-                for(int y=0;y<=Height-candidate.Height;y++)for(int x=0;x<=Width-candidate.Width;x++)
-                    if(CanPlace(candidate,new Cell(x,y)))return true;
-                candidate.Rotate();
+                int w=(r&1)==0?pieceWidth:pieceHeight,h=(r&1)==0?pieceHeight:pieceWidth;
+                for(int y=0;y<=Height-h;y++)for(int x=0;x<=Width-w;x++)
+                {
+                    bool fits=true;
+                    foreach(var c in piece.Cells)
+                    {
+                        int px=c.X-minX,py=c.Y-minY,cx=px,cy=py;
+                        switch(r)
+                        {case 1:cx=pieceHeight-1-py;cy=px;break;
+                         case 2:cx=pieceWidth-1-px;cy=pieceHeight-1-py;break;
+                         case 3:cx=py;cy=pieceWidth-1-px;break;}
+                        if(tiles[x+cx,y+cy].Occupied){fits=false;break;}
+                    }
+                    if(fits)return true;
+                }
             }
             return false;
         }
         public HashSet<Cell> Preview(Piece piece,Cell origin)
         {
             if(!CanPlace(piece,origin))return new HashSet<Cell>();
-            foreach(var c in piece.Cells.Select(c=>c+origin))tiles[c.X,c.Y]=new Tile(piece.Color,-1);
+            foreach(var offset in piece.Cells){var c=offset+origin;tiles[c.X,c.Y]=new Tile(piece.Color,-1);}
             try { return ResolveLines(out _,out _); }
-            finally { foreach(var c in piece.Cells.Select(c=>c+origin))tiles[c.X,c.Y]=default; }
+            finally { foreach(var offset in piece.Cells){var c=offset+origin;tiles[c.X,c.Y]=default;} }
         }
         public Placement Place(Piece piece,Cell origin,float time,int previousCombo,int lineValue=10)
         {
@@ -230,9 +251,17 @@ namespace Bluzzle.Game
         public PuzzleModel(IEnumerable<Cell> target,Piece[] pieces){Target=new HashSet<Cell>(target);Pieces=pieces;}
         public bool CanPlace(int index,Cell origin)
         {
-            var used=new HashSet<Cell>();
-            foreach(var entry in placed)if(entry.Key!=index)foreach(var c in Pieces[entry.Key].Cells)used.Add(c+entry.Value);
-            return Pieces[index].Cells.All(c=>Target.Contains(c+origin)&&!used.Contains(c+origin));
+            foreach(var offset in Pieces[index].Cells)
+            {
+                var cell=offset+origin;if(!Target.Contains(cell))return false;
+                foreach(var entry in placed)
+                {
+                    if(entry.Key==index)continue;
+                    foreach(var occupied in Pieces[entry.Key].Cells)
+                        if(occupied+entry.Value==cell)return false;
+                }
+            }
+            return true;
         }
         public bool Place(int index,Cell origin)
         {if(!CanPlace(index,origin))return false;Remember();placed[index]=origin;return true;}
@@ -251,7 +280,12 @@ namespace Bluzzle.Game
         public int Lit {get{int n=0;foreach(bool b in lit)if(b)n++;return n;}}
         public bool this[int x,int y]=>lit[x,y];
         public FlipModel(int width,int height,IEnumerable<Cell> initial=null){lit=new bool[width,height];if(initial!=null)foreach(var c in initial)lit[c.X,c.Y]=true;}
-        public bool CanStamp(Piece stamp,Cell origin)=>stamp.Cells.All(c=>c.X+origin.X>=0&&c.Y+origin.Y>=0&&c.X+origin.X<Width&&c.Y+origin.Y<Height);
+        public bool CanStamp(Piece stamp,Cell origin)
+        {
+            foreach(var c in stamp.Cells)
+                if(c.X+origin.X<0||c.Y+origin.Y<0||c.X+origin.X>=Width||c.Y+origin.Y>=Height)return false;
+            return true;
+        }
         public bool Stamp(Piece stamp,Cell origin,bool record=true)
         {
             if(!CanStamp(stamp,origin))return false;

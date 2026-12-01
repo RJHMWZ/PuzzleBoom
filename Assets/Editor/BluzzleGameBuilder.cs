@@ -66,7 +66,7 @@ namespace Bluzzle.EditorTools
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
             PlayerSettings.defaultInterfaceOrientation=UIOrientation.Portrait;PlayerSettings.companyName="PuzzleBoom";PlayerSettings.productName="Bluzzle";
             PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android,"com.puzzleboom.bluzzle");
-            AssetDatabase.SaveAssets();Debug.Log("Bluzzle playable scene built: "+Scene);
+            AssetDatabase.SaveAssets();BluzzleSceneAuthoring.Generate();Debug.Log("Bluzzle playable scene built: "+Scene);
         }
         private static void EssentialsReady(string package)
         {AssetDatabase.importPackageCompleted-=EssentialsReady;EditorApplication.delayCall+=Build;}

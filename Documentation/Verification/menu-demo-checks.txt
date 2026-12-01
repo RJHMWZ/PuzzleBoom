@@ -1,0 +1,1 @@
+PASS in Unity Play: initial14 tiles, deterministic dropped pieces and eight-cell clear, reset, bounded mesh count across repeated loops, reduced-motion freeze, stop releases visuals, scores/save unchanged.

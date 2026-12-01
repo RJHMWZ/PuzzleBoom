@@ -41,7 +41,7 @@ namespace Bluzzle.Presentation
         }
         public void Sfx(string name,float pitch=1,float volume=1)
         {
-            if(!SoundEnabled||voices==null)return;var clip=Find(clips,name);if(!clip)return;
+            if(!Application.isPlaying||!SoundEnabled||voices==null)return;var clip=Find(clips,name);if(!clip)return;
             var source=voices[voice++%voices.Length];source.Stop();source.clip=clip;source.pitch=pitch;source.volume=volume;source.Play();
         }
         public void SetMusic(bool value){MusicEnabled=value;PlayerPrefs.SetInt("Bluzzle.Music",value?1:0);}

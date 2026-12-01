@@ -15,6 +15,21 @@ namespace Bluzzle.EditorTools
     public static class BluzzleDemoValidation
     {
         private const string Pending="Bluzzle.DemoValidation.Pending";
+        private static System.Collections.Generic.Dictionary<string,string> savedPrefs;
+        private static readonly string[] IntPrefs={"Bluzzle.PuzzleLevel","Bluzzle.FlipLevel","Bluzzle.DemoLevel.Classic","Bluzzle.DemoLevel.Rush","Bluzzle.Best.Classic","Bluzzle.Best.Rush","Bluzzle.ReduceMotion"};
+        private static void SavePreferences()
+        {
+            savedPrefs=new System.Collections.Generic.Dictionary<string,string>();
+            foreach(var key in IntPrefs)savedPrefs[key]=PlayerPrefs.HasKey(key)?PlayerPrefs.GetInt(key).ToString():null;
+            foreach(var mode in new[]{"Classic","Rush"}){var key="Bluzzle.DemoRun."+mode;savedPrefs[key]=PlayerPrefs.HasKey(key)?PlayerPrefs.GetString(key):null;}
+        }
+        private static void RestorePreferences()
+        {
+            if(savedPrefs==null)return;
+            foreach(var entry in savedPrefs)
+            {if(entry.Value==null)PlayerPrefs.DeleteKey(entry.Key);else if(entry.Key.Contains("DemoRun."))PlayerPrefs.SetString(entry.Key,entry.Value);else PlayerPrefs.SetInt(entry.Key,int.Parse(entry.Value));}
+            savedPrefs=null;PlayerPrefs.Save();
+        }
         static BluzzleDemoValidation(){EditorApplication.playModeStateChanged+=OnPlay;EditorApplication.update+=Poll;}
         private static void Poll()
         {
@@ -27,7 +42,7 @@ namespace Bluzzle.EditorTools
             try
             {
                 Directory.CreateDirectory("Documentation/Verification");
-                BluzzleReferenceChecks.Run();BluzzleDemoChecks.Logic();
+                BluzzleReferenceChecks.Run();BluzzleDemoChecks.Logic();BluzzleHotpathChecks.Run();
                 BluzzleVisualCalibration.RebuildMeshes();
                 EditorSceneManager.OpenScene(BluzzleGameBuilder.Scene);
                 SessionState.SetBool(Pending,true);EditorApplication.isPlaying=true;
@@ -52,9 +67,11 @@ namespace Bluzzle.EditorTools
         private static IEnumerator Verify(BluzzleSession game)
         {
             yield return null;
+            SavePreferences();
             try
             {
                 BluzzleDemoChecks.Play();BluzzlePlayChecks.Run();
+                BluzzlePresentationChecks.Run();BluzzleMenuChecks.Run();
                 // Warm both maximum demo board layouts, then demand stable surface object identities.
                 var view=game.View;
                 view.Layout(8,10);view.Layout(6,8);
@@ -76,18 +93,40 @@ namespace Bluzzle.EditorTools
                 File.WriteAllText("Documentation/Verification/demo-pooling-checks.txt","PASS in Unity Play: 40 warmed board rebuilds keep mesh object count stable; unchanged Flip cell retains visual; burst of 500 limited to 72 sparks; effects reset.\n");
             }
             catch(Exception e){Fail(e);yield break;}
+            var dragRoutine=(IEnumerator)typeof(BluzzlePlayChecks).GetMethod("RepeatedDrags",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,new object[]{game});
+            while(true)
+            {
+                bool more;
+                try{more=dragRoutine.MoveNext();}
+                catch(Exception e){Fail(e);yield break;}
+                if(!more)break;yield return dragRoutine.Current;
+            }
             foreach(GameMode mode in Enum.GetValues(typeof(GameMode)))
             {
-                game.StartGame(mode);
+                game.SelectLevel(mode,1);
                 yield return new WaitForSeconds(.6f);
                 try{Capture(game.Camera,"demo-"+mode.ToString().ToLowerInvariant());}
                 catch(Exception e){Fail(e);yield break;}
             }
             game.Menu();yield return new WaitForSeconds(.6f);
+            Capture(game.Camera,"demo-menu");
+            yield return new WaitForSeconds(2f);
+            Capture(game.Camera,"demo-menu-drop");
+            yield return new WaitForSeconds(3f);
+            Capture(game.Camera,"demo-menu-clear");
+            game.ShowLevels(GameMode.Classic);yield return new WaitForSeconds(.3f);
+            Capture(game.Camera,"demo-levels");
+            game.SelectLevel(GameMode.Puzzle,5);
+            while(!game.Puzzle.Solved)
+            {
+                if(!LevelFactory.PuzzleHint(game.Puzzle,out int slot,out var at,out int turns)){Fail(new Exception("Final-level capture could not solve Puzzle"));yield break;}
+                for(int i=0;i<turns;i++)game.Puzzle.Rotate(slot);game.Place(slot,at);
+            }
+            yield return new WaitForSeconds(.6f);Capture(game.Camera,"demo-complete");game.Menu();
             try
             {
-                Capture(game.Camera,"demo-menu");
-                File.WriteAllText("Documentation/Verification/demo-validation.txt","PASS: Unity "+Application.unityVersion+"; APK reference rules, five-level logic, 20 runtime rounds, pooling checks, four mode captures and menu.\n");
+                RestorePreferences();
+                File.WriteAllText("Documentation/Verification/demo-validation.txt","PASS: Unity "+Application.unityVersion+"; APK reference rules, five-level logic, 20 runtime rounds, pooling, incremental presentation, menu loop, repeated drags; four mode, menu animation, level chooser and completion captures. Preferences restored.\n");
                 Debug.Log("Demo validation complete");
                 if(Application.isBatchMode)EditorApplication.Exit(0);else EditorApplication.isPlaying=false;
             }
@@ -109,6 +148,7 @@ namespace Bluzzle.EditorTools
         private static void Fail(Exception error)
         {
             SessionState.SetBool(Pending,false);Debug.LogException(error);
+            RestorePreferences();
             Directory.CreateDirectory("Documentation/Verification");File.WriteAllText("Documentation/Verification/demo-validation.txt",error.ToString());
             if(Application.isBatchMode)EditorApplication.Exit(1);else EditorApplication.isPlaying=false;
         }
