@@ -1,0 +1,17 @@
+Result=Succeeded
+Unity=2022.3.62f2
+Configuration=non-development IL2CPP, Medium managed stripping, engine stripping
+Apk=Builds/Bluzzle-Garden.apk
+ApkBytes=22634420
+ApkDecimalMB=22.63
+ApkMiB=21.59
+SHA256=8e15683e8edf564aa3b9d1a9ea1f6af6d5410eb3c1af3648198e532863a222e5
+ABIs=arm64-v8a
+BuildErrors=0
+BuildWarnings=0
+PlayValidation=15 rounds; scoring; row clear; resume; revive; navigation; UI/modal scale regression
+RemovedAssetReferenceAudit=No remaining serialized references to deleted asset GUIDs
+DeviceInstallTest=Not performed in this task
+LauncherIcons=Verified with aapt: six densities, res/Ut.png, res/W5.png, res/YA.png, res/l4.png, res/Iw.png, res/oj.png
+
+LauncherIconPixelCheck=PASS, mean difference 1.76/255

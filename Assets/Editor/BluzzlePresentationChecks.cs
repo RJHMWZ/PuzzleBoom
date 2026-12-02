@@ -44,7 +44,7 @@ namespace Bluzzle.EditorTools
                 typeof(BoardView).GetMethod("LateUpdate",Fields).Invoke(view,null);
                 gold.Renderer.GetPropertyBlock(data);
                 Check(data.GetColor("_Tint")==tint&&Mathf.Approximately(data.GetFloat("_Emission"),emission),"preview and sweep preserve gold paint/emission");
-                Check(data.GetFloat("_Dim")>.29f&&data.GetVector("_Glint").z>0,"gold keeps preview dim and sweep together");
+                Check(data.GetFloat("_Dim")==0&&data.GetFloat("_Flash")==0&&data.GetVector("_Glint").z>0,"unrelated gold keeps original appearance and sweep");
                 view.ClearPreview();gold.Renderer.GetPropertyBlock(data);
                 Check(data.GetFloat("_Dim")==0&&data.GetFloat("_Emission")>0&&data.GetVector("_Glint").z>0,"clearing preview preserves other effects");
                 view.Paused=true;float sweep=(float)typeof(BoardView).GetField("glint",Fields).GetValue(view);
@@ -55,7 +55,7 @@ namespace Bluzzle.EditorTools
                 Check(data.GetVector("_Glint").z==0&&data.GetFloat("_Emission")>0,"reduced motion removes sweep while keeping gold");
                 view.GoldLook(new Cell(0,0),false,11);gold.Renderer.GetPropertyBlock(data);
                 Check(data.GetFloat("_Emission")==0&&data.GetColor("_Tint")==gold.Color,"expired gold restores base paint");
-                File.WriteAllText("Documentation/Verification/presentation-checks.txt","PASS in Unity Play: unchanged tray/Puzzle visuals retained, rotated tray updated, Undo reconciled, gold + preview + sweep compose, pause freezes sweep, reduced motion clears sweep, expired gold restores base paint.\n");
+                File.WriteAllText("Documentation/Verification/presentation-checks.txt","PASS in Unity Play: unchanged tray/Puzzle visuals retained, rotated tray updated, Undo reconciled, unrelated gold unchanged by preview and sweep, pause freezes sweep, reduced motion clears sweep, expired gold restores base paint.\n");
             }
             finally{view.Paused=false;view.ReducedMotion=game.ReducedMotion;game.Menu();}
         }

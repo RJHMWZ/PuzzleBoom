@@ -32,10 +32,11 @@ namespace Bluzzle.EditorTools
             PlayerSettings.Android.minSdkVersion=AndroidSdkVersions.AndroidApiLevel24;
             PlayerSettings.Android.targetSdkVersion=AndroidSdkVersions.AndroidApiLevel34;
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android,ScriptingImplementation.IL2CPP);
-            PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64|AndroidArchitecture.X86_64;
+            PlayerSettings.Android.targetArchitectures=AndroidArchitecture.ARM64;
             PlayerSettings.Android.optimizedFramePacing=true;
-            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{BluzzleGameBuilder.Scene},locationPathName="Builds/Bluzzle.apk",target=BuildTarget.Android,options=BuildOptions.Development});
-            File.WriteAllText("Documentation/Verification/android-build.txt",$"Result={report.summary.result}\nErrors={report.summary.totalErrors}\nWarnings={report.summary.totalWarnings}\nBytes={report.summary.totalSize}\nDuration={report.summary.totalTime}\n");
+            PlayerSettings.stripEngineCode=true;PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.Android,ManagedStrippingLevel.Medium);
+            var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{BluzzleGameBuilder.Scene},locationPathName="Builds/Bluzzle-Garden.apk",target=BuildTarget.Android,options=BuildOptions.CompressWithLz4HC});
+            File.WriteAllText("Documentation/Verification/android-build.txt",$"Result={report.summary.result}\nErrors={report.summary.totalErrors}\nWarnings={report.summary.totalWarnings}\nApkBytes={new FileInfo("Builds/Bluzzle-Garden.apk").Length}\nBuildReportBytes={report.summary.totalSize}\nDuration={report.summary.totalTime}\n");
             if(report.summary.result!=BuildResult.Succeeded)throw new System.Exception("Android build failed; inspect Unity build log");
         }
     }

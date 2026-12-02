@@ -1,0 +1,1 @@
+PASS: all 15 levels; camera and board pose stable across 90 clear-effect frames; clearing tiles stay over their cell; accents capped at 16; pause freezes effects; reduced motion suppresses accents; pool drains; full-screen flash and shake entry points removed.

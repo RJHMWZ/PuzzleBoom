@@ -1,0 +1,12 @@
+PASS: all 15 level solutions, scoring, win/next/replay, Rush save/resume/revive, line-preview regressions.
+PASS: Rush 900x1600: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Puzzle 900x1600: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Flip 900x1600: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Rush 1080x2340: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Puzzle 1080x2340: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Flip 1080x2340: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Rush 900x1200: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Puzzle 900x1200: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: Flip 900x1200: layout levels 1–5; off-centre grab; legal→invalid→legal; cancellation; invalid return; rotation; edge release matches preview; original colour.
+PASS: simulated 100px top and 70px bottom safe-area insets; all three modes stay inside reserved zones.
+PASS: completed validation; preferences restored.

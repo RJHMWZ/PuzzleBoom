@@ -67,11 +67,10 @@ namespace Bluzzle.Presentation
         {
             if(!current)return;
             fade=Mathf.Min(1,fade+Time.unscaledDeltaTime/fadeSeconds);
-            float volume=MusicEnabled?(paused ? .22f:.55f):0;
+            float volume=MusicEnabled?(paused ? .12f:.28f):0;
             current.volume=(1-fade)*volume;next.volume=fade*volume;
             currentFilter.cutoffFrequency=nextFilter.cutoffFrequency=paused?3500:22000;
             if(fade>=1&&current.isPlaying)current.Stop();
-            if(fade>=1&&next.clip&&next.clip.name=="scifi_clear_jingle"&&!next.isPlaying)Music("scifi_clear_loop",true,.2f);
         }
         private void OnApplicationPause(bool value){if(value)PlayerPrefs.Save();}
     }

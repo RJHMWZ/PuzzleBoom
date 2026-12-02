@@ -1,0 +1,36 @@
+Assets source bytes before=35994105
+Assets source bytes after=4363564
+Removed bytes=31630541
+This is source asset size, not a measured APK size.
+Removed unused assets:
+Assets/Audio/Music/scifi_clear_jingle.ogg
+Assets/Audio/Music/scifi_clear_loop.ogg
+Assets/Audio/Music/scifi_ingame_1.ogg
+Assets/Audio/Music/scifi_ingame_2.ogg
+Assets/Audio/Music/scifi_ingame_3.ogg
+Assets/Audio/Music/scifi_stage_select.ogg
+Assets/Audio/Music/scifi_title.ogg
+Assets/Audio/SFX/glass_002.ogg
+Assets/Audio/SFX/impactGlass_heavy_000.ogg
+Assets/Audio/SFX/impactPunch_heavy_000.ogg
+Assets/Audio/SFX/lowDown.ogg
+Assets/Audio/SFX/maximize_006.ogg
+Assets/Audio/SFX/maximize_008.ogg
+Assets/Audio/SFX/threeTone1.ogg
+Assets/Audio/SFX/toggle_002.ogg
+Assets/Art/Materials/SceneUI/TextMeshPro_Mobile_Distance Field 1.mat
+Assets/Art/Materials/SceneUI/TextMeshPro_Mobile_Distance Field.mat
+Assets/Reference/ShmoffeeStudios_Bluzzle.apk
+Assets/Scenes/SampleScene.unity
+Assets/Scenes/BluzzleVisualCalibration.unity
+Assets/Readme.asset
+Assets/Art/Fonts/LilitaOne SDF.asset
+Assets/Art/Fonts/LilitaOne-Regular.ttf
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat
+Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat
+Assets/TextMesh Pro/Documentation/TextMesh Pro User Guide 2016.pdf
+Assets/Art/Materials/SceneUI/TextMeshPro_Mobile_Distance Field 2.mat
+Assets/Art/Materials/SceneUI/TextMeshPro_Mobile_Distance Field 3.mat
+Assets/TextMesh Pro/Resources/Sprite Assets/EmojiOne.asset
+Assets/TextMesh Pro/Sprites/EmojiOne.png

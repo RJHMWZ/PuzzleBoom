@@ -16,6 +16,7 @@ namespace Bluzzle.EditorTools
         [MenuItem("Bluzzle/Verify five-level demo logic")]
         public static void Logic()
         {
+            Check(Enum.GetValues(typeof(GameMode)).Length==3,"exactly three playable modes");
             Check(DemoProgression.Clamp(-20)==1&&DemoProgression.Clamp(99)==5,"old progress stays within five levels");
             int previous=0;
             for(int level=1;level<=5;level++)
@@ -59,7 +60,7 @@ namespace Bluzzle.EditorTools
                 {
                     game.SelectLevel(mode,level);Check(game.Level==level,"selected level");
                     game.NextLevel();Check(game.Level==level,"cannot skip an unfinished round");
-                    if(mode==GameMode.Classic||mode==GameMode.Rush)
+                    if(mode==GameMode.Rush)
                     {
                         var rules=ReferenceRules.At(level);
                         Check(game.Stage==level&&game.Score==0,"round starts clean");
@@ -95,7 +96,16 @@ namespace Bluzzle.EditorTools
                     game.NextLevel();Check(game.Level==(level==5?1:level+1)&&game.ScreenState==GameScreen.Playing,"next round and final replay");
                 }
                 Directory.CreateDirectory("Documentation/Verification");
-                File.WriteAllText("Documentation/Verification/demo-play-checks.txt","PASS in Unity Play: 20 rounds across four modes, legal placement, score-goal victory, Puzzle/Flip solutions, resume, final completion and replay, unfinished Next guard.\n");
+                File.WriteAllText("Documentation/Verification/demo-play-checks.txt","PASS in Unity Play: 15 rounds across three modes, legal placement, score-goal victory, Puzzle/Flip solutions, resume, final completion and replay, unfinished Next guard.\n");
+                game.Menu();Canvas.ForceUpdateCanvases();
+                var hud=game.GetComponentInChildren<GameHud>();
+                typeof(GameHud).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(hud,null);
+                var page=(RectTransform)typeof(GameHud).GetField("page",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
+                Check(page.localScale==Vector3.one&&page.rect.width>800,"preview Canvas cannot shrink runtime page");
+                game.StartGame(GameMode.Rush);game.Pause();Canvas.ForceUpdateCanvases();
+                typeof(GameHud).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(hud,null);
+                var overlay=(RectTransform)typeof(GameHud).GetField("overlay",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(hud);
+                Check(overlay.localScale==Vector3.one&&overlay.rect.width>800,"preview Canvas cannot shrink modal overlay");
                 Debug.Log("Five-level demo Play checks passed");
             }
             finally

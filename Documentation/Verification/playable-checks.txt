@@ -1,1 +1,1 @@
-PASS in actual Unity Play: legal/illegal placement, observed score 17, row removal without residual occupancy, tray refill, pause/resume, saved-run restore, Rush 8x10/120s, one-time revive (fitting tray, Rush 20s), Puzzle solved, Flip solved in par 2, settings/tutorial/scores navigation.
+PASS in actual Unity Play: legal/illegal placement, Rush row score 19, row removal without residual occupancy, tray refill, pause/resume, saved-run restore, Rush 8x10/120s, one-time revive (fitting tray, Rush 20s), Puzzle solved, Flip solved in par 2, settings/tutorial/scores navigation.

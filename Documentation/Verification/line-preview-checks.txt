@@ -1,0 +1,1 @@
+PASS: row, column, cross union; bonded neighbours excluded from preview while actual resolution remains; model unchanged; no unrelated dim/flash; gold preserved; invalid/no-line reset; Reduced Motion static; board stable; preview cleanup.

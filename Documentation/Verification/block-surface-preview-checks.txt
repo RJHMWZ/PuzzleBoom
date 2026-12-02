@@ -1,0 +1,1 @@
+PASS: advancing target-block sheen, static Reduced Motion cue, unrelated paint unchanged, no row/column frame renderers. Drag depth-priority and normal-material restore verified by quiet-layout-checks.txt across all three portrait sizes.

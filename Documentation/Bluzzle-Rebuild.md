@@ -1,3 +1,5 @@
+> Current version: Classic has been removed. The game now has Rush, Puzzle and Flip (five levels each) and the Sunny Garden theme. See [Demo-Levels.md](Demo-Levels.md) and [Garden-Assets.md](Garden-Assets.md). The reconstruction notes and captures below describe the earlier reference build.
+
 # Bluzzle 重建工程与验证记录
 
 更新：2026-11-29。当前是可运行的 Unity 游戏重建工程，四种模式均有完整的本地游玩流程。核心规则已做原版程序对照；像素级视觉、平台服务和 Android 实机验收仍有缺口，不能视为完整 1:1 验收通过。

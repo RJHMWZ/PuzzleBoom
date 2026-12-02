@@ -43,7 +43,7 @@ namespace Bluzzle.EditorTools
             tuning.backgroundMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/Background.mat");
             tuning.glowMaterial=AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/Materials/Glow.mat");
             if(!tuning.glowMaterial){tuning.glowMaterial=new Material(Shader.Find("Bluzzle/Glow"));AssetDatabase.CreateAsset(tuning.glowMaterial,"Assets/Art/Materials/Glow.mat");}
-            tuning.font=Font();
+            tuning.font=BluzzleGardenTheme.CreateFont();
             tuning.music=AssetDatabase.FindAssets("t:AudioClip",new[]{"Assets/Audio/Music"}).Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<AudioClip>).ToArray();
             tuning.sounds=AssetDatabase.FindAssets("t:AudioClip",new[]{"Assets/Audio/SFX"}).Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<AudioClip>).ToArray();
             EditorUtility.SetDirty(tuning);
@@ -70,17 +70,6 @@ namespace Bluzzle.EditorTools
         }
         private static void EssentialsReady(string package)
         {AssetDatabase.importPackageCompleted-=EssentialsReady;EditorApplication.delayCall+=Build;}
-        private static TMP_FontAsset Font()
-        {
-            const string path="Assets/Art/Fonts/LilitaOne SDF.asset";
-            var asset=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);if(asset)return asset;
-            var source=AssetDatabase.LoadAssetAtPath<UnityEngine.Font>("Assets/Art/Fonts/LilitaOne-Regular.ttf");
-            asset=TMP_FontAsset.CreateFontAsset(source,72,10,UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA,1024,1024,AtlasPopulationMode.Dynamic,true);
-            asset.name="LilitaOne SDF";asset.TryAddCharacters(Enumerable.Range(32,95).Select(i=>(uint)i).ToArray(),out _);
-            asset.material.EnableKeyword("OUTLINE_ON");asset.material.SetFloat("_OutlineWidth",.17f);asset.material.SetColor("_OutlineColor",new Color32(15,17,33,255));
-            asset.material.EnableKeyword("UNDERLAY_ON");asset.material.SetFloat("_UnderlayOffsetY",-.7f);asset.material.SetFloat("_UnderlayDilate",.15f);asset.material.SetFloat("_UnderlaySoftness",.05f);asset.material.SetColor("_UnderlayColor",new Color(0,0,.02f,.8f));
-            AssetDatabase.CreateAsset(asset,path);AssetDatabase.AddObjectToAsset(asset.material,asset);foreach(var texture in asset.atlasTextures)AssetDatabase.AddObjectToAsset(texture,asset);EditorUtility.SetDirty(asset);return asset;
-        }
         private static void Prefab(string path,Mesh mesh,Material material)
         {var node=new GameObject(Path.GetFileNameWithoutExtension(path),typeof(MeshFilter),typeof(MeshRenderer),typeof(BlockSurface));node.GetComponent<MeshFilter>().sharedMesh=mesh;node.GetComponent<MeshRenderer>().sharedMaterial=material;PrefabUtility.SaveAsPrefabAsset(node,path);Object.DestroyImmediate(node);}
     }

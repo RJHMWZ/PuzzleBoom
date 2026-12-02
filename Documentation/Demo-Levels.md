@@ -1,26 +1,37 @@
-# Five-level presentation build
+> Current layout and drag behaviour: see [Quiet-Layout.md](Quiet-Layout.md). It supersedes the earlier per-cell fracture preview described below.
 
-All four modes offer five selectable rounds from the menu. Each level can be replayed directly. The fifth victory displays DEMO COMPLETE and PLAY AGAIN starts level 1; NEXT is ignored until the current round is won.
+# Current game: three modes, fifteen levels
 
-Classic and Rush use score goals of 250, 500, 750, 1000 and 1250. Each round starts with an empty board and zero points. Classic uses the corresponding original stage board size, stone/dealer settings, rising rows and gold schedule. Rush keeps its 8 x 10 board, 120-second timer and original scoring/time rewards. Puzzle and Flip use the original first five generated levels and retain Hint/Undo.
+Rush, Puzzle and Flip each expose levels 1?5 from the main menu. Classic has been removed from the runtime enum, menu, scene templates and gameplay branches. Existing Rush/Puzzle/Flip preferences retain their numeric mode values and progress.
 
-Classic and Rush resume unfinished demo rounds in `Bluzzle.DemoRun.<mode>` version 4. Original endless run data is retained under its old keys. Completed rounds cannot be resumed as unfinished games. Existing Puzzle/Flip progress is clamped to levels 1-5.
+| Mode | Goal | Levels |
+| --- | --- | --- |
+| Rush | Reach the score goal before the timer ends | 5 |
+| Puzzle | Rotate and place the pieces to fill the target | 5 |
+| Flip | Turn every golden tile into the soft green resting state | 5 |
 
-Unity verification menus: `Bluzzle/Verify five-level demo logic` and, in Play, `Bluzzle/Verify five-level demo in Play`. Play checks exercise all 20 rounds, goal boundaries, saves, advancement and final replay; generated-level checks solve all five Puzzle and Flip levels. The old 120-move endless-session reference check no longer describes this intentionally shorter demo progression.
+Rush uses an 8 ? 10 board, 120 seconds, and goals of 250, 500, 750, 1000 and 1250 points. Line clears, streaks and golden tiles can award time. The current Rush round can be resumed; pause freezes the countdown. The one-time local revive restores 20 seconds after timeout. Puzzle and Flip have no timer and retain Undo, Hint and Restart.
 
+All modes show a completion panel on victory. NEXT advances only after a win; finishing level 5 shows completion and PLAY AGAIN returns to level 1. The menu offers three large mode cards and each mode has five directly selectable level buttons.
 
-The existing `Bluzzle/Verify playable modes` smoke test now backs up demo run data and both score-mode level preferences, selects Classic/Rush level 1 explicitly, and retains placement, clearing, resume, timer, revive and navigation checks. `Bluzzle/Verify repeated Flip drags` remains available for across-frame input checks.
+## Sunny garden theme
 
-Skip `Bluzzle/Verify native full-session replay` for this presentation build. Its 120-move fixture assumes an endless Classic session, score-triggered board expansion and old save keys. Those progression assumptions intentionally differ from five separate demo rounds. The replay source and fixture are retained as historical rule evidence; use `Bluzzle/Verify APK reference rules` for the unchanged pure rules and `Bluzzle/Verify five-level demo in Play` for current session behavior.
+The cream botanical background, sage resting tiles, seven ceramic block colours, dark green typography and large pastel buttons replace the old dark presentation. The board and tray are still meshes; the background is the only new bitmap (512 ? 768 JPEG). The game uses a 512 ? 512 static ASCII font atlas and an original quiet 16-second music loop, imported as mono Vorbis. Runtime and editor previews share the same theme.
 
-## Presentation and performance
+Scene content remains editable under **Editable presentation** in Assets/Scenes/Bluzzle.unity. Only Menu UI is enabled initially. Enable another UI/board group temporarily to edit it, then disable it again. Child layout, text, size and colour overrides are applied to runtime views. A BlockSurface's Override Look enables its authored appearance. Root Canvas transforms are controlled by the current screen size and are intentionally excluded from runtime overrides.
 
-The menu now runs a deterministic 13-second arrangement/drop/row-clear loop based on the supplied reference menu. It uses at most 19 pooled blocks, updates moving blocks at 30 Hz, freezes while a menu panel is open, and releases its visuals before gameplay. Reduce Motion keeps it static. The showcase never runs the puzzle solver, changes scores, or writes a game save.
+## Validation
 
-Puzzle placement and Undo reconcile changed cells. Tray refresh keeps unchanged slots and replaces rotated or newly dealt shapes. Gold tint/emission, line-preview emphasis and sweep lighting compose independently, so dragging and clearing a preview no longer remove a gold block's appearance. Pausing freezes board sweeps; Reduce Motion suppresses tray entrances, sweeps, board shake and score bounce.
+Unity Play checks cover all 15 rounds, win/next/replay, Rush save/resume, legal and illegal placement, row clearing, tray refill, pause/resume, one-time revive, Puzzle/Flip solutions and panel navigation. Reports are in Verification/demo-logic-checks.txt, demo-play-checks.txt and playable-checks.txt. Current visuals use Verification/garden-*.png. Older captures and reference reports are historical.
 
-Placement queries (`Fits`, `PuzzleModel.CanPlace`, `FlipModel.CanStamp`) avoid temporary piece copies, LINQ iterators and occupied-cell sets. HUD counters cache displayed values and icon meshes emit ring/disc vertices without temporary arrays. These changes target allocation and rebuild spikes; actual device frame rate still depends on hardware and requires device measurement.
+The audience direction is women aged 45+ in Europe and North America, including the supplied TikTok and AppLovin acquisition contexts. The theme is a design implementation for that brief; it has not yet been tested with that audience. No ad network SDK was added in this change.
 
-Additional verification menus: `Bluzzle/Verify allocation-free placement queries`, `Bluzzle/Verify incremental presentation`, and `Bluzzle/Verify menu demonstration`. `BluzzleDemoValidation.Run` also exercises repeated drags across real frames and captures menu animation, level selection and final completion. The validation runner restores the player's level, score and demo-save preferences afterwards.
+## Comfortable effects
 
-Latest validation: Unity 2022.3.62f2 passed all 20 demo rounds, repeated drags, menu-loop pooling and composed visual-state checks, plus 4,440 fit comparisons, 5,917 Puzzle placement comparisons and 90 atomic previews. The Mono allocation counter returned zero for a known 4,096-byte allocation and the allocating control, so allocation measurements are marked unavailable in `Verification/hotpath-checks.txt`. No measured frame-rate or zero-allocation claim is made.
+Board shake has been removed, including its public trigger and the transform animation. The camera and board stay fixed during clears. Clearing tiles contract in place over 0.38 seconds, with a small local highlight; no spinning or flying cleared blocks. Local accents are capped at 16, with at most eight per request and short upward travel. Gold is a steady highlight; automatic board sweeps and full-screen flashes have been removed. Placements settle by 0.08 cell units without a spring. Tray entries start at 94% size with no overshoot. Score text stays the same size; floating feedback travels 28 UI units rather than 95. Panels fade instead of zooming. Reduced Motion suppresses decorative accents and placement movement.
+
+Run Bluzzle > Verify comfortable effects for the gameplay and stationary board/camera regression check. No new image or audio assets are added by this effects pass.
+
+## Completed-line preview
+
+Rush drag previews highlight only completed rows and columns. The model's PreviewLines query excludes off-line bonded neighbours; the actual placement retains its original chain-clear rules. Target tiles preserve their paint and gain an inset dark green/cream rim, a slow honey-colour running edge and fine fissures. Non-target tiles retain their appearance. Invalid/no-clear candidates show only the placement footprint. Reduced Motion keeps a static rim/fissure treatment. ClearPreview and pooled block reset remove all preview properties. No extra texture or particle system is needed for the preview. Verification: Verification/line-preview-checks.txt.

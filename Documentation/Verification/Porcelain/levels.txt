@@ -1,0 +1,18 @@
+PASS Puzzle 1 • 3 legal drags, hint, undo, restart, atlas, finish, next
+PASS Puzzle 2 • 3 legal drags, hint, undo, restart, atlas, finish, next
+PASS Puzzle 3 • 3 legal drags, hint, undo, restart, atlas, finish, next
+PASS Puzzle 4 • 4 legal drags, hint, undo, restart, atlas, finish, next
+PASS Puzzle 5 • 4 legal drags, hint, undo, restart, atlas, finish, next
+PASS Flip 1 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 2 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 3 • 3 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 4 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 5 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Reduced Motion • immediate full flower and available controls
+PASS Rush countdown, pause and timeout
+PASS Rush 1 • 272/250, 23 drags on normal dealt pieces, 1 attempt(s)
+PASS Rush 2 • 526/500, 30 drags on normal dealt pieces, 1 attempt(s)
+PASS Rush 3 • 789/750, 42 drags on normal dealt pieces, 2 attempt(s)
+PASS Rush 4 • 1094/1000, 52 drags on normal dealt pieces, 1 attempt(s)
+PASS Rush 5 • 1253/1250, 60 drags on normal dealt pieces, 1 attempt(s)
+PASS • all test preferences restored

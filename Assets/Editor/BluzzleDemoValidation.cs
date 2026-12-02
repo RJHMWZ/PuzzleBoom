@@ -71,7 +71,7 @@ namespace Bluzzle.EditorTools
             try
             {
                 BluzzleDemoChecks.Play();BluzzlePlayChecks.Run();
-                BluzzlePresentationChecks.Run();BluzzleMenuChecks.Run();
+                BluzzlePresentationChecks.Run();
                 // Warm both maximum demo board layouts, then demand stable surface object identities.
                 var view=game.View;
                 view.Layout(8,10);view.Layout(6,8);
@@ -114,7 +114,7 @@ namespace Bluzzle.EditorTools
             Capture(game.Camera,"demo-menu-drop");
             yield return new WaitForSeconds(3f);
             Capture(game.Camera,"demo-menu-clear");
-            game.ShowLevels(GameMode.Classic);yield return new WaitForSeconds(.3f);
+            game.ShowLevels(GameMode.Rush);yield return new WaitForSeconds(.3f);
             Capture(game.Camera,"demo-levels");
             game.SelectLevel(GameMode.Puzzle,5);
             while(!game.Puzzle.Solved)
@@ -126,7 +126,7 @@ namespace Bluzzle.EditorTools
             try
             {
                 RestorePreferences();
-                File.WriteAllText("Documentation/Verification/demo-validation.txt","PASS: Unity "+Application.unityVersion+"; APK reference rules, five-level logic, 20 runtime rounds, pooling, incremental presentation, menu loop, repeated drags; four mode, menu animation, level chooser and completion captures. Preferences restored.\n");
+                File.WriteAllText("Documentation/Verification/demo-validation.txt","PASS: Unity "+Application.unityVersion+"; APK reference rules, five-level logic, 15 runtime rounds, pooling, incremental presentation, three-mode navigation, repeated drags; three modes, menu, level chooser and completion captures. Preferences restored.\n");
                 Debug.Log("Demo validation complete");
                 if(Application.isBatchMode)EditorApplication.Exit(0);else EditorApplication.isPlaying=false;
             }

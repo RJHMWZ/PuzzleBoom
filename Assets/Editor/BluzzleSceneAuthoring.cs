@@ -13,6 +13,17 @@ namespace Bluzzle.EditorTools
 {
     public static class BluzzleSceneAuthoring
     {
+        [MenuItem("Bluzzle/Refresh editable presentation layout")]
+        public static void RefreshLayout()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play first");
+            var game=Object.FindObjectOfType<BluzzleSession>();
+            if(game.Presentation){var old=game.Presentation.gameObject;game.SetPresentation(null);Object.DestroyImmediate(old);}
+            Generate();
+            var keep=new HashSet<string>(AssetDatabase.GetDependencies(game.gameObject.scene.path,true));
+            foreach(var guid in AssetDatabase.FindAssets("t:Material",new[]{"Assets/Art/Materials/SceneUI"}))
+            {var path=AssetDatabase.GUIDToAssetPath(guid);if(!keep.Contains(path))AssetDatabase.DeleteAsset(path);}
+        }
         [MenuItem("Bluzzle/Generate editable scene content")]
         public static void Generate()
         {
@@ -42,14 +53,12 @@ namespace Bluzzle.EditorTools
                     foreach(var renderer in copy.GetComponentsInChildren<Renderer>(true))
                     {var list=renderer.sharedMaterials;for(int i=0;i<list.Length;i++)list[i]=Persist(list[i],materials);renderer.sharedMaterials=list;}
                     foreach(var text in copy.GetComponentsInChildren<TMP_Text>(true))text.fontSharedMaterial=Persist(text.fontSharedMaterial,materials);
+                    foreach(var canvasGroup in copy.GetComponentsInChildren<CanvasGroup>(true))canvasGroup.alpha=1;
                     foreach(var behavior in copy.GetComponentsInChildren<ButtonFeel>(true))Object.DestroyImmediate(behavior);
-                    foreach(var behavior in copy.GetComponentsInChildren<MenuShowcase>(true))Object.DestroyImmediate(behavior);
+                    if(key.StartsWith("Board "))for(int i=copy.childCount-1;i>=0;i--)if(!copy.GetChild(i).gameObject.activeSelf)Object.DestroyImmediate(copy.GetChild(i).gameObject);
                     presentation.Capture(key,copy);copy.gameObject.SetActive(visible);
                 }
                 Capture("Menu UI",Get<RectTransform>(hud,"page"),true,true);
-                Capture("Logo",Get<Transform>(session,"logo"),true);
-                Capture(session.View.LayoutKey,session.View.BoardRoot,true);
-                Capture("Menu blocks",staging.GetComponentInChildren<MenuShowcase>().transform,true);
                 foreach(GameMode mode in Enum.GetValues(typeof(GameMode)))
                 {
                     typeof(BluzzleSession).GetMethod("StartGame",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(session,new object[]{mode,false});
@@ -59,7 +68,8 @@ namespace Bluzzle.EditorTools
                 void Modal(string key,Action build){build();Capture(key,Get<RectTransform>(hud,"overlay"),ui:true);}
                 Modal("PAUSED",hud.Pause);Modal("SETTINGS",hud.Settings);Modal("SCORES",hud.Scores);
                 foreach(GameMode mode in Enum.GetValues(typeof(GameMode)))Modal(mode.ToString().ToUpperInvariant()+" LEVELS",()=>hud.Levels(mode));
-                Modal("HOW TO PLAY",()=>hud.Tutorial(0));Modal("GAME OVER",()=>hud.End(false));Modal("LEVEL CLEAR!",()=>hud.End(true));
+                Modal("HOW TO PLAY",()=>hud.Tutorial(0));Modal("A FRESH START",()=>hud.End(false));
+                hud.GardenFinish();Capture("Garden finish UI",Get<RectTransform>(hud,"page"),ui:true);
                 Undo.RecordObject(game,"Connect editable presentation");game.SetPresentation(presentation);EditorUtility.SetDirty(game);
                 AssetDatabase.SaveAssets();
                 Selection.activeGameObject=root;

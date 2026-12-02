@@ -64,6 +64,7 @@ namespace Bluzzle.Game
         public readonly List<Cell> Cleared=new List<Cell>();
         public readonly List<Cell> Damaged=new List<Cell>();
         public readonly Dictionary<Cell,Tile> Removed=new Dictionary<Cell,Tile>();
+        public readonly List<int> FullRows=new List<int>(), FullColumns=new List<int>();
         public int Lines, Groups, Gold, Points, Combo, BondCells,SymmetryPoints;
         public bool AllClear;
     }
@@ -127,13 +128,41 @@ namespace Bluzzle.Game
             try { return ResolveLines(out _,out _); }
             finally { foreach(var offset in piece.Cells){var c=offset+origin;tiles[c.X,c.Y]=default;} }
         }
+        // Preview only completed rows/columns; bonded neighbours are resolved after placement.
+        public HashSet<Cell> PreviewLines(Piece piece,Cell origin)
+        {
+            var cells=new HashSet<Cell>();
+            PreviewLines(piece,origin,cells);return cells;
+        }
+        public void PreviewLines(Piece piece,Cell origin,HashSet<Cell> cells)
+        {
+            cells.Clear();if(!CanPlace(piece,origin))return;
+            foreach(var offset in piece.Cells){var c=origin+offset;tiles[c.X,c.Y]=new Tile(piece.Color,-1);}
+            try{CompletedLines(out _,cells);}
+            finally{foreach(var offset in piece.Cells){var c=origin+offset;tiles[c.X,c.Y]=default;}}
+        }
+        private HashSet<Cell> CompletedLines(out int lines,HashSet<Cell> buffer=null,Placement placement=null)
+        {
+            var clear=buffer??new HashSet<Cell>();lines=0;
+            for(int y=0;y<Height;y++)
+            {
+                bool full=true;for(int x=0;x<Width;x++)if(!tiles[x,y].Occupied){full=false;break;}
+                if(full){placement?.FullRows.Add(y);lines++;for(int x=0;x<Width;x++)clear.Add(new Cell(x,y));}
+            }
+            for(int x=0;x<Width;x++)
+            {
+                bool full=true;for(int y=0;y<Height;y++)if(!tiles[x,y].Occupied){full=false;break;}
+                if(full){placement?.FullColumns.Add(x);lines++;for(int y=0;y<Height;y++)clear.Add(new Cell(x,y));}
+            }
+            return clear;
+        }
         public Placement Place(Piece piece,Cell origin,float time,int previousCombo,int lineValue=10)
         {
             if(!CanPlace(piece,origin))return null;
             var result=new Placement(); int id=nextPiece++;
             foreach(var offset in piece.Cells)
             { var c=origin+offset; tiles[c.X,c.Y]=new Tile(piece.Color,id); result.Placed.Add(c); }
-            var cleared=ResolveLines(out int lines,out int groups,out int bondCells);
+            var cleared=ResolveLines(out int lines,out int groups,out int bondCells,result);
             result.Lines=lines; result.Groups=groups;
             result.BondCells=bondCells;
             result.Combo=lines>0?previousCombo+1:0;
@@ -172,19 +201,9 @@ namespace Bluzzle.Game
         }
         private HashSet<Cell> ResolveLines(out int lines,out int groups)
         {return ResolveLines(out lines,out groups,out _);}
-        private HashSet<Cell> ResolveLines(out int lines,out int groups,out int bondCells)
+        private HashSet<Cell> ResolveLines(out int lines,out int groups,out int bondCells,Placement placement=null)
         {
-            var clear=new HashSet<Cell>(); lines=groups=bondCells=0;
-            for(int y=0;y<Height;y++)
-            {
-                bool full=true; for(int x=0;x<Width;x++)if(!tiles[x,y].Occupied){full=false;break;}
-                if(full){lines++;for(int x=0;x<Width;x++)clear.Add(new Cell(x,y));}
-            }
-            for(int x=0;x<Width;x++)
-            {
-                bool full=true; for(int y=0;y<Height;y++)if(!tiles[x,y].Occupied){full=false;break;}
-                if(full){lines++;for(int y=0;y<Height;y++)clear.Add(new Cell(x,y));}
-            }
+            var clear=CompletedLines(out lines,placement:placement);groups=bondCells=0;
             if(clear.Count==0)return clear;
             var visited=new HashSet<Cell>(); var extra=new HashSet<Cell>();
             for(int y=0;y<Height;y++)for(int x=0;x<Width;x++)

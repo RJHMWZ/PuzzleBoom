@@ -24,16 +24,16 @@ namespace Bluzzle.EditorTools
             try
             {
                 PlayerPrefs.SetInt("Bluzzle.PuzzleLevel",1);PlayerPrefs.SetInt("Bluzzle.FlipLevel",1);
-                game.SelectLevel(GameMode.Classic,1);
+                game.SelectLevel(GameMode.Rush,1);
                 // Replay the observed opening explicitly; production now uses the native weighted dealer.
-                game.TrayPieces[0]=Piece.FromRows("XXXX",4);game.TrayPieces[1]=Piece.FromRows("X",0);game.TrayPieces[2]=Piece.FromRows("XX",1);
+                game.TrayPieces[0]=Piece.FromRows("XXXX",4);game.TrayPieces[1]=Piece.FromRows("X",0);game.TrayPieces[2]=Piece.FromRows("XXXX",1);
                 Check(game.Place(1,new Cell(0,5)),"single placement");Check(game.Score==1,"single score");
                 Check(!game.Place(0,new Cell(0,5)),"overlap rejected");
                 Check(game.Place(0,new Cell(0,6)),"bar placement");Check(game.Place(2,new Cell(4,6)),"row completion");
-                Check(game.Score==17&&game.Board.Count==1,"observed score and remaining cells");
+                Check(game.Score==19&&game.Board.Count==1,"observed score and remaining cells");
                 Check(game.TrayPieces.Length==3&&game.AvailablePieces==3,"tray refilled");
                 game.Pause();Check(game.ScreenState==GameScreen.Paused,"pause");game.Resume();Check(game.ScreenState==GameScreen.Playing,"resume");
-                game.Menu();game.StartGame(GameMode.Classic);Check(game.Score==17&&game.Board.Count==1,"resume saved run");
+                game.Menu();game.StartGame(GameMode.Rush);Check(game.Score==19&&game.Board.Count==1,"resume saved run");
                 game.SelectLevel(GameMode.Rush,1);Check(game.Board.Width==8&&game.Board.Height==10&&game.Remaining>119,"rush dimensions and timer");
                 typeof(BluzzleSession).GetProperty("Remaining").SetValue(game,0f);
                 typeof(BluzzleSession).GetMethod("Finish",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(game,new object[]{false});
@@ -55,7 +55,7 @@ namespace Bluzzle.EditorTools
                 }
                 Check(game.ScreenState==GameScreen.Won&&game.Flip.Moves==2,"reference flip solved in par 2");
                 game.Menu();game.Settings();game.Tutorial(0);game.ClosePanel();game.Menu();game.Scores();game.ClosePanel();
-                Directory.CreateDirectory("Documentation/Verification");File.WriteAllText("Documentation/Verification/playable-checks.txt","PASS in actual Unity Play: legal/illegal placement, observed score 17, row removal without residual occupancy, tray refill, pause/resume, saved-run restore, Rush 8x10/120s, one-time revive (fitting tray, Rush 20s), Puzzle solved, Flip solved in par 2, settings/tutorial/scores navigation.\n");
+                Directory.CreateDirectory("Documentation/Verification");File.WriteAllText("Documentation/Verification/playable-checks.txt","PASS in actual Unity Play: legal/illegal placement, Rush row score 19, row removal without residual occupancy, tray refill, pause/resume, saved-run restore, Rush 8x10/120s, one-time revive (fitting tray, Rush 20s), Puzzle solved, Flip solved in par 2, settings/tutorial/scores navigation.\n");
                 Debug.Log("Bluzzle playable checks passed");
             }
             finally
@@ -80,8 +80,8 @@ namespace Bluzzle.EditorTools
                     Check(LevelFactory.FlipHint(game.Flip,game.TrayPieces,out var hint),"repeated drag hint");
                     var piece=game.TrayPieces[hint.Slot];var root=game.View.Tray(hint.Slot);
                     Vector2 press=game.Camera.WorldToScreenPoint(root.position);
-                    Vector2 drop=(Vector2)game.Camera.WorldToScreenPoint(game.View.PieceCenter(piece,hint.Origin)+Vector3.up*.048f)-Vector2.up*(165*Screen.width/900f);
                     typeof(BluzzleSession).GetMethod("BeginPointer",flags).Invoke(game,new object[]{press});
+                    Vector2 drop=game.PointerForPlacement(hint.Slot,hint.Origin);
                     typeof(BluzzleSession).GetMethod("MovePointer",flags).Invoke(game,new object[]{drop});
                     typeof(BluzzleSession).GetMethod("ReleasePointer",flags).Invoke(game,new object[]{drop});
                     yield return new WaitForSeconds(.35f);
@@ -95,7 +95,7 @@ namespace Bluzzle.EditorTools
             finally{game.Menu();if(had)PlayerPrefs.SetInt(key,saved);else PlayerPrefs.DeleteKey(key);PlayerPrefs.Save();game.Menu();}
         }
         [MenuItem("Bluzzle/Preview/Menu")]public static void Menu(){Game.Menu();}
-        [MenuItem("Bluzzle/Preview/Classic")]public static void Classic(){Game.StartGame(GameMode.Classic);}
+        
         [MenuItem("Bluzzle/Preview/Rush")]public static void Rush(){Game.StartGame(GameMode.Rush);}
         [MenuItem("Bluzzle/Preview/Puzzles")]public static void Puzzle(){Game.StartGame(GameMode.Puzzle);}
         [MenuItem("Bluzzle/Preview/Flip")]public static void Flip(){Game.StartGame(GameMode.Flip);}

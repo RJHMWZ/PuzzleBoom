@@ -22,12 +22,17 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _GardenTex:
+        m_Texture: {fileID: 2800000, guid: 3ecf539f2e979854380a0ae5f2514a72, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _ArtStrength: 1
     m_Colors:
-    - _Bottom: {r: 0.047058824, g: 0.050980392, b: 0.1254902, a: 1}
-    - _Glow: {r: 0.23529412, g: 0.23921569, b: 0.51372549, a: 1}
+    - _Bottom: {r: 0.9647059, g: 0.95686275, b: 0.8627451, a: 1}
+    - _Glow: {r: 1, g: 0.9882353, b: 0.94509804, a: 1}
     - _Pool: {r: 0, g: 0, b: 4.75, a: 6.75}
-    - _Top: {r: 0.14901961, g: 0.1372549, b: 0.33333333, a: 1}
+    - _Top: {r: 1, g: 0.9764706, b: 0.9137255, a: 1}
   m_BuildTextureStacks: []

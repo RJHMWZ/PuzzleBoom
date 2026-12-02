@@ -49,6 +49,9 @@ namespace Bluzzle.Presentation
             foreach(var n in template.nodes)
             {
                 if(!n.source)continue;
+                // Preview roots are standalone Canvases. Their device-dependent transform
+                // must never replace a runtime Page/overlay's unit-scale RectTransform.
+                if(n.path==""&&!key.StartsWith("Board "))continue;
                 var target=destination;
                 if(key.StartsWith("Board ")&&n.path!="")
                 {
@@ -69,6 +72,8 @@ namespace Bluzzle.Presentation
                 }
                 else if(source.localPosition!=n.position)target.localPosition=source.localPosition;
                 var sg=source.GetComponent<Graphic>();var dg=target.GetComponent<Graphic>();if(sg&&dg&&sg.color!=n.color)dg.color=sg.color;
+                var sourceArt=source.GetComponent<RawImage>();var targetArt=target.GetComponent<RawImage>();
+                if(sourceArt&&targetArt){targetArt.texture=sourceArt.texture;targetArt.uvRect=sourceArt.uvRect;}
                 var st=source.GetComponent<TMP_Text>();var dt=target.GetComponent<TMP_Text>();
                 if(st&&dt){if(st.text!=n.text)dt.text=st.text;if(st.fontSize!=n.fontSize)dt.fontSize=st.fontSize;}
                 var ss=source.GetComponent<SoftGraphic>();var ds=target.GetComponent<SoftGraphic>();
@@ -77,6 +82,6 @@ namespace Bluzzle.Presentation
                 if(surface&&other&&surface.OverrideLook)other.CopyLook(surface);
             }
         }
-        public void HideTemplates(){foreach(var t in templates)if(t.root)t.root.gameObject.SetActive(false);}
+        public void HideTemplates(){var studies=transform.Find("Porcelain studies");if(studies)studies.gameObject.SetActive(false);foreach(var t in templates)if(t.root)t.root.gameObject.SetActive(false);}
     }
 }

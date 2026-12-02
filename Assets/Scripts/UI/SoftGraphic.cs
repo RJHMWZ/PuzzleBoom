@@ -34,13 +34,13 @@ namespace Bluzzle.Presentation
     public sealed class ButtonFeel : MonoBehaviour,IPointerDownHandler,IPointerUpHandler,IPointerExitHandler
     {
         public Motion Motion;
-        public void OnPointerDown(PointerEventData e){Scale(.94f);}
+        public void OnPointerDown(PointerEventData e){Scale(.98f);}
         public void OnPointerUp(PointerEventData e){Scale(1);}
         public void OnPointerExit(PointerEventData e){Scale(1);}
         private void Scale(float to)
         {
             if(!Motion)return;Motion.Cancel(transform);var from=transform.localScale;
-            Motion.Animate(transform,.15f,t=>transform.localScale=Vector3.LerpUnclamped(from,Vector3.one*to,Motion.Back(t)));
+            Motion.Animate(transform,.15f,t=>transform.localScale=Vector3.LerpUnclamped(from,Vector3.one*to,Motion.Cubic(t)));
         }
     }
 }
