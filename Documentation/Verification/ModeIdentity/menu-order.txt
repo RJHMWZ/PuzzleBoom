@@ -1,0 +1,1 @@
+PASS: FLIP, MOSAIC, RUSH top-to-bottom; each card shows its own five levels and opens the correct gameplay mode.

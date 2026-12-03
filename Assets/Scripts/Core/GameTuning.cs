@@ -29,6 +29,9 @@ namespace Bluzzle.Game
             }
         }
         public Plate[] plates={new Plate{title="Daisy"},new Plate{title="Apple blossom"},new Plate{title="Olive"},new Plate{title="Poppy"},new Plate{title="Bluebells"}};
+        public Color puzzleClay=new Color32(235,224,199,255);
+        public Color puzzleGuideTint=new Color32(116,134,120,255);
+        [Range(0,.4f)] public float puzzleGuideInk=.27f;
         [Range(.2f,.85f)] public float unfinishedInk=.58f;
         [Range(.1f,.8f)] public float revealSeconds=.35f;
         [Range(.5f,1)] public float predictionInk=.98f;

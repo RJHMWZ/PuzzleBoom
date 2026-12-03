@@ -43,15 +43,7 @@ namespace Bluzzle.EditorTools
                 if(oldVictory.root)Undo.DestroyObjectImmediate(oldVictory.root.gameObject);
             }
             var menu=presentation.Find("Menu UI").root;
-            foreach(var sym in menu.GetComponentsInChildren<SymbolGraphic>(true))
-            {
-                var card=sym.transform.parent.name;
-                int idx=card=="RUSH card"?0:card=="PUZZLE card"?1:card=="FLIP card"?2:-1;
-                if(idx<0||sym.symbol==Symbol.Forward)continue;
-                var rect=sym.rectTransform;Object.DestroyImmediate(sym);
-                var art=rect.gameObject.AddComponent<RawImage>();art.raycastTarget=false;art.texture=tuning.inlayAtlas;art.uvRect=GameTuning.SymbolRegion(idx);
-                rect.name=card+" porcelain motif";rect.sizeDelta=new Vector2(106,106);
-            }
+            RefreshModeArtwork(presentation,tuning);
             foreach(var key in new[]{"Puzzle UI","Flip UI"})
             {
                 var hint=presentation.Find(key).root.Find("HINT");
@@ -80,7 +72,7 @@ namespace Bluzzle.EditorTools
                         if(!LevelFactory.PuzzleHint(puzzle,out int slot,out var origin,out int rot))throw new System.InvalidOperationException("Missing solution");
                         for(int i=0;i<rot;i++)puzzle.Rotate(slot);puzzle.Place(slot,origin);
                     }
-                    view.PuzzleTray=true;view.Layout(8,8,puzzle.Target);view.ShowPuzzle(puzzle);
+                    view.PuzzleTray=true;view.BoardPaint=tuning.puzzleClay;view.Layout(8,8,puzzle.Target,puzzleLevel:level);view.ShowPuzzle(puzzle);
                     var copy=CopyBoard(view,group,title);
                     var study=copy.gameObject.AddComponent<GardenPlateStudy>();study.settings=tuning;study.level=level;
                     int x0=puzzle.Target.Min(c=>c.X),y0=puzzle.Target.Min(c=>c.Y);
@@ -96,12 +88,12 @@ namespace Bluzzle.EditorTools
                     }
                     study.faces=skins.ToArray();study.cellCentres=centres.ToArray();copy.gameObject.SetActive(false);
                 }
-                if(!group.Find("Rush - leaf veins"))
+                if(!group.Find("Rush - ceramic cracks"))
                 {
                     var model=new BoardModel(8,10);var at=new Cell(4,4);var one=Piece.FromRows("X",1);
                     for(int i=0;i<8;i++)if(i!=4)model.RestoreCell(new Cell(i,4),new Tile(i%5,i+1));
                     for(int i=0;i<10;i++)if(i!=4)model.RestoreCell(new Cell(4,i),new Tile(i%4,i+10));
-                    view.PuzzleTray=false;view.Layout(8,10);view.Sync(model,0);view.Preview(one,at,true,model.PreviewLines(one,at));CopyBoard(view,group,"Rush - leaf veins").gameObject.SetActive(false);
+                    view.PuzzleTray=false;view.Layout(8,10);view.Sync(model,0);view.Preview(one,at,true,model.PreviewLines(one,at));CopyBoard(view,group,"Rush - ceramic cracks").gameObject.SetActive(false);
                 }
                 if(!group.Find("Flip - flowers and buds"))
                 {
@@ -126,6 +118,68 @@ namespace Bluzzle.EditorTools
             finally{Object.DestroyImmediate(stage);}
             EditorUtility.SetDirty(presentation);AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(session.gameObject.scene);EditorSceneManager.SaveScene(session.gameObject.scene);
         }
+        [MenuItem("Bluzzle/Porcelain/Refresh mode artwork")]
+        public static void RefreshModeArtwork()
+        {
+            if(Application.isPlaying)throw new System.InvalidOperationException("Stop Play first");
+            var presentation=Object.FindObjectOfType<ScenePresentation>();
+            if(!presentation)throw new System.InvalidOperationException("Open the Bluzzle scene first");
+            var tuning=AssetDatabase.LoadAssetAtPath<GameTuning>("Assets/Settings/BluzzleGameTuning.asset");
+            RefreshModeArtwork(presentation,tuning);
+            EditorSceneManager.MarkSceneDirty(presentation.gameObject.scene);
+            EditorSceneManager.SaveScene(presentation.gameObject.scene);
+        }
+
+        static void RefreshModeArtwork(ScenePresentation presentation,GameTuning tuning)
+        {
+            var menu=presentation.Find("Menu UI")?.root;
+            if(menu)
+            {
+                foreach(var image in menu.GetComponentsInChildren<RawImage>(true))
+                {
+                    var card=image.transform.parent.name;
+                    if(card!="RUSH card"&&card!=GameHud.ModeLabel(GameMode.Puzzle)+" card")continue;
+                    var rect=image.rectTransform;
+                    Undo.DestroyObjectImmediate(image);
+                    var glyph=Undo.AddComponent<SymbolGraphic>(rect.gameObject);
+                    glyph.symbol=card=="RUSH card"?Symbol.Clock:Symbol.PuzzleFit;
+                    glyph.raycastTarget=false;glyph.color=GameHud.Ink;
+                    rect.sizeDelta=new Vector2(92,92);
+                    rect.name=glyph.symbol.ToString();
+                }
+            }
+
+            var board=presentation.Find("Board 8x8 Puzzle")?.root;
+            if(!board)return;
+            var tiles=new Dictionary<Cell,BlockSurface>();
+            foreach(Transform tile in board)
+            {
+                if(!tile.name.StartsWith("Tile ")||!tile.TryGetComponent<BlockSurface>(out var surface))continue;
+                var coords=tile.name.Substring(5).Split(',');
+                if(coords.Length==2&&int.TryParse(coords[0],out int x)&&int.TryParse(coords[1],out int y))
+                    tiles[new Cell(x,y)]=surface;
+            }
+            if(tiles.Count==0)return;
+            for(int i=0;i<tuning.plates.Length;i++)
+            {
+                var model=LevelFactory.Puzzle(i+1,out _);
+                if(!model.Target.SetEquals(tiles.Keys))continue;
+                int minX=tiles.Keys.Min(cell=>cell.X),minY=tiles.Keys.Min(cell=>cell.Y);
+                var bounds=new Vector2Int(tiles.Keys.Max(cell=>cell.X)-minX+1,tiles.Keys.Max(cell=>cell.Y)-minY+1);
+                var plate=tuning.plates[i];
+                foreach(var pair in tiles)
+                {
+                    var skin=pair.Value;
+                    if(skin.OverrideLook)continue;
+                    Undo.RecordObject(skin,"Refresh Puzzle engraving");
+                    var c=new Vector2(pair.Key.X-minX+.5f-bounds.x*.5f,bounds.y*.5f-pair.Key.Y+minY-.5f);
+                    skin.SetLook(tuning.puzzleClay,0,0);
+                    skin.Inlay(plate.TransferUV(i,c,bounds),tuning.puzzleGuideInk,tuning.puzzleGuideTint*plate.tint,i);
+                }
+                break;
+            }
+        }
+
         static Transform CopyBoard(BoardView view,Transform group,string title)
         {
             var copy=Object.Instantiate(view.BoardRoot,group,false);copy.name=title;

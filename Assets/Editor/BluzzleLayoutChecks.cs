@@ -103,7 +103,7 @@ namespace Bluzzle.EditorTools
                     // Restore a legal orientation and target after rotation.
                     if(mode==GameMode.Puzzle)
                     {Check(LevelFactory.PuzzleHint(game.Puzzle,out slot,out at,out int turns),"rotated Puzzle hint");for(int i=0;i<turns;i++)game.Puzzle.Rotate(slot);game.Relayout();}
-                    if(mode==GameMode.Rush)at=new Cell(game.Board.Width-game.TrayPieces[slot].Width,game.Board.Height-game.TrayPieces[slot].Height);
+                    if(mode==GameMode.Rush)at=new Cell(game.Board.Width-game.TrayPieces[slot].Width,0);
                     if(mode==GameMode.Rush)
                     {
                         var occupied=at+game.TrayPieces[slot].Cells[0];game.Board.RestoreCell(occupied,new Tile(1,999));game.Relayout();
@@ -143,7 +143,7 @@ namespace Bluzzle.EditorTools
                         if(mode==GameMode.Rush)
                         {
                             game.TrayPieces[0]=Piece.FromRows("XX/X.",3);game.Board.RestoreCell(new Cell(2,3),new Tile(1,500));game.Relayout();
-                            Begin(game,0,Vector2.zero);Call(game,"MovePointer",game.PointerForPlacement(0,new Cell(4,5))+new Vector2(16,8));
+                            Begin(game,0,Vector2.zero);Call(game,"MovePointer",game.PointerForPlacement(0,new Cell(4,2))+new Vector2(16,8));
                             Check(game.View.PlacementPreviewCount==3,"valid screenshot footprint");Capture(game.Camera,"quiet-drag-valid");
                             Move(game,0,new Cell(2,3));Check(game.View.PlacementPreviewCount==0,"invalid screenshot no footprint");Capture(game.Camera,"quiet-drag-invalid");Call(game,"CancelPointer");
                         }

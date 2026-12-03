@@ -1,18 +1,36 @@
-> Current layout and drag behaviour: see [Quiet-Layout.md](Quiet-Layout.md). It supersedes the earlier per-cell fracture preview described below.
+# Three modes, fifteen levels
 
-# Current game: three modes, fifteen levels
+The home screen shows Flip, Mosaic and Rush. Each mode has five directly selectable levels. NEXT advances after a win and PLAY AGAIN returns from level five to level one.
 
-Rush, Puzzle and Flip each expose levels 1?5 from the main menu. Classic has been removed from the runtime enum, menu, scene templates and gameplay branches. Existing Rush/Puzzle/Flip preferences retain their numeric mode values and progress.
+## Flip
 
-| Mode | Goal | Levels |
-| --- | --- | --- |
-| Rush | Reach the score goal before the timer ends | 5 |
-| Puzzle | Rotate and place the pieces to fill the target | 5 |
-| Flip | Turn every golden tile into the soft green resting state | 5 |
+| Level | Board | Stamps | Shortest solution |
+| --- | --- | --- | --- |
+| 1 | 4 × 4 | 1 | 2 moves |
+| 2 | 5 × 5 | 1 | 3 moves |
+| 3 | 5 × 5 | 2 | 5 moves |
+| 4 | 6 × 6 | 2 | 7 moves |
+| 5 | 7 × 7 | 2 | 9 moves |
 
-Rush uses an 8 ? 10 board, 120 seconds, and goals of 250, 500, 750, 1000 and 1250 points. Line clears, streaks and golden tiles can award time. The current Rush round can be resumed; pause freezes the countdown. The one-time local revive restores 20 seconds after timeout. Puzzle and Flip have no timer and retain Undo, Hint and Restart.
+The move counts describe the shortest solutions. Players can take extra moves and use Undo, Hint or Restart without a timer. Mosaic continues to use five shapes with a botanical engraving and no timer.
 
-All modes show a completion panel on victory. NEXT advances only after a win; finishing level 5 shows completion and PLAY AGAIN returns to level 1. The menu offers three large mode cards and each mode has five directly selectable level buttons.
+## Rush
+
+Every board begins with a hand-designed cluster of tiles and a set of pieces that can trigger its objective. Clear the objective to move to the next prepared board. The countdown, score and rotation budget carry forward. Diversions can still be played with spare pieces and the regular refill dealer.
+
+| Level | Board objective | Boards | Starting clock |
+| --- | --- | --- | --- |
+| 1 · Line Sweep | Clear two lines | 2 | 70 s |
+| 2 · Double Cut | Clear two lines in a single drop | 2 | 65 s |
+| 3 · Gold Chain | Clear lines on two consecutive drops. Catch the gold tile for bonus time | 2 | 65 s |
+| 4 · Cross Cut | Clear a row and a column in the same drop | 2 | 60 s |
+| 5 · Finale | Clear three lines in a single drop | 3 | 75 s |
+
+The goal and progress sit above the board. Clearing earns time using the existing rules and briefly warms the clock plate. Tiles shatter outward from the drop. A double or triple clear spreads the shards farther with a layered sound. Camera and board remain fixed. Reduce Motion skips the break-up animation and advances immediately.
+
+A paused Rush save includes the current board and objective progress. Previously saved score-based runs can still finish with their original goal when loaded. Starting a fresh level uses the new campaign. One revive remains available and restores 20 seconds after a time-out.
+
+Rush opening previews are under **Editable presentation → Porcelain studies**. The editable HUD is **Rush challenge UI**. The layout and hand descriptions are in `Assets/Scripts/Pieces/RushChallenges.cs`.
 
 ## Sunny garden theme
 
@@ -26,12 +44,6 @@ Unity Play checks cover all 15 rounds, win/next/replay, Rush save/resume, legal 
 
 The audience direction is women aged 45+ in Europe and North America, including the supplied TikTok and AppLovin acquisition contexts. The theme is a design implementation for that brief; it has not yet been tested with that audience. No ad network SDK was added in this change.
 
-## Comfortable effects
+## Effects verification
 
-Board shake has been removed, including its public trigger and the transform animation. The camera and board stay fixed during clears. Clearing tiles contract in place over 0.38 seconds, with a small local highlight; no spinning or flying cleared blocks. Local accents are capped at 16, with at most eight per request and short upward travel. Gold is a steady highlight; automatic board sweeps and full-screen flashes have been removed. Placements settle by 0.08 cell units without a spring. Tray entries start at 94% size with no overshoot. Score text stays the same size; floating feedback travels 28 UI units rather than 95. Panels fade instead of zooming. Reduced Motion suppresses decorative accents and placement movement.
-
-Run Bluzzle > Verify comfortable effects for the gameplay and stationary board/camera regression check. No new image or audio assets are added by this effects pass.
-
-## Completed-line preview
-
-Rush drag previews highlight only completed rows and columns. The model's PreviewLines query excludes off-line bonded neighbours; the actual placement retains its original chain-clear rules. Target tiles preserve their paint and gain an inset dark green/cream rim, a slow honey-colour running edge and fine fissures. Non-target tiles retain their appearance. Invalid/no-clear candidates show only the placement footprint. Reduced Motion keeps a static rim/fissure treatment. ClearPreview and pooled block reset remove all preview properties. No extra texture or particle system is needed for the preview. Verification: Verification/line-preview-checks.txt.
+Run **Bluzzle → Verify comfortable effects** to check the stationary board, shard pooling, gold timing and the reduced-motion path. Rush previews show fractures on the completed rows and columns. Same-colour bonded neighbours shatter slightly after the completed lines. `Verification/Campaign` contains actual editor captures of the new boards and a recording of the finale.

@@ -13,7 +13,12 @@ namespace Bluzzle.Presentation
         public static readonly Color Gold=new Color32(249,204,110,255), White=new Color32(41,72,62,255), Muted=new Color32(83,104,92,255), Slate=new Color32(222,234,215,255), Ink=new Color32(41,72,62,255), Paper=new Color32(255,253,247,255);
         private BluzzleSession game;private Motion motion;private GameTuning tuning;private RectTransform root,page,overlay,modal;
         private TextMeshProUGUI score,badge,charge;
-        private RectTransform goalFill;
+        private SoftGraphic[] waveFills;
+        private SoftGraphic clockFace,turnFace;
+        private static readonly Color WaveGreen=new Color32(88,135,102,255);
+        private static readonly Color RewardAmber=new Color32(232,168,69,255);
+        private static readonly Color ClockPaper=new Color32(251,240,214,255);
+        private static readonly Color ClockBonus=new Color32(251,213,125,255);
         private int displayedScore,displayedClock=-1,displayedCharge=-1;
         private Material inkMaterial,outlinedMaterial;
         private CanvasScaler scaler;
@@ -103,15 +108,15 @@ namespace Bluzzle.Presentation
         private void Circle(Transform parent,Symbol symbol,float x,float y,float size,UnityAction action)
         {Button(parent,"",x,y,size,size,Slate,action,symbol,radius:size*.5f);}
         private void NewPage()
-        {ClearFloating();CloseOverlay(true);if(page){page.gameObject.SetActive(false);Dispose(page.gameObject);}page=Stretch("Page",root);score=badge=charge=null;goalFill=null;displayedScore=displayedClock=displayedCharge=-1;}
+        {ClearFloating();CloseOverlay(true);if(page){page.gameObject.SetActive(false);Dispose(page.gameObject);}page=Stretch("Page",root);score=badge=charge=null;waveFills=null;clockFace=turnFace=null;displayedScore=displayedClock=displayedCharge=-1;}
         public void Menu()
         {
             NewPage();pageTemplate="Menu UI";applyPage=true;
             Circle(page,Symbol.Trophy,90,90,112,game.Scores);Circle(page,Symbol.Settings,810,90,112,game.Settings);
             Label(page,"BLUZZLE",450,220,108,Ink,760,150);
-            ModeCard(570,"RUSH",new Color32(252,222,176,255),GameMode.Rush);
-            ModeCard(885,"PUZZLE",new Color32(221,235,208,255),GameMode.Puzzle);
-            ModeCard(1200,"FLIP",new Color32(237,222,239,255),GameMode.Flip);
+            ModeCard(570,GameMode.Flip,new Color32(237,222,239,255));
+            ModeCard(885,GameMode.Puzzle,new Color32(221,235,208,255));
+            ModeCard(1200,GameMode.Rush,new Color32(252,222,176,255));
         }
         private void TextButton(Transform parent,string title,float x,float y,float width,float height,float size,UnityAction action)
         {
@@ -120,14 +125,22 @@ namespace Bluzzle.Presentation
             button.onClick.AddListener(()=>{game.Audio.Sfx("click_002");action();});
             label.gameObject.AddComponent<ButtonFeel>().Motion=motion;
         }
-        private void ModeCard(float y,string title,Color color,GameMode mode)
+        public static string ModeLabel(GameMode mode)=>mode==GameMode.Puzzle?"MOSAIC":mode.ToString().ToUpperInvariant();
+
+        private void ModeCard(float y,GameMode mode,Color color)
         {
+            string title=ModeLabel(mode);
             var card=Button(page,title+" card",450,y,760,246,Paper,()=>game.ShowLevels(mode),textSize:0,radius:42);
             // The card owns the hit target; all decoration remains editable in the scene.
             var hiddenTitle=card.GetComponentInChildren<TextMeshProUGUI>();if(hiddenTitle){hiddenTitle.text="";hiddenTitle.gameObject.name="Card label";}
-            Box(card,176,115,132,132,color,38);var mark=Rect(mode+" porcelain motif",card,176,115,106,106);
-            var art=mark.gameObject.AddComponent<RawImage>();art.texture=tuning.inlayAtlas;
-            art.uvRect=GameTuning.SymbolRegion((int)mode-1);art.raycastTarget=false;
+            Box(card,176,115,132,132,color,38);
+            if(mode==GameMode.Flip)
+            {
+                var mark=Rect("Flip porcelain motif",card,176,115,106,106);
+                var art=mark.gameObject.AddComponent<RawImage>();
+                art.texture=tuning.inlayAtlas;art.uvRect=GameTuning.SymbolRegion(2);art.raycastTarget=false;
+            }
+            else Icon(card,mode==GameMode.Rush?Symbol.Clock:Symbol.PuzzleFit,176,115,92,Ink);
             var heading=Label(card,title,500,115,58,Ink,420,80);heading.alignment=TextAlignmentOptions.Left;
             Icon(card,Symbol.Forward,771,115,32,Ink);
         }
@@ -146,34 +159,62 @@ namespace Bluzzle.Presentation
             }
             else
             {
+                pageTemplate="Rush challenge UI";
                 Circle(page,Symbol.Pause,90,105,112,game.Pause);
                 RushHeader();
                 var turn=Button(page,"",450,1500,200,104,Paper,()=>game.Tutorial(1),bottom:true);
+                turnFace=(SoftGraphic)turn.GetComponent<Button>().targetGraphic;
                 Icon(turn,Symbol.Rotate,425,52,40,Ink);charge=Label(turn,"",493,52,42,Ink,65,70);
             }
             Stats(false);
         }
         private void RushHeader()
         {
-            score=Label(page,"",450,88,52,Ink,400,80);
-            Box(page,450,150,340,12,Slate,6);
-            var fill=Box(page,450,150,340,12,new Color32(105,152,115,255),6);
-            goalFill=fill.rectTransform;goalFill.pivot=new Vector2(0,.5f);goalFill.anchoredPosition=new Vector2(-170,-150);
-            Icon(page,Symbol.Clock,745,105,36,Muted);
-            badge=Label(page,"",821,105,42,Ink,130,70);
+            score=Label(page,"",420,88,45,Ink,490,80);
+            score.enableWordWrapping=false;
+            int waves=game.LegacyRush?1:game.RushLevel.Openings.Length;
+            waveFills=new SoftGraphic[waves];
+            const float span=344,gap=12;
+            float width=(span-gap*(waves-1))/waves;
+            var meter=Stretch("Wave progress",page);
+            for(int i=0;i<waves;i++)
+            {
+                float left=420-span*.5f+i*(width+gap);
+                Box(meter,left+width*.5f,150,width,16,Slate,8);
+                var fill=Box(meter,left,150,width,16,WaveGreen,8);
+                fill.rectTransform.pivot=new Vector2(0,.5f);
+                waveFills[i]=fill;
+            }
+            clockFace=Box(page,786,105,176,90,ClockPaper,28);
+            Icon(page,Symbol.Clock,730,105,30,Muted);
+            badge=Label(page,"",801,105,42,Ink,112,70);
         }
         public void Stats(bool animate=true)
         {
-            if(score&&displayedScore!=game.Score)
+            if(score)
             {
-                displayedScore=game.Score;score.SetText("{0} / {1}",game.Score,game.ScoreGoal);
+                var level=game.RushLevel;
+                bool won=game.ScreenState==GameScreen.Won;
+                int value=game.LegacyRush||won?game.Score:game.RushProgress;
+                if(displayedScore!=value)
+                {
+                    displayedScore=value;
+                    if(won)score.SetText("{0} PTS",game.Score);
+                    else if(game.LegacyRush)score.SetText("{0} / {1}",game.Score,game.ScoreGoal);
+                    else if(level.Required>1)score.SetText(level.Target==RushTarget.Chain?"CHAIN {0} / {1}":"LINES {0} / {1}",Mathf.Min(value,level.Required),level.Required);
+                    else score.text=level.Objective;
+                }
+                float fraction=game.LegacyRush?Mathf.Clamp01(game.Score/(float)game.ScoreGoal):
+                    Mathf.Clamp01(game.RushProgress/(float)level.Required);
+                float width=(344-12*(waveFills.Length-1))/waveFills.Length;
+                for(int i=0;i<waveFills.Length;i++)
+                    waveFills[i].rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,width*(i<game.RushWave?1:i==game.RushWave?fraction:0));
             }
-            if(goalFill)goalFill.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,340*Mathf.Clamp01(game.Score/(float)game.ScoreGoal));
             if(charge&&displayedCharge!=game.Rotations){displayedCharge=game.Rotations;charge.SetText("{0}",displayedCharge);}
             if(badge)
             {
                 int value=Mathf.Max(0,Mathf.CeilToInt(game.Remaining));
-                if(displayedClock!=value){displayedClock=value;badge.SetText(value%60<10?"{0}:0{1}":"{0}:{1}",value/60,value%60);}
+                if(displayedClock!=value){displayedClock=value;badge.color=value<=10?new Color32(143,69,44,255):Ink;badge.SetText(value%60<10?"{0}:0{1}":"{0}:{1}",value/60,value%60);}
             }
         }
         private void Modal(string title,float height=900)
@@ -251,13 +292,14 @@ namespace Bluzzle.Presentation
         }
         public void Levels(GameMode mode)
         {
-            Modal(mode.ToString().ToUpperInvariant()+" LEVELS",1010);
+            Modal(ModeLabel(mode)+" LEVELS",1010);
 
             for(int i=1;i<=DemoProgression.LevelCount;i++)
             {
                 int level=i;
-                string detail=mode==GameMode.Rush?" - "+DemoProgression.ScoreGoal(i)+" POINTS":"";
-                Button(modal,"LEVEL "+i+detail,450,565+(i-1)*140,622,112,i==game.LevelFor(mode)?Gold:Slate,()=>game.SelectLevel(mode,level),textSize:43);
+                string detail="";
+                if(mode==GameMode.Rush)detail=" - "+RushChallenges.AtLevel(i).Title;
+                Button(modal,"LEVEL "+i+detail,450,565+(i-1)*140,622,112,i==game.LevelFor(mode)?Gold:Slate,()=>game.SelectLevel(mode,level),textSize:mode==GameMode.Rush?38:43);
             }
         }
         public void Scores()
@@ -277,7 +319,7 @@ namespace Bluzzle.Presentation
                 return;
             }
             string[] titles={"DRAG PIECES ONTO THE BOARD","TAP A PIECE TO TURN IT","SAME COLOURS BOND","GOLDEN BLOCKS","LITTLE WINS ADD UP"};
-            string[] copy={"Rush: fill a row or column to clear it.\nReach the goal before time runs out.","Each turn uses a charge (under the tray).\nClear 2+ lines at once to earn more.","A clear that touches a same-colour group\nbuilt from 2+ pieces shatters all of it.","Clear a line through a gold block\nbefore its ring runs out: double points!","Clear each score goal to advance.\nFive levels, with larger boards and new obstacles."};
+            string[] copy={"Rush: fill a row or column to clear it.\nComplete each board before time runs out.","Each turn uses a charge (under the tray).\nClear 2+ lines at once to earn more.","A clear that touches a same-colour group\nbuilt from 2+ pieces shatters all of it.","Clear a gold block before its ring empties\nfor 5 extra seconds and 1 rotation.","Clear the goal on each board.\nThe clock carries over to the next board."};
             Modal("HOW TO PLAY",950);Label(modal,titles[index],450,485,47,Gold,820,100);Label(modal,copy[index],450,955,39,White,800,160);
             for(int i=0;i<5;i++)Box(modal,370+i*40,1065,22,22,i==index?Gold:Muted,11);
             for(int x=0;x<7;x++)
@@ -289,16 +331,26 @@ namespace Bluzzle.Presentation
             if(index==4)Button(modal,"GOT IT",450,1165,444,108,Gold,game.ClosePanel,Symbol.Check);
             else{Button(modal,"SKIP",273,1165,290,108,Slate,game.ClosePanel,textSize:44);Button(modal,"NEXT",628,1165,290,108,Gold,()=>game.Tutorial(index+1),textSize:44);}
         }
-        public void RushReward(int points,float seconds,int multiplier)
+        public void RushReward(bool extraTime)
         {
-            var safe=PlayfieldMetrics.SafeRect(game.Camera);
-            float unit=PlayfieldMetrics.Unit(game.Camera);
-            // Leave the next placement area clear. The running total and clock update together.
-            float x=seconds>0?safe.xMax-95*unit:safe.center.x;
-            Vector2 screen=new Vector2(x,safe.yMax-177*unit);
-            string caption=seconds>0?"+ "+seconds.ToString("0.#")+"s":multiplier>1?"+"+points+"  x"+multiplier:"+"+points;
-            ScreenFloat(caption,screen,Ink,35,12);
+            if(game.ReducedMotion||waveFills==null)return;
+            var meter=waveFills[game.RushWave];
+            Pulse(meter,WaveGreen,RewardAmber,.39f);
+            if(extraTime)Pulse(clockFace,ClockPaper,ClockBonus,.52f);
         }
+
+        public void RushTurnUnavailable()
+        {
+            if(!game.ReducedMotion)Pulse(turnFace,Paper,ClockBonus,.45f);
+        }
+
+        private void Pulse(SoftGraphic graphic,Color normal,Color highlight,float seconds)
+        {
+            if(!graphic)return;
+            motion.Cancel(graphic);
+            motion.Animate(graphic,seconds,t=>graphic.color=graphic.bottom=Color.Lerp(highlight,normal,Motion.Cubic(t)));
+        }
+
         public void Float(string value,Vector3 world,Color color,float size=47)
         {
             ScreenFloat(value,game.Camera.WorldToScreenPoint(world),color,size,28);

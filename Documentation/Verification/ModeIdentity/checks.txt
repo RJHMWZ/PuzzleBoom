@@ -1,0 +1,1 @@
+PASS: both home cards open the correct mode; Rush uses a live countdown and an unprinted board; every Puzzle starts with its own engraving and all five solve; hover art follows the released cells and resets on invalid hover; prefs restored.

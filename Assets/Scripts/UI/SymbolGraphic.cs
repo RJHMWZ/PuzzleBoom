@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace Bluzzle.Presentation
 {
-    public enum Symbol { Play,Pause,Back,Close,Home,Restart,Trophy,Settings,Clock,Music,Sound,Vibrate,Hint,Check,Rotate,Star,Help,ReduceMotion,Forward,Undo }
+    public enum Symbol { Play,Pause,Back,Close,Home,Restart,Trophy,Settings,Clock,Music,Sound,Vibrate,Hint,Check,Rotate,Star,Help,ReduceMotion,Forward,Undo,PuzzleFit }
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class SymbolGraphic : MaskableGraphic
     {
@@ -14,6 +14,8 @@ namespace Bluzzle.Presentation
             switch(symbol)
             {
                 case Symbol.Play: Polygon(vh,new[]{new Vector2(-.32f,-.45f),new Vector2(.45f,0),new Vector2(-.32f,.45f)});break;
+                case Symbol.PuzzleFit:
+                    PuzzleFit(vh);break;
                 case Symbol.Pause: Rect(vh,-.32f,-.42f,.22f,.84f);Rect(vh,.1f,-.42f,.22f,.84f);break;
                 case Symbol.Close: Line(vh,new Vector2(-.32f,-.32f),new Vector2(.32f,.32f),.12f);Line(vh,new Vector2(-.32f,.32f),new Vector2(.32f,-.32f),.12f);break;
                 case Symbol.Back: RoundedLine(vh,new Vector2(.2f,-.42f),new Vector2(-.22f,0),.12f);RoundedLine(vh,new Vector2(-.22f,0),new Vector2(.2f,.42f),.12f);break;
@@ -45,6 +47,20 @@ namespace Bluzzle.Presentation
                 case Symbol.Vibrate: Rect(vh,-.15f,-.38f,.3f,.76f);for(int s=-1;s<=1;s+=2){Line(vh,new Vector2(.32f*s,-.3f),new Vector2(.44f*s,-.1f),.04f);Line(vh,new Vector2(.44f*s,-.1f),new Vector2(.32f*s,.1f),.04f);Line(vh,new Vector2(.32f*s,.1f),new Vector2(.44f*s,.3f),.04f);}break;
                 case Symbol.Hint: Disc(vh,new Vector2(0,.15f),.29f);Rect(vh,-.12f,-.28f,.24f,.25f);Rect(vh,-.1f,-.42f,.2f,.08f);break;
             }
+        }
+        private void PuzzleFit(VertexHelper vh)
+        {
+            // Three fitted tiles and the fourth rotated into its visible recess.
+            Rect(vh,-.47f,-.42f,.34f,.34f);
+            Rect(vh,-.47f,-.025f,.34f,.34f);
+            Rect(vh,-.075f,-.025f,.34f,.34f);
+            Line(vh,new Vector2(-.07f,-.39f),new Vector2(.25f,-.39f),.042f);
+            Line(vh,new Vector2(.25f,-.40f),new Vector2(.25f,-.12f),.042f);
+            Polygon(vh,new[]
+            {
+                new Vector2(.08f,-.18f),new Vector2(.32f,.02f),
+                new Vector2(.51f,-.21f),new Vector2(.27f,-.40f)
+            });
         }
         private void Vertex(VertexHelper vh,Vector2 p){var v=UIVertex.simpleVert;var r=rectTransform.rect;v.position=new Vector3(r.center.x+p.x*r.width,r.center.y+p.y*r.height,0);v.color=color;vh.AddVert(v);}
         private void Polygon(VertexHelper vh,Vector2[] points){int start=vh.currentVertCount;foreach(var p in points)Vertex(vh,p);for(int i=1;i<points.Length-1;i++)vh.AddTriangle(start,start+i,start+i+1);}

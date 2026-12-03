@@ -18,10 +18,24 @@ namespace Bluzzle.EditorTools
         {
             Check(Enum.GetValues(typeof(GameMode)).Length==3,"exactly three playable modes");
             Check(DemoProgression.Clamp(-20)==1&&DemoProgression.Clamp(99)==5,"old progress stays within five levels");
-            int previous=0;
+            int previousPar=0;
             for(int level=1;level<=5;level++)
             {
-                Check(DemoProgression.ScoreGoal(level)>previous,"score goals increase");previous=DemoProgression.ScoreGoal(level);
+                var challenge=RushChallenges.AtLevel(level);
+                Check(challenge.Seconds>0&&challenge.Openings.Length>=2,"timed multi-board round");
+                foreach(var opening in challenge.Openings)
+                {
+                    var board=opening.Create(out var hand);
+                    Check(board.Count>0,"opening is populated");
+                    int progress=0;
+                    for(int i=0;i<opening.PlannedDrops.Count;i++)
+                    {
+                        var move=board.Place(hand[i],opening.PlannedDrops[i].Origin,0,0);
+                        Check(move!=null&&move.Lines>0,"every planned drop immediately clears");
+                        progress=challenge.Advance(progress,move);
+                    }
+                    Check(progress>=challenge.Required,"planned drops satisfy the goal");
+                }
                 Check(DemoProgression.Next(level)==(level==5?1:level+1),"progression and final replay");
                 var puzzle=LevelFactory.Puzzle(level,out _);int steps=0;
                 while(!puzzle.Solved&&steps++<20)
@@ -30,16 +44,17 @@ namespace Bluzzle.EditorTools
                     for(int i=0;i<turns;i++)puzzle.Rotate(slot);Check(puzzle.Place(slot,at),"Puzzle "+level+" legal hint");
                 }
                 Check(puzzle.Solved,"Puzzle "+level+" solved");
-                var flip=LevelFactory.Flip(level,out _,out var stamps);steps=0;
+                var flip=LevelFactory.Flip(level,out int par,out var stamps);steps=0;
+                Check(par>previousPar,"Flip par increases");previousPar=par;
                 while(flip.Lit>0&&steps++<40)
                 {
                     Check(LevelFactory.FlipHint(flip,stamps,out var hint),"Flip "+level+" hint");
                     flip.Stamp(stamps[hint.Slot],hint.Origin);
                 }
-                Check(flip.Lit==0,"Flip "+level+" solved");
+                Check(flip.Lit==0&&steps==par,"Flip "+level+" solved at target par");
             }
             Directory.CreateDirectory("Documentation/Verification");
-            File.WriteAllText("Documentation/Verification/demo-logic-checks.txt","PASS: five goal boundaries, final replay, clamped old progress, and solving all five Puzzle and Flip levels.\n");
+            File.WriteAllText("Documentation/Verification/demo-logic-checks.txt","PASS: 11 authored Rush openings; exactly five Mosaic and Flip levels; increasing Flip par; final replay and clamped progress.\n");
             Debug.Log("Five-level demo logic checks passed");
         }
         [MenuItem("Bluzzle/Verify five-level demo in Play")]
@@ -62,17 +77,19 @@ namespace Bluzzle.EditorTools
                     game.NextLevel();Check(game.Level==level,"cannot skip an unfinished round");
                     if(mode==GameMode.Rush)
                     {
-                        var rules=ReferenceRules.At(level);
-                        Check(game.Stage==level&&game.Score==0,"round starts clean");
-                        Check(game.Board.Width==(mode==GameMode.Rush?8:rules.Width),"round board dimensions");
-                        if(mode==GameMode.Rush)Check(game.Remaining>119,"Rush timer retained");
-                        game.TrayPieces[0]=Piece.FromRows("X",0);
-                        Check(game.Place(0,new Cell(0,0)),"first legal placement");
+                        Check(game.Stage==level&&game.Score==0&&game.Board.Count>0,"round opens with its seeded board");
+                        Check(Math.Abs(game.Remaining-game.RushLevel.Seconds)<.01f,"stage timer matches challenge");
+                        int count=game.Board.Count;
                         game.Menu();game.StartGame(mode);
-                        Check(game.Score==1&&game.Board.Count==1&&game.Level==level,"resume same demo round");
-                        typeof(BluzzleSession).GetProperty("Score").SetValue(game,game.ScoreGoal-1);
-                        game.TrayPieces[0]=Piece.FromRows("X",1);
-                        Check(game.Place(0,new Cell(1,0)),"goal-reaching placement");
+                        Check(game.Score==0&&game.Board.Count==count&&game.Level==level,"resume prepared board");
+                        var advance=typeof(BluzzleSession).GetMethod("CompleteRushWave",BindingFlags.Instance|BindingFlags.NonPublic);
+                        foreach(var opening in game.RushLevel.Openings)
+                        {
+                            for(int i=0;i<opening.PlannedDrops.Count;i++)
+                                Check(game.Place(i,opening.PlannedDrops[i].Origin),"scripted Rush opener");
+                            Check(game.RushProgress>=game.RushLevel.Required||game.ReducedMotion,"Rush objective reached");
+                            if(!game.ReducedMotion)advance.Invoke(game,null);
+                        }
                     }
                     else if(mode==GameMode.Puzzle)
                     {
@@ -96,7 +113,7 @@ namespace Bluzzle.EditorTools
                     game.NextLevel();Check(game.Level==(level==5?1:level+1)&&game.ScreenState==GameScreen.Playing,"next round and final replay");
                 }
                 Directory.CreateDirectory("Documentation/Verification");
-                File.WriteAllText("Documentation/Verification/demo-play-checks.txt","PASS in Unity Play: 15 rounds across three modes, legal placement, score-goal victory, Puzzle/Flip solutions, resume, final completion and replay, unfinished Next guard.\n");
+                File.WriteAllText("Documentation/Verification/demo-play-checks.txt","PASS in Unity Play: 15 rounds across three modes, legal placement, all Rush waves, Puzzle/Flip solutions, resume, final completion and replay, unfinished Next guard.\n");
                 game.Menu();Canvas.ForceUpdateCanvases();
                 var hud=game.GetComponentInChildren<GameHud>();
                 typeof(GameHud).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(hud,null);

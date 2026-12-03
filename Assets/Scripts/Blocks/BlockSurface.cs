@@ -7,6 +7,17 @@ namespace Bluzzle.Art
     [RequireComponent(typeof(MeshRenderer))]
     public sealed class BlockSurface : MonoBehaviour
     {
+        private static readonly int ShatterMotion=Shader.PropertyToID("_ShatterMotion");
+        private Vector4 shatterMotion;
+        public void Shatter(float progress,float intensity=0)
+        {
+            var state=new Vector4(progress,intensity,0,0);
+            if(shatterMotion==state)return;
+            if(properties==null)ApplySerializedLook();
+            shatterMotion=state;
+            properties.SetVector(ShatterMotion,state);
+            target.SetPropertyBlock(properties);
+        }
         private static readonly int ClearPreview = Shader.PropertyToID("_ClearPreview");
         private static readonly int Tint = Shader.PropertyToID("_Tint");
         private static readonly int Gloss = Shader.PropertyToID("_Gloss");
@@ -61,6 +72,7 @@ namespace Bluzzle.Art
             if (properties == null) properties = new MaterialPropertyBlock();
             properties.SetFloat(PlateIndex,plateIndex);properties.SetVector(InlayUV,inlayUV);properties.SetFloat(Ink,inlayOpacity);properties.SetColor(InlayTint,inlayTint);
             properties.SetVector(ClearPreview,clearPreview);
+            properties.SetVector(ShatterMotion,shatterMotion);
             properties.SetColor(Tint, paint);
             properties.SetFloat(Gloss, gloss);
             properties.SetFloat(Rim, rim);

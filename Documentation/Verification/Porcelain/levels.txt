@@ -4,15 +4,17 @@ PASS Puzzle 3 • 3 legal drags, hint, undo, restart, atlas, finish, next
 PASS Puzzle 4 • 4 legal drags, hint, undo, restart, atlas, finish, next
 PASS Puzzle 5 • 4 legal drags, hint, undo, restart, atlas, finish, next
 PASS Flip 1 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
-PASS Flip 2 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
-PASS Flip 3 • 3 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
-PASS Flip 4 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
-PASS Flip 5 • 2 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 2 • 3 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 3 • 5 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 4 • 7 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
+PASS Flip 5 • 9 legal drags, correct XOR preview, invalid cleanup, hint, undo and next
 PASS Reduced Motion • immediate full flower and available controls
 PASS Rush countdown, pause and timeout
-PASS Rush 1 • 272/250, 23 drags on normal dealt pieces, 1 attempt(s)
-PASS Rush 2 • 526/500, 30 drags on normal dealt pieces, 1 attempt(s)
-PASS Rush 3 • 789/750, 42 drags on normal dealt pieces, 2 attempt(s)
-PASS Rush 4 • 1094/1000, 52 drags on normal dealt pieces, 1 attempt(s)
-PASS Rush 5 • 1253/1250, 60 drags on normal dealt pieces, 1 attempt(s)
+PASS Rush prior save compatibility and restart into the new campaign
+PASS Rush refills after a scoring drop, accepts immediate interaction, and recovers an empty saved hand.
+PASS Rush 1 LINE SWEEP • 2 waves, 4 scoring drags, 419 points
+PASS Rush 2 DOUBLE CUT • 2 waves, 2 scoring drags, 728 points
+PASS Rush 3 GOLD CHAIN • 2 waves, 4 scoring drags, 420 points
+PASS Rush 4 CROSS CUT • 2 waves, 2 scoring drags, 724 points
+PASS Rush 5 FINALE • 3 waves, 3 scoring drags, 1452 points
 PASS • all test preferences restored

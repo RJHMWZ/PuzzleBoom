@@ -1,1 +1,1 @@
-PASS in Unity Play: 15 rounds across three modes, legal placement, score-goal victory, Puzzle/Flip solutions, resume, final completion and replay, unfinished Next guard.
+PASS in Unity Play: 15 rounds across three modes, legal placement, all Rush waves, Puzzle/Flip solutions, resume, final completion and replay, unfinished Next guard.

@@ -1,1 +1,1 @@
-PASS: five goal boundaries, final replay, clamped old progress, and solving all five Puzzle and Flip levels.
+PASS: 11 authored Rush openings; exactly five Mosaic and Flip levels; increasing Flip par; final replay and clamped progress.

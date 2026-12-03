@@ -1,1 +1,1 @@
-PASS: all 15 levels; camera and board pose stable across 90 clear-effect frames; clearing tiles stay over their cell; accents capped at 16; pause freezes effects; reduced motion suppresses accents; pool drains; full-screen flash and shake entry points removed.
+PASS: 15 levels; line-only crack preview, 9 Rush tiles shatter with the same four-fragment mesh, bonded neighbour clears, gold adds 5 seconds plus 1 rotation, non-target tile survives, reduced motion bypasses shatter, camera and board stable, pool restores the solid mesh.

@@ -1,0 +1,10 @@
+PASS: Rush 1 recreates all three visible tray pieces after spending the opening hand without completing the wave.
+PASS: Rush 2 recreates all three visible tray pieces after spending the opening hand without completing the wave.
+PASS: Rush 3 recreates all three visible tray pieces after spending the opening hand without completing the wave.
+PASS: Rush 4 recreates all three visible tray pieces after spending the opening hand without completing the wave.
+PASS: Rush 5 recreates all three visible tray pieces after spending the opening hand without completing the wave.
+INFO: tray count on wave completion = 0
+PASS: spending the final piece to finish a wave refills the tray after pause and resume.
+PASS: the first press on a visible new tray piece is accepted immediately.
+PASS: mobile touch picks up the fresh tray on the first frame after a scoring drop.
+PASS: empty-hand save resumes with a playable hand and retains board, score and objective progress. A relayout retains the dealt pieces.

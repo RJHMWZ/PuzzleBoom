@@ -23,21 +23,14 @@ Shader "Bluzzle/Block"
         _Emission("Emission", Float)=0
         _EmissionColor("Emission color (black = paint)", Color)=(0,0,0,1)
         _Flash("Clear flash", Float)=0
-        _ClearPreview("Completed line: enabled / phase", Vector)=(0,0,0,0)
+        _ClearPreview("Clear preview: seam orientation and strength", Vector)=(0,0,0,0)
+        [HideInInspector] _ShatterMotion("Shatter progress and impact", Vector)=(0,0,0,0)
         _Dim("Local dim", Range(0,1))=0
     }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
-        Pass
-        {
-            Tags { "LightMode"="UniversalForward" }
-            HLSLPROGRAM
-            #pragma vertex Vert
-            #pragma fragment Frag
-            #pragma multi_compile_instancing
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+        HLSLINCLUDE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             TEXTURE2D(_GardenAtlas); SAMPLER(sampler_GardenAtlas);
             CBUFFER_START(UnityPerMaterial)
@@ -50,6 +43,7 @@ Shader "Bluzzle/Block"
                 UNITY_DEFINE_INSTANCED_PROP(float, _Ink)
                 UNITY_DEFINE_INSTANCED_PROP(float, _PlateIndex)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _ClearPreview)
+                UNITY_DEFINE_INSTANCED_PROP(float4, _ShatterMotion)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Tint)
                 UNITY_DEFINE_INSTANCED_PROP(float, _Gloss)
                 UNITY_DEFINE_INSTANCED_PROP(float, _Rim)
@@ -64,6 +58,7 @@ Shader "Bluzzle/Block"
                 float4 positionOS:POSITION;
                 float3 normalOS:NORMAL;
                 half4 color:COLOR;
+                float3 shardPivot:TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
             struct Varyings
@@ -75,12 +70,35 @@ Shader "Bluzzle/Block"
                 half4 paint:COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
+            float3 TurnShard(float3 p,float2 yaw,float2 tilt)
+            {
+                float3 q=float3(yaw.y*p.x+yaw.x*p.z,p.y,yaw.y*p.z-yaw.x*p.x);
+                return float3(q.x,tilt.y*q.y-tilt.x*q.z,tilt.x*q.y+tilt.y*q.z);
+            }
+
             Varyings Vert(Attributes input)
             {
                 Varyings o;
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_TRANSFER_INSTANCE_ID(input,o);
-                o.positionWS=TransformObjectToWorld(input.positionOS.xyz);
+                float3 positionOS=input.positionOS.xyz;
+                float3 normal=input.normalOS;
+                float4 shatter=UNITY_ACCESS_INSTANCED_PROP(Wear,_ShatterMotion);
+                float t=shatter.x;
+                if(t>0)
+                {
+                    float3 pivot=input.shardPivot;
+                    float separation=1-pow(1-saturate(t*1.25),3);
+                    float remaining=1-smoothstep(.31,1,t);
+                    float2 yaw,tilt;
+                    sincos(separation*(pivot.x*pivot.z>0?.54:-.54),yaw.x,yaw.y);
+                    sincos(separation*(pivot.z>0?.52:-.61),tilt.x,tilt.y);
+                    positionOS=pivot+TurnShard((positionOS-pivot)*remaining,yaw,tilt);
+                    positionOS.xz+=pivot.xz*separation*shatter.y;
+                    positionOS.y+=sin(3.141593*t)*.175*shatter.y-.21*smoothstep(.34,1,t);
+                    normal=TurnShard(normal,yaw,tilt);
+                }
+                o.positionWS=TransformObjectToWorld(positionOS);
                 o.positionCS=TransformWorldToHClip(o.positionWS);
                 if(_DragOverlay>.5)
                 {
@@ -89,21 +107,27 @@ Shader "Bluzzle/Block"
                     float4 priority=mul(UNITY_MATRIX_P,float4(0,0,-2,1));
                     o.positionCS.z=lerp(priority.z/priority.w*o.positionCS.w,o.positionCS.z,.005);
                 }
-                o.normalWS=TransformObjectToWorldNormal(input.normalOS);
+                o.normalWS=TransformObjectToWorldNormal(normal);
                 float3 center=TransformObjectToWorld(float3(0,0,0));
                 float size=length(TransformObjectToWorldDir(float3(1,0,0),false));
                 o.offset=(o.positionWS.xz-center.xz)/max(size,0.0001);
                 o.paint=input.color*UNITY_ACCESS_INSTANCED_PROP(Wear,_Tint);
                 return o;
             }
-            // A curved midrib and two tapered leaflets meet the next tile at its seam.
-            float Vein(float2 p)
+            float SegmentDistance(float2 p,float2 a,float2 b)
             {
-                float arc=.055*sin(p.x*6.283);
-                float mid=abs(p.y-arc)-.026;
-                float2 leaf=float2(p.x-.08,p.y-.12);
-                float blade=length(float2(leaf.x+leaf.y,(leaf.y-leaf.x)*2.8))-.195;
-                return min(mid,blade);
+                float2 v=b-a;
+                return length(p-a-v*saturate(dot(p-a,v)/dot(v,v)));
+            }
+
+            // The four seams use the same junction and endpoints as CeramicShards.
+            float Seam(float2 p)
+            {
+                float2 center=float2(-.055,.035);
+                return min(min(SegmentDistance(p,center,float2(-.45,-.14)),
+                               SegmentDistance(p,center,float2(.45,.10))),
+                           min(SegmentDistance(p,center,float2(-.18,-.45)),
+                               SegmentDistance(p,center,float2(.105,.45))));
             }
             half4 Frag(Varyings input):SV_Target
             {
@@ -161,20 +185,53 @@ Shader "Bluzzle/Block"
                 if(preview.x>.5)
                 {
                     float2 p=input.offset;
-                    float d=10;
-                    if(preview.x==1 || preview.x==3)d=Vein(p);
-                    if(preview.x>=2)d=min(d,Vein(p.yx));
+                    if(preview.x==2)p=float2(-p.y,p.x);
+                    if(preview.x==3)p=-p;
+                    if(preview.x==4)p=float2(p.y,-p.x);
+                    float d=Seam(p);
                     float edge=max(fwidth(d),.006);
-                    float mask=smoothstep(.65,.94,n.y)*preview.w;
-                    color=lerp(color,float3(.17,.23,.11),mask*(1-smoothstep(.015,.015+edge,d)));
-                    float3 enamel=lerp(float3(.98,.71,.24),float3(1,.94,.68),saturate(preview.y));
-                    color=lerp(color,enamel,mask*(1-smoothstep(-edge,edge,d)));
+                    float mask=smoothstep(.48,.81,n.y)*preview.w;
+                    float bevel=1-smoothstep(.012,.043,Seam(p+float2(.014,-.015)));
+                    float cut=1-smoothstep(.011,.014+edge,d);
+                    color=lerp(color,lerp(color,float3(1,.87,.63),.44),mask*bevel*.74);
+                    color=lerp(color,color*.22,mask*cut*.91);
+                }
+                float4 shatter=UNITY_ACCESS_INSTANCED_PROP(Wear,_ShatterMotion);
+                if(shatter.x>0)
+                {
+                    float cutEdge=pow(1-saturate(dot(n,v)),2)*(1-smoothstep(.12,.6,shatter.x));
+                    color+=float3(.30,.22,.10)*cutEdge*shatter.y;
                 }
                 return half4(color,1);
             }
+        ENDHLSL
+
+        Pass
+        {
+            Tags { "LightMode"="UniversalForward" }
+            HLSLPROGRAM
+            #pragma target 3.0
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthOnly"
+            Tags { "LightMode"="DepthOnly" }
+            ZWrite On
+            ColorMask R
+            HLSLPROGRAM
+            #pragma target 3.0
+            #pragma vertex Vert
+            #pragma fragment Depth
+            #pragma multi_compile_instancing
+            float Depth(Varyings input):SV_Target {return input.positionCS.z;}
             ENDHLSL
         }
         UsePass "Universal Render Pipeline/Lit/ShadowCaster"
-        UsePass "Universal Render Pipeline/Lit/DepthOnly"
     }
 }

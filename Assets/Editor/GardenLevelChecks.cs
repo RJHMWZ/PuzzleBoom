@@ -8,6 +8,10 @@ using Bluzzle.Presentation;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+#endif
 
 namespace Bluzzle.EditorTools
 {
@@ -59,6 +63,7 @@ namespace Bluzzle.EditorTools
         }
         static IEnumerator Verify(BluzzleSession game,List<string> report)
         {
+            Directory.CreateDirectory("Documentation/Verification/Campaign");
             game.Menu();game.enabled=false;game.SetReducedMotion(false);
             BluzzleLayoutChecks.SetResolution(540,960);Time.captureFramerate=20;
             for(int f=0;f<8;f++)yield return null;
@@ -107,7 +112,10 @@ namespace Bluzzle.EditorTools
             }
             for(int level=1;level<=5;level++)
             {
-                game.SelectLevel(GameMode.Flip,level);game.Hint();
+                game.SelectLevel(GameMode.Flip,level);
+                yield return new WaitForSecondsRealtime(.30f);
+                BluzzleLayoutChecks.Capture(game.Camera,"Campaign/flip-"+level);
+                game.Hint();
                 Check(game.View.PlacementPreviewCount>0,"Flip hint footprint");
                 int moves=0;
                 while(game.Flip.Lit>0)
@@ -154,6 +162,7 @@ namespace Bluzzle.EditorTools
                     yield return null;
                 }
                 Check(game.ScreenState==GameScreen.Won&&overlay.GetValue(hud)==null,"Flip completion stays on the board");
+                Check(moves==game.Par,"minimum solution matches the authored par");
                 game.NextLevel();
                 report.Add("PASS Flip "+level+" • "+moves+" legal drags, correct XOR preview, invalid cleanup, hint, undo and next");
             }
@@ -182,74 +191,84 @@ namespace Bluzzle.EditorTools
             Check(game.ScreenState==GameScreen.Over,"time limit reaches loss");
             report.Add("PASS Rush countdown, pause and timeout");
 
+            game.enabled=false;
+            game.SelectLevel(GameMode.Rush,1);
+            game.Menu();
+            const string savedRush="Bluzzle.DemoRun.Rush";
+            string legacy=PlayerPrefs.GetString(savedRush).Replace("\"version\":5","\"version\":4");
+            PlayerPrefs.SetString(savedRush,legacy);
+            game.StartGame(GameMode.Rush);
+            Check(game.LegacyRush&&game.Board.Count>0,"v4 Rush saves retain their score goal");
+            game.Restart();
+            Check(!game.LegacyRush&&game.RushWave==0,"new round enters the Rush campaign");
+            report.Add("PASS Rush prior save compatibility and restart into the new campaign");
+
+            // Spend the full hand with a clear on the final piece, one line short of the goal.
+            Drop(game,0,new Cell(0,0));
+            Drop(game,2,new Cell(4,0));
+            Drop(game,1,game.RushLevel.Openings[0].PlannedDrops[1].Origin);
+            Check(game.RushProgress==1&&game.RushWave==0&&game.AvailablePieces==3,"last-piece clear deals a new hand on the same board");
+            for(int slot=0;slot<3;slot++)
+                Check(game.View.Tray(slot).GetComponentsInChildren<MeshRenderer>().Length==game.TrayPieces[slot].Cells.Length,"fresh hand is fully rendered");
+#if ENABLE_INPUT_SYSTEM
+            var touch=InputSystem.AddDevice<Touchscreen>();
+            try
+            {
+                var point=TrayPoint(game,1);
+                game.enabled=true;
+                InputSystem.QueueStateEvent(touch,new TouchState{touchId=701,position=point,phase=UnityEngine.InputSystem.TouchPhase.Began});
+                yield return null;
+                Check((int)typeof(BluzzleSession).GetField("selected",Private).GetValue(game)==1,"fresh hand accepts the first touch during shatter");
+                InputSystem.QueueStateEvent(touch,new TouchState{touchId=701,position=point,phase=UnityEngine.InputSystem.TouchPhase.Canceled});
+                yield return null;
+            }
+            finally{InputSystem.RemoveDevice(touch);game.enabled=false;}
+#endif
+            int refillScore=game.Score,refillCount=game.Board.Count,refillProgress=game.RushProgress;
+            Array.Clear(game.TrayPieces,0,game.TrayPieces.Length);
+            game.Menu();game.StartGame(GameMode.Rush);
+            Check(game.AvailablePieces==3&&game.Score==refillScore&&game.Board.Count==refillCount&&game.RushProgress==refillProgress,
+                "empty-hand save recovers without replacing the board");
+            report.Add("PASS Rush refills after a scoring drop, accepts immediate interaction, and recovers an empty saved hand.");
+
             for(int level=1;level<=5;level++)
             {
-                int attempts=0,moves=0;game.enabled=false;
-                do
+                game.SelectLevel(GameMode.Rush,level);
+                var stage=game.RushLevel;
+                int moves=0;
+                for(int wave=0;wave<stage.Openings.Length;wave++)
                 {
-                    game.SelectLevel(GameMode.Rush,level);moves=0;attempts++;
-                    while(game.ScreenState==GameScreen.Playing&&moves<150)
+                    var opening=stage.Openings[wave];
+                    Check(game.RushWave==wave&&game.RushProgress==0&&game.Board.Count>0,"new rush board is prefilled");
+                    yield return new WaitForSecondsRealtime(.32f);
+                    BluzzleLayoutChecks.Capture(game.Camera,"Campaign/rush-"+level+"-board-"+(wave+1));
+                    for(int i=0;i<opening.PlannedDrops.Count;i++)
                     {
-                        FindMove(game,out int slot,out Cell cell,out int turns);
-                        if(slot<0)break;
-                        for(int i=0;i<turns;i++)Tap(game,slot);
-                        Drop(game,slot,cell);moves++;
-                        if(moves==2)
-                        {
-                            int score=game.Score,count=game.Board.Count;
-                            game.Menu();game.StartGame(GameMode.Rush);
-                            Check(game.Score==score&&game.Board.Count==count,"Rush resumes score and board");
-                        }
+                        int before=game.Score;
+                        Drop(game,i,opening.PlannedDrops[i].Origin);
+                        Check(game.Score>before,"authored drop scores");
+                        Check(typeof(GameHud).GetField("floating",Private).GetValue(hud)==null,"Rush never emits floating reward text");
+                        moves++;
                         yield return null;
                     }
-                } while(game.ScreenState!=GameScreen.Won&&attempts<9);
-                Check(game.ScreenState==GameScreen.Won,"Rush "+level+" reaches actual score goal");
-                var finalScore=(TMP_Text)typeof(GameHud).GetField("score",Private).GetValue(hud);
-                Check(overlay.GetValue(hud)==null&&finalScore.text.Length>0,"Rush result keeps the board and final score readable");
-                report.Add("PASS Rush "+level+" • "+game.Score+"/"+game.ScoreGoal+", "+moves+" drags on normal dealt pieces, "+attempts+" attempt(s)");
-                game.NextLevel();Check(game.Level==DemoProgression.Next(level),"Rush Next");
-            }
-        }
-        static void FindMove(BluzzleSession game,out int slot,out Cell target,out int rotations)
-        {
-            var board=game.Board;
-            int w=board.Width,h=board.Height;
-            var occupied=new bool[w*h];
-            for(int y=0;y<h;y++)for(int x=0;x<w;x++)occupied[y*w+x]=board[x,y].Occupied;
-            var rows=new int[h];var columns=new int[w];
-            float best=float.NegativeInfinity;
-            slot=-1;rotations=0;target=default;
-            float preference=game.AvailablePieces==1?1.1f:1;
-            for(int i=0;i<game.TrayPieces.Length;i++)
-            {
-                var current=game.TrayPieces[i];if(current==null)continue;
-                var piece=current.Copy();
-                for(int turn=0;turn<=Math.Min(game.Rotations,3);turn++,piece.Rotate())
-                {
-                    for(int y=0;y<=h-piece.Height;y++)for(int x=0;x<=w-piece.Width;x++)
+                    Check(game.RushProgress>=stage.Required,"wave goal reached");
+                    if(wave==0)
                     {
-                        var at=new Cell(x,y);
-                        if(!board.CanPlace(piece,at))continue;
-                        foreach(var c in piece.Cells)occupied[(y+c.Y)*w+x+c.X]=true;
-                        Array.Clear(rows,0,h);Array.Clear(columns,0,w);
-                        for(int j=0;j<h;j++)for(int k=0;k<w;k++)if(occupied[j*w+k]){rows[j]++;columns[k]++;}
-                        int lines=0;foreach(int n in rows)if(n==w)lines++;foreach(int n in columns)if(n==h)lines++;
-                        float value=lines*lines*90-turn*22+piece.Cells.Length*2;
-                        for(int j=0;j<h;j++)if(rows[j]<w)value+=rows[j]*rows[j]*preference*.36f;
-                        for(int k=0;k<w;k++)if(columns[k]<h)value+=columns[k]*columns[k]*.25f;
-                        for(int j=0;j<h;j++)for(int k=0;k<w;k++)
-                        {
-                            if(occupied[j*w+k]||rows[j]==w||columns[k]==h)continue;
-                            int wall=(k==0||occupied[j*w+k-1]?1:0)+(k==w-1||occupied[j*w+k+1]?1:0)
-                                +(j==0||occupied[(j-1)*w+k]?1:0)+(j==h-1||occupied[(j+1)*w+k]?1:0);
-                            if(wall==4)value-=35;
-                            else if(wall==3)value-=8;
-                        }
-                        foreach(var c in piece.Cells)occupied[(y+c.Y)*w+x+c.X]=false;
-                        value-=(x+y)*.05f;
-                        if(value>best){best=value;slot=i;target=at;rotations=turn;}
+                        int score=game.Score,progress=game.RushProgress,boardCount=game.Board.Count;
+                        game.Menu();game.StartGame(GameMode.Rush);
+                        Check(game.Score==score&&game.RushWave==wave&&game.RushProgress==progress&&game.Board.Count==boardCount,"resume a completed wave before its transition");
                     }
+
+                    game.enabled=true;
+                    yield return new WaitForSecondsRealtime(.63f);
+                    game.enabled=false;
+                    Check(wave+1==stage.Openings.Length?game.ScreenState==GameScreen.Won:game.RushWave==wave+1,"live timed wave transition");
                 }
+                Check(game.ScreenState==GameScreen.Won,"Rush "+level+" finished all setups");
+                var finalScore=(TMP_Text)typeof(GameHud).GetField("score",Private).GetValue(hud);
+                Check(overlay.GetValue(hud)==null&&finalScore.text.EndsWith(" PTS"),"Rush result keeps the board and final score readable");
+                report.Add("PASS Rush "+level+" "+stage.Title+" • "+stage.Openings.Length+" waves, "+moves+" scoring drags, "+game.Score+" points");
+                game.NextLevel();Check(game.Level==DemoProgression.Next(level),"Rush Next");
             }
         }
         static Vector2 TrayPoint(BluzzleSession g,int slot)=>g.Camera.WorldToScreenPoint(g.View.Tray(slot).position);

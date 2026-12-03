@@ -6,11 +6,11 @@
 
 在 **Editable presentation → Porcelain studies** 中选中样板，再点 **Bluzzle → Porcelain → Preview selected study**。这里有五幅完成后的 Puzzle、Rush 横竖同消和 Flip 花朵与花苞。用 **Preview home** 返回首页预览。
 
-在 `Assets/Settings/BluzzleGameTuning.asset` 的 **Porcelain garden • artwork** 修改 `Plates` 的偏移、缩放和颜色。样板与运行时共用这些参数。`Unfinished Ink` 调整拼图尚未完成时的颜料浓度，`Reveal Seconds` 调整完成时的显现时长，`Prediction Ink` 调整 Rush 叶脉和 Flip 盖章预告的强度。修改图案本身时可替换 `Assets/Art/Textures/PorcelainInlays.png` 的相应区域。
+在 `Assets/Settings/BluzzleGameTuning.asset` 的 **Porcelain garden • artwork** 修改 `Plates` 的偏移、缩放和颜色。样板与运行时共用这些参数。`Unfinished Ink` 调整拼图尚未完成时的颜料浓度，`Reveal Seconds` 调整完成时的显现时长，`Prediction Ink` 调整 Rush 瓷面裂缝和 Flip 盖章预告的强度。修改图案本身时可替换 `Assets/Art/Textures/PorcelainInlays.png` 的相应区域。
 
 ## 实机画面
 
-`Documentation/Verification/Porcelain` 收录 540 × 960 Unity Game View 截图。带 `before-` 和 `after-` 前缀的是同机位对照，`puzzle-1.png` 至 `puzzle-5.png` 是五幅花画的通关画面。`rush.mp4`、`puzzle.mp4`、`flip.mp4` 各长 4.05 秒，均为真实游戏渲染的静音片段。Rush 录制用预先排好的横竖同消棋局展示叶脉，完整通关验证另用正常发牌。
+`Documentation/Verification/Porcelain` 收录 540 × 960 Unity Game View 截图。带 `before-` 和 `after-` 前缀的是同机位对照，`puzzle-1.png` 至 `puzzle-5.png` 是五幅花画的通关画面。`rush.mp4`、`puzzle.mp4`、`flip.mp4` 各长 4.05 秒，均为真实游戏渲染的静音片段。Rush 录制用预先排好的横竖同消棋局展示当时版本的消除提示，完整通关验证另用正常发牌。
 
 ## 验证范围
 

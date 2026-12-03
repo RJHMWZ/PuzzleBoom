@@ -73,6 +73,7 @@ namespace Bluzzle.EditorTools
             for(int i=0;i<10;i++)yield return null;
             Shot("menu");
             game.SelectLevel(GameMode.Rush,1);
+            for(int y=0;y<game.Board.Height;y++)for(int x=0;x<game.Board.Width;x++)game.Board.RestoreCell(new Cell(x,y),default);
             var at=new Cell(4,4);
             for(int x=0;x<8;x++)if(x!=at.X)game.Board.RestoreCell(new Cell(x,4),new Tile(x%5,20+x));
             for(int y=0;y<10;y++)if(y!=at.Y)game.Board.RestoreCell(new Cell(4,y),new Tile(y%5,40+y));
