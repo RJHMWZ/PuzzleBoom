@@ -19,7 +19,7 @@ namespace Bluzzle.EditorTools
         private const BindingFlags Fields=BindingFlags.Instance|BindingFlags.NonPublic;
         private static readonly List<string> results=new List<string>();
         private static readonly Dictionary<string,string> prefs=new Dictionary<string,string>();
-        private static readonly string[] integerKeys={"Bluzzle.PuzzleLevel","Bluzzle.FlipLevel","Bluzzle.DemoLevel.Rush","Bluzzle.Best.Rush"};
+        private static readonly string[] integerKeys={"Bluzzle.PuzzleLevel","Bluzzle.FlipLevel","Bluzzle.PuzzleCompleted","Bluzzle.FlipCompleted"};
         private static Vector2 previousResolution;
         private static bool previousEnabled;
         [MenuItem("Bluzzle/Verify quiet layout and drags")]
@@ -30,7 +30,6 @@ namespace Bluzzle.EditorTools
             previousResolution=new Vector2(Screen.width,Screen.height);previousEnabled=game.enabled;
             game.Menu();results.Clear();prefs.Clear();
             foreach(var key in integerKeys)prefs[key]=PlayerPrefs.HasKey(key)?PlayerPrefs.GetInt(key).ToString():null;
-            prefs["Bluzzle.DemoRun.Rush"]=PlayerPrefs.HasKey("Bluzzle.DemoRun.Rush")?PlayerPrefs.GetString("Bluzzle.DemoRun.Rush"):null;
             game.enabled=false;game.StartCoroutine(Guard(game));
         }
         private static IEnumerator Guard(BluzzleSession game)
@@ -45,7 +44,7 @@ namespace Bluzzle.EditorTools
             }
             PlayfieldMetrics.SafeAreaOverride=null;game.GetComponentInChildren<GameHud>().ApplySafeArea();game.Menu();
             foreach(var pair in prefs)
-            {if(pair.Value==null)PlayerPrefs.DeleteKey(pair.Key);else if(pair.Key.Contains("DemoRun"))PlayerPrefs.SetString(pair.Key,pair.Value);else PlayerPrefs.SetInt(pair.Key,int.Parse(pair.Value));}
+            {if(pair.Value==null)PlayerPrefs.DeleteKey(pair.Key);else PlayerPrefs.SetInt(pair.Key,int.Parse(pair.Value));}
             PlayerPrefs.Save();game.enabled=previousEnabled;SetResolution((int)previousResolution.x,(int)previousResolution.y);game.Menu();
             results.Add(error==null?"PASS: completed validation; preferences restored.":"FAIL: "+error);
             File.WriteAllLines("Documentation/Verification/quiet-layout-checks.txt",results);
@@ -54,7 +53,7 @@ namespace Bluzzle.EditorTools
         private static IEnumerator Verify(BluzzleSession game)
         {
             BluzzleDemoChecks.Logic();BluzzleDemoChecks.Play();BluzzlePlayChecks.Run();BluzzlePreviewChecks.Run();
-            results.Add("PASS: all 15 level solutions, scoring, win/next/replay, Rush save/resume/revive, line-preview regressions.");
+            results.Add("PASS: all 10 level solutions, win/next/replay and standalone line-preview regressions.");
             foreach(var size in new[]{new Vector2Int(900,1600),new Vector2Int(1080,2340),new Vector2Int(900,1200)})
             {
                 SetResolution(size.x,size.y);for(int f=0;f<8;f++)yield return null;
@@ -76,10 +75,8 @@ namespace Bluzzle.EditorTools
                         Check(LevelFactory.PuzzleHint(game.Puzzle,out slot,out at,out int turns),"Puzzle hint");
                         for(int i=0;i<turns;i++)game.Puzzle.Rotate(slot);game.Relayout();
                     }
-                    else if(mode==GameMode.Flip)
-                    {Check(LevelFactory.FlipHint(game.Flip,game.TrayPieces,out var hint),"Flip hint");slot=hint.Slot;at=hint.Origin;}
                     else
-                    {slot=0;game.TrayPieces[0]=Piece.FromRows("XX/X.",3);game.Relayout();at=new Cell(0,0);}
+                    {Check(LevelFactory.FlipHint(game.Flip,game.TrayPieces,out var hint),"Flip hint");slot=hint.Slot;at=hint.Origin;}
                     var piece=game.TrayPieces[slot];var boardPosition=game.View.BoardRoot.position;var cameraPosition=game.Camera.transform.position;
                     Begin(game,slot,new Vector2(18,-8));Move(game,slot,at);AssertPreview(game,slot,at,true);
                     Move(game,slot,new Cell(-3,-3));AssertPreview(game,slot,new Cell(-3,-3),false);
@@ -96,25 +93,17 @@ namespace Bluzzle.EditorTools
                     Check(game.View.PlacementPreviewCount==0,"invalid release has no footprint");
                     Check(Vector3.Distance(game.View.Tray(slot).localPosition,game.View.SlotCenter(slot,game.TrayPieces.Length))<.001f,"invalid release returns tray");
                     // Rotation is a logical tap, with no animated spin. Flip keeps its fixed stamp.
-                    var before=piece.Cells;int rotations=game.Rotations;Begin(game,slot,Vector2.zero);
+                    var before=piece.Cells;int moves=game.MovesRemaining;Begin(game,slot,Vector2.zero);
                     var press=(Vector2)game.Camera.WorldToScreenPoint(game.View.Tray(slot).position);Call(game,"ReleasePointer",press);
                     Check(mode==GameMode.Flip?ReferenceEquals(before,piece.Cells):!ReferenceEquals(before,piece.Cells),"tap rotation follows mode rule");
-                    if(mode==GameMode.Rush)Check(game.Rotations==rotations-1,"Rush rotation charge");
+                    Check(game.MovesRemaining==moves,"tap costs no move");
                     // Restore a legal orientation and target after rotation.
                     if(mode==GameMode.Puzzle)
                     {Check(LevelFactory.PuzzleHint(game.Puzzle,out slot,out at,out int turns),"rotated Puzzle hint");for(int i=0;i<turns;i++)game.Puzzle.Rotate(slot);game.Relayout();}
-                    if(mode==GameMode.Rush)at=new Cell(game.Board.Width-game.TrayPieces[slot].Width,0);
-                    if(mode==GameMode.Rush)
-                    {
-                        var occupied=at+game.TrayPieces[slot].Cells[0];game.Board.RestoreCell(occupied,new Tile(1,999));game.Relayout();
-                        Begin(game,slot,Vector2.zero);Move(game,slot,at);AssertPreview(game,slot,at,false);Call(game,"CancelPointer");
-                        game.Board.RestoreCell(occupied,default);game.Relayout();
-                    }
                     Begin(game,slot,new Vector2(-14,6));Move(game,slot,at);AssertPreview(game,slot,at,true);
                     var finalCells=game.TrayPieces[slot].Cells.Select(c=>c+at).ToArray();var release=game.PointerForPlacement(slot,at);
                     Call(game,"ReleasePointer",release);yield return new WaitForSeconds(.30f);
                     Check(game.View.PlacementPreviewCount==0&&game.View.PreviewLineCount==0,"legal release clears preview");
-                    if(mode==GameMode.Rush)foreach(var cell in finalCells)Check(game.Board[cell.X,cell.Y].Occupied,"Rush final cells agree with preview");
                     if(mode==GameMode.Puzzle)
                     {
                         Check(game.Puzzle.Placed.ContainsKey(slot)&&game.Puzzle.Placed[slot]==at,"Puzzle placement agrees with preview");
@@ -140,17 +129,10 @@ namespace Bluzzle.EditorTools
                     {
                         game.SelectLevel(mode,1);game.Relayout();for(int f=0;f<4;f++)yield return null;
                         Capture(game.Camera,"quiet-"+mode.ToString().ToLowerInvariant());
-                        if(mode==GameMode.Rush)
-                        {
-                            game.TrayPieces[0]=Piece.FromRows("XX/X.",3);game.Board.RestoreCell(new Cell(2,3),new Tile(1,500));game.Relayout();
-                            Begin(game,0,Vector2.zero);Call(game,"MovePointer",game.PointerForPlacement(0,new Cell(4,2))+new Vector2(16,8));
-                            Check(game.View.PlacementPreviewCount==3,"valid screenshot footprint");Capture(game.Camera,"quiet-drag-valid");
-                            Move(game,0,new Cell(2,3));Check(game.View.PlacementPreviewCount==0,"invalid screenshot no footprint");Capture(game.Camera,"quiet-drag-invalid");Call(game,"CancelPointer");
-                        }
                     }
                 }
                 game.Menu();for(int f=0;f<3;f++)yield return null;
-                Check(((RectTransform)typeof(GameHud).GetField("page",Fields).GetValue(game.GetComponentInChildren<GameHud>())).GetComponentsInChildren<TMP_Text>().Count(t=>!string.IsNullOrWhiteSpace(t.text))==4,"menu only title and mode names");
+                Check(((RectTransform)typeof(GameHud).GetField("page",Fields).GetValue(game.GetComponentInChildren<GameHud>())).GetComponentsInChildren<TMP_Text>().Count(t=>!string.IsNullOrWhiteSpace(t.text))==3,"menu only title and mode names");
                 if(size.x==900&&size.y==1600)Capture(game.Camera,"quiet-menu");
             }
             PlayfieldMetrics.SafeAreaOverride=new Rect(0,70,Screen.width,Screen.height-170);
@@ -159,7 +141,7 @@ namespace Bluzzle.EditorTools
             {
                 game.SelectLevel(mode,1);game.Relayout();for(int frame=0;frame<3;frame++)yield return null;CheckLayout(game);
             }
-            results.Add("PASS: simulated 100px top and 70px bottom safe-area insets; all three modes stay inside reserved zones.");
+            results.Add("PASS: simulated 100px top and 70px bottom safe-area insets; both modes stay inside reserved zones.");
             PlayfieldMetrics.SafeAreaOverride=null;game.GetComponentInChildren<GameHud>().ApplySafeArea();
         }
         private static void Begin(BluzzleSession game,int slot,Vector2 delta)
@@ -216,7 +198,7 @@ namespace Bluzzle.EditorTools
             var page=(RectTransform)typeof(GameHud).GetField("page",Fields).GetValue(hud);
             Check(typeof(GameHud).GetField("overlay",Fields).GetValue(hud)==null,"no stale overlay over new gameplay page");
             var texts=page.GetComponentsInChildren<TMP_Text>();
-            Check(texts.Length==(game.Mode==GameMode.Rush?3:4),"only essential gameplay text");
+            Check(texts.Length==6,"only essential gameplay text");
             foreach(var text in texts)Check(!text.isTextOverflowing,"label fits "+text.text);
             foreach(var button in page.GetComponentsInChildren<Button>())
             {var r=(RectTransform)button.transform;Check(r.rect.width>=104&&r.rect.height>=104,"large touch target");}

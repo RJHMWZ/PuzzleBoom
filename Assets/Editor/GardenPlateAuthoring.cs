@@ -88,13 +88,6 @@ namespace Bluzzle.EditorTools
                     }
                     study.faces=skins.ToArray();study.cellCentres=centres.ToArray();copy.gameObject.SetActive(false);
                 }
-                if(!group.Find("Rush - ceramic cracks"))
-                {
-                    var model=new BoardModel(8,10);var at=new Cell(4,4);var one=Piece.FromRows("X",1);
-                    for(int i=0;i<8;i++)if(i!=4)model.RestoreCell(new Cell(i,4),new Tile(i%5,i+1));
-                    for(int i=0;i<10;i++)if(i!=4)model.RestoreCell(new Cell(4,i),new Tile(i%4,i+10));
-                    view.PuzzleTray=false;view.Layout(8,10);view.Sync(model,0);view.Preview(one,at,true,model.PreviewLines(one,at));CopyBoard(view,group,"Rush - ceramic cracks").gameObject.SetActive(false);
-                }
                 if(!group.Find("Flip - flowers and buds"))
                 {
                     var model=LevelFactory.Flip(1,out _,out var stamps);view.PuzzleTray=false;view.Layout(model.Width,model.Height);view.Flip(model);

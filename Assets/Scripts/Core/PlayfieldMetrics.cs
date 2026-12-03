@@ -24,7 +24,13 @@ namespace Bluzzle.Presentation
         public static Rect BoardRect(Camera camera)
         {
             var safe=SafeRect(camera);float u=Unit(camera);
-            return Rect.MinMaxRect(safe.xMin+58*u,safe.yMin+460*u,safe.xMax-58*u,safe.yMax-240*u);
+            return Rect.MinMaxRect(safe.xMin+58*u,safe.yMin+460*u,safe.xMax-58*u,safe.yMax-305*u);
+        }
+        public static Rect TrayReturnRect(Camera camera)
+        {
+            var safe=SafeRect(camera);
+            float u=Unit(camera);
+            return Rect.MinMaxRect(safe.xMin,safe.yMin+175*u,safe.xMax,safe.yMin+435*u);
         }
         public static Vector3 OnPlane(Camera camera,Vector2 screen,float height=PlaneHeight)
         {

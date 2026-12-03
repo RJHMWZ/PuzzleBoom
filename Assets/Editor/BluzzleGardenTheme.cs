@@ -50,7 +50,7 @@ namespace Bluzzle.EditorTools
             EditorUtility.SetDirty(v);tuning.font=CreateFont();tuning.music=new[]{AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Music/garden.wav")};
             var musicImporter=(AudioImporter)AssetImporter.GetAtPath("Assets/Audio/Music/garden.wav");
             musicImporter.forceToMono=true;var audio=musicImporter.defaultSampleSettings;audio.compressionFormat=AudioCompressionFormat.Vorbis;audio.quality=.32f;audio.loadType=AudioClipLoadType.CompressedInMemory;musicImporter.defaultSampleSettings=audio;musicImporter.SaveAndReimport();
-            string[] clips={"back_002","card-fan-1","chip-lay-1","chip-lay-2","chip-lay-3","click_002","confirmation_001","confirmation_004","impactBell_heavy_000","jingles_PIZZI01","minimize_008","pluck_001","powerUp7","select_002","switch_003"};
+            string[] clips={"back_002","chip-lay-1","chip-lay-2","click_002","confirmation_004","jingles_PIZZI01","minimize_008","pluck_001","select_002","switch_003"};
             tuning.sounds=clips.Select(name=>AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/SFX/"+name+".ogg")).Where(c=>c).ToArray();
             var block=tuning.blockMaterial;block.SetFloat("_Ambient",.82f);block.SetColor("_Sky",C(255,251,234));block.SetColor("_Ground",C(193,208,175));EditorUtility.SetDirty(block);
             var backdrop=tuning.backgroundMaterial;backdrop.SetColor("_Top",v.top);backdrop.SetColor("_Bottom",v.bottom);backdrop.SetColor("_Glow",v.glow);

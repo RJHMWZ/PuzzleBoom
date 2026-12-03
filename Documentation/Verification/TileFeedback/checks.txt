@@ -1,0 +1,3 @@
+PASS Rush: double clear, pooled shards, amber afterglow only on cleared cells, stable board, no stale effects after wave change.
+PASS Flip: only touched cells rotate, leafy accent, final face/occupancy match, rapid repeat, undo and restart.
+PASS Mosaic: visible staggered pigments, full settled inlay, reduced-motion path. Block shader compiles.

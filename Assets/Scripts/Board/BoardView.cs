@@ -21,7 +21,7 @@ namespace Bluzzle.Presentation
         public BlockVisual(GameObject node){Transform=node.transform;Surface=node.GetComponent<BlockSurface>();Renderer=node.GetComponent<MeshRenderer>();Filter=node.GetComponent<MeshFilter>();}
         public void Look(float flash=0,float dim=0,float emission=0,Vector4 sweep=default)
         {this.flash=flash;this.dim=dim;this.emission=emission;glint=sweep;Apply();}
-        public void ResetLook(){Surface.ClearInlay();Surface.Shatter(0);FractureTurns=0;ClearDelay=0;gold=false;goldEmission=flash=dim=emission=previewDim=previewFlash=0;glint=clearPreview=default;Apply();}
+        public void ResetLook(){Surface.ClearInlay();Surface.Shatter(0);Surface.Accent(0);FractureTurns=0;ClearDelay=0;gold=false;goldEmission=flash=dim=emission=previewDim=previewFlash=0;glint=clearPreview=default;Apply();}
         public void Preview(float dim=0,float flash=0){previewDim=dim;previewFlash=flash;Apply();}
         public void ClearLinePreview(Vector4 value){clearPreview=value;Apply();}
         public void Sweep(Vector4 value){glint=value;Apply();}
@@ -42,6 +42,7 @@ namespace Bluzzle.Presentation
         private Motion motion;
         private readonly Stack<BlockVisual> pool=new Stack<BlockVisual>();
         private readonly Dictionary<Cell,BlockVisual> blocks=new Dictionary<Cell,BlockVisual>();
+        private readonly Dictionary<Cell,BlockVisual> flipTurns=new Dictionary<Cell,BlockVisual>();
         private readonly List<BlockVisual> ghost=new List<BlockVisual>();
         private readonly List<GameObject> surface=new List<GameObject>();
         private readonly Stack<GameObject> surfacePool=new Stack<GameObject>();
@@ -59,6 +60,7 @@ namespace Bluzzle.Presentation
         private int markedSlot=-1;
         private Vector2Int patternOrigin,patternSize;
         private int plateIndex=-1;
+        private bool mosaicRevealing;
         private static Vector4 SymbolUV(int index)
         {
             var r=GameTuning.SymbolRegion(index);
@@ -83,6 +85,7 @@ namespace Bluzzle.Presentation
         internal Vector3 BlockSize=>tuning.blockMesh.bounds.size;
         public int ActiveBlocks=>blocks.Count;
         public Transform BoardRoot=>boardRoot;
+        public Vector3 BoardCenter=>offset+Vector3.up*PlayfieldMetrics.PlaneHeight;
         public string LayoutKey=>"Board "+width+"x"+height+(PuzzleTray?" Puzzle":"");
         public void Initialize(GameTuning value,Motion animator){tuning=value;motion=animator;mainCamera=GetComponent<BluzzleSession>()?.Camera;boardRoot=new GameObject("Board visuals").transform;boardRoot.SetParent(transform,false);}
         private GameObject MeshNode(string title,Mesh mesh,Material mat,Transform parent)
@@ -173,7 +176,15 @@ namespace Bluzzle.Presentation
         }
         private void ApplySceneLayout()
         {var session=GetComponent<BluzzleSession>();if(session&&session.Presentation)session.Presentation.Apply(LayoutKey,boardRoot);}
-        public void ClearBlocks(){motion.Cancel(boardRoot);foreach(var block in blocks.Values)Release(block);blocks.Clear();}
+        public void ClearBlocks()
+        {
+            motion.Cancel(boardRoot);
+            mosaicRevealing=false;
+            ClearFloorAccents();
+            FinishFlipTurns();
+            foreach(var block in blocks.Values)Release(block);
+            blocks.Clear();
+        }
         public void Sync(BoardModel model,float time,Placement placed=null,Vector3? dragCenter=null,bool entrance=false)
         {
             for(int y=0;y<model.Height;y++)for(int x=0;x<model.Width;x++)
@@ -195,10 +206,6 @@ namespace Bluzzle.Presentation
                 block.Gold(tile.GoldUntil>time,time);
             }
         }
-        public List<BlockVisual> Detach(IEnumerable<Cell> cells)
-        {
-            var result=new List<BlockVisual>();foreach(var c in cells)if(blocks.TryGetValue(c,out var b)){blocks.Remove(c);result.Add(b);}return result;
-        }
         public List<BlockVisual> DetachCleared(Placement move)
         {
             var result=new List<BlockVisual>();
@@ -215,31 +222,164 @@ namespace Bluzzle.Presentation
                 }
                 block.ClearDelay=(horizontal||vertical)?distance*.010f:.103f;
                 MarkFracture(block,cell);
+                float strength=move.Lines>=2?tuning.rushAfterglow:tuning.rushAfterglow*.72f;
+                PulseFloor(cell,SurfaceAccent.AmberRing,strength,block.ClearDelay+.12f);
                 result.Add(block);
             }
             return result;
         }
-        public void Flip(FlipModel model,bool animate=false)
+        public void Flip(FlipModel model)
         {
-            // XOR only changes the stamped cells. Preserve every unaffected visual and animation.
+            FinishFlipTurns();
+            ClearFloorAccents();
             for(int y=0;y<model.Height;y++)for(int x=0;x<model.Width;x++)
             {
-                var c=new Cell(x,y);bool exists=blocks.TryGetValue(c,out var b);
-                if(floorTiles.TryGetValue(c,out var floorSkin))floorSkin.Inlay(SymbolUV(4),.32f,Color.white);
-                if(!model[x,y]){if(exists){blocks.Remove(c);Release(b);}continue;}
-                if(exists)continue;
-                b=Acquire(Paint(1));b.Transform.localPosition=Center(c);b.Transform.localScale=Vector3.one*pitch;blocks.Add(c,b);
-                b.Surface.Inlay(SymbolUV(3),.95f,Color.white);
-                if(animate&&!ReducedMotion)
+                var cell=new Cell(x,y);
+                bool exists=blocks.TryGetValue(cell,out var block);
+                if(floorTiles.TryGetValue(cell,out var floorSkin))floorSkin.Inlay(SymbolUV(4),.32f,Color.white);
+                if(!model[x,y])
                 {
-                    var surface=b.Surface;
-                    var grown=SymbolUV(3);
-                    motion.Animate(b.Transform,.19f,t=>
-                    {
-                        float inverse=Mathf.Lerp(1.35f,1,Motion.Cubic(t));
-                        surface.Inlay(new Vector4(grown.x,grown.y,grown.z*inverse,grown.w*inverse),Mathf.Lerp(.4f,.95f,t),Color.white);
-                    });
+                    if(exists){blocks.Remove(cell);Release(block);}
+                    continue;
                 }
+                if(exists)continue;
+                block=Acquire(Paint(1));
+                blocks.Add(cell,block);
+                SetFlipRest(block,cell,true);
+            }
+        }
+
+        public void TurnStamp(FlipModel model,Piece stamp,Cell origin)
+        {
+            if(ReducedMotion){Flip(model);return;}
+            for(int i=0;i<stamp.Cells.Length;i++)
+            {
+                var cell=stamp.Cells[i]+origin;
+                bool lit=model[cell.X,cell.Y];
+                if(flipTurns.TryGetValue(cell,out var tile))motion.Cancel(tile.Transform);
+                else if(!blocks.TryGetValue(cell,out tile))tile=Acquire(BoardPaint);
+
+                flipTurns[cell]=tile;
+                if(lit)blocks[cell]=tile;else blocks.Remove(cell);
+                SetFlipRest(tile,cell,!lit);
+                tile.Renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+
+                float delay=Mathf.Min(.065f,i*.015f);
+                float life=Mathf.Max(.18f,tuning.flipTurnSeconds);
+                PulseFloor(cell,SurfaceAccent.LeafRing,.92f,delay+life*.46f);
+                motion.Animate(tile.Transform,life,t=>TurnTile(tile,cell,lit,t),()=>
+                {
+                    flipTurns.Remove(cell);
+                    if(lit)SetFlipRest(tile,cell,true);else Release(tile);
+                },delay,useScaledTime:true);
+            }
+        }
+
+        public void BloomFlip(Cell lastStamp,bool immediate=false)
+        {
+            var meadow=new Color32(212,225,190,255);
+            var perimeter=new Color32(194,214,178,255);
+            float reach=Mathf.Max(width,height);
+            void PaintBloom(float time)
+            {
+                foreach(var entry in floorTiles)
+                {
+                    var cell=entry.Key;
+                    var tile=entry.Value;
+                    float distance=(new Vector2(cell.X-lastStamp.X,cell.Y-lastStamp.Y)).magnitude;
+                    float start=.54f*Mathf.Clamp01(distance/reach);
+                    float progress=Mathf.InverseLerp(start,start+.46f,time);
+                    float open=Mathf.SmoothStep(0,1,progress);
+                    float edge=Mathf.Clamp01(Mathf.Abs(2f*cell.X/(width-1)-1)*.50f+Mathf.Abs(2f*cell.Y/(height-1)-1)*.50f);
+                    tile.Inlay(SymbolUV(4),.32f*(1-open),Color.white);
+                    tile.SetLook(Color.Lerp(BoardPaint,Color.Lerp(meadow,perimeter,edge),open),0,0);
+                    tile.Accent(.62f*Mathf.Sin(progress*Mathf.PI),progress,SurfaceAccent.LeafRing);
+                }
+            }
+            if(immediate||ReducedMotion)PaintBloom(1);
+            else
+            {
+                motion.Cancel(boardRoot);
+                motion.Animate(boardRoot,tuning.flipBloomSeconds,PaintBloom,delay:tuning.flipTurnSeconds+.08f);
+            }
+        }
+
+        public void ShowPrintedMosaic(float t)
+        {
+            float flatten=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.78f,t));
+            foreach(var tile in blocks.Values)
+            {
+                tile.Transform.localScale=pitch*new Vector3(1,Mathf.Lerp(1,.055f,flatten),1);
+                tile.Surface.Accent(.12f*Mathf.Sin(flatten*Mathf.PI),flatten,SurfaceAccent.Glaze);
+            }
+            if(t>=1)boardRoot.gameObject.SetActive(false);
+        }
+
+        private void TurnTile(BlockVisual tile,Cell cell,bool lit,float t)
+        {
+            float time=Mathf.SmoothStep(0,1,t);
+            bool after=t>=.5f;
+            bool faceLit=after?lit:!lit;
+            float angle=after?180*(1-time):-180*time;
+            float lift=Mathf.Sin(Mathf.PI*time);
+            float swap=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.24f,.76f,t));
+            float thickness=Mathf.Lerp(lit?.12f:1,lit?1:.12f,swap);
+            float footprint=1-.15f*lift;
+            var pose=Quaternion.AngleAxis(angle,Vector3.right);
+            var pivot=Vector3.up*(BlockSize.y*pitch*thickness*.5f);
+            tile.Transform.localScale=pitch*new Vector3(footprint,thickness,footprint);
+            tile.Transform.localRotation=pose;
+            tile.Transform.localPosition=Center(cell)+pivot+Vector3.up*(pitch*.29f*lift)-pose*pivot;
+            PaintFlipFace(tile,faceLit);
+            tile.Surface.Accent(.13f*lift,time,SurfaceAccent.Glaze);
+        }
+
+        private void PaintFlipFace(BlockVisual tile,bool lit)
+        {
+            tile.Color=lit?Paint(1):BoardPaint;
+            tile.Look();
+            tile.Surface.Inlay(SymbolUV(lit?3:4),lit?.95f:.66f,Color.white);
+        }
+
+        private void SetFlipRest(BlockVisual tile,Cell cell,bool lit)
+        {
+            tile.Transform.localPosition=Center(cell);
+            tile.Transform.localRotation=Quaternion.identity;
+            tile.Transform.localScale=pitch*new Vector3(1,lit?1:.12f,1);
+            tile.Surface.Accent(0);
+            PaintFlipFace(tile,lit);
+            tile.Renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
+        }
+
+        private void FinishFlipTurns()
+        {
+            foreach(var entry in flipTurns)
+            {
+                var tile=entry.Value;
+                motion.Cancel(tile.Transform);
+                if(blocks.ContainsKey(entry.Key))SetFlipRest(tile,entry.Key,true);else Release(tile);
+            }
+            flipTurns.Clear();
+        }
+
+        private void PulseFloor(Cell cell,SurfaceAccent kind,float strength,float delay)
+        {
+            if(ReducedMotion||strength<=0||!floorTiles.TryGetValue(cell,out var skin))return;
+            motion.Cancel(skin);
+            skin.Accent(0);
+            motion.Animate(skin,.38f,t=>
+            {
+                float envelope=1-Mathf.SmoothStep(.39f,1,t);
+                skin.Accent(strength*envelope,t,kind);
+            },()=>skin.Accent(0),delay,useScaledTime:true);
+        }
+
+        private void ClearFloorAccents()
+        {
+            foreach(var skin in floorTiles.Values)
+            {
+                motion.Cancel(skin);
+                skin.Accent(0);
             }
         }
         private void PaintPuzzleCell(BlockSurface surface,Cell cell,float amount,Color tint)
@@ -253,7 +393,7 @@ namespace Bluzzle.Presentation
         {
             foreach(var pair in blocks)PaintPuzzleCell(pair.Value.Surface,pair.Key,amount,Color.white);
         }
-        public void ShowPuzzle(PuzzleModel model,bool lastDrop=false)
+        public void ShowPuzzle(PuzzleModel model,bool lastDrop=false,int liftedSlot=-1)
         {
             // Placement/undo changes only a few cells; preserve the rest of the assembled puzzle.
             staleCells.Clear();
@@ -261,20 +401,22 @@ namespace Bluzzle.Presentation
             {
                 bool used=false;
                 foreach(var entry in model.Placed)
-                {foreach(var c in model.Pieces[entry.Key].Cells)if(c+entry.Value==cell){used=true;break;}if(used)break;}
+                {if(entry.Key==liftedSlot)continue;foreach(var c in model.Pieces[entry.Key].Cells)if(c+entry.Value==cell){used=true;break;}if(used)break;}
                 if(!used)staleCells.Add(cell);
             }
             foreach(var cell in staleCells){Release(blocks[cell]);blocks.Remove(cell);}
-            foreach(var entry in model.Placed)foreach(var c in model.Pieces[entry.Key].Cells)
+            foreach(var entry in model.Placed)
             {
-                var n=c+entry.Value;var paint=Paint(model.Pieces[entry.Key].Color);
-                if(blocks.TryGetValue(n,out var b)){if(b.Color!=paint){b.Color=paint;b.ResetLook();}continue;}
-                b=Acquire(paint);b.Transform.localPosition=Center(n);b.Transform.localScale=Vector3.one*pitch;blocks.Add(n,b);
-                if(lastDrop&&!ReducedMotion)
+                if(entry.Key==liftedSlot)continue;
+                foreach(var c in model.Pieces[entry.Key].Cells)
                 {
-                    var tile=b.Transform;
-                    var rest=tile.localPosition;
-                    motion.Animate(tile,.12f,t=>tile.localPosition=rest+Vector3.up*(.05f*pitch*(1-Motion.Cubic(t))));
+                    var n=c+entry.Value;var paint=Paint(model.Pieces[entry.Key].Color);
+                    if(blocks.TryGetValue(n,out var b)){if(b.Color!=paint){b.Color=paint;b.ResetLook();}continue;}
+                    b=Acquire(paint);b.Transform.localPosition=Center(n);b.Transform.localScale=Vector3.one*pitch;blocks.Add(n,b);
+                    if(lastDrop&&!ReducedMotion)
+                    {
+                        SeatPuzzleTile(b);
+                    }
                 }
             }
             if(plateIndex>=0)
@@ -283,11 +425,45 @@ namespace Bluzzle.Presentation
                 PaintPlate(model.Solved&&!animate?1:tuning.unfinishedInk);
                 if(animate)
                 {
+                    mosaicRevealing=true;
                     motion.Cancel(boardRoot);
-                    motion.Animate(boardRoot,tuning.revealSeconds,t=>PaintPlate(Mathf.Lerp(tuning.unfinishedInk,1,Mathf.SmoothStep(0,1,t))),delay:.12f);
+                    motion.Animate(boardRoot,tuning.revealSeconds,RevealMosaic,delay:.15f,useScaledTime:true);
                 }
             }
         }
+        private void SeatPuzzleTile(BlockVisual tile)
+        {
+            var pose=tile.Transform;
+            var rest=pose.localPosition;
+            pose.localPosition=rest+Vector3.up*(.14f*pitch);
+            motion.Animate(pose,.20f,t=>
+            {
+                float approach=Mathf.Clamp01(t/.48f);
+                pose.localPosition=rest+Vector3.up*(.14f*pitch*(1-approach*approach));
+                float seat=Mathf.Sin(Mathf.PI*Mathf.InverseLerp(.42f,1,t));
+                pose.localScale=pitch*new Vector3(1,1-.15f*seat,1);
+                // The finishing coat takes ownership after the tiles touch down.
+                if(t<.70f)tile.Surface.Accent(.23f*seat,t,SurfaceAccent.Glaze);
+                else if(!mosaicRevealing)tile.Surface.Accent(0);
+            },useScaledTime:true);
+        }
+
+        private void RevealMosaic(float t)
+        {
+            foreach(var entry in blocks)
+            {
+                var cell=entry.Key;
+                float across=(cell.X-patternOrigin.x)/(float)Mathf.Max(1,patternSize.x-1);
+                float down=(cell.Y-patternOrigin.y)/(float)Mathf.Max(1,patternSize.y-1);
+                float offset=.52f*(across*.64f+down*.36f);
+                float wash=Mathf.InverseLerp(offset,offset+.48f,t);
+                var tile=entry.Value;
+                PaintPuzzleCell(tile.Surface,cell,Mathf.Lerp(tuning.unfinishedInk,1,Mathf.SmoothStep(0,1,wash)),Color.white);
+                tile.Surface.Accent(tuning.mosaicGlaze*Mathf.Sin(wash*Mathf.PI),wash,SurfaceAccent.Glaze);
+            }
+            if(t>=1)mosaicRevealing=false;
+        }
+
         public void ClearTray()
         {
             foreach(var b in trayBlocks)Release(b);trayBlocks.Clear();foreach(var t in tray.Values)if(t){motion.Cancel(t);t.gameObject.SetActive(false);trayRoots.Push(t);}tray.Clear();
@@ -297,15 +473,15 @@ namespace Bluzzle.Presentation
         public void ShowTray(Piece[] pieces,bool pop=true)
         {
             if(trayCount!=pieces.Length)ClearTray();trayCount=pieces.Length;
-            trayScale=PuzzleTray?(trayCount>=5?.32f:.44f):.45f;
+            trayScale=PuzzleTray?(trayCount>=5?.38f:.55f):.58f;
             int columns=PuzzleTray&&trayCount>=5?(trayCount+1)/2:Mathf.Max(1,trayCount);
             if(mainCamera)
             {
                 var safe=PlayfieldMetrics.SafeRect(mainCamera);float u=PlayfieldMetrics.Unit(mainCamera);
-                var left=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.xMin+50*u,safe.yMin+300*u));
-                var right=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.xMax-50*u,safe.yMin+300*u));
+                var left=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.xMin+44*u,safe.yMin+300*u));
+                var right=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.xMax-44*u,safe.yMin+300*u));
                 float slotWidth=(right.x-left.x)/columns;
-                float halfBand=(trayCount>=5?52:94)*u;
+                float halfBand=(trayCount>=5?51:106)*u;
                 var bandLow=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.center.x,safe.yMin+300*u-halfBand));
                 var bandHigh=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.center.x,safe.yMin+300*u+halfBand));
                 foreach(var p in pieces)if(p!=null)trayScale=Mathf.Min(trayScale,slotWidth*.80f/Mathf.Max(1,p.Width),(bandHigh.z-bandLow.z)/Mathf.Max(1,p.Height));
@@ -364,6 +540,7 @@ namespace Bluzzle.Presentation
         public int HitTray(Vector2 pointer,Piece[] pieces)
         {
             int best=-1;
+            float touchRadius=56*PlayfieldMetrics.Unit(mainCamera);
             float nearest=float.MaxValue;
             for(int slot=0;slot<pieces.Length;slot++)
             {
@@ -374,8 +551,12 @@ namespace Bluzzle.Presentation
                 var point=PlayfieldMetrics.OnPlane(mainCamera,pointer,center.y);
                 float scale=root.lossyScale.x;
                 float dx=Mathf.Abs(point.x-center.x),dz=Mathf.Abs(point.z-center.z);
-                if(dx>=Mathf.Max(.8f,piece.Width*scale*.52f)||dz>=Mathf.Max(.65f,piece.Height*scale*.52f))continue;
-                float distance=dx+dz;
+                var screenCenter=(Vector2)mainCamera.WorldToScreenPoint(center);
+                Vector2 screenDelta=pointer-screenCenter;
+                bool minimumHit=Mathf.Abs(screenDelta.x)<touchRadius&&Mathf.Abs(screenDelta.y)<touchRadius;
+                bool meshHit=dx<piece.Width*scale*.58f&&dz<piece.Height*scale*.67f;
+                if(!minimumHit&&!meshHit)continue;
+                float distance=screenDelta.sqrMagnitude;
                 if(distance<nearest){nearest=distance;best=slot;}
             }
             return best;

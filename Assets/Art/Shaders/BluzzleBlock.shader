@@ -25,6 +25,7 @@ Shader "Bluzzle/Block"
         _Flash("Clear flash", Float)=0
         _ClearPreview("Clear preview: seam orientation and strength", Vector)=(0,0,0,0)
         [HideInInspector] _ShatterMotion("Shatter progress and impact", Vector)=(0,0,0,0)
+        [HideInInspector] _ActionAccent("Activity on the tile face", Vector)=(0,0,0,0)
         _Dim("Local dim", Range(0,1))=0
     }
     SubShader
@@ -44,6 +45,7 @@ Shader "Bluzzle/Block"
                 UNITY_DEFINE_INSTANCED_PROP(float, _PlateIndex)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _ClearPreview)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _ShatterMotion)
+                UNITY_DEFINE_INSTANCED_PROP(float4, _ActionAccent)
                 UNITY_DEFINE_INSTANCED_PROP(float4, _Tint)
                 UNITY_DEFINE_INSTANCED_PROP(float, _Gloss)
                 UNITY_DEFINE_INSTANCED_PROP(float, _Rim)
@@ -67,6 +69,7 @@ Shader "Bluzzle/Block"
                 float3 positionWS:TEXCOORD0;
                 float3 normalWS:TEXCOORD1;
                 float2 offset:TEXCOORD2;
+                half tileFace:TEXCOORD3;
                 half4 paint:COLOR;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
@@ -108,9 +111,8 @@ Shader "Bluzzle/Block"
                     o.positionCS.z=lerp(priority.z/priority.w*o.positionCS.w,o.positionCS.z,.005);
                 }
                 o.normalWS=TransformObjectToWorldNormal(normal);
-                float3 center=TransformObjectToWorld(float3(0,0,0));
-                float size=length(TransformObjectToWorldDir(float3(1,0,0),false));
-                o.offset=(o.positionWS.xz-center.xz)/max(size,0.0001);
+                o.offset=input.positionOS.xz;
+                o.tileFace=input.normalOS.y;
                 o.paint=input.color*UNITY_ACCESS_INSTANCED_PROP(Wear,_Tint);
                 return o;
             }
@@ -166,8 +168,10 @@ Shader "Bluzzle/Block"
                     float rim=smoothstep(.32,.35,edge)*(1-smoothstep(.425,.45,edge));
                     color=lerp(color,input.paint.rgb*.42,rim*.80*smoothstep(.65,.90,n.y));
                 }
+                // Shade the transfer against its own tile normal during a turnover.
+                float face=saturate(input.tileFace);
                 float ink=UNITY_ACCESS_INSTANCED_PROP(Wear,_Ink);
-                if(ink>.001 && n.y>.60)
+                if(ink>.001 && face>.58)
                 {
                     float4 region=UNITY_ACCESS_INSTANCED_PROP(Wear,_InlayUV);
                     float2 uv=region.xy+clamp(input.offset*1.20,-.498,.498)*region.zw;
@@ -180,7 +184,7 @@ Shader "Bluzzle/Block"
                         pigment.a*=all(uv>=lo)&&all(uv<=lo+float2(.5,1.0/3.0));
                     }
                     color=lerp(color,pigment.rgb*UNITY_ACCESS_INSTANCED_PROP(Wear,_InlayTint).rgb*(.88+.12*nl),
-                               pigment.a*ink*smoothstep(.60,.91,n.y));
+                               pigment.a*ink*smoothstep(.60,.91,face));
                 }
                 if(preview.x>.5)
                 {
@@ -195,6 +199,25 @@ Shader "Bluzzle/Block"
                     float cut=1-smoothstep(.011,.014+edge,d);
                     color=lerp(color,lerp(color,float3(1,.87,.63),.44),mask*bevel*.74);
                     color=lerp(color,color*.22,mask*cut*.91);
+                }
+                float4 accent=UNITY_ACCESS_INSTANCED_PROP(Wear,_ActionAccent);
+                if(accent.x>0)
+                {
+                    if(accent.z>1.5)
+                    {
+                        float dist=(across-lerp(-.62,.62,accent.y))/.115;
+                        color+=float3(1,.86,.64)*exp(-dist*dist)*accent.x*smoothstep(.60,.95,face);
+                    }
+                    else
+                    {
+                        float radius=length(input.offset);
+                        float approach=1-pow(1-accent.y,2);
+                        float ring=1-smoothstep(.018,.060,abs(radius-lerp(.07,.43,approach)));
+                        float body=1-smoothstep(.12,.49,radius);
+                        float tint=saturate(ring*.79+body*.44);
+                        float3 pigment=accent.z>.5?float3(.86,.97,.56):float3(.98,.56,.14);
+                        color=lerp(color,pigment,tint*accent.x*smoothstep(.52,.92,face));
+                    }
                 }
                 float4 shatter=UNITY_ACCESS_INSTANCED_PROP(Wear,_ShatterMotion);
                 if(shatter.x>0)

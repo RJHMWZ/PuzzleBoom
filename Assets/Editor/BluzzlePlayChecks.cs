@@ -19,28 +19,11 @@ namespace Bluzzle.EditorTools
         {
             if(!EditorApplication.isPlaying||!Game)throw new InvalidOperationException("Open Bluzzle and enter Play");
             var game=Game;game.Menu();var saves=new Dictionary<string,string>();
-            foreach(var key in new[]{"Bluzzle.DemoRun.Classic","Bluzzle.DemoRun.Rush","Bluzzle.DemoLevel.Classic","Bluzzle.DemoLevel.Rush","Bluzzle.Best.Classic","Bluzzle.Best.Rush","Bluzzle.Stage","Bluzzle.PuzzleLevel","Bluzzle.FlipLevel"})
-                saves[key]=PlayerPrefs.HasKey(key)?(key.Contains("Run.")?PlayerPrefs.GetString(key):PlayerPrefs.GetInt(key).ToString()):null;
+            foreach(var key in new[]{"Bluzzle.PuzzleLevel","Bluzzle.FlipLevel","Bluzzle.PuzzleCompleted","Bluzzle.FlipCompleted"})
+                saves[key]=PlayerPrefs.HasKey(key)?PlayerPrefs.GetInt(key).ToString():null;
             try
             {
                 PlayerPrefs.SetInt("Bluzzle.PuzzleLevel",1);PlayerPrefs.SetInt("Bluzzle.FlipLevel",1);
-                game.SelectLevel(GameMode.Rush,1);
-                // Isolate the board-scoring fixture from the authored Rush opening.
-                for(int y=0;y<game.Board.Height;y++)for(int x=0;x<game.Board.Width;x++)game.Board.RestoreCell(new Cell(x,y),default);
-                game.Relayout();
-                game.TrayPieces[0]=Piece.FromRows("XXXX",4);game.TrayPieces[1]=Piece.FromRows("X",0);game.TrayPieces[2]=Piece.FromRows("XXXX",1);
-                Check(game.Place(1,new Cell(0,5)),"single placement");Check(game.Score==1,"single score");
-                Check(!game.Place(0,new Cell(0,5)),"overlap rejected");
-                Check(game.Place(0,new Cell(0,6)),"bar placement");Check(game.Place(2,new Cell(4,6)),"row completion");
-                Check(game.Score==19&&game.Board.Count==1,"observed score and remaining cells");
-                Check(game.TrayPieces.Length==3&&game.AvailablePieces==3,"tray refilled");
-                game.Pause();Check(game.ScreenState==GameScreen.Paused,"pause");game.Resume();Check(game.ScreenState==GameScreen.Playing,"resume");
-                game.Menu();game.StartGame(GameMode.Rush);Check(game.Score==19&&game.Board.Count==1,"resume saved run");
-                game.SelectLevel(GameMode.Rush,1);Check(game.Board.Width==8&&game.Board.Height==10&&game.Remaining==game.RushLevel.Seconds,"rush dimensions and timer");
-                typeof(BluzzleSession).GetProperty("Remaining").SetValue(game,0f);
-                typeof(BluzzleSession).GetMethod("Finish",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(game,new object[]{false});
-                Check(game.CanRevive,"first revive offered");game.Revive();Check(game.ScreenState==GameScreen.Playing&&game.Remaining==20&&game.AvailablePieces==3,"Rush revive restores 20 seconds and fitting tray");
-                typeof(BluzzleSession).GetMethod("Finish",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(game,new object[]{false});Check(!game.CanRevive,"second revive rejected");
                 game.StartGame(GameMode.Puzzle);int steps=0;
                 while(!game.Puzzle.Solved&&steps++<10)
                 {
@@ -56,13 +39,13 @@ namespace Bluzzle.EditorTools
                     Check(game.Place(hint.Slot,hint.Origin),"flip stamp");
                 }
                 Check(game.ScreenState==GameScreen.Won&&game.Flip.Moves==2,"reference flip solved in par 2");
-                game.Menu();game.Settings();game.Tutorial(0);game.ClosePanel();game.Menu();game.Scores();game.ClosePanel();
-                Directory.CreateDirectory("Documentation/Verification");File.WriteAllText("Documentation/Verification/playable-checks.txt","PASS in actual Unity Play: legal/illegal placement, Rush row score 19, row removal without residual occupancy, tray refill, pause/resume, saved-run restore, Rush 8x10/120s, one-time revive (fitting tray, Rush 20s), Puzzle solved, Flip solved in par 2, settings/tutorial/scores navigation.\n");
+                game.Menu();game.Settings();game.Tutorial();game.ClosePanel();
+                Directory.CreateDirectory("Documentation/Verification");File.WriteAllText("Documentation/Verification/playable-checks.txt","PASS in actual Unity Play: Mosaic solved, Flip solved in par 2, settings and help navigation.\n");
                 Debug.Log("Bluzzle playable checks passed");
             }
             finally
             {
-                game.Menu();foreach(var entry in saves){if(entry.Value==null)PlayerPrefs.DeleteKey(entry.Key);else if(entry.Key.Contains("Run."))PlayerPrefs.SetString(entry.Key,entry.Value);else PlayerPrefs.SetInt(entry.Key,int.Parse(entry.Value));}
+                game.Menu();foreach(var entry in saves){if(entry.Value==null)PlayerPrefs.DeleteKey(entry.Key);else PlayerPrefs.SetInt(entry.Key,int.Parse(entry.Value));}
                 game.Menu();
             }
         }
@@ -98,7 +81,6 @@ namespace Bluzzle.EditorTools
         }
         [MenuItem("Bluzzle/Preview/Menu")]public static void Menu(){Game.Menu();}
         
-        [MenuItem("Bluzzle/Preview/Rush")]public static void Rush(){Game.StartGame(GameMode.Rush);}
         [MenuItem("Bluzzle/Preview/Puzzles")]public static void Puzzle(){Game.StartGame(GameMode.Puzzle);}
         [MenuItem("Bluzzle/Preview/Flip")]public static void Flip(){Game.StartGame(GameMode.Flip);}
         [MenuItem("Bluzzle/Preview/Pause")]public static void Pause(){Game.Pause();}

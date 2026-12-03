@@ -7,10 +7,42 @@ namespace Bluzzle.Game
     {
         private sealed class Option {public int Piece,Rotation;public Cell At;public ulong Mask;}
         public static bool TryHint(PuzzleModel model,out int index,out Cell origin,out int rotation)
+            =>TryHint(model,0,out index,out origin,out rotation);
+
+        public static bool TryRecovery(PuzzleModel model,out int index)
+        {
+            var placed=model.Placed.Keys.OrderBy(slot=>slot).ToArray();
+            // Keep as many fitted pieces as possible. Some traps require moving two pieces.
+            for(int count=1;count<=placed.Length;count++)
+            {
+                if(FindRelease(0,count,0,out int release))
+                {
+                    index=placed.First(slot=>(release&(1<<slot))!=0);
+                    return true;
+                }
+            }
+            index=-1;
+            return false;
+
+            bool FindRelease(int start,int count,int mask,out int result)
+            {
+                if(count==0)
+                {
+                    result=mask;
+                    return TryHint(model,mask,out _,out _,out _);
+                }
+                for(int i=start;i<=placed.Length-count;i++)
+                    if(FindRelease(i+1,count-1,mask|(1<<placed[i]),out result))return true;
+                result=0;
+                return false;
+            }
+        }
+
+        private static bool TryHint(PuzzleModel model,int release,out int index,out Cell origin,out int rotation)
         {
             index=rotation=0;origin=default;ulong target=0,occupied=0;int assigned=0;
             foreach(var c in model.Target)target|=1UL<<(c.Y*8+c.X);
-            foreach(var e in model.Placed){assigned|=1<<e.Key;foreach(var c in model.Pieces[e.Key].Cells)occupied|=1UL<<((c.Y+e.Value.Y)*8+c.X+e.Value.X);}
+            foreach(var e in model.Placed){if((release&(1<<e.Key))!=0)continue;assigned|=1<<e.Key;foreach(var c in model.Pieces[e.Key].Cells)occupied|=1UL<<((c.Y+e.Value.Y)*8+c.X+e.Value.X);}
             var byPiece=new List<Option>[model.Pieces.Length];var byCell=new List<Option>[64];
             for(int i=0;i<64;i++)byCell[i]=new List<Option>();
             for(int i=0;i<model.Pieces.Length;i++)

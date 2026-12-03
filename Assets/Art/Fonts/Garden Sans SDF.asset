@@ -78,9 +78,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
   m_Name: Garden Sans SDF
   m_EditorClassIdentifier: 
-  hashCode: 0
+  hashCode: -1509365115
   material: {fileID: -1388990871182251737}
-  materialHashCode: -2006316128
+  materialHashCode: -120448763
   m_Version: 1.1.0
   m_SourceFontFileGUID: e3265ab4bf004d28a9537516768c1c75
   m_SourceFontFile_EditorRef: {fileID: 12800000, guid: e3265ab4bf004d28a9537516768c1c75,
@@ -2592,7 +2592,8 @@ MonoBehaviour:
   m_FontFeatureTable:
     m_GlyphPairAdjustmentRecords: []
   fallbackFontAssets: []
-  m_FallbackFontAssetTable: []
+  m_FallbackFontAssetTable:
+  - {fileID: 11400000, guid: 6fe69b6e0b3e56f4691ba2becc800a3e, type: 2}
   m_CreationSettings:
     sourceFontFileName: 
     sourceFontFileGUID: 

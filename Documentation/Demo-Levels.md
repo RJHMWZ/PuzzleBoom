@@ -1,49 +1,21 @@
-# Three modes, fifteen levels
+# Flip and Mosaic
 
-The home screen shows Flip, Mosaic and Rush. Each mode has five directly selectable levels. NEXT advances after a win and PLAY AGAIN returns from level five to level one.
+The home screen shows Flip first and Mosaic second. Each mode has five selectable levels. Next advances after a win. At level five, Levels returns to the same mode?s picker. A check indicates a completed level.
 
-## Flip
+| Level | Flip board | Flip stamps | Flip shortest solution | Flip time / moves | Mosaic time / moves |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 4 ? 4 | 1 | 2 | 45 s / 5 | 65 s / 7 |
+| 2 | 5 ? 5 | 1 | 3 | 55 s / 7 | 70 s / 7 |
+| 3 | 5 ? 5 | 2 | 5 | 65 s / 9 | 75 s / 8 |
+| 4 | 6 ? 6 | 2 | 7 | 80 s / 11 | 90 s / 9 |
+| 5 | 7 ? 7 | 2 | 9 | 95 s / 13 | 100 s / 10 |
 
-| Level | Board | Stamps | Shortest solution |
-| --- | --- | --- | --- |
-| 1 | 4 × 4 | 1 | 2 moves |
-| 2 | 5 × 5 | 1 | 3 moves |
-| 3 | 5 × 5 | 2 | 5 moves |
-| 4 | 6 × 6 | 2 | 7 moves |
-| 5 | 7 × 7 | 2 | 9 moves |
+Flip wins when every flower is closed. Mosaic wins when all pieces fill the target. A legal stamp or a piece dropped into a new valid position spends one move. A cancelled or invalid drop, a rotation and Hint are free. The first Undo of a paid placement in a level-one attempt returns one move. Further placement undos restore the board and keep spent moves. Drag a fitted Mosaic piece back into the tray to lift it out for free. If the board has no solution from the current placements, Hint marks a piece to move.
 
-The move counts describe the shortest solutions. Players can take extra moves and use Undo, Hint or Restart without a timer. Mosaic continues to use five shapes with a botanical engraving and no timer.
+In level one the clock waits for a tray interaction. It freezes in Help, Pause, the restart confirmation and when the app goes to the background. The first visit to level one shows the mode?s example, and Flip level three introduces the two stamps. A solution on the last move wins. Reaching zero time or moves on an unfinished board opens Try Again and Menu. Try Again starts the same level with its full budget.
 
-## Rush
+## Editing in Unity
 
-Every board begins with a hand-designed cluster of tiles and a set of pieces that can trigger its objective. Clear the objective to move to the next prepared board. The countdown, score and rotation budget carry forward. Diversions can still be played with spare pieces and the regular refill dealer.
+Adjust **Flip Limits** and **Mosaic Limits** in `Assets/Settings/BluzzleGameTuning.asset`. The arrays list levels 1 to 5. The scene hierarchy under **Editable presentation** includes **Menu UI**, **Flip UI**, **Puzzle UI**, and both failure panels. Each gameplay UI has a **Round limits** group. Enable a template in Edit mode to see its layout.
 
-| Level | Board objective | Boards | Starting clock |
-| --- | --- | --- | --- |
-| 1 · Line Sweep | Clear two lines | 2 | 70 s |
-| 2 · Double Cut | Clear two lines in a single drop | 2 | 65 s |
-| 3 · Gold Chain | Clear lines on two consecutive drops. Catch the gold tile for bonus time | 2 | 65 s |
-| 4 · Cross Cut | Clear a row and a column in the same drop | 2 | 60 s |
-| 5 · Finale | Clear three lines in a single drop | 3 | 75 s |
-
-The goal and progress sit above the board. Clearing earns time using the existing rules and briefly warms the clock plate. Tiles shatter outward from the drop. A double or triple clear spreads the shards farther with a layered sound. Camera and board remain fixed. Reduce Motion skips the break-up animation and advances immediately.
-
-A paused Rush save includes the current board and objective progress. Previously saved score-based runs can still finish with their original goal when loaded. Starting a fresh level uses the new campaign. One revive remains available and restores 20 seconds after a time-out.
-
-Rush opening previews are under **Editable presentation → Porcelain studies**. The editable HUD is **Rush challenge UI**. The layout and hand descriptions are in `Assets/Scripts/Pieces/RushChallenges.cs`.
-
-## Sunny garden theme
-
-The cream botanical background, sage resting tiles, seven ceramic block colours, dark green typography and large pastel buttons replace the old dark presentation. The board and tray are still meshes; the background is the only new bitmap (512 ? 768 JPEG). The game uses a 512 ? 512 static ASCII font atlas and an original quiet 16-second music loop, imported as mono Vorbis. Runtime and editor previews share the same theme.
-
-Scene content remains editable under **Editable presentation** in Assets/Scenes/Bluzzle.unity. Only Menu UI is enabled initially. Enable another UI/board group temporarily to edit it, then disable it again. Child layout, text, size and colour overrides are applied to runtime views. A BlockSurface's Override Look enables its authored appearance. Root Canvas transforms are controlled by the current screen size and are intentionally excluded from runtime overrides.
-
-## Validation
-
-Unity Play checks cover all 15 rounds, win/next/replay, Rush save/resume, legal and illegal placement, row clearing, tray refill, pause/resume, one-time revive, Puzzle/Flip solutions and panel navigation. Reports are in Verification/demo-logic-checks.txt, demo-play-checks.txt and playable-checks.txt. Current visuals use Verification/garden-*.png. Older captures and reference reports are historical.
-
-The audience direction is women aged 45+ in Europe and North America, including the supplied TikTok and AppLovin acquisition contexts. The theme is a design implementation for that brief; it has not yet been tested with that audience. No ad network SDK was added in this change.
-
-## Effects verification
-
-Run **Bluzzle → Verify comfortable effects** to check the stationary board, shard pooling, gold timing and the reduced-motion path. Rush previews show fractures on the completed rows and columns. Same-colour bonded neighbours shatter slightly after the completed lines. `Verification/Campaign` contains actual editor captures of the new boards and a recording of the finale.
+Use **Bluzzle ? Verify five-level demo in Play** to verify completion and progression for all ten levels. **Verify quiet layout and drags** covers all ten level layouts, portrait ratios, simulated safe area and drag interactions. Older Rush captures in Verification show earlier versions.

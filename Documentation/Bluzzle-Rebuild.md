@@ -1,4 +1,4 @@
-> Current version: Classic has been removed. The game now has Rush, Puzzle and Flip (five levels each) and the Sunny Garden theme. See [Demo-Levels.md](Demo-Levels.md) and [Garden-Assets.md](Garden-Assets.md). The reconstruction notes and captures below describe the earlier reference build.
+> The current game has Flip and Mosaic, with five timed, move-limited levels each. See [Demo Levels](Demo-Levels.md) for the current rules. The reconstruction notes and captures below describe the earlier reference build.
 
 # Bluzzle 重建工程与验证记录
 

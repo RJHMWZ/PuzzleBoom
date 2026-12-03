@@ -6,11 +6,12 @@ namespace Bluzzle.Presentation
 {
     public sealed class Motion : MonoBehaviour
     {
-        private sealed class Track { public UnityEngine.Object Owner;public float Age,Duration,Delay;public Action<float> Sample;public Action Done;public bool Active=true; }
+        private sealed class Track { public UnityEngine.Object Owner;public float Age,Duration,Delay;public Action<float> Sample;public Action Done;public bool Active=true,UseScaledTime; }
         private readonly List<Track> tracks=new List<Track>();
         private readonly List<Track> frameTracks=new List<Track>();
-        public void Animate(UnityEngine.Object owner,float seconds,Action<float> sample,Action done=null,float delay=0)
-        {tracks.Add(new Track{Owner=owner,Duration=Mathf.Max(.001f,seconds),Sample=sample,Done=done,Delay=delay});}
+        public bool GameplayPaused {get;set;}
+        public void Animate(UnityEngine.Object owner,float seconds,Action<float> sample,Action done=null,float delay=0,bool useScaledTime=false)
+        {tracks.Add(new Track{Owner=owner,Duration=Mathf.Max(.001f,seconds),Sample=sample,Done=done,Delay=delay,UseScaledTime=useScaledTime});}
         public void Cancel(UnityEngine.Object owner){foreach(var t in tracks)if(t.Owner==owner)t.Active=false;}
         private void Update()
         {
@@ -20,7 +21,8 @@ namespace Bluzzle.Presentation
             foreach(var t in frameTracks)
             {
                 if(!t.Active)continue;if(!t.Owner){t.Active=false;continue;}
-                t.Age+=Time.unscaledDeltaTime;if(t.Age<t.Delay)continue;
+                if(t.UseScaledTime&&GameplayPaused)continue;
+                t.Age+=t.UseScaledTime?Time.deltaTime:Time.unscaledDeltaTime;if(t.Age<t.Delay)continue;
                 float p=Mathf.Clamp01((t.Age-t.Delay)/t.Duration);
                 try
                 {

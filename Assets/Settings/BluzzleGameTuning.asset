@@ -25,18 +25,13 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 7ed006b6cc160ad42971eb4e1e74058b, type: 3}
   sounds:
   - {fileID: 8300000, guid: d19597fa7c6a77741bc6bb9ef793dc93, type: 3}
-  - {fileID: 8300000, guid: f37654815c7bf5246b14751c11f3bc7f, type: 3}
   - {fileID: 8300000, guid: e3ce7356191c61745b565c2c39355bd5, type: 3}
   - {fileID: 8300000, guid: b236325fa75d6b245b32e076d6e2d718, type: 3}
-  - {fileID: 8300000, guid: c242dcf8781126b49a00612cf79aa885, type: 3}
   - {fileID: 8300000, guid: 946136aef6de54242abc4ed030bc7ce9, type: 3}
-  - {fileID: 8300000, guid: 1268038761ffbaa48b1ad0c91e559e2a, type: 3}
   - {fileID: 8300000, guid: 3a51b669ad85ee14ba248acfb624f978, type: 3}
-  - {fileID: 8300000, guid: 6bf362d24ef81c241ad96aada5fa84cc, type: 3}
   - {fileID: 8300000, guid: e4e45894914f5314bb40f82663c6d304, type: 3}
   - {fileID: 8300000, guid: 05735060d5841694e8b55c5e3af257bd, type: 3}
   - {fileID: 8300000, guid: d215bec93cd15f042b684329ccb40e26, type: 3}
-  - {fileID: 8300000, guid: 4db9646a8f746ad49a4ae559d626a83e, type: 3}
   - {fileID: 8300000, guid: 2251c2efb86408b42be5af2e0d645888, type: 3}
   - {fileID: 8300000, guid: 056cc8c104382ba4698265027dc57d46, type: 3}
   inlayAtlas: {fileID: 2800000, guid: 1bf73c130a478974ba5b02917ca5fb54, type: 3}
@@ -62,8 +57,33 @@ MonoBehaviour:
     scale: 1
     tint: {r: 1, g: 1, b: 1, a: 1}
   unfinishedInk: 0.58
-  revealSeconds: 0.35
+  revealSeconds: 0.55
   predictionInk: 0.98
-  initialRotations: 3
-  rushSeconds: 120
-  singleLinePoints: 10
+  rushAfterglow: 0.88
+  flipTurnSeconds: 0.29
+  mosaicGlaze: 0.21
+  flipBloomSeconds: 0.92
+  mosaicPrintSeconds: 0.75
+  failureWiltSeconds: 0.48
+  flipLimits:
+  - seconds: 45
+    moves: 5
+  - seconds: 55
+    moves: 7
+  - seconds: 65
+    moves: 9
+  - seconds: 80
+    moves: 11
+  - seconds: 95
+    moves: 13
+  mosaicLimits:
+  - seconds: 65
+    moves: 7
+  - seconds: 70
+    moves: 7
+  - seconds: 75
+    moves: 8
+  - seconds: 90
+    moves: 9
+  - seconds: 100
+    moves: 10

@@ -49,16 +49,12 @@ namespace Bluzzle.EditorTools
             EditorUtility.SetDirty(tuning);
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
             var cameraObject=new GameObject("Orthographic camera",typeof(Camera),typeof(AudioListener),typeof(UniversalAdditionalCameraData),typeof(PortraitCamera));
-            cameraObject.tag="MainCamera";var camera=cameraObject.GetComponent<Camera>();camera.orthographic=true;camera.orthographicSize=7.466667f;camera.nearClipPlane=.1f;camera.farClipPlane=80;camera.allowHDR=true;
+            cameraObject.tag="MainCamera";var camera=cameraObject.GetComponent<Camera>();camera.orthographic=true;camera.orthographicSize=7.466667f;camera.nearClipPlane=.1f;camera.farClipPlane=80;camera.allowHDR=false;
             float tilt=tuning.visuals.cameraTilt*Mathf.Deg2Rad;var aim=new Vector3(0,0,-.07f);camera.transform.position=aim+new Vector3(0,Mathf.Cos(tilt),-Mathf.Sin(tilt))*20;camera.transform.LookAt(aim,Vector3.forward);
-            cameraObject.GetComponent<PortraitCamera>().Configure(tuning.visuals);cameraObject.GetComponent<UniversalAdditionalCameraData>().renderPostProcessing=true;
+            cameraObject.GetComponent<PortraitCamera>().Configure(tuning.visuals);cameraObject.GetComponent<UniversalAdditionalCameraData>().renderPostProcessing=false;
             var light=new GameObject("Softbox sun",typeof(Light)).GetComponent<Light>();light.type=LightType.Directional;light.intensity=1;light.shadows=LightShadows.Soft;light.shadowStrength=.65f;light.shadowBias=.015f;light.shadowNormalBias=.05f;light.transform.rotation=Quaternion.LookRotation(new Vector3(.25f,-1,-.4f));
             RenderSettings.sun=light;RenderSettings.ambientMode=AmbientMode.Flat;RenderSettings.ambientLight=new Color(.3f,.3f,.4f);RenderSettings.skybox=null;
             var floor=new GameObject("Shader backdrop",typeof(MeshFilter),typeof(MeshRenderer));floor.GetComponent<MeshFilter>().sharedMesh=tuning.floorMesh;floor.GetComponent<MeshRenderer>().sharedMaterial=tuning.backgroundMaterial;floor.transform.position=new Vector3(0,-.3f,0);
-            var volume=new GameObject("Mobile bloom",typeof(Volume)).GetComponent<Volume>();volume.isGlobal=true;
-            const string volumePath="Assets/Settings/BluzzleBloom.asset";var profile=AssetDatabase.LoadAssetAtPath<VolumeProfile>(volumePath);
-            if(!profile){profile=ScriptableObject.CreateInstance<VolumeProfile>();AssetDatabase.CreateAsset(profile,volumePath);var bloom=profile.Add<Bloom>(true);bloom.intensity.Override(.22f);bloom.threshold.Override(1.15f);bloom.scatter.Override(.5f);bloom.highQualityFiltering.Override(false);AssetDatabase.AddObjectToAsset(bloom,profile);}
-            volume.sharedProfile=profile;
             var root=new GameObject("Bluzzle game");root.AddComponent<BluzzleSession>().Configure(tuning,camera,floor.GetComponent<MeshRenderer>());
             Prefab("Assets/Prefabs/Blocks/PaintedBlock.prefab",tuning.blockMesh,tuning.blockMaterial);
             Prefab("Assets/Prefabs/Board/Tile.prefab",tuning.tileMesh,tuning.blockMaterial);

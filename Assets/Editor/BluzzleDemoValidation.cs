@@ -16,18 +16,17 @@ namespace Bluzzle.EditorTools
     {
         private const string Pending="Bluzzle.DemoValidation.Pending";
         private static System.Collections.Generic.Dictionary<string,string> savedPrefs;
-        private static readonly string[] IntPrefs={"Bluzzle.PuzzleLevel","Bluzzle.FlipLevel","Bluzzle.DemoLevel.Classic","Bluzzle.DemoLevel.Rush","Bluzzle.Best.Classic","Bluzzle.Best.Rush","Bluzzle.ReduceMotion"};
+        private static readonly string[] IntPrefs={"Bluzzle.PuzzleLevel","Bluzzle.FlipLevel","Bluzzle.PuzzleCompleted","Bluzzle.FlipCompleted","Bluzzle.ReduceMotion"};
         private static void SavePreferences()
         {
             savedPrefs=new System.Collections.Generic.Dictionary<string,string>();
             foreach(var key in IntPrefs)savedPrefs[key]=PlayerPrefs.HasKey(key)?PlayerPrefs.GetInt(key).ToString():null;
-            foreach(var mode in new[]{"Classic","Rush"}){var key="Bluzzle.DemoRun."+mode;savedPrefs[key]=PlayerPrefs.HasKey(key)?PlayerPrefs.GetString(key):null;}
         }
         private static void RestorePreferences()
         {
             if(savedPrefs==null)return;
             foreach(var entry in savedPrefs)
-            {if(entry.Value==null)PlayerPrefs.DeleteKey(entry.Key);else if(entry.Key.Contains("DemoRun."))PlayerPrefs.SetString(entry.Key,entry.Value);else PlayerPrefs.SetInt(entry.Key,int.Parse(entry.Value));}
+            {if(entry.Value==null)PlayerPrefs.DeleteKey(entry.Key);else PlayerPrefs.SetInt(entry.Key,int.Parse(entry.Value));}
             savedPrefs=null;PlayerPrefs.Save();
         }
         static BluzzleDemoValidation(){EditorApplication.playModeStateChanged+=OnPlay;EditorApplication.update+=Poll;}
@@ -85,11 +84,12 @@ namespace Bluzzle.EditorTools
                 var retained=visuals[new Cell(0,0)];
                 flip.Stamp(one,new Cell(1,0));view.Flip(flip);
                 if(!ReferenceEquals(retained,visuals[new Cell(0,0)]))throw new Exception("Flip rebuilt an unchanged cell");
-                var effects=game.GetComponent<BlockEffects>();effects.ResetEffects();
+                var tuning=AssetDatabase.LoadAssetAtPath<GameTuning>("Assets/Settings/BluzzleGameTuning.asset");
+                var effects=game.gameObject.AddComponent<BlockEffects>();effects.Initialize(view,tuning.glowMaterial);
                 effects.Burst(Vector3.zero,Color.white,500);
                 var particles=(System.Collections.ICollection)typeof(BlockEffects).GetField("particles",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(effects);
                 if(particles.Count!=72)throw new Exception("Spark budget was not enforced");
-                effects.ResetEffects();
+                effects.ResetEffects();UnityEngine.Object.Destroy(effects);
                 File.WriteAllText("Documentation/Verification/demo-pooling-checks.txt","PASS in Unity Play: 40 warmed board rebuilds keep mesh object count stable; unchanged Flip cell retains visual; burst of 500 limited to 72 sparks; effects reset.\n");
             }
             catch(Exception e){Fail(e);yield break;}
@@ -114,7 +114,7 @@ namespace Bluzzle.EditorTools
             Capture(game.Camera,"demo-menu-drop");
             yield return new WaitForSeconds(3f);
             Capture(game.Camera,"demo-menu-clear");
-            game.ShowLevels(GameMode.Rush);yield return new WaitForSeconds(.3f);
+            game.ShowLevels(GameMode.Flip);yield return new WaitForSeconds(.3f);
             Capture(game.Camera,"demo-levels");
             game.SelectLevel(GameMode.Puzzle,5);
             while(!game.Puzzle.Solved)
@@ -126,7 +126,7 @@ namespace Bluzzle.EditorTools
             try
             {
                 RestorePreferences();
-                File.WriteAllText("Documentation/Verification/demo-validation.txt","PASS: Unity "+Application.unityVersion+"; APK reference rules, five-level logic, 15 runtime rounds, pooling, incremental presentation, three-mode navigation, repeated drags; three modes, menu, level chooser and completion captures. Preferences restored.\n");
+                File.WriteAllText("Documentation/Verification/demo-validation.txt","PASS: Unity "+Application.unityVersion+"; APK reference rules, five-level logic, 10 runtime rounds, pooling, incremental presentation, two-mode navigation, repeated drags; two modes, menu, level chooser and completion captures. Preferences restored.\n");
                 Debug.Log("Demo validation complete");
                 if(Application.isBatchMode)EditorApplication.Exit(0);else EditorApplication.isPlaying=false;
             }

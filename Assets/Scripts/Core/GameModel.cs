@@ -263,7 +263,7 @@ namespace Bluzzle.Game
         public readonly HashSet<Cell> Target;
         public readonly Piece[] Pieces;
         private readonly Dictionary<int,Cell> placed=new Dictionary<int,Cell>();
-        private sealed class Snapshot {public Dictionary<int,Cell> Placed;public Piece[] Pieces;}
+        private sealed class Snapshot {public Dictionary<int,Cell> Placed;public Piece[] Pieces;public bool SpentMove;}
         private readonly Stack<Snapshot> history=new Stack<Snapshot>();
         public IReadOnlyDictionary<int,Cell> Placed => placed;
         public bool Solved => placed.Count==Pieces.Length;
@@ -283,11 +283,30 @@ namespace Bluzzle.Game
             return true;
         }
         public bool Place(int index,Cell origin)
-        {if(!CanPlace(index,origin))return false;Remember();placed[index]=origin;return true;}
+        {if(!CanPlace(index,origin))return false;Remember(true);placed[index]=origin;return true;}
         public void TakeBack(int index){if(placed.ContainsKey(index)){Remember();placed.Remove(index);}}
         public void Rotate(int index){if(placed.ContainsKey(index))return;Remember();Pieces[index].Rotate();}
-        public bool Undo(){if(history.Count==0)return false;var previous=history.Pop();placed.Clear();foreach(var e in previous.Placed)placed.Add(e.Key,e.Value);for(int i=0;i<Pieces.Length;i++)Pieces[i]=previous.Pieces[i];return true;}
-        private void Remember(){history.Push(new Snapshot{Placed=new Dictionary<int,Cell>(placed),Pieces=Pieces.Select(p=>p.Copy()).ToArray()});}
+        public bool Undo()=>Undo(out _);
+        public bool Undo(out bool spentMove)
+        {
+            spentMove=false;
+            if(history.Count==0)return false;
+            var previous=history.Pop();
+            spentMove=previous.SpentMove;
+            placed.Clear();
+            foreach(var entry in previous.Placed)placed.Add(entry.Key,entry.Value);
+            for(int i=0;i<Pieces.Length;i++)Pieces[i]=previous.Pieces[i];
+            return true;
+        }
+        private void Remember(bool spentMove=false)
+        {
+            history.Push(new Snapshot
+            {
+                Placed=new Dictionary<int,Cell>(placed),
+                Pieces=Pieces.Select(p=>p.Copy()).ToArray(),
+                SpentMove=spentMove
+            });
+        }
     }
 
     public sealed class FlipModel

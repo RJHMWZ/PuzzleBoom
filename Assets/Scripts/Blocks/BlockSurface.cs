@@ -2,11 +2,26 @@ using UnityEngine;
 
 namespace Bluzzle.Art
 {
+    public enum SurfaceAccent { AmberRing, LeafRing, Glaze }
+
     /// <summary>Presentation-only instance data. Shared materials are never mutated.</summary>
     [ExecuteAlways]
     [RequireComponent(typeof(MeshRenderer))]
     public sealed class BlockSurface : MonoBehaviour
     {
+        private static readonly int ActionAccent=Shader.PropertyToID("_ActionAccent");
+        private Vector4 actionAccent;
+
+        public void Accent(float strength,float progress=0,SurfaceAccent kind=SurfaceAccent.AmberRing)
+        {
+            var value=strength>0?new Vector4(strength,progress,(float)kind,0):Vector4.zero;
+            if(actionAccent==value)return;
+            actionAccent=value;
+            if(properties==null)ApplySerializedLook();
+            properties.SetVector(ActionAccent,value);
+            target.SetPropertyBlock(properties);
+        }
+
         private static readonly int ShatterMotion=Shader.PropertyToID("_ShatterMotion");
         private Vector4 shatterMotion;
         public void Shatter(float progress,float intensity=0)
@@ -73,6 +88,7 @@ namespace Bluzzle.Art
             properties.SetFloat(PlateIndex,plateIndex);properties.SetVector(InlayUV,inlayUV);properties.SetFloat(Ink,inlayOpacity);properties.SetColor(InlayTint,inlayTint);
             properties.SetVector(ClearPreview,clearPreview);
             properties.SetVector(ShatterMotion,shatterMotion);
+            properties.SetVector(ActionAccent,actionAccent);
             properties.SetColor(Tint, paint);
             properties.SetFloat(Gloss, gloss);
             properties.SetFloat(Rim, rim);
