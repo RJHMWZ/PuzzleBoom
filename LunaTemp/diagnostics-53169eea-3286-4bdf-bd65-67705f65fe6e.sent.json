@@ -1,24 +1,24 @@
 {
-  "BuildID": "6a37e0fd-af4b-40e5-ba3b-943d9ae47532",
+  "BuildID": "53169eea-3286-4bdf-bd65-67705f65fe6e",
   "Command": "project:build",
   "ProjectID": "371e689aff19b214997fb2b4b3a7625f",
-  "ProjectStateHash": "5346fbb025389596fb048889c81316c40611a34630076de2f0d9689ae8797df3",
+  "ProjectStateHash": "12be42599a1378b266fdfe5a30e9a9abda33c5171fc9e4aaafdfe0091bd439a8",
   "StageCompletedAt": 3,
   "EarliestFatalError": 0,
-  "StartTime": 1796365347123,
-  "EndTime": 1796365380528,
+  "StartTime": 1796365450826,
+  "EndTime": 1796365480967,
   "PlaygroundUserID": 30877,
   "OperatingSystem": "win32",
   "UnityPackageID": null,
-  "TargetPlatform": "develop",
+  "TargetPlatform": "playground",
   "UnityVersion": "2022.3.62f2",
   "LunaVersion": "7.1.0",
   "LogCount": 4,
   "Logs": [
     {
-      "LogID": "c9fd3543-98e9-4c53-81ce-22c7530013cc",
+      "LogID": "df5bbba3-2697-45f0-83e7-d776eb30dbc5",
       "Order": 2,
-      "Timestamp": 1796365381311,
+      "Timestamp": 1796365481453,
       "Stage": 3,
       "ErrorType": 0,
       "ErrorCode": "LP3005",
@@ -40,9 +40,9 @@
       "Severity": 0
     },
     {
-      "LogID": "1716e10d-0576-43c6-b7d6-4e4ca04b8f51",
+      "LogID": "dad9c2ed-73e4-4bfd-9253-eeb38cab940e",
       "Order": 2,
-      "Timestamp": 1796365381315,
+      "Timestamp": 1796365481456,
       "Stage": 3,
       "ErrorType": 3,
       "ErrorCode": "LP3007",
@@ -64,9 +64,9 @@
       "Severity": 0
     },
     {
-      "LogID": "9d020038-ae31-4690-adaa-90217838b696",
+      "LogID": "b9b72745-2dc3-46cc-8916-47cc437f321b",
       "Order": 2,
-      "Timestamp": 1796365381316,
+      "Timestamp": 1796365481457,
       "Stage": 3,
       "ErrorType": 3,
       "ErrorCode": "LP3011",
@@ -84,9 +84,9 @@
       "Severity": 0
     },
     {
-      "LogID": "5019ca8f-1d22-491e-81e1-10dacd718d95",
+      "LogID": "aa56b7b3-2a45-44a8-ac81-e102f98a724f",
       "Order": 0,
-      "Timestamp": 1796365351005,
+      "Timestamp": 1796365454705,
       "Stage": 1,
       "ErrorType": 2,
       "ErrorCode": "LP1014",
