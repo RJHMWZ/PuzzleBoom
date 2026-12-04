@@ -1,0 +1,49 @@
+using UnityEngine;
+
+namespace Bluzzle.Art
+{
+	[RequireComponent(typeof(Camera))]
+	public sealed class PortraitCamera : MonoBehaviour
+	{
+		[SerializeField]
+		private VisualProfile profile;
+
+		private Camera target;
+
+		private int width;
+
+		private int height;
+
+		public void Configure(VisualProfile value)
+		{
+			profile = value;
+			Resize();
+		}
+
+		private void OnEnable()
+		{
+			Resize();
+		}
+
+		private void Update()
+		{
+			if (width != Screen.width || height != Screen.height)
+			{
+				Resize();
+			}
+		}
+
+		private void Resize()
+		{
+			if ((bool)profile)
+			{
+				target = GetComponent<Camera>();
+				width = Screen.width;
+				height = Screen.height;
+				target.orthographic = true;
+				float aspect = Mathf.Max(0.1f, (float)width / (float)Mathf.Max(1, height));
+				target.orthographicSize = profile.referenceWidth * 0.5f / Mathf.Min(aspect, profile.referenceAspect);
+			}
+		}
+	}
+}

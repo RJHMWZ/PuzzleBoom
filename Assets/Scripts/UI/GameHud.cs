@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Bluzzle.Game;
 using TMPro;
 using UnityEngine;
@@ -30,11 +29,12 @@ namespace Bluzzle.Presentation
         }
         private FlowerTransitionGraphic transition;
         public bool IsTransitioning=>transition&&transition.gameObject.activeSelf;
-        private GardenArtGraphic hintArt,recoveryArt,flipStem;
+        private GardenArtGraphic hintArt,recoveryArt,guide,trayReturnArt;
+        private FlipBloomGraphic flipBloom;
+        private MosaicFlourishGraphic mosaicFlourish;
         private TextMeshProUGUI coach;
         private Cell[] bloomCells;
-        private RectTransform printCard,flipBloom;
-        private Vector2Int printDimensions;
+        private RectTransform levelPicker;
         private Rect lastSafeArea;
         private Vector2Int lastScreenSize;
         public void Initialize(BluzzleSession session,GameTuning config,Motion animator,Camera camera)
@@ -92,8 +92,8 @@ namespace Bluzzle.Presentation
             scaler.matchWidthOrHeight=Screen.width/(float)Screen.height>900f/1600f?1:0;
             root.anchorMin=new Vector2((safe.xMin-viewport.xMin)/viewport.width,(safe.yMin-viewport.yMin)/viewport.height);
             root.anchorMax=new Vector2((safe.xMax-viewport.xMin)/viewport.width,(safe.yMax-viewport.yMin)/viewport.height);root.offsetMin=root.offsetMax=Vector2.zero;
-            LayoutPrint();
             LayoutBloom();
+            LayoutLevelPicker();
             lastSafeArea=Screen.safeArea;lastScreenSize=new Vector2Int(Screen.width,Screen.height);
         }
         private void Update()
@@ -150,16 +150,17 @@ namespace Bluzzle.Presentation
             ClearRecovery();
             CloseOverlay(true);
             if(coach)motion.Cancel(coach);
-            if(printCard)motion.Cancel(printCard);
+            if(mosaicFlourish)motion.Cancel(mosaicFlourish);
             if(page)
             {
                 page.gameObject.SetActive(false);
                 Dispose(page.gameObject);
             }
             coach=null;
-            recoveryArt=flipStem=null;
+            recoveryArt=guide=trayReturnArt=null;
+            flipBloom=null;
+            mosaicFlourish=null;
             bloomCells=null;
-            printCard=flipBloom=null;
             page=Stretch("Page",root);
             clockLabel=movesLabel=null;
             clockFace=movesFace=null;
@@ -210,14 +211,20 @@ namespace Bluzzle.Presentation
             Button(page,"HINT",450,1500,252,112,Slate,game.Hint,Symbol.Hint,true,36);
             Button(page,"RESTART",734,1500,252,112,Slate,game.RequestRestart,Symbol.Restart,true,34);
 
+            if(!game.HasMoveLimit)return;
             var limits=Stretch("Round limits",page);
             clockFace=Box(limits,328,187,208,66,ClockPaper,30);
-            Icon(limits,Symbol.Clock,267,187,31,Ink);
+            var clockIcon=Icon(limits,Symbol.Clock,267,187,31,Ink);
             clockLabel=Label(limits,"",350,187,41,Ink,134,63);
             clockLabel.gameObject.name="Countdown";
             clockLabel.enableWordWrapping=false;
-            movesFace=Box(limits,563,187,224,66,Slate,30);
-            movesLabel=Label(limits,"",563,187,39,Ink,210,63);
+            bool showClock=!game.IsTeachingLevel;
+            clockFace.gameObject.SetActive(showClock);
+            clockIcon.gameObject.SetActive(showClock);
+            clockLabel.gameObject.SetActive(showClock);
+            float movesX=showClock?563:450;
+            movesFace=Box(limits,movesX,187,224,66,Slate,30);
+            movesLabel=Label(limits,"",movesX,187,39,Ink,210,63);
             movesLabel.gameObject.name="Moves remaining";
             movesLabel.enableWordWrapping=false;
             Stats();
@@ -262,19 +269,24 @@ namespace Bluzzle.Presentation
             Button(modal,"",450+panelWidth*.5f-31,800-height*.5f+32,110,110,new Color32(249,221,203,255),game.ClosePanel,Symbol.Close,radius:55);
             if(!game.ReducedMotion){var content=modal;var fade=content.gameObject.AddComponent<CanvasGroup>();fade.alpha=0;motion.Animate(content,.20f,t=>fade.alpha=t);}
         }
-        public bool HasMosaicPrint=>printCard;
-        public void RelayoutResult(){LayoutBloom();LayoutPrint();}
+        public void RelayoutResult()
+        {
+            LayoutBloom();
+            if(!mosaicFlourish)return;
+            motion.Cancel(mosaicFlourish);
+            mosaicFlourish.gameObject.SetActive(false);
+        }
 
         public void CloseOverlay(bool immediate=false)
         {
             if(overlay)
             {
-                var old=overlay;var content=modal;if(content)motion.Cancel(content);
+                var old=overlay;var content=modal?modal:levelPicker;if(content)motion.Cancel(content);
                 var group=old.gameObject.AddComponent<CanvasGroup>();group.blocksRaycasts=false;group.interactable=false;
                 if(immediate||!Application.isPlaying||game.ReducedMotion){old.gameObject.SetActive(false);Dispose(old.gameObject);}
                 else motion.Animate(old,.13f,t=>{group.alpha=1-t;},()=>Dispose(old.gameObject));
             }
-            overlay=modal=null;
+            overlay=modal=levelPicker=null;
         }
         public void Pause()
         {
@@ -317,7 +329,7 @@ namespace Bluzzle.Presentation
             NewPage();pageTemplate="Garden finish UI";applyPage=true;
             Label(page,"LEVEL "+game.Level,450,105,52,Ink,420,90);
             Button(page,"MENU",224,1480,320,120,Slate,()=>Navigate(game.Menu),Symbol.Home,true,40);
-            Button(page,game.DemoComplete?"LEVELS":"NEXT",625,1480,390,120,Gold,()=>Navigate(game.ContinueFromVictory),game.DemoComplete?Symbol.Home:Symbol.Play,true,42);
+            Button(page,game.DemoComplete?"LEVELS":"NEXT",625,1480,390,120,Gold,()=>Navigate(game.NextLevel),game.DemoComplete?Symbol.Home:Symbol.Play,true,42);
             var caption=Rect("Victory banner",page,450,190,708,84);
             Box(caption,450,42,542,84,new Color32(237,242,220,255),40);
             Label(caption,"LEVEL COMPLETE",450,42,44,Ink,510,82);
@@ -331,160 +343,96 @@ namespace Bluzzle.Presentation
                 {
                     group.alpha=Mathf.SmoothStep(0,1,t);
                     sprigs.Reveal(t);
-                },delay:.19f);
+                },delay:game.Mode==GameMode.Flip
+                    ?tuning.flipTurnSeconds+tuning.flipBloomSeconds*.51f
+                    :BoardView.MosaicSeatSeconds+tuning.mosaicBloomSeconds*.61f);
             }
         }
 
         public void ShowFlipBloom(Cell[] finalCells)
         {
-            if(!tuning.inlayAtlas||finalCells==null||finalCells.Length==0)return;
+            if(finalCells==null||finalCells.Length==0)return;
             bloomCells=finalCells;
-            var layer=Stretch("Flip blossom",page);
-            flipStem=GardenArt(Stretch("Stem from the final stamp",layer),GardenArtGraphic.Artwork.Stem);
-            flipBloom=Rect("Flower transfer",layer,450,800,400,400);
-            flipBloom.anchorMin=flipBloom.anchorMax=new Vector2(.5f,.5f);
-            var art=flipBloom.gameObject.AddComponent<RawImage>();
-            art.texture=tuning.inlayAtlas;
-            art.uvRect=GameTuning.SymbolRegion(3);
-            art.raycastTarget=false;
+            flipBloom=Stretch("Flip celebration",page).gameObject.AddComponent<FlipBloomGraphic>();
+            flipBloom.raycastTarget=false;
             LayoutBloom();
 
-            if(game.ReducedMotion)return;
-            art.color=new Color(1,1,1,0);
-            flipStem.Reveal(0);
-            var bloom=flipBloom;
-            var stem=flipStem;
-            motion.Animate(art,tuning.flipBloomSeconds,t=>
-            {
-                stem.Reveal(Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,.68f,t)));
-                float flowering=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.58f,1,t));
-                art.color=new Color(1,1,1,flowering);
-                bloom.localScale=Vector3.one*Mathf.Lerp(.68f,1,flowering);
-            },delay:tuning.flipTurnSeconds+.11f);
+            if(game.ReducedMotion||!Application.isPlaying)return;
+            flipBloom.Reveal(0);
+            motion.Animate(flipBloom,tuning.flipBloomSeconds,flipBloom.Reveal,delay:tuning.flipTurnSeconds*.80f);
         }
 
         private void LayoutBloom()
         {
-            if(!flipBloom||!flipStem||bloomCells==null)return;
-            var centers=new Vector2[bloomCells.Length];
-            int baseIndex=0,budIndex=0;
-            for(int i=0;i<bloomCells.Length;i++)
-            {
-                var cell=bloomCells[i];
-                centers[i]=LocalPoint(game.Camera.WorldToScreenPoint(game.View.Center(cell)),root);
-                if(cell.Y>bloomCells[baseIndex].Y)baseIndex=i;
-                if(cell.Y<bloomCells[budIndex].Y)budIndex=i;
-            }
-            if(budIndex==baseIndex&&centers.Length>1)budIndex=centers.Length-1;
+            if(!flipBloom||bloomCells==null)return;
+            var layer=flipBloom.rectTransform;
+            var origin=Vector3.zero;
+            foreach(var cell in bloomCells)origin+=game.View.Center(cell);
+            origin/=bloomCells.Length;
+            var center=game.View.BoardCenter;
+            var extent=new Vector3(game.Flip.Width,0,game.Flip.Height)*game.View.Pitch*.5f;
+            var area=RectFromPoints(LocalPoint(game.Camera.WorldToScreenPoint(center-extent),layer),
+                LocalPoint(game.Camera.WorldToScreenPoint(center+extent),layer));
+            flipBloom.Arrange(area,LocalPoint(game.Camera.WorldToScreenPoint(origin),layer));
+            if(game.ReducedMotion){motion.Cancel(flipBloom);flipBloom.Reveal(1);}
+        }
 
-            // Follow shared edges between the actual cells closed by the last stamp.
-            var parent=new int[bloomCells.Length];
-            for(int i=0;i<parent.Length;i++)parent[i]=-1;
-            parent[baseIndex]=baseIndex;
-            var pending=new Queue<int>();
-            pending.Enqueue(baseIndex);
-            while(pending.Count>0)
+        public void ShowMosaicFlourish(PuzzleModel puzzle)
+        {
+            if(!Application.isPlaying||puzzle.Target.Count==0)return;
+            if(game.ReducedMotion)
             {
-                int current=pending.Dequeue();
-                for(int i=0;i<parent.Length;i++)
+                game.Audio.Sfx("jingles_PIZZI01",1,.57f);
+                return;
+            }
+            var view=game.View;
+            int plate=tuning.PlateIndex(game.Level);
+            Cell anchor=default;
+            Vector2 flowerOffset=default;
+            bool found=false;
+            foreach(var spot in MosaicFlourishGraphic.FlowerSpots(plate))
+            {
+                if(!view.TryMosaicAnchor(spot,out anchor,out flowerOffset))continue;
+                found=true;
+                break;
+            }
+            if(!found)
+            {
+                flowerOffset=Vector2.zero;
+                var center=Vector3.zero;
+                foreach(var cell in puzzle.Target)center+=view.Center(cell);
+                center=center/puzzle.Target.Count+Vector3.forward*view.Pitch*.32f;
+                float closest=float.MaxValue;
+                foreach(var cell in puzzle.Target)
                 {
-                    int dx=bloomCells[i].X-bloomCells[current].X;
-                    int dy=bloomCells[i].Y-bloomCells[current].Y;
-                    if(parent[i]>=0||Mathf.Abs(dx)+Mathf.Abs(dy)!=1)continue;
-                    parent[i]=current;
-                    pending.Enqueue(i);
+                    float distance=(view.Center(cell)-center).sqrMagnitude;
+                    if(distance>=closest)continue;
+                    closest=distance;
+                    anchor=cell;
                 }
             }
-            var world=game.View.BoardCenter;
-            float unit=Mathf.Abs(LocalPoint(game.Camera.WorldToScreenPoint(world+Vector3.right*game.View.Pitch),root).x-
-                LocalPoint(game.Camera.WorldToScreenPoint(world),root).x);
-
-            var route=new List<Vector2>();
-            var onStem=new HashSet<int>();
-            int at=budIndex;
-            while(at>=0&&at!=baseIndex)
+            var layer=Stretch("Mosaic blossom",page);
+            var art=layer.gameObject.AddComponent<MosaicFlourishGraphic>();
+            mosaicFlourish=art;
+            var route=view.MosaicRoute(anchor);
+            var trail=new Vector2[route.Length+1];
+            for(int i=0;i<route.Length;i++)
+                trail[i]=Project(view.MosaicSurface(route[i],Vector2.zero));
+            var flower=Project(view.MosaicSurface(anchor,flowerOffset));
+            trail[trail.Length-1]=flower;
+            float tilePitch=Vector2.Distance(Project(view.Center(anchor)),Project(view.Center(anchor)+Vector3.right*view.Pitch));
+            art.Arrange(trail,flower,tilePitch,plate);
+            bool chimed=false;
+            motion.Animate(art,tuning.mosaicBloomSeconds,t=>
             {
-                route.Add(centers[at]);
-                onStem.Add(at);
-                at=parent[at];
-            }
-            route.Add(centers[baseIndex]);
-            route.Add(centers[baseIndex]+Vector2.down*(unit*.34f));
-            route.Reverse();
-            onStem.Add(baseIndex);
+                art.Reveal(t);
+                if(chimed||t<.39f)return;
+                chimed=true;
+                game.Audio.Sfx("jingles_PIZZI01",1,.57f);
+            },
+                ()=>art.gameObject.SetActive(false),delay:BoardView.MosaicSeatSeconds);
 
-            var shoots=new List<Vector2>();
-            for(int i=0;i<parent.Length;i++)
-            {
-                if(onStem.Contains(i)||parent[i]<0)continue;
-                shoots.Add(centers[parent[i]]);
-                shoots.Add(centers[i]);
-            }
-            flipBloom.sizeDelta=Vector2.one*Mathf.Clamp(unit*1.38f,106,202);
-            flipBloom.anchoredPosition=centers[budIndex];
-            flipStem.ShowStem(route.ToArray(),shoots.ToArray(),unit);
-        }
-
-        public void ShowMosaicPrint(PuzzleModel puzzle,int level)
-        {
-            if(!tuning.inlayAtlas||tuning.plates==null||level>tuning.plates.Length)return;
-            printCard=Rect("Mosaic print",page,450,800,680,680);
-            printCard.anchorMin=printCard.anchorMax=new Vector2(.5f,.5f);
-            var shadow=Box(printCard,450,0,0,0,new Color32(202,199,169,255),42);
-            var paper=Box(printCard,450,0,0,0,new Color32(255,250,234,255),42);
-            foreach(var panel in new[]{shadow.rectTransform,paper.rectTransform})
-            {
-                panel.anchorMin=Vector2.zero;
-                panel.anchorMax=Vector2.one;
-                panel.offsetMin=panel.offsetMax=Vector2.zero;
-            }
-            shadow.rectTransform.anchoredPosition=Vector2.down*10;
-
-            var rim=Box(printCard,450,0,0,0,new Color32(235,222,189,255),34);
-            StretchInset(rim.rectTransform,16,16);
-            var inset=Box(printCard,450,0,0,0,new Color32(252,244,219,255),30);
-            StretchInset(inset.rectTransform,20,20);
-
-            var art=Stretch("Transfer from solved tiles",printCard).gameObject.AddComponent<MosaicPrintGraphic>();
-            StretchInset(art.rectTransform,56,72);
-            printDimensions=art.SetPuzzle(tuning,level,puzzle);
-            var title=Label(printCard,tuning.plates[level-1].title,450,0,37,Muted,540,58);
-            title.rectTransform.anchorMin=title.rectTransform.anchorMax=new Vector2(.5f,0);
-            title.rectTransform.anchoredPosition=Vector2.up*72;
-            LayoutPrint();
-
-            var card=printCard;
-            var opacity=card.gameObject.AddComponent<CanvasGroup>();
-            if(game.ReducedMotion){art.CompletePrint(1);game.View.ShowPrintedMosaic(1);return;}
-            opacity.alpha=0;
-            float reveal=tuning.revealSeconds+.17f;
-            motion.Animate(card,tuning.mosaicPrintSeconds,t=>
-            {
-                opacity.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.31f,1,t));
-                card.localScale=Vector3.one*Mathf.Lerp(.94f,1,Motion.Cubic(t));
-                art.CompletePrint(Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,1,t)));
-                game.View.ShowPrintedMosaic(t);
-            },delay:reveal);
-        }
-
-        private static void StretchInset(RectTransform target,float horizontal,float vertical)
-        {
-            target.anchorMin=Vector2.zero;
-            target.anchorMax=Vector2.one;
-            target.offsetMin=new Vector2(horizontal,vertical+19);
-            target.offsetMax=new Vector2(-horizontal,-vertical+6);
-        }
-
-        private void LayoutPrint()
-        {
-            if(!printCard||!game)return;
-            var board=PlayfieldMetrics.BoardRect(game.Camera);
-            Vector2 areaMin=LocalPoint(board.min,root);
-            Vector2 areaMax=LocalPoint(board.max,root);
-            var area=areaMax-areaMin;
-            float unit=Mathf.Max(1,Mathf.Min((area.x-142)/printDimensions.x,(area.y-188)/printDimensions.y));
-            printCard.sizeDelta=new Vector2(unit*printDimensions.x+126,unit*printDimensions.y+164);
-            printCard.anchoredPosition=(areaMin+areaMax)*.5f;
+            Vector2 Project(Vector3 world)=>LocalPoint(game.Camera.WorldToScreenPoint(world),layer);
         }
 
         private static GardenArtGraphic GardenArt(RectTransform rect,GardenArtGraphic.Artwork artwork)
@@ -526,6 +474,59 @@ namespace Bluzzle.Presentation
                 targets[i]=RectFromPoints(a,b);
             }
             return targets;
+        }
+
+        public void ShowPlacementGuide(Piece piece,int slot,Cell origin,bool rotate)
+        {
+            var art=GuideArt();
+            var layer=art.rectTransform;
+            var tray=game.View.transform.TransformPoint(game.View.TrayCenter(slot));
+            var source=LocalPoint(game.Camera.WorldToScreenPoint(tray),layer);
+            var target=(Vector2)game.Camera.WorldToScreenPoint(game.View.PieceCenter(piece,origin));
+            var drop=LocalPoint(target-Vector2.up*game.DragLiftPixels,layer);
+            art.ShowGesture(source,drop,rotate?null:HintCells(piece,origin,layer),rotate,game.ReducedMotion);
+        }
+
+        public void ShowReturnGuide(Piece piece,Cell origin)
+        {
+            var art=GuideArt();
+            var layer=art.rectTransform;
+            var source=LocalPoint(game.Camera.WorldToScreenPoint(game.View.PieceCenter(piece,origin)),layer);
+            var tray=PlayfieldMetrics.TrayReturnHighlight(game.Camera);
+            var destination=LocalPoint(tray.center,layer);
+            art.ShowGesture(source,destination,new[]{new Rect(destination-new Vector2(82,40),new Vector2(164,80))},false,game.ReducedMotion);
+        }
+
+        private GardenArtGraphic GuideArt()
+        {
+            if(!guide)guide=GardenArt(Stretch("Gesture guide",page),GardenArtGraphic.Artwork.Gesture);
+            guide.gameObject.SetActive(true);
+            return guide;
+        }
+
+        public void SetGuideVisible(bool visible){if(guide)guide.gameObject.SetActive(visible&&guide.HasGesture);}
+        public void ClearGuide(){if(guide)guide.ClearGesture();}
+
+        public void ShowTrayReturnCue(bool visible,bool ready)
+        {
+            if(!visible)
+            {
+                if(trayReturnArt)trayReturnArt.gameObject.SetActive(false);
+                return;
+            }
+            if(!trayReturnArt)
+            {
+                trayReturnArt=GardenArt(Stretch("Return area",page),GardenArtGraphic.Artwork.TrayReturn);
+                trayReturnArt.gameObject.SetActive(false);
+            }
+            if(!trayReturnArt.gameObject.activeSelf)
+            {
+                var area=PlayfieldMetrics.TrayReturnHighlight(game.Camera);
+                var layer=trayReturnArt.rectTransform;
+                trayReturnArt.SetReturnArea(RectFromPoints(LocalPoint(area.min,layer),LocalPoint(area.max,layer)));
+                trayReturnArt.gameObject.SetActive(true);
+            }
+            trayReturnArt.SetReturnReady(ready);
         }
 
         public void ShowRecovery(Piece piece,Cell origin)
@@ -588,91 +589,112 @@ namespace Bluzzle.Presentation
 
         public void Levels(GameMode mode)
         {
-            Modal(ModeLabel(mode)+" LEVELS",1010);
+            CloseOverlay(true);
+            overlayTemplate=null;
+            applyOverlay=false;
+            overlay=Stretch("Level selection overlay",root);
+            Box(overlay,450,800,3000,5000,new Color(.12f,.20f,.17f,.45f),0).raycastTarget=true;
+            levelPicker=Rect("Level selection",overlay,450,800,900,1600);
+            levelPicker.anchorMin=levelPicker.anchorMax=new Vector2(.5f,.5f);
+            levelPicker.anchoredPosition=Vector2.zero;
+            LayoutLevelPicker();
 
-            for(int i=1;i<=DemoProgression.LevelCount;i++)
+            var panel=levelPicker;
+            var header=new Color32(40,73,61,255);
+            var cream=new Color32(255,246,223,255);
+            Box(panel,450,813,788,1076,new Color32(76,104,83,255),54);
+            Box(panel,450,800,788,1076,Paper,54);
+            Box(panel,450,389,750,214,header,42);
+            Box(panel,153,356,102,102,new Color32(75,111,90,255),33);
+            if(mode==GameMode.Flip)
             {
-                int level=i;
-                var row=Button(modal,"LEVEL "+i,450,565+(i-1)*140,622,112,i==game.LevelFor(mode)?Gold:Slate,()=>Navigate(()=>game.ChooseLevel(mode,level)),textSize:43);
-                var check=Icon(row,Symbol.Check,688,56,39,Ink);
-                check.gameObject.name="Completed check";
-                check.gameObject.SetActive(game.IsCompleted(mode,i));
+                var mark=Rect("Flip porcelain motif",panel,153,356,81,81).gameObject.AddComponent<RawImage>();
+                mark.texture=tuning.inlayAtlas;
+                mark.uvRect=GameTuning.SymbolRegion(3);
+                mark.raycastTarget=false;
+            }
+            else Icon(panel,Symbol.PuzzleFit,153,356,66,cream);
+
+            var title=Label(panel,ModeLabel(mode),403,357,57,cream,360,80);
+            title.alignment=TextAlignmentOptions.Left;
+            title.enableWordWrapping=false;
+            Button(panel,"",752,354,70,70,Slate,game.ClosePanel,Symbol.Close,radius:35);
+
+            int completed=0;
+            for(int level=1;level<=DemoProgression.LevelCount;level++)
+                if(game.IsCompleted(mode,level))completed++;
+            const float railWidth=420;
+            Box(panel,336,442,railWidth,12,new Color32(83,117,97,255),6);
+            if(completed>0)
+            {
+                float filled=railWidth*completed/DemoProgression.LevelCount;
+                Box(panel,126+filled*.5f,442,filled,12,Gold,6);
+            }
+            Label(panel,$"{completed} / {DemoProgression.LevelCount}",655,442,34,cream,176,58);
+
+            LevelTile(panel,mode,1,450,596,674,132,0,new Color32(233,240,219,255));
+            for(int row=0;row<3;row++)
+            {
+                float y=777+row*196;
+                var tint=row==0?new Color32(232,241,226,255):row==1?new Color32(248,236,207,255):new Color32(244,229,233,255);
+                for(int column=0;column<3;column++)
+                    LevelTile(panel,mode,2+row*3+column,221+column*229,y,216,162,row+1,tint);
+            }
+
+            if(Application.isPlaying&&!game.ReducedMotion)
+            {
+                var fade=panel.gameObject.AddComponent<CanvasGroup>();
+                fade.alpha=0;
+                motion.Animate(panel,.22f,t=>fade.alpha=Mathf.SmoothStep(0,1,t));
             }
         }
+
+        private void LevelTile(Transform panel,GameMode mode,int level,float x,float y,float width,float height,int difficulty,Color tint)
+        {
+            bool selected=game.LevelFor(mode)==level;
+            bool completed=game.IsCompleted(mode,level);
+            var face=selected?(Color)new Color32(249,217,143,255):tint;
+            var card=Button(panel,"",x,y,width,height,face,
+                ()=>Navigate(()=>game.SelectLevel(mode,level)),radius:30);
+            card.gameObject.name="Level "+level;
+            if(level==1)
+            {
+                Box(card,181,66,78,78,Paper,26);
+                Icon(card,Symbol.Play,181,66,43,Ink);
+                var label=Label(card,"LEVEL 1",380,66,47,Ink,262,76);
+                label.alignment=TextAlignmentOptions.Left;
+            }
+            else
+            {
+                Label(card,level.ToString("00"),450,66,59,Ink,134,80);
+                for(int dot=0;dot<3;dot++)
+                {
+                    var color=dot<difficulty?Muted:Color.Lerp(face,Ink,.17f);
+                    Box(card,428+dot*22,126,9,9,color,5);
+                }
+            }
+            if(completed||selected)
+            {
+                float badgeX=450+width*.5f-28;
+                float badgeY=level==1?66:28;
+                Box(card,badgeX-(level==1?24:0),badgeY,level==1?44:34,level==1?44:34,completed?Ink:Paper,24);
+                Icon(card,completed?Symbol.Check:Symbol.Forward,badgeX-(level==1?24:0),badgeY,23,completed?Paper:Ink);
+            }
+        }
+
+        private void LayoutLevelPicker()
+        {
+            if(!levelPicker)return;
+            float fit=Mathf.Min(1,root.rect.width/850,root.rect.height/1140);
+            if(fit>0)levelPicker.localScale=Vector3.one*fit;
+        }
+
         public void RestartConfirm(bool paused=false)
         {
             Modal("RESTART LEVEL?",510);
             Label(modal,"Start this level from the beginning?",450,725,36,Ink,608,105);
             Button(modal,paused?"CANCEL":"KEEP PLAYING",450,859,622,106,Gold,game.ClosePanel,textSize:42);
             Button(modal,"RESTART",450,983,622,106,Slate,game.Restart,Symbol.Restart,textSize:42);
-        }
-
-        public void FirstSteps(GameMode mode,int level)
-        {
-            bool mosaic=mode==GameMode.Puzzle;
-            bool twoStamps=!mosaic&&level==3;
-            Modal(mosaic?"FIT THE PIECES":twoStamps?"TWO STAMPS":"CLOSE EVERY FLOWER",870);
-            overlayTemplate=mosaic?"Mosaic first steps":twoStamps?"Flip two stamps":"Flip first steps";
-
-            if(mosaic)
-            {
-                Label(modal,"Tap a piece to turn it.",450,643,43,Ink,610,90);
-                for(int i=0;i<5;i++)
-                {
-                    Box(modal,298+i*76,747,70,66,i<3?new Color32(233,184,92,255):Slate,12);
-                    Box(modal,298+i*76,846,70,66,new Color32(216,133,105,255),12);
-                }
-                Label(modal,"Leave room for the long piece.\nIf you get stuck, Hint marks a piece to move.",450,995,36,Ink,610,138);
-            }
-            else if(twoStamps)
-            {
-                Label(modal,"Try either stamp. Look at the preview\nbefore you drop.",450,694,41,Ink,600,125);
-                LevelFactory.Flip(3,out _,out var stamps);
-                for(int i=0;i<stamps.Length;i++)
-                {
-                    var piece=stamps[i];
-                    foreach(var cell in piece.Cells)
-                        Box(modal,285+i*300+cell.X*56,823+cell.Y*56,51,51,game.View.Paint(piece.Color),10);
-                }
-                Label(modal,"One drop still uses one move.",450,1010,39,Muted,620,88);
-            }
-            else
-            {
-                Label(modal,"Every tile under the stamp flips.",450,629,41,Ink,610,90);
-                FlipExample(747,3,4);
-                FlipExample(868,4,3);
-                Label(modal,"Drag the stamp to start the clock.",450,999,39,Muted,620,88);
-            }
-            Button(modal,"GOT IT",450,1130,444,106,Gold,game.ClosePanel,Symbol.Check,textSize:44);
-        }
-
-        private void FlipExample(int y,int before,int after)
-        {
-            TransferIcon(before,322,y);
-            Icon(modal,Symbol.Forward,450,y,38,Ink);
-            TransferIcon(after,578,y);
-        }
-
-        private void TransferIcon(int symbol,int x,int y)
-        {
-            Box(modal,x,y,107,102,symbol==3?ClockPaper:Slate,25);
-            var icon=Rect("Flip example tile",modal,x,y,88,88).gameObject.AddComponent<RawImage>();
-            icon.texture=tuning.inlayAtlas;
-            icon.uvRect=GameTuning.SymbolRegion(symbol);
-            icon.raycastTarget=false;
-        }
-
-        public void Tutorial(GameMode? mode)
-        {
-            Modal("HOW TO PLAY",810);
-            overlayTemplate=mode.HasValue?"Help "+mode.Value:"Help overview";
-            string goal;
-            if(mode==GameMode.Puzzle)goal="Drag pieces to fill the shape.\nTap a tray piece to rotate it.";
-            else if(mode==GameMode.Flip)goal="Close every flower.\nA stamp flips every tile it covers.";
-            else goal="Flip: close every flower.\nMosaic: fit the pieces into the shape.";
-            Label(modal,goal,450,653,41,Ink,605,145);
-            Label(modal,"Finish before time or moves run out.\nEach valid drop costs one move.\nUndo keeps spent moves.",450,857,39,Muted,605,207);
-            Button(modal,"GOT IT",450,1082,444,108,Gold,game.ClosePanel,Symbol.Check,textSize:44);
         }
 
         private static void Dispose(UnityEngine.Object value){if(Application.isPlaying)Destroy(value);else DestroyImmediate(value);}

@@ -28,9 +28,20 @@ namespace Bluzzle.Presentation
         }
         public static Rect TrayReturnRect(Camera camera)
         {
+            var viewport=camera.pixelRect;
+            float u=Unit(camera);
+            return Rect.MinMaxRect(viewport.xMin-32*u,viewport.yMin-48*u,viewport.xMax+32*u,BoardRect(camera).yMin+42*u);
+        }
+        public static bool IsTrayReturn(Camera camera,Vector2 pointer,bool canReposition)
+        {
+            // The lower tray always accepts a return. Where it meets the board, respect a valid reposition.
+            return TrayReturnRect(camera).Contains(pointer)&&(!canReposition||pointer.y<SafeRect(camera).yMin+335*Unit(camera));
+        }
+        public static Rect TrayReturnHighlight(Camera camera)
+        {
             var safe=SafeRect(camera);
             float u=Unit(camera);
-            return Rect.MinMaxRect(safe.xMin,safe.yMin+175*u,safe.xMax,safe.yMin+435*u);
+            return Rect.MinMaxRect(safe.xMin+24*u,safe.yMin+164*u,safe.xMax-24*u,BoardRect(camera).yMin-10*u);
         }
         public static Vector3 OnPlane(Camera camera,Vector2 screen,float height=PlaneHeight)
         {

@@ -6,8 +6,8 @@ namespace Bluzzle.Game
     public static class PuzzleSolver
     {
         private sealed class Option {public int Piece,Rotation;public Cell At;public ulong Mask;}
-        public static bool TryHint(PuzzleModel model,out int index,out Cell origin,out int rotation)
-            =>TryHint(model,0,out index,out origin,out rotation);
+        public static bool TryHint(PuzzleModel model,out int index,out Cell origin,out int rotation,bool preferReady=false)
+            =>TryHint(model,0,out index,out origin,out rotation,preferReady);
 
         public static bool TryRecovery(PuzzleModel model,out int index)
         {
@@ -38,7 +38,7 @@ namespace Bluzzle.Game
             }
         }
 
-        private static bool TryHint(PuzzleModel model,int release,out int index,out Cell origin,out int rotation)
+        private static bool TryHint(PuzzleModel model,int release,out int index,out Cell origin,out int rotation,bool preferReady=false)
         {
             index=rotation=0;origin=default;ulong target=0,occupied=0;int assigned=0;
             foreach(var c in model.Target)target|=1UL<<(c.Y*8+c.X);
@@ -66,13 +66,8 @@ namespace Bluzzle.Game
             {
                 if(--budget<0)return false;if(used==target)return placed==(1<<model.Pieces.Length)-1;
                 List<Option> best=null;int fewest=int.MaxValue;
-                void Consider(List<Option> candidates)
-                {
-                    int count=0;foreach(var c in candidates)if((placed&(1<<c.Piece))==0&&(used&c.Mask)==0)count++;
-                    if(count<fewest){fewest=count;best=candidates;}
-                }
-                for(int i=0;i<byPiece.Length&&fewest>0;i++)if((placed&(1<<i))==0)Consider(byPiece[i]);
-                for(int i=0;i<64&&fewest>0;i++)if((target&(1UL<<i))!=0&&(used&(1UL<<i))==0)Consider(byCell[i]);
+                for(int i=0;i<byPiece.Length&&fewest>0;i++)if((placed&(1<<i))==0)Consider(byPiece[i],used,placed,ref best,ref fewest);
+                for(int i=0;i<64&&fewest>0;i++)if((target&(1UL<<i))!=0&&(used&(1UL<<i))==0)Consider(byCell[i],used,placed,ref best,ref fewest);
                 if(fewest==0||best==null)return false;
                 foreach(var option in best)
                 {
@@ -82,7 +77,16 @@ namespace Bluzzle.Game
                 return false;
             }
             if(!Search(occupied,assigned)||path.Count==0)return false;
-            index=path[0].Piece;origin=path[0].At;rotation=path[0].Rotation;return true;
+            var next=preferReady?path.Find(option=>option.Rotation==0)??path[0]:path[0];
+            index=next.Piece;origin=next.At;rotation=next.Rotation;return true;
+        }
+
+        private static void Consider(List<Option> candidates,ulong used,int placed,ref List<Option> best,ref int fewest)
+        {
+            int count=0;
+            foreach(var candidate in candidates)
+                if((placed&(1<<candidate.Piece))==0&&(used&candidate.Mask)==0)count++;
+            if(count<fewest){fewest=count;best=candidates;}
         }
     }
 }

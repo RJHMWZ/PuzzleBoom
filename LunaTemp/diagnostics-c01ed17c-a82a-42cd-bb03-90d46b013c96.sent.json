@@ -1,0 +1,107 @@
+{
+  "BuildID": "c01ed17c-a82a-42cd-bb03-90d46b013c96",
+  "Command": "project:build",
+  "ProjectID": "371e689aff19b214997fb2b4b3a7625f",
+  "ProjectStateHash": "77fc7399b4b1bb52fc99e24f2eb8ee7874fff4f01e989d2579c7b883b2a6ab06",
+  "StageCompletedAt": 3,
+  "EarliestFatalError": 0,
+  "StartTime": 1796364060530,
+  "EndTime": 1796364095577,
+  "PlaygroundUserID": 30877,
+  "OperatingSystem": "win32",
+  "UnityPackageID": null,
+  "TargetPlatform": "develop",
+  "UnityVersion": "2022.3.62f2",
+  "LunaVersion": "7.1.0",
+  "LogCount": 4,
+  "Logs": [
+    {
+      "LogID": "a8fc00ae-bcd2-4387-8a26-9e327bd6acf4",
+      "Order": 2,
+      "Timestamp": 1796364096128,
+      "Stage": 3,
+      "ErrorType": 0,
+      "ErrorCode": "LP3005",
+      "Description": "You are using a Luna reserved keyword: Url",
+      "Details": [
+        "You are using a reserved keyword: Url for Luna. Please change the name of the field/class"
+      ],
+      "DescriptionValues": [
+        "Url"
+      ],
+      "DetailsValues": [
+        "Url"
+      ],
+      "LogCount": 1,
+      "LinePosition": 5,
+      "FilePath": "D:\\workspace\\PuzzleBoom\\LunaTemp\\Assemblies\\stage_2\\decompiled\\Url.cs",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "9abedc7a-62bb-4aab-8da6-bf2d2e160c53",
+      "Order": 2,
+      "Timestamp": 1796364096131,
+      "Stage": 3,
+      "ErrorType": 3,
+      "ErrorCode": "LP3007",
+      "Description": "You are not using any custom events",
+      "Details": [
+        "You are not using any custom events. It is recommended to use custom events to have a better understanding of the playable."
+      ],
+      "DescriptionValues": [
+        ""
+      ],
+      "DetailsValues": [
+        ""
+      ],
+      "LogCount": 1,
+      "LinePosition": null,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "ae0583d5-3e73-484c-b8fd-cf716c7e879e",
+      "Order": 2,
+      "Timestamp": 1796364096131,
+      "Stage": 3,
+      "ErrorType": 3,
+      "ErrorCode": "LP3011",
+      "Description": "You are not using any LunaPlaygroundFields attributes.",
+      "Details": [
+        "You are not using any LunaPlaygroundFields attributes, it allows you to configure your playable to different concepts to find the best variation, which can drastically improve playable performance on all ad networks."
+      ],
+      "DescriptionValues": null,
+      "DetailsValues": null,
+      "LogCount": 1,
+      "LinePosition": null,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    },
+    {
+      "LogID": "71a2dc22-5df0-41f3-8199-0d4cf5b7d647",
+      "Order": 0,
+      "Timestamp": 1796364065141,
+      "Stage": 1,
+      "ErrorType": 2,
+      "ErrorCode": "LP1014",
+      "Description": "We recommend running Runtime Analysis to find and remove all unused code",
+      "Details": [
+        "Navigate to the Runtime Analysis → Code tab to enable code stripping. Before uploading the playable, please make sure to have played all scenario’s of the playable in a development build to make Runtime Analysis work properly."
+      ],
+      "DescriptionValues": [],
+      "DetailsValues": [],
+      "LogCount": 1,
+      "LinePosition": 0,
+      "FilePath": "",
+      "ClassName": "",
+      "MemberName": "",
+      "Severity": 0
+    }
+  ]
+}

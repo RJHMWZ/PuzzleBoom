@@ -62,20 +62,30 @@ MonoBehaviour:
   rushAfterglow: 0.88
   flipTurnSeconds: 0.29
   mosaicGlaze: 0.21
-  flipBloomSeconds: 0.92
-  mosaicPrintSeconds: 0.75
+  flipBloomSeconds: 1.55
+  mosaicBloomSeconds: 1.65
   failureWiltSeconds: 0.48
   flipLimits:
   - seconds: 45
-    moves: 5
-  - seconds: 55
-    moves: 7
-  - seconds: 65
-    moves: 9
-  - seconds: 80
-    moves: 11
+    moves: 3
+  - seconds: 90
+    moves: 4
   - seconds: 95
-    moves: 13
+    moves: 4
+  - seconds: 105
+    moves: 5
+  - seconds: 110
+    moves: 5
+  - seconds: 120
+    moves: 6
+  - seconds: 125
+    moves: 6
+  - seconds: 135
+    moves: 7
+  - seconds: 145
+    moves: 7
+  - seconds: 150
+    moves: 8
   mosaicLimits:
   - seconds: 65
     moves: 7
@@ -87,3 +97,13 @@ MonoBehaviour:
     moves: 9
   - seconds: 100
     moves: 10
+  - seconds: 105
+    moves: 10
+  - seconds: 115
+    moves: 11
+  - seconds: 120
+    moves: 11
+  - seconds: 130
+    moves: 12
+  - seconds: 145
+    moves: 13

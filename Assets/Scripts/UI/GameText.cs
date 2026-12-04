@@ -13,7 +13,7 @@ namespace Bluzzle.Presentation
         // presentation can reuse the same layouts, saves, and editor checks.
         private static readonly Dictionary<string,string> SimplifiedChinese=new Dictionary<string,string>(StringComparer.Ordinal)
         {
-            ["BLUZZLE"]="花开成画",
+            ["BLUZZLE"]="Puzzle",
             ["FLIP"]="花朵翻转",
             ["MOSAIC"]="花纹拼图",
             ["FLIP LEVELS"]="花朵翻转 · 选关",
@@ -72,16 +72,5 @@ namespace Bluzzle.Presentation
             return label;
         }
 
-#if UNITY_EDITOR
-        public static IEnumerable<string> ChineseCopy
-        {
-            get
-            {
-                foreach(var value in SimplifiedChinese.Values)yield return value;
-                yield return LevelFormat;
-                yield return MovesFormat;
-            }
-        }
-#endif
     }
 }

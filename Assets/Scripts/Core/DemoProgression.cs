@@ -2,10 +2,10 @@ using System;
 
 namespace Bluzzle.Game
 {
-    /// <summary>Five short rounds for each mode in the presentation build.</summary>
+    /// <summary>The shared level range for both gardens.</summary>
     public static class DemoProgression
     {
-        public const int LevelCount=5;
+        public const int LevelCount=10;
         public static int Clamp(int level)=>Math.Max(1,Math.Min(LevelCount,level));
     }
 }

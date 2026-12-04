@@ -7,7 +7,9 @@ namespace Bluzzle.Presentation
     {
         private AudioClip[] tracks, clips;
         private AudioSource current,next;
+#if !UNITY_LUNA
         private AudioLowPassFilter currentFilter,nextFilter;
+#endif
         private AudioSource[] voices;
         private int voice;
         private float fade=1,fadeSeconds=1;
@@ -24,19 +26,32 @@ namespace Bluzzle.Presentation
             Vibration=PlayerPrefs.GetInt("Bluzzle.Vibration",1)!=0;
             current=MakeSource("Music A");next=MakeSource("Music B");
             current.loop=next.loop=true;
+#if !UNITY_LUNA
             currentFilter=current.gameObject.AddComponent<AudioLowPassFilter>();
             nextFilter=next.gameObject.AddComponent<AudioLowPassFilter>();
+#endif
             voices=new AudioSource[12];for(int i=0;i<voices.Length;i++)voices[i]=MakeSource("SFX "+i);
         }
         private AudioSource MakeSource(string title)
-        {var node=new GameObject(title);node.transform.SetParent(transform,false);var source=node.AddComponent<AudioSource>();source.playOnAwake=false;source.spatialBlend=0;return source;}
+        {
+            var node=new GameObject(title);
+            node.transform.SetParent(transform,false);
+            var source=node.AddComponent<AudioSource>();
+            source.playOnAwake=false;
+#if !UNITY_LUNA
+            source.spatialBlend=0;
+#endif
+            return source;
+        }
         private AudioClip Find(AudioClip[] source,string name)=>Array.Find(source,c=>c&&c.name==name);
         public void Music(string name,bool loop=true,float seconds=.6f)
         {
             if(playing==name)return;var clip=Find(tracks,name);if(!clip)return;
             playing=name;
             var swap=current;current=next;next=swap;
+#if !UNITY_LUNA
             var filter=currentFilter;currentFilter=nextFilter;nextFilter=filter;
+#endif
             next.Stop();next.clip=clip;next.loop=loop;next.volume=0;next.Play();fade=0;fadeSeconds=Mathf.Max(.05f,seconds);
         }
         public void Sfx(string name,float pitch=1,float volume=1)
@@ -51,7 +66,7 @@ namespace Bluzzle.Presentation
         public void Haptic()
         {
             if(!Vibration)return;
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if UNITY_ANDROID && !UNITY_EDITOR && !UNITY_LUNA
             using(var player=new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
             using(var activity=player.GetStatic<AndroidJavaObject>("currentActivity"))
             using(var vibrator=activity.Call<AndroidJavaObject>("getSystemService","vibrator"))
@@ -69,7 +84,9 @@ namespace Bluzzle.Presentation
             fade=Mathf.Min(1,fade+Time.unscaledDeltaTime/fadeSeconds);
             float volume=MusicEnabled?(paused ? .12f:.28f):0;
             current.volume=(1-fade)*volume;next.volume=fade*volume;
+#if !UNITY_LUNA
             currentFilter.cutoffFrequency=nextFilter.cutoffFrequency=paused?3500:22000;
+#endif
             if(fade>=1&&current.isPlaying)current.Stop();
         }
         private void OnApplicationPause(bool value){if(value)PlayerPrefs.Save();}

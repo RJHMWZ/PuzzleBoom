@@ -28,21 +28,6 @@ namespace Bluzzle.Presentation
         }
         public List<Template> templates=new List<Template>();
         public Template Find(string key)=>templates.Find(t=>t.key==key);
-        public void Capture(string key,Transform root)
-        {
-            var template=new Template{key=key,root=root};templates.Add(template);
-            CaptureNodes(template,root,"");
-        }
-        private void CaptureNodes(Template template,Transform node,string path)
-        {
-            var item=new Node{source=node,path=path,position=node.localPosition,rotation=node.localRotation,scale=node.localScale};
-            if(node is RectTransform r){item.anchorMin=r.anchorMin;item.anchorMax=r.anchorMax;item.pivot=r.pivot;item.size=r.sizeDelta;item.anchored=r.anchoredPosition;}
-            var graphic=node.GetComponent<Graphic>();if(graphic)item.color=graphic.color;
-            var text=node.GetComponent<TMP_Text>();if(text){item.text=text.text;item.fontSize=text.fontSize;}
-            var soft=node.GetComponent<SoftGraphic>();if(soft){item.radius=soft.radius;item.bottom=soft.bottom;}
-            template.nodes.Add(item);
-            for(int i=0;i<node.childCount;i++)CaptureNodes(template,node.GetChild(i),path==""?i.ToString():path+"/"+i);
-        }
         public void Apply(string key,Transform destination)
         {
             var template=Find(key);if(template==null||!destination)return;
@@ -82,6 +67,6 @@ namespace Bluzzle.Presentation
                 if(surface&&other&&surface.OverrideLook)other.CopyLook(surface);
             }
         }
-        public void HideTemplates(){var studies=transform.Find("Porcelain studies");if(studies)studies.gameObject.SetActive(false);foreach(var t in templates)if(t.root)t.root.gameObject.SetActive(false);}
+        public void HideTemplates(){foreach(var t in templates)if(t.root)t.root.gameObject.SetActive(false);}
     }
 }

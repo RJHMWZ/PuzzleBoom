@@ -61,6 +61,9 @@ namespace Bluzzle.Presentation
         private Vector2Int patternOrigin,patternSize;
         private int plateIndex=-1;
         private bool mosaicRevealing;
+        public const float MosaicSeatSeconds=.20f;
+        private static readonly Cell[] AdjacentCells={new Cell(-1,0),new Cell(1,0),new Cell(0,-1),new Cell(0,1)};
+        private readonly Dictionary<Cell,Cell> mosaicParents=new Dictionary<Cell,Cell>();
         private static Vector4 SymbolUV(int index)
         {
             var r=GameTuning.SymbolRegion(index);
@@ -71,6 +74,7 @@ namespace Bluzzle.Presentation
         private readonly List<Cell> staleCells=new List<Cell>();
         private readonly Dictionary<int,Piece> trayPieces=new Dictionary<int,Piece>();
         private readonly Dictionary<int,Cell[]> trayShapes=new Dictionary<int,Cell[]>();
+        private readonly Dictionary<int,Vector3> trayCenters=new Dictionary<int,Vector3>();
         private readonly Dictionary<int,List<BlockVisual>> slotBlocks=new Dictionary<int,List<BlockVisual>>();
         private readonly Stack<List<BlockVisual>> slotBlockLists=new Stack<List<BlockVisual>>();
         public bool Paused {get;set;}
@@ -128,9 +132,10 @@ namespace Bluzzle.Presentation
         public Cell PieceOrigin(Piece piece,Vector3 center)=>At(center-new Vector3((piece.Width-1)*pitch*.5f,0,-(piece.Height-1)*pitch*.5f));
         public void Layout(int columns,int rows,HashSet<Cell> target=null,float scale=1,Vector3 origin=default,bool frame=true,float dim=0,int puzzleLevel=0)
         {
+            motion.Cancel(boardRoot);
             ClearBlocks();ClearPreview();ClearTray();floorTiles.Clear();glint=-100;boardRoot.localPosition=Vector3.zero;foreach(var node in surface){node.SetActive(false);surfacePool.Push(node);}surface.Clear();
             width=columns;height=rows;
-            plateIndex=target!=null&&puzzleLevel>0&&tuning.plates.Length>0?Mathf.Clamp(puzzleLevel-1,0,tuning.plates.Length-1):-1;
+            plateIndex=target!=null&&puzzleLevel>0?tuning.PlateIndex(puzzleLevel):-1;
             int minX=0,minY=0,maxX=width-1,maxY=height-1;
             if(target!=null&&target.Count>0)
             {
@@ -180,6 +185,7 @@ namespace Bluzzle.Presentation
         {
             motion.Cancel(boardRoot);
             mosaicRevealing=false;
+            mosaicParents.Clear();
             ClearFloorAccents();
             FinishFlipTurns();
             foreach(var block in blocks.Values)Release(block);
@@ -275,44 +281,31 @@ namespace Bluzzle.Presentation
             }
         }
 
-        public void BloomFlip(Cell lastStamp,bool immediate=false)
+        public void BloomFlip(Cell[] stampCells,bool immediate=false)
         {
-            var meadow=new Color32(212,225,190,255);
-            var perimeter=new Color32(194,214,178,255);
-            float reach=Mathf.Max(width,height);
+            motion.Cancel(boardRoot);
+            var origin=Vector2.zero;
+            foreach(var cell in stampCells)origin+=new Vector2(cell.X,cell.Y);
+            origin/=stampCells.Length;
+            var sunlight=new Color32(238,238,204,255);
+            var sage=new Color32(210,225,194,255);
+            float reach=new Vector2(width-1,height-1).magnitude;
             void PaintBloom(float time)
             {
                 foreach(var entry in floorTiles)
                 {
                     var cell=entry.Key;
                     var tile=entry.Value;
-                    float distance=(new Vector2(cell.X-lastStamp.X,cell.Y-lastStamp.Y)).magnitude;
-                    float start=.54f*Mathf.Clamp01(distance/reach);
-                    float progress=Mathf.InverseLerp(start,start+.46f,time);
-                    float open=Mathf.SmoothStep(0,1,progress);
-                    float edge=Mathf.Clamp01(Mathf.Abs(2f*cell.X/(width-1)-1)*.50f+Mathf.Abs(2f*cell.Y/(height-1)-1)*.50f);
-                    tile.Inlay(SymbolUV(4),.32f*(1-open),Color.white);
-                    tile.SetLook(Color.Lerp(BoardPaint,Color.Lerp(meadow,perimeter,edge),open),0,0);
-                    tile.Accent(.62f*Mathf.Sin(progress*Mathf.PI),progress,SurfaceAccent.LeafRing);
+                    float distance=Vector2.Distance(new Vector2(cell.X,cell.Y),origin)/reach;
+                    float start=.48f*distance;
+                    float wash=Mathf.SmoothStep(0,1,Mathf.InverseLerp(start,start+.42f,time));
+                    float shade=.5f+.5f*Mathf.InverseLerp(1,0,distance);
+                    tile.Inlay(SymbolUV(4),Mathf.Lerp(.32f,.035f,wash),Color.white);
+                    tile.SetLook(Color.Lerp(BoardPaint,Color.Lerp(sage,sunlight,shade),wash),0,0);
                 }
             }
             if(immediate||ReducedMotion)PaintBloom(1);
-            else
-            {
-                motion.Cancel(boardRoot);
-                motion.Animate(boardRoot,tuning.flipBloomSeconds,PaintBloom,delay:tuning.flipTurnSeconds+.08f);
-            }
-        }
-
-        public void ShowPrintedMosaic(float t)
-        {
-            float flatten=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.78f,t));
-            foreach(var tile in blocks.Values)
-            {
-                tile.Transform.localScale=pitch*new Vector3(1,Mathf.Lerp(1,.055f,flatten),1);
-                tile.Surface.Accent(.12f*Mathf.Sin(flatten*Mathf.PI),flatten,SurfaceAccent.Glaze);
-            }
-            if(t>=1)boardRoot.gameObject.SetActive(false);
+            else motion.Animate(boardRoot,tuning.flipBloomSeconds,PaintBloom,delay:tuning.flipTurnSeconds*.80f);
         }
 
         private void TurnTile(BlockVisual tile,Cell cell,bool lit,float t)
@@ -393,7 +386,7 @@ namespace Bluzzle.Presentation
         {
             foreach(var pair in blocks)PaintPuzzleCell(pair.Value.Surface,pair.Key,amount,Color.white);
         }
-        public void ShowPuzzle(PuzzleModel model,bool lastDrop=false,int liftedSlot=-1)
+        public void ShowPuzzle(PuzzleModel model,int placedSlot=-1,int liftedSlot=-1)
         {
             // Placement/undo changes only a few cells; preserve the rest of the assembled puzzle.
             staleCells.Clear();
@@ -413,30 +406,28 @@ namespace Bluzzle.Presentation
                     var n=c+entry.Value;var paint=Paint(model.Pieces[entry.Key].Color);
                     if(blocks.TryGetValue(n,out var b)){if(b.Color!=paint){b.Color=paint;b.ResetLook();}continue;}
                     b=Acquire(paint);b.Transform.localPosition=Center(n);b.Transform.localScale=Vector3.one*pitch;blocks.Add(n,b);
-                    if(lastDrop&&!ReducedMotion)
+                    if(entry.Key==placedSlot&&!ReducedMotion)
                     {
                         SeatPuzzleTile(b);
                     }
                 }
             }
-            if(plateIndex>=0)
+            if(!model.Solved)
             {
-                bool animate=model.Solved&&lastDrop&&!ReducedMotion;
-                PaintPlate(model.Solved&&!animate?1:tuning.unfinishedInk);
-                if(animate)
-                {
-                    mosaicRevealing=true;
-                    motion.Cancel(boardRoot);
-                    motion.Animate(boardRoot,tuning.revealSeconds,RevealMosaic,delay:.15f,useScaledTime:true);
-                }
+                if(plateIndex>=0)PaintPlate(tuning.unfinishedInk);
+                return;
             }
+
+            if(ReducedMotion||!Application.isPlaying||placedSlot<0)
+                RevealMosaic(1,null,0);
+            else StartMosaicReveal(model,placedSlot);
         }
         private void SeatPuzzleTile(BlockVisual tile)
         {
             var pose=tile.Transform;
             var rest=pose.localPosition;
             pose.localPosition=rest+Vector3.up*(.14f*pitch);
-            motion.Animate(pose,.20f,t=>
+            motion.Animate(pose,MosaicSeatSeconds,t=>
             {
                 float approach=Mathf.Clamp01(t/.48f);
                 pose.localPosition=rest+Vector3.up*(.14f*pitch*(1-approach*approach));
@@ -448,18 +439,104 @@ namespace Bluzzle.Presentation
             },useScaledTime:true);
         }
 
-        private void RevealMosaic(float t)
+        private void StartMosaicReveal(PuzzleModel puzzle,int lastSlot)
         {
+            // Each wave front advances by one shared edge, even on narrow or concave shapes.
+            var distances=new Dictionary<Cell,int>();
+            var queue=new Queue<Cell>();
+            mosaicParents.Clear();
+            foreach(var offset in puzzle.Pieces[lastSlot].Cells)
+            {
+                var cell=puzzle.Placed[lastSlot]+offset;
+                distances.Add(cell,0);
+                mosaicParents.Add(cell,cell);
+                queue.Enqueue(cell);
+            }
+            int furthest=0;
+            while(queue.Count>0)
+            {
+                var cell=queue.Dequeue();
+                int next=distances[cell]+1;
+                foreach(var direction in AdjacentCells)
+                {
+                    var neighbor=cell+direction;
+                    if(!puzzle.Target.Contains(neighbor)||distances.ContainsKey(neighbor))continue;
+                    distances.Add(neighbor,next);
+                    mosaicParents.Add(neighbor,cell);
+                    queue.Enqueue(neighbor);
+                    furthest=next;
+                }
+            }
+            if(plateIndex>=0)PaintPlate(tuning.unfinishedInk);
+            mosaicRevealing=true;
+            motion.Cancel(boardRoot);
+            motion.Animate(boardRoot,tuning.mosaicBloomSeconds,t=>RevealMosaic(t,distances,furthest),
+                delay:MosaicSeatSeconds,useScaledTime:true);
+        }
+
+        public bool TryMosaicAnchor(Vector2 plateSpot,out Cell cell,out Vector2 offsetInCell)
+        {
+            var relative=(plateSpot-Vector2.one*.5f);
+            relative=Vector2.Scale(relative,patternSize);
+            if(plateIndex>=0)
+            {
+                var plate=tuning.plates[plateIndex];
+                relative=relative*plate.scale+plate.offsetInCells;
+            }
+            var at=new Vector2(patternSize.x*.5f+relative.x,patternSize.y*.5f-relative.y);
+            var local=Vector2Int.FloorToInt(at);
+            cell=new Cell(patternOrigin.x+local.x,patternOrigin.y+local.y);
+            offsetInCell=new Vector2(at.x-local.x-.5f,local.y+.5f-at.y);
+            return blocks.ContainsKey(cell)&&Mathf.Abs(offsetInCell.x)<.44f&&Mathf.Abs(offsetInCell.y)<.44f;
+        }
+
+        public Vector3 MosaicSurface(Cell cell,Vector2 offsetInCell)
+        {
+            float height=blocks.TryGetValue(cell,out var tile)?tile.Transform.localScale.y:Pitch;
+            return Center(cell)+new Vector3(offsetInCell.x*Pitch,
+                height*tuning.blockMesh.bounds.max.y,offsetInCell.y*Pitch);
+        }
+
+        public Cell[] MosaicRoute(Cell cell)
+        {
+            var route=new List<Cell>{cell};
+            while(mosaicParents.TryGetValue(cell,out var parent)&&parent!=cell)
+            {
+                route.Add(parent);
+                cell=parent;
+            }
+            if(route.Count==1)
+            {
+                foreach(var direction in AdjacentCells)
+                {
+                    var neighbor=cell+direction;
+                    if(!blocks.ContainsKey(neighbor))continue;
+                    route.Add(neighbor);
+                    break;
+                }
+            }
+            route.Reverse();
+            return route.ToArray();
+        }
+
+        private void RevealMosaic(float t,Dictionary<Cell,int> distances,int furthest)
+        {
+            float window=Mathf.Clamp(tuning.revealSeconds/tuning.mosaicBloomSeconds,.15f,1);
             foreach(var entry in blocks)
             {
                 var cell=entry.Key;
-                float across=(cell.X-patternOrigin.x)/(float)Mathf.Max(1,patternSize.x-1);
-                float down=(cell.Y-patternOrigin.y)/(float)Mathf.Max(1,patternSize.y-1);
-                float offset=.52f*(across*.64f+down*.36f);
-                float wash=Mathf.InverseLerp(offset,offset+.48f,t);
+                int distance=distances!=null&&distances.TryGetValue(cell,out int steps)?steps:furthest;
+                float start=distance/(float)Mathf.Max(1,furthest)*(1-window);
+                float wash=t>=1?1:Mathf.InverseLerp(start,start+window,t);
+                float eased=Mathf.SmoothStep(0,1,wash);
+                float glow=4*eased*(1-eased);
                 var tile=entry.Value;
-                PaintPuzzleCell(tile.Surface,cell,Mathf.Lerp(tuning.unfinishedInk,1,Mathf.SmoothStep(0,1,wash)),Color.white);
-                tile.Surface.Accent(tuning.mosaicGlaze*Mathf.Sin(wash*Mathf.PI),wash,SurfaceAccent.Glaze);
+                if(plateIndex>=0)PaintPuzzleCell(tile.Surface,cell,Mathf.Lerp(tuning.unfinishedInk,1,eased),Color.white);
+                tile.Transform.localPosition=Center(cell)+Vector3.up*(pitch*.027f*glow);
+                tile.Transform.localScale=pitch*new Vector3(1,Mathf.Lerp(1,.59f,eased),1);
+                tile.Gloss=tuning.visuals.gloss+tuning.mosaicGlaze*(.25f*eased+.45f*glow);
+                tile.Look();
+                tile.Surface.Accent(tuning.mosaicGlaze*glow,wash,SurfaceAccent.Glaze);
             }
             if(t>=1)mosaicRevealing=false;
         }
@@ -468,11 +545,16 @@ namespace Bluzzle.Presentation
         {
             foreach(var b in trayBlocks)Release(b);trayBlocks.Clear();foreach(var t in tray.Values)if(t){motion.Cancel(t);t.gameObject.SetActive(false);trayRoots.Push(t);}tray.Clear();
             foreach(var list in slotBlocks.Values){list.Clear();slotBlockLists.Push(list);}
-            trayPieces.Clear();trayShapes.Clear();slotBlocks.Clear();
+            trayPieces.Clear();trayShapes.Clear();slotBlocks.Clear();trayCenters.Clear();
         }
-        public void ShowTray(Piece[] pieces,bool pop=true)
+        public void ShowTray(Piece[] pieces,bool pop=true,Piece[] puzzlePieces=null,int liftedSlot=-1)
         {
             if(trayCount!=pieces.Length)ClearTray();trayCount=pieces.Length;
+            int visible=0;
+            for(int slot=0;slot<pieces.Length;slot++)
+                if(pieces[slot]!=null&&slot!=liftedSlot)visible++;
+
+            float previousScale=trayScale;
             trayScale=PuzzleTray?(trayCount>=5?.38f:.55f):.58f;
             int columns=PuzzleTray&&trayCount>=5?(trayCount+1)/2:Mathf.Max(1,trayCount);
             if(mainCamera)
@@ -484,23 +566,91 @@ namespace Bluzzle.Presentation
                 float halfBand=(trayCount>=5?51:106)*u;
                 var bandLow=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.center.x,safe.yMin+300*u-halfBand));
                 var bandHigh=PlayfieldMetrics.OnPlane(mainCamera,new Vector2(safe.center.x,safe.yMin+300*u+halfBand));
-                foreach(var p in pieces)if(p!=null)trayScale=Mathf.Min(trayScale,slotWidth*.80f/Mathf.Max(1,p.Width),(bandHigh.z-bandLow.z)/Mathf.Max(1,p.Height));
+                float slotHeight=bandHigh.z-bandLow.z;
+                // Reserve room for every puzzle piece at any quarter turn, including pieces already placed.
+                foreach(var piece in puzzlePieces??pieces)
+                {
+                    if(piece==null)continue;
+                    int width=piece.Width;
+                    int height=piece.Height;
+                    if(PuzzleTray)width=height=Mathf.Max(width,height);
+                    trayScale=Mathf.Min(trayScale,slotWidth*.80f/width,slotHeight/height);
+                }
             }
+            bool scaleChanged=!Mathf.Approximately(previousScale,trayScale);
+            int visibleIndex=0;
             for(int slot=0;slot<pieces.Length;slot++)
             {
                 var piece=pieces[slot];
-                bool unchanged=piece!=null&&trayPieces.TryGetValue(slot,out var previous)&&ReferenceEquals(previous,piece)&&trayShapes[slot]==piece.Cells;
-                if(unchanged){var existing=tray[slot];existing.localPosition=SlotCenter(slot,pieces.Length);existing.localScale=Vector3.one*TrayScale;continue;}
+                if(piece==null)
+                {
+                    RemoveTraySlot(slot);
+                    continue;
+                }
+                // A piece picked up from the board doesn't enter the tray layout until it is returned.
+                var center=slot==liftedSlot?Vector3.zero:SlotCenter(visibleIndex++,visible);
+                var offset=TrayVisualOffset(piece);
+                bool moved=!trayCenters.TryGetValue(slot,out var oldCenter)||oldCenter!=center;
+                bool unchanged=trayPieces.TryGetValue(slot,out var previous)&&ReferenceEquals(previous,piece)&&trayShapes[slot]==piece.Cells;
+                if(unchanged)
+                {
+                    trayCenters[slot]=center;
+                    if(moved||scaleChanged)SettleTraySlot(slot,center-offset*TrayScale);
+                    continue;
+                }
+                var rest=center-offset*TrayScale;
+                var position=rest;
+                var scale=Vector3.one*TrayScale;
+                if(PuzzleTray&&!pop&&!moved&&tray.TryGetValue(slot,out var oldRoot))
+                {
+                    // Rotating during a return or reflow starts at the displayed center.
+                    var oldBlocks=slotBlocks[slot];
+                    var oldOffset=Vector3.zero;
+                    foreach(var block in oldBlocks)oldOffset+=block.Transform.localPosition;
+                    scale=oldRoot.localScale;
+                    position=oldRoot.localPosition+Vector3.Scale(oldOffset/oldBlocks.Count-offset,scale);
+                }
                 RemoveTraySlot(slot);
-                if(piece==null)continue;
                 var root=trayRoots.Count>0?trayRoots.Pop():new GameObject("Tray "+slot).transform;root.SetParent(transform,false);root.gameObject.SetActive(true);root.localRotation=Quaternion.identity;
-                root.name="Tray "+slot;root.localPosition=SlotCenter(slot,pieces.Length);root.localScale=Vector3.one*TrayScale;tray.Add(slot,root);
+                root.name="Tray "+slot;root.localPosition=position;root.localScale=scale;tray.Add(slot,root);
+                trayCenters[slot]=center;
                 var visuals=slotBlockLists.Count>0?slotBlockLists.Pop():new List<BlockVisual>(piece.Cells.Length);slotBlocks[slot]=visuals;trayPieces[slot]=piece;trayShapes[slot]=piece.Cells;
                 foreach(var c in piece.Cells)
                 {var b=Acquire(Paint(piece.Color),root);b.Transform.localPosition=new Vector3(c.X-(piece.Width-1)*.5f,0,(piece.Height-1)*.5f-c.Y);trayBlocks.Add(b);visuals.Add(b);}
-                if(pop&&!ReducedMotion){float delay=slot*.06f;motion.Animate(root,.24f,t=>{if(root)root.localScale=Vector3.one*(TrayScale*Mathf.Lerp(.94f,1,Motion.Cubic(t)));},delay:delay);}
+                if(position!=rest||scale!=Vector3.one*TrayScale)
+                    SettleTraySlot(slot,rest);
+                else if(pop&&!ReducedMotion)
+                    motion.Animate(root,.24f,t=>
+                    {
+                        float popScale=TrayScale*Mathf.Lerp(.94f,1,Motion.Cubic(t));
+                        root.localScale=Vector3.one*popScale;
+                        root.localPosition=center-offset*popScale;
+                    },delay:slot*.06f);
             }
         }
+
+        private void SettleTraySlot(int slot,Vector3 destination)
+        {
+            var root=tray[slot];
+            motion.Cancel(root);
+            SetTrayDragging(slot,false);
+            var targetScale=Vector3.one*TrayScale;
+            if(ReducedMotion||!Application.isPlaying)
+            {
+                root.localPosition=destination;
+                root.localScale=targetScale;
+                return;
+            }
+            var from=root.localPosition;
+            var startScale=root.localScale;
+            motion.Animate(root,.18f,t=>
+            {
+                float eased=Motion.Cubic(t);
+                root.localPosition=Vector3.LerpUnclamped(from,destination,eased);
+                root.localScale=Vector3.LerpUnclamped(startScale,targetScale,eased);
+            });
+        }
+
         public void SetTrayDragging(int slot,bool active)
         {
             if(!slotBlocks.TryGetValue(slot,out var visuals))return;
@@ -520,22 +670,35 @@ namespace Bluzzle.Presentation
         {
             if(slotBlocks.TryGetValue(slot,out var visuals)){foreach(var b in visuals){trayBlocks.Remove(b);Release(b);}visuals.Clear();slotBlockLists.Push(visuals);}
             if(tray.TryGetValue(slot,out var root)){motion.Cancel(root);root.gameObject.SetActive(false);trayRoots.Push(root);tray.Remove(slot);}
-            slotBlocks.Remove(slot);trayPieces.Remove(slot);trayShapes.Remove(slot);
+            slotBlocks.Remove(slot);trayPieces.Remove(slot);trayShapes.Remove(slot);trayCenters.Remove(slot);
         }
-        public Vector3 SlotCenter(int slot,int count)
+        private Vector3 SlotCenter(int index,int count)
         {
-            int columns=PuzzleTray&&count>=5?(count+1)/2:Mathf.Max(1,count),row=slot/columns,column=slot%columns;
+            bool twoRows=PuzzleTray&&trayCount>=5&&count>(trayCount+1)/2;
+            int columns=twoRows?(count+1)/2:Mathf.Max(1,count),row=index/columns,column=index%columns;
             int rowCount=row==0?columns:count-columns;
             if(mainCamera)
             {
                 var safe=PlayfieldMetrics.SafeRect(mainCamera);float u=PlayfieldMetrics.Unit(mainCamera);
                 float lane=(safe.width-100*u)/columns;
                 float x=safe.center.x+(column-(rowCount-1)*.5f)*lane;
-                float y=safe.yMin+(count>=5?370-row*140:300)*u;
+                float y=safe.yMin+(twoRows?370-row*140:300)*u;
                 return PlayfieldMetrics.OnPlane(mainCamera,new Vector2(x,y),-.1f);
             }
             return new Vector3((column-(rowCount-1)*.5f)*2,-.1f,-5.2f+row);
         }
+        public Vector3 TrayCenter(int slot)=>trayCenters[slot];
+        public Vector3 TrayRestPosition(int slot)=>TrayCenter(slot)-TrayVisualOffset(trayPieces[slot])*TrayScale;
+
+        private Vector3 TrayVisualOffset(Piece piece)
+        {
+            if(!PuzzleTray)return Vector3.zero;
+            // Keep the average center of the actual tiles on its slot, even for an L or T.
+            var center=Vector3.zero;
+            foreach(var cell in piece.Cells)center+=new Vector3(cell.X,0,-cell.Y);
+            return center/piece.Cells.Length-new Vector3((piece.Width-1)*.5f,0,-(piece.Height-1)*.5f);
+        }
+
         public Transform Tray(int slot)=>tray.TryGetValue(slot,out var item)?item:null;
         public int HitTray(Vector2 pointer,Piece[] pieces)
         {
@@ -551,7 +714,7 @@ namespace Bluzzle.Presentation
                 var point=PlayfieldMetrics.OnPlane(mainCamera,pointer,center.y);
                 float scale=root.lossyScale.x;
                 float dx=Mathf.Abs(point.x-center.x),dz=Mathf.Abs(point.z-center.z);
-                var screenCenter=(Vector2)mainCamera.WorldToScreenPoint(center);
+                var screenCenter=(Vector2)mainCamera.WorldToScreenPoint(root.TransformPoint(TrayVisualOffset(piece)));
                 Vector2 screenDelta=pointer-screenCenter;
                 bool minimumHit=Mathf.Abs(screenDelta.x)<touchRadius&&Mathf.Abs(screenDelta.y)<touchRadius;
                 bool meshHit=dx<piece.Width*scale*.58f&&dz<piece.Height*scale*.67f;

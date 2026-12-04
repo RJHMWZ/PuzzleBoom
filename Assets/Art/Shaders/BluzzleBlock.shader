@@ -30,7 +30,8 @@ Shader "Bluzzle/Block"
     }
     SubShader
     {
-        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" }
+        // Inlays and face shading use each tile's local mesh coordinates.
+        Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Opaque" "DisableBatching"="True" }
         HLSLINCLUDE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             TEXTURE2D(_GardenAtlas); SAMPLER(sampler_GardenAtlas);

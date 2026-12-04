@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using Bluzzle.Game;
 
 namespace Bluzzle.Game
 {
@@ -12,6 +10,14 @@ namespace Bluzzle.Game
     {
         public static PuzzleModel Puzzle(int level,out Cell[] solution)
         {
+            if(level==1)
+            {
+                solution=new[]{new Cell(2,3),new Cell(3,4)};
+                var corner=Piece.FromRows("XX/X.",0);
+                var target=corner.Cells.Select(cell=>cell+new Cell(2,3))
+                    .Concat(new[]{new Cell(3,4),new Cell(4,4),new Cell(5,4)});
+                return new PuzzleModel(target,new[]{corner,Piece.FromRows("X/X/X",1)});
+            }
             return ReferencePuzzleGenerator.Create(level,out solution);
         }
         public static bool PuzzleHint(PuzzleModel model,out int index,out Cell origin,out int rotation)=>PuzzleSolver.TryHint(model,out index,out origin,out rotation);
@@ -22,19 +28,37 @@ namespace Bluzzle.Game
             if(level>DemoProgression.LevelCount)return ReferenceFlipGenerator.Create(level,out par,out pieces);
             switch(level)
             {
+                case 1:
+                    par=1;pieces=new[]{Piece.FromRows("XXX/.X.",3)};
+                    return FlipBoard("..../XXX./.X../....");
                 case 2:
-                    par=3;pieces=new[]{Piece.FromRows("XXX/.X.",3)};
-                    return FlipBoard("..XXX/...X./XXX../X.X../.X...");
+                    par=2;pieces=new[]{Piece.FromRows("XXX/.X.",3)};
+                    return FlipBoard(".XXX/..X./XXX./.X..");
                 case 3:
-                    par=5;pieces=new[]{Piece.FromRows("XX/X.",3),Piece.FromRows("XXX",4)};
-                    return FlipBoard(".X.XX/.X.../X.X../X.X../.X...");
+                    par=2;pieces=new[]{Piece.FromRows("XX/X.",3)};
+                    return FlipBoard("..XX/.X../.X../....");
                 case 4:
-                    par=7;pieces=new[]{Piece.FromRows(".X./XXX",3),Piece.FromRows("XX/.X/.X",4)};
-                    return FlipBoard("..XX../.X..../XX..XX/..XX.X/.XX.X./..X...");
+                    par=3;pieces=new[]{Piece.FromRows(".X./XXX",3)};
+                    return FlipBoard("..X../.XXX./..X../..XX./XXX..");
                 case 5:
-                    par=9;pieces=new[]{Piece.FromRows("XX./.XX",3),Piece.FromRows("X../XXX",4)};
-                    return FlipBoard(".X..X../XX.XXXX/.X...../....XX./..XX..X/..XXX../..XXX..");
-                default: return ReferenceFlipGenerator.Create(1,out par,out pieces);
+                    par=3;pieces=new[]{Piece.FromRows("XX./.XX",3)};
+                    return FlipBoard("XX.../X.X../X.X../.XX../.....");
+                case 6:
+                    par=4;pieces=new[]{Piece.FromRows("XX/X.",3),Piece.FromRows("XXX",4)};
+                    return FlipBoard(".XX../.X.../X.X../X.XX./.....");
+                case 7:
+                    par=4;pieces=new[]{Piece.FromRows("XXX/.X.",3),Piece.FromRows("XX/.X",4)};
+                    return FlipBoard("...../XXX../X..../X..X./.X.X.");
+                case 8:
+                    par=5;pieces=new[]{Piece.FromRows(".X./XXX",3),Piece.FromRows("XX./.XX",4)};
+                    return FlipBoard("..X.../X.X.X./.XXX.X/....XX/....X./...XXX");
+                case 9:
+                    par=5;pieces=new[]{Piece.FromRows("X../XXX",3),Piece.FromRows("XX/.X/.X",4)};
+                    return FlipBoard(".XX.../.XX.../X..X../XX..../..X.../XXX...");
+                case 10:
+                    par=6;pieces=new[]{Piece.FromRows("XXX/.X.",3),Piece.FromRows("XX/.X/.X",4)};
+                    return FlipBoard("...XX./...X.X/.XX.X./XX..X./.XXX../...X..");
+                default: return ReferenceFlipGenerator.Create(level,out par,out pieces);
             }
         }
 

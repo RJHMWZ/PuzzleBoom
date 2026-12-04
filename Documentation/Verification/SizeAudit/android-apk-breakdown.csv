@@ -1,0 +1,8 @@
+﻿Entry group,Compressed bytes before,Compressed bytes after,Savings
+AndroidManifest.xml,1591,1591,0
+META-INF,120,120,0
+assets,4309072,4270742,38330
+classes.dex,58363,58363,0
+lib,15188108,15188108,0
+res,181554,181554,0
+resources.arsc,3044,3044,0

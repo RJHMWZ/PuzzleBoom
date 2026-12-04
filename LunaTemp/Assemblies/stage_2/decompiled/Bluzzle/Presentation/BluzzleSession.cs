@@ -1,0 +1,1091 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Bluzzle.Game;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Bluzzle.Presentation
+{
+	public sealed class BluzzleSession : MonoBehaviour
+	{
+		[SerializeField]
+		private GameTuning tuning;
+
+		[SerializeField]
+		private ScenePresentation scenePresentation;
+
+		[SerializeField]
+		private Camera mainCamera;
+
+		[SerializeField]
+		private Renderer floor;
+
+		public const string UndoNoticeKey = "Bluzzle.UndoNotice";
+
+		private Motion motion;
+
+		private GameHud hud;
+
+		private Piece[] pieces;
+
+		private GameScreen previousScreen;
+
+		private int selected = -1;
+
+		private bool dragging;
+
+		private bool liftingPuzzleTile;
+
+		private Vector2 pressPosition;
+
+		private Vector2 grabOffset;
+
+		private Transform dragged;
+
+		private int hintSlot = -1;
+
+		private int recoverySlot = -1;
+
+		private Cell[] winningCells;
+
+		private bool roundChanged;
+
+		private bool guideRequested;
+
+		private Cell candidate;
+
+		private bool candidateValid;
+
+		private Vector3 draggedCenter;
+
+		private Cell previewAt;
+
+		private int previewSlot;
+
+		private bool hasPreview;
+
+		private Material background;
+
+		private readonly List<RaycastResult> raycasts = new List<RaycastResult>();
+
+		private PointerEventData pointerRaycast;
+
+		private bool previewInReturnZone;
+
+		private int screenWidth;
+
+		private int screenHeight;
+
+		private int gameStartFrame;
+
+		private Rect lastPlayfield;
+
+		public ScenePresentation Presentation => scenePresentation;
+
+		public Camera Camera => mainCamera;
+
+		public GameAudio Audio { get; private set; }
+
+		public BoardView View { get; private set; }
+
+		public PuzzleModel Puzzle { get; private set; }
+
+		public FlipModel Flip { get; private set; }
+
+		public GameMode Mode { get; private set; }
+
+		public GameScreen ScreenState { get; private set; }
+
+		public float Remaining { get; private set; }
+
+		public bool ClockStarted { get; private set; }
+
+		public int MovesRemaining { get; private set; }
+
+		public RoundFailure Failure { get; private set; }
+
+		public int HintsUsed { get; private set; }
+
+		public int Level => LevelFor(Mode);
+
+		public bool IsTeachingLevel => Level == 1;
+
+		public bool HasMoveLimit => Mode == GameMode.Flip || !IsTeachingLevel;
+
+		public bool DemoComplete => ScreenState == GameScreen.Won && Level == 10;
+
+		public int Par { get; private set; }
+
+		public int PuzzleLevel => LevelFor(GameMode.Puzzle);
+
+		public int FlipLevel => LevelFor(GameMode.Flip);
+
+		public int AvailablePieces => pieces?.Count((Piece p) => p != null) ?? 0;
+
+		public bool ReducedMotion { get; private set; }
+
+		public Piece[] TrayPieces => pieces;
+
+		public float DragLiftPixels => 110f * PlayfieldMetrics.Unit(mainCamera);
+
+		public void SetPresentation(ScenePresentation value)
+		{
+			scenePresentation = value;
+		}
+
+		public int LevelFor(GameMode mode)
+		{
+			return DemoProgression.Clamp(PlayerPrefs.GetInt(LevelKey(mode), 1));
+		}
+
+		private static string LevelKey(GameMode mode)
+		{
+			return (mode == GameMode.Puzzle) ? "Bluzzle.PuzzleLevel" : "Bluzzle.FlipLevel";
+		}
+
+		private static string CompletionKey(GameMode mode)
+		{
+			return (mode == GameMode.Puzzle) ? "Bluzzle.PuzzleCompleted" : "Bluzzle.FlipCompleted";
+		}
+
+		public bool IsCompleted(GameMode mode, int level)
+		{
+			return (PlayerPrefs.GetInt(CompletionKey(mode)) & (1 << DemoProgression.Clamp(level) - 1)) != 0;
+		}
+
+		private void Awake()
+		{
+			if (!tuning || !tuning.visuals || !tuning.font)
+			{
+				Debug.LogError("Bluzzle: GameTuning is incomplete", this);
+				base.enabled = false;
+				return;
+			}
+			if ((bool)scenePresentation)
+			{
+				scenePresentation.HideTemplates();
+			}
+			Application.targetFrameRate = 60;
+			Application.runInBackground = true;
+			QualitySettings.vSyncCount = 0;
+			motion = base.gameObject.AddComponent<Motion>();
+			Audio = base.gameObject.AddComponent<GameAudio>();
+			Audio.Initialize(tuning.music, tuning.sounds);
+			View = base.gameObject.AddComponent<BoardView>();
+			View.Initialize(tuning, motion);
+			bool reducedMotion = (View.ReducedMotion = PlayerPrefs.GetInt("Bluzzle.ReduceMotion", 0) != 0);
+			ReducedMotion = reducedMotion;
+			if (!UnityEngine.Object.FindObjectOfType<EventSystem>())
+			{
+				GameObject node = new GameObject("Event system", typeof(EventSystem));
+				node.AddComponent<StandaloneInputModule>();
+			}
+			GameObject ui = new GameObject("Bluzzle interface", typeof(RectTransform));
+			ui.transform.SetParent(base.transform, false);
+			hud = ui.AddComponent<GameHud>();
+			hud.Initialize(this, tuning, motion, mainCamera);
+			background = new Material(tuning.backgroundMaterial);
+			floor.sharedMaterial = background;
+			Menu();
+		}
+
+		public void Configure(GameTuning config, Camera camera, Renderer backdrop)
+		{
+			tuning = config;
+			mainCamera = camera;
+			floor = backdrop;
+		}
+
+		private void Update()
+		{
+			if (!hud)
+			{
+				return;
+			}
+			Rect safe = PlayfieldMetrics.SafeRect(mainCamera);
+			if (screenWidth != Screen.width || screenHeight != Screen.height || lastPlayfield != safe)
+			{
+				screenWidth = Screen.width;
+				screenHeight = Screen.height;
+				lastPlayfield = safe;
+				hud.ApplySafeArea();
+				if (Puzzle != null || Flip != null)
+				{
+					CancelPointer();
+					Relayout();
+				}
+			}
+			hud.SetGuideVisible(ScreenState == GameScreen.Playing && selected < 0 && !hud.IsTransitioning);
+			if (hud.IsTransitioning)
+			{
+				return;
+			}
+			PointerReader.Read(out var pointer, out var down, out var held, out var up, out var back);
+			if (PointerReader.Canceled)
+			{
+				CancelPointer();
+			}
+			if (back)
+			{
+				if (ScreenState == GameScreen.Playing)
+				{
+					Pause();
+				}
+				else if (ScreenState == GameScreen.Paused)
+				{
+					Resume();
+				}
+				else if (ScreenState == GameScreen.Panel)
+				{
+					ClosePanel();
+				}
+				else if (ScreenState == GameScreen.Menu)
+				{
+					Settings();
+				}
+				else
+				{
+					hud.Navigate(Menu);
+				}
+			}
+			BoardView view = View;
+			bool paused = (motion.GameplayPaused = ScreenState == GameScreen.Paused || ScreenState == GameScreen.Panel);
+			view.Paused = paused;
+			if (ScreenState != GameScreen.Playing)
+			{
+				return;
+			}
+			if (ClockStarted)
+			{
+				Remaining = Mathf.Max(0f, Remaining - Time.unscaledDeltaTime);
+				hud.Stats();
+				if (Remaining <= 0f)
+				{
+					Finish(RoundFailure.TimeUp);
+					return;
+				}
+			}
+			if (down && Time.frameCount > gameStartFrame && !OverUi(PointerReader.PressPosition))
+			{
+				BeginPointer(PointerReader.PressPosition);
+			}
+			if (selected >= 0 && held)
+			{
+				MovePointer(pointer);
+			}
+			if (selected >= 0 && up)
+			{
+				ReleasePointer(pointer);
+			}
+		}
+
+		private bool OverUi(Vector2 pointer)
+		{
+			EventSystem events = EventSystem.current;
+			if (!events)
+			{
+				return false;
+			}
+			if (pointerRaycast == null)
+			{
+				pointerRaycast = new PointerEventData(events);
+			}
+			pointerRaycast.Reset();
+			pointerRaycast.position = pointer;
+			raycasts.Clear();
+			events.RaycastAll(pointerRaycast, raycasts);
+			return raycasts.Count > 0;
+		}
+
+		private Vector3 World(Vector2 pointer, float planeHeight = 0f)
+		{
+			return PlayfieldMetrics.OnPlane(mainCamera, pointer, planeHeight);
+		}
+
+		private void BeginPointer(Vector2 pointer)
+		{
+			selected = View.HitTray(pointer, pieces);
+			pressPosition = pointer;
+			dragging = false;
+			hasPreview = false;
+			if (selected < 0 && Mode == GameMode.Puzzle)
+			{
+				Cell cell = View.At(World(pointer, 0.048f));
+				KeyValuePair<int, Cell> found = Puzzle.Placed.FirstOrDefault((KeyValuePair<int, Cell> e) => Puzzle.Pieces[e.Key].Cells.Any((Cell c) => c + e.Value == cell));
+				if (Puzzle.Placed.ContainsKey(found.Key) && Puzzle.Pieces[found.Key].Cells.Any((Cell c) => c + found.Value == cell))
+				{
+					selected = found.Key;
+					liftingPuzzleTile = true;
+					View.ShowPuzzle(Puzzle, -1, selected);
+					RefreshTray(false);
+				}
+			}
+			if (hintSlot >= 0)
+			{
+				if (selected == hintSlot)
+				{
+					hud.HideHintSource();
+				}
+				else
+				{
+					ClearHint();
+				}
+			}
+			if (selected < 0)
+			{
+				return;
+			}
+			hud.SetGuideVisible(false);
+			dragged = View.Tray(selected);
+			if (!dragged)
+			{
+				CancelPointer();
+				return;
+			}
+			motion.Cancel(dragged);
+			dragged.localRotation = Quaternion.identity;
+			Vector3 center = (liftingPuzzleTile ? View.PieceCenter(pieces[selected], Puzzle.Placed[selected]) : dragged.position);
+			Vector2 anchor = mainCamera.WorldToScreenPoint(center);
+			grabOffset = anchor - pointer;
+			if (liftingPuzzleTile)
+			{
+				dragged.position = World(anchor, 0.048f + View.Pitch * 1.05f);
+				dragged.localScale = Vector3.one * View.Pitch;
+				View.SetTrayDragging(selected, true);
+			}
+		}
+
+		private void MovePointer(Vector2 pointer)
+		{
+			if (selected < 0 || !dragged)
+			{
+				return;
+			}
+			if (!dragging && (pointer - pressPosition).sqrMagnitude > Mathf.Pow(12f * PlayfieldMetrics.Unit(mainCamera), 2f))
+			{
+				dragging = true;
+				View.SetTrayDragging(selected, true);
+				Audio.Sfx("pluck_001", 0.92f, 0.26f);
+			}
+			if (dragging)
+			{
+				Vector2 lifted = pointer + grabOffset + Vector2.up * DragLiftPixels;
+				draggedCenter = World(lifted, 0.048f);
+				Piece piece = pieces[selected];
+				candidate = View.PieceOrigin(piece, draggedCenter);
+				bool changedTarget = !hasPreview || previewAt != candidate || previewSlot != selected;
+				if (changedTarget)
+				{
+					candidateValid = CanPlace(selected, candidate);
+				}
+				bool inReturnZone = liftingPuzzleTile && PlayfieldMetrics.IsTrayReturn(mainCamera, pointer, candidateValid && candidate != Puzzle.Placed[selected]);
+				if (liftingPuzzleTile)
+				{
+					hud.ShowTrayReturnCue(true, inReturnZone);
+				}
+				float shrink = 0f;
+				if (inReturnZone)
+				{
+					Rect safe = PlayfieldMetrics.SafeRect(mainCamera);
+					float u = PlayfieldMetrics.Unit(mainCamera);
+					shrink = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(PlayfieldMetrics.TrayReturnRect(mainCamera).yMax, safe.yMin + 315f * u, pointer.y));
+					lifted = Vector2.Lerp(lifted, pointer + grabOffset * (View.TrayScale / View.Pitch) + Vector2.up * 20f * u, shrink);
+				}
+				dragged.position = World(lifted, 0.048f + View.Pitch * 1.05f);
+				dragged.localScale = Vector3.one * Mathf.Lerp(View.Pitch, View.TrayScale, shrink);
+				if (changedTarget || previewInReturnZone != inReturnZone)
+				{
+					previewAt = candidate;
+					previewSlot = selected;
+					previewInReturnZone = inReturnZone;
+					hasPreview = true;
+					View.Preview(piece, candidate, candidateValid && !inReturnZone, null, selected, Flip);
+				}
+			}
+		}
+
+		public Vector2 PointerForPlacement(int slot, Cell at)
+		{
+			return (Vector2)mainCamera.WorldToScreenPoint(View.PieceCenter(pieces[slot], at)) - grabOffset - Vector2.up * DragLiftPixels;
+		}
+
+		public void Relayout()
+		{
+			if (View == null || (Puzzle == null && Flip == null))
+			{
+				return;
+			}
+			if (Mode == GameMode.Puzzle && Puzzle != null)
+			{
+				BoardView view = View;
+				HashSet<Cell> target = Puzzle.Target;
+				int level = Level;
+				view.Layout(8, 8, target, 1f, default(Vector3), true, 0f, level);
+				View.ShowPuzzle(Puzzle);
+			}
+			else if (Mode == GameMode.Flip && Flip != null)
+			{
+				View.Layout(Flip.Width, Flip.Height);
+				View.Flip(Flip);
+			}
+			if (ScreenState == GameScreen.Won)
+			{
+				View.ClearTray();
+				if (Flip != null)
+				{
+					View.BloomFlip(winningCells, true);
+				}
+				hud.RelayoutResult();
+			}
+			else
+			{
+				RefreshTray(false);
+				RefreshRecoveryHint();
+				RefreshGuide();
+			}
+		}
+
+		private void ReleasePointer(Vector2 pointer)
+		{
+			if (selected < 0)
+			{
+				return;
+			}
+			MovePointer(pointer);
+			hud.ShowTrayReturnCue(false, false);
+			int slot = selected;
+			selected = -1;
+			hasPreview = false;
+			ClearHint();
+			View.ClearPreview();
+			bool wasDragging = dragging;
+			bool wasLifting = liftingPuzzleTile;
+			bool returnToTray = previewInReturnZone;
+			previewInReturnZone = false;
+			dragging = (liftingPuzzleTile = false);
+			if (wasLifting)
+			{
+				if (wasDragging && returnToTray)
+				{
+					Puzzle.TakeBack(slot);
+					roundChanged = true;
+					View.ShowPuzzle(Puzzle);
+					RefreshTray(false);
+					Audio.Sfx("minimize_008", 1f, 0.55f);
+					if (recoverySlot >= 0)
+					{
+						RefreshRecoveryHint(true);
+					}
+					RefreshGuide();
+					return;
+				}
+				if (!wasDragging || !candidateValid || Puzzle.Placed[slot] == candidate)
+				{
+					View.ShowPuzzle(Puzzle);
+					RefreshTray(false);
+					return;
+				}
+			}
+			else if (!wasDragging)
+			{
+				if (Mode == GameMode.Puzzle)
+				{
+					Puzzle.Rotate(slot);
+					roundChanged = true;
+					Audio.Sfx("switch_003", 1f, 0.7f);
+					RefreshTray(false);
+					RefreshGuide();
+				}
+				else
+				{
+					ReturnTray(slot);
+				}
+				return;
+			}
+			if (!candidateValid || !Place(slot, candidate))
+			{
+				ReturnTray(slot);
+			}
+		}
+
+		private void ReturnTray(int slot)
+		{
+			Transform node = View.Tray(slot);
+			if ((bool)node)
+			{
+				Vector3 start = node.localPosition;
+				Vector3 scale = node.localScale;
+				Vector3 destination = View.TrayRestPosition(slot);
+				motion.Animate(node, 0.22f, delegate(float t)
+				{
+					node.localPosition = Vector3.LerpUnclamped(start, destination, Motion.Cubic(t));
+					node.localScale = Vector3.LerpUnclamped(scale, Vector3.one * View.TrayScale, Motion.Cubic(t));
+				}, delegate
+				{
+					View.SetTrayDragging(slot, false);
+				});
+			}
+		}
+
+		internal void CancelPointerForNavigation()
+		{
+			CancelPointer();
+		}
+
+		private void CancelPointer()
+		{
+			int slot = selected;
+			selected = -1;
+			dragging = (hasPreview = (previewInReturnZone = false));
+			if ((bool)hud)
+			{
+				hud.ShowTrayReturnCue(false, false);
+			}
+			ClearHint();
+			View?.ClearPreview();
+			if (liftingPuzzleTile)
+			{
+				liftingPuzzleTile = false;
+				View.ShowPuzzle(Puzzle);
+				RefreshTray(false);
+			}
+			else if (slot >= 0)
+			{
+				ReturnTray(slot);
+			}
+		}
+
+		public bool CanPlace(int slot, Cell at)
+		{
+			if (pieces == null || slot < 0 || slot >= pieces.Length || pieces[slot] == null)
+			{
+				return false;
+			}
+			return (Mode == GameMode.Puzzle) ? Puzzle.CanPlace(slot, at) : Flip.CanStamp(pieces[slot], at);
+		}
+
+		public bool Place(int slot, Cell at)
+		{
+			if (ScreenState != GameScreen.Playing || (HasMoveLimit && MovesRemaining <= 0) || (!IsTeachingLevel && Remaining <= 0f) || !CanPlace(slot, at))
+			{
+				return false;
+			}
+			ClearHint();
+			roundChanged = true;
+			if (!IsTeachingLevel)
+			{
+				ClockStarted = true;
+			}
+			bool won;
+			if (Mode == GameMode.Puzzle)
+			{
+				Puzzle.Place(slot, at);
+				View.ShowPuzzle(Puzzle, slot);
+				float fitted = (float)Puzzle.Placed.Count / (float)Puzzle.Pieces.Length;
+				Audio.Sfx("chip-lay-2", Mathf.Lerp(0.94f, 1.18f, fitted), 0.84f);
+				RefreshTray();
+				won = Puzzle.Solved;
+				if (won)
+				{
+					Audio.Haptic();
+				}
+			}
+			else
+			{
+				Piece stamp = pieces[slot];
+				int before = Flip.Lit;
+				Flip.Stamp(stamp, at);
+				View.TurnStamp(Flip, stamp, at);
+				ReturnTray(slot);
+				Audio.Sfx("switch_003", (Flip.Lit < before) ? 1.13f : 0.95f, 0.72f);
+				Audio.Sfx("chip-lay-1", 1.24f, 0.4f);
+				Audio.Haptic();
+				won = Flip.Lit == 0;
+				if (won)
+				{
+					winningCells = Array.ConvertAll(stamp.Cells, (Cell cell) => cell + at);
+				}
+			}
+			if (HasMoveLimit)
+			{
+				MovesRemaining--;
+			}
+			if (recoverySlot >= 0)
+			{
+				RefreshRecoveryHint(true);
+			}
+			hud.Stats();
+			if (won)
+			{
+				Finish();
+			}
+			else if (HasMoveLimit && MovesRemaining == 0)
+			{
+				Finish(RoundFailure.OutOfMoves);
+			}
+			else
+			{
+				RefreshGuide();
+			}
+			return true;
+		}
+
+		private void RefreshTray(bool pop = true)
+		{
+			if (Mode == GameMode.Puzzle)
+			{
+				pieces = Puzzle.Pieces.Select((Piece p, int i) => (Puzzle.Placed.ContainsKey(i) && (!liftingPuzzleTile || i != selected)) ? null : p).ToArray();
+			}
+			View.ShowTray(pieces, pop, Puzzle?.Pieces, liftingPuzzleTile ? selected : (-1));
+		}
+
+		public void StartGame(GameMode mode)
+		{
+			if (!Enum.IsDefined(typeof(GameMode), mode))
+			{
+				throw new ArgumentOutOfRangeException("mode");
+			}
+			CancelPointer();
+			ClearRecoveryHint();
+			roundChanged = false;
+			winningCells = null;
+			Mode = mode;
+			guideRequested = IsTeachingLevel;
+			ScreenState = GameScreen.Playing;
+			Failure = RoundFailure.None;
+			ClockStarted = mode == GameMode.Puzzle && !IsTeachingLevel;
+			int num3 = (HintsUsed = (Par = 0));
+			Audio.SetPaused(false);
+			BoardView view = View;
+			bool paused = (motion.GameplayPaused = false);
+			view.Paused = paused;
+			View.BoardRoot.gameObject.SetActive(true);
+			gameStartFrame = Time.frameCount;
+			View.PuzzleTray = mode == GameMode.Puzzle;
+			View.BoardPaint = ((mode == GameMode.Puzzle) ? tuning.puzzleClay : ((Color)new Color32(209, 226, 205, byte.MaxValue)));
+			Puzzle = null;
+			Flip = null;
+			if (mode == GameMode.Puzzle)
+			{
+				Puzzle = LevelFactory.Puzzle(PuzzleLevel, out var _);
+				View.Layout(8, 8, Puzzle.Target, 1f, new Vector3(0f, 0f, 0.25f), true, 0f, Level);
+			}
+			else
+			{
+				Flip = LevelFactory.Flip(FlipLevel, out var par, out pieces);
+				Par = par;
+				View.Layout(Flip.Width, Flip.Height, null, 1f, new Vector3(0f, 0f, 0.15f));
+				View.Flip(Flip);
+			}
+			GameTuning.RoundLimits limits = tuning.LimitsFor(mode, Level, Par);
+			Remaining = limits.seconds;
+			MovesRemaining = limits.moves;
+			RefreshTray();
+			hud.Play();
+			RefreshGuide();
+			SetTheme();
+			if (Application.isPlaying)
+			{
+				Audio.Music("garden");
+			}
+		}
+
+		public void Restart()
+		{
+			StartGame(Mode);
+		}
+
+		public void RequestRestart()
+		{
+			if (ScreenState == GameScreen.Playing || ScreenState == GameScreen.Paused)
+			{
+				if (!roundChanged)
+				{
+					Restart();
+					return;
+				}
+				previousScreen = ScreenState;
+				CancelPointer();
+				ScreenState = GameScreen.Panel;
+				Audio.SetPaused(true);
+				hud.RestartConfirm(previousScreen == GameScreen.Paused);
+			}
+		}
+
+		public void Menu()
+		{
+			CancelPointer();
+			ClearRecoveryHint();
+			guideRequested = false;
+			ScreenState = GameScreen.Menu;
+			Audio.SetPaused(false);
+			Puzzle = null;
+			Flip = null;
+			pieces = new Piece[0];
+			View.ClearBlocks();
+			View.ClearTray();
+			View.BoardRoot.gameObject.SetActive(false);
+			hud.Menu();
+			SetTheme();
+			if (Application.isPlaying)
+			{
+				Audio.Music("garden", true, 0.8f);
+			}
+		}
+
+		public void ShowLevels(GameMode mode)
+		{
+			if (ScreenState != GameScreen.Panel)
+			{
+				previousScreen = ScreenState;
+			}
+			ScreenState = GameScreen.Panel;
+			hud.Levels(mode);
+		}
+
+		public void SelectLevel(GameMode mode, int level)
+		{
+			if (!Enum.IsDefined(typeof(GameMode), mode))
+			{
+				throw new ArgumentOutOfRangeException("mode");
+			}
+			PlayerPrefs.SetInt(LevelKey(mode), DemoProgression.Clamp(level));
+			StartGame(mode);
+		}
+
+		public void Pause()
+		{
+			if (ScreenState == GameScreen.Playing)
+			{
+				CancelPointer();
+				ScreenState = GameScreen.Paused;
+				Audio.SetPaused(true);
+				hud.Pause();
+			}
+		}
+
+		public void Resume()
+		{
+			if (ScreenState == GameScreen.Paused)
+			{
+				ScreenState = GameScreen.Playing;
+				Audio.SetPaused(false);
+				hud.CloseOverlay();
+			}
+		}
+
+		public void Settings()
+		{
+			if (ScreenState != GameScreen.Panel)
+			{
+				previousScreen = ScreenState;
+			}
+			CancelPointer();
+			ScreenState = GameScreen.Panel;
+			Audio.SetPaused(true);
+			hud.Settings();
+		}
+
+		public void Tutorial()
+		{
+			if (ScreenState == GameScreen.Playing)
+			{
+				CancelPointer();
+				guideRequested = true;
+				RefreshGuide();
+			}
+		}
+
+		private void RefreshGuide()
+		{
+			if (guideRequested)
+			{
+				int slot;
+				Cell origin;
+				int turns;
+				int release;
+				if (Mode == GameMode.Flip && LevelFactory.FlipHint(Flip, pieces, out var move))
+				{
+					hud.ShowPlacementGuide(pieces[move.Slot], move.Slot, move.Origin, false);
+				}
+				else if (Mode == GameMode.Puzzle && PuzzleSolver.TryHint(Puzzle, out slot, out origin, out turns, IsTeachingLevel))
+				{
+					hud.ShowPlacementGuide(pieces[slot], slot, origin, turns > 0);
+				}
+				else if (Mode == GameMode.Puzzle && PuzzleSolver.TryRecovery(Puzzle, out release))
+				{
+					hud.ShowReturnGuide(Puzzle.Pieces[release], Puzzle.Placed[release]);
+				}
+				else
+				{
+					hud.ClearGuide();
+				}
+			}
+		}
+
+		public void ClosePanel()
+		{
+			if (ScreenState == GameScreen.Paused)
+			{
+				Resume();
+				return;
+			}
+			if (ScreenState == GameScreen.Over || ScreenState == GameScreen.Won)
+			{
+				hud.Navigate(Menu);
+				return;
+			}
+			ScreenState = previousScreen;
+			Audio.SetPaused(ScreenState == GameScreen.Paused);
+			hud.CloseOverlay();
+			if (ScreenState == GameScreen.Menu)
+			{
+				hud.Menu();
+			}
+			else if (ScreenState == GameScreen.Paused)
+			{
+				hud.Pause();
+			}
+		}
+
+		public void SetReducedMotion(bool value)
+		{
+			bool reducedMotion = (View.ReducedMotion = value);
+			ReducedMotion = reducedMotion;
+			PlayerPrefs.SetInt("Bluzzle.ReduceMotion", value ? 1 : 0);
+			if (value && View.BoardRoot.gameObject.activeSelf && pieces != null)
+			{
+				CancelPointer();
+				Relayout();
+			}
+		}
+
+		private void Finish(RoundFailure reason = RoundFailure.None)
+		{
+			CancelPointer();
+			ClearRecoveryHint();
+			Failure = reason;
+			if (reason == RoundFailure.None)
+			{
+				ScreenState = GameScreen.Won;
+				string key = CompletionKey(Mode);
+				PlayerPrefs.SetInt(key, PlayerPrefs.GetInt(key) | (1 << Level - 1));
+				if (Mode == GameMode.Flip)
+				{
+					Audio.Sfx("confirmation_004");
+				}
+				View.ClearTray();
+				hud.GardenFinish();
+				if (Mode == GameMode.Flip)
+				{
+					View.BloomFlip(winningCells);
+					hud.ShowFlipBloom(winningCells);
+				}
+				else
+				{
+					hud.ShowMosaicFlourish(Puzzle);
+				}
+			}
+			else
+			{
+				ScreenState = GameScreen.Over;
+				Audio.Sfx("back_002");
+				hud.Defeat(reason);
+			}
+			PlayerPrefs.Save();
+		}
+
+		public void NextLevel()
+		{
+			if (ScreenState == GameScreen.Won)
+			{
+				if (DemoComplete)
+				{
+					GameMode mode = Mode;
+					Menu();
+					ShowLevels(mode);
+				}
+				else
+				{
+					SelectLevel(Mode, Level + 1);
+				}
+			}
+		}
+
+		public void Undo()
+		{
+			if (ScreenState != GameScreen.Playing)
+			{
+				return;
+			}
+			CancelPointer();
+			bool spentMove = false;
+			if (!((Mode == GameMode.Puzzle) ? Puzzle.Undo(out spentMove) : Flip.Undo()))
+			{
+				Audio.Sfx("back_002");
+				return;
+			}
+			Audio.Sfx("minimize_008");
+			if (Mode == GameMode.Puzzle)
+			{
+				View.ShowPuzzle(Puzzle);
+				RefreshTray(false);
+			}
+			else
+			{
+				View.Flip(Flip);
+				MovesRemaining++;
+			}
+			if (recoverySlot >= 0)
+			{
+				RefreshRecoveryHint(true);
+			}
+			if (spentMove && !IsTeachingLevel && PlayerPrefs.GetInt("Bluzzle.UndoNotice") == 0)
+			{
+				PlayerPrefs.SetInt("Bluzzle.UndoNotice", 1);
+				hud.UndoNotice("Undo keeps spent moves");
+			}
+			RefreshGuide();
+			hud.Stats();
+		}
+
+		public void Hint()
+		{
+			if (ScreenState != GameScreen.Playing)
+			{
+				return;
+			}
+			if (IsTeachingLevel)
+			{
+				Tutorial();
+				return;
+			}
+			CancelPointer();
+			guideRequested = false;
+			hud.ClearGuide();
+			StampMove hint;
+			if (Mode == GameMode.Puzzle)
+			{
+				ClearRecoveryHint();
+				if (LevelFactory.PuzzleHint(Puzzle, out var slot, out var at, out var rotations))
+				{
+					for (int i = 0; i < rotations; i++)
+					{
+						Puzzle.Rotate(slot);
+					}
+					RefreshTray(false);
+					View.Preview(pieces[slot], at, true, null);
+					HintsUsed++;
+					ShowHint(slot, at);
+				}
+				else if (PuzzleSolver.TryRecovery(Puzzle, out recoverySlot))
+				{
+					HintsUsed++;
+					RefreshRecoveryHint();
+				}
+			}
+			else if (Mode == GameMode.Flip && LevelFactory.FlipHint(Flip, pieces, out hint))
+			{
+				RefreshTray(false);
+				View.Preview(pieces[hint.Slot], hint.Origin, true, null, -1, Flip);
+				HintsUsed++;
+				ShowHint(hint.Slot, hint.Origin);
+			}
+			Audio.Sfx("select_002");
+		}
+
+		private void ShowHint(int slot, Cell at)
+		{
+			hintSlot = slot;
+			hud.ShowHint(pieces[slot], at, slot);
+		}
+
+		private void ClearHint()
+		{
+			if (hintSlot >= 0)
+			{
+				hintSlot = -1;
+				hud.ClearHint();
+				View.ClearPreview();
+			}
+		}
+
+		private void RefreshRecoveryHint(bool recalculate = false)
+		{
+			if (recoverySlot < 0)
+			{
+				return;
+			}
+			if (recalculate)
+			{
+				if (Puzzle.Solved || LevelFactory.PuzzleHint(Puzzle, out var _, out var _, out var _) || !PuzzleSolver.TryRecovery(Puzzle, out var suggested))
+				{
+					ClearRecoveryHint();
+					return;
+				}
+				recoverySlot = suggested;
+			}
+			if (Puzzle.Placed.TryGetValue(recoverySlot, out var origin))
+			{
+				hud.ShowRecovery(Puzzle.Pieces[recoverySlot], origin);
+			}
+		}
+
+		private void ClearRecoveryHint()
+		{
+			if (recoverySlot >= 0)
+			{
+				recoverySlot = -1;
+				hud.ClearRecovery();
+			}
+		}
+
+		private void SetTheme()
+		{
+			background.SetFloat("_ArtStrength", (ScreenState == GameScreen.Menu) ? 1f : 0.22f);
+			background.SetColor("_Top", tuning.visuals.top);
+			background.SetColor("_Bottom", tuning.visuals.bottom);
+			background.SetColor("_Glow", tuning.visuals.glow);
+		}
+
+		private void OnApplicationFocus(bool focused)
+		{
+			if (!focused && ScreenState == GameScreen.Playing)
+			{
+				Pause();
+			}
+		}
+
+		private void OnApplicationPause(bool paused)
+		{
+			if (paused && ScreenState == GameScreen.Playing)
+			{
+				Pause();
+			}
+			if (paused)
+			{
+				PlayerPrefs.Save();
+			}
+		}
+
+		private void OnDestroy()
+		{
+			if ((bool)background)
+			{
+				if (Application.isPlaying)
+				{
+					UnityEngine.Object.Destroy(background);
+				}
+				else
+				{
+					UnityEngine.Object.DestroyImmediate(background);
+				}
+			}
+			if (Application.isPlaying)
+			{
+				PlayerPrefs.Save();
+			}
+		}
+	}
+}

@@ -4,7 +4,7 @@ using System.Linq;
 using Bluzzle.Game;
 using UnityEngine;
 using UnityEngine.EventSystems;
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !UNITY_LUNA
 using UnityEngine.InputSystem.UI;
 #endif
 
@@ -34,13 +34,14 @@ namespace Bluzzle.Presentation
         public RoundFailure Failure {get;private set;}
         public int HintsUsed {get;private set;}
         public int Level=>LevelFor(Mode);
+        public bool IsTeachingLevel=>Level==1;
+        public bool HasMoveLimit=>Mode==GameMode.Flip||!IsTeachingLevel;
         public bool DemoComplete=>ScreenState==GameScreen.Won&&Level==DemoProgression.LevelCount;
         public int LevelFor(GameMode mode)=>DemoProgression.Clamp(PlayerPrefs.GetInt(LevelKey(mode),1));
         private static string LevelKey(GameMode mode)=>mode==GameMode.Puzzle?"Bluzzle.PuzzleLevel":"Bluzzle.FlipLevel";
         private static string CompletionKey(GameMode mode)=>mode==GameMode.Puzzle?"Bluzzle.PuzzleCompleted":"Bluzzle.FlipCompleted";
         public bool IsCompleted(GameMode mode,int level)
             =>(PlayerPrefs.GetInt(CompletionKey(mode))&(1<<(DemoProgression.Clamp(level)-1)))!=0;
-        private string LessonKey=>"Bluzzle.Lesson."+Mode+"."+Level;
         public const string UndoNoticeKey="Bluzzle.UndoNotice";
         public int Par {get;private set;}
         public int PuzzleLevel=>LevelFor(GameMode.Puzzle);
@@ -55,10 +56,8 @@ namespace Bluzzle.Presentation
         private int selected=-1;private bool dragging, liftingPuzzleTile;
         private Vector2 pressPosition,grabOffset;private Transform dragged;
         private int hintSlot=-1,recoverySlot=-1;
-        private Cell winningStamp;
         private Cell[] winningCells;
-        private bool roundChanged,freeUndoUsed,lessonOpen;
-        private int initialMoves;
+        private bool roundChanged,guideRequested;
         private Cell candidate;private bool candidateValid;
         private Vector3 draggedCenter;
 
@@ -81,7 +80,7 @@ namespace Bluzzle.Presentation
             if(!FindObjectOfType<EventSystem>())
             {
                 var node=new GameObject("Event system",typeof(EventSystem));
-#if ENABLE_INPUT_SYSTEM
+#if ENABLE_INPUT_SYSTEM && !UNITY_LUNA
                 node.AddComponent<InputSystemUIInputModule>();
 #else
                 node.AddComponent<StandaloneInputModule>();
@@ -103,6 +102,7 @@ namespace Bluzzle.Presentation
                 hud.ApplySafeArea();
                 if(Puzzle!=null||Flip!=null){CancelPointer();Relayout();}
             }
+            hud.SetGuideVisible(ScreenState==GameScreen.Playing&&selected<0&&!hud.IsTransitioning);
             if(hud.IsTransitioning)return;
             PointerReader.Read(out var pointer,out bool down,out bool held,out bool up,out bool back);
 #if DEVELOPMENT_BUILD
@@ -164,6 +164,7 @@ namespace Bluzzle.Presentation
                 else ClearHint();
             }
             if(selected<0)return;
+            hud.SetGuideVisible(false);
             dragged=View.Tray(selected);
             if(!dragged){CancelPointer();return;}
             motion.Cancel(dragged);
@@ -177,7 +178,6 @@ namespace Bluzzle.Presentation
                 dragged.localScale=Vector3.one*View.Pitch;
                 View.SetTrayDragging(selected,true);
             }
-            if(Mode==GameMode.Puzzle)ClockStarted=true;
         }
         private void MovePointer(Vector2 pointer)
         {
@@ -185,7 +185,6 @@ namespace Bluzzle.Presentation
             if(!dragging&&(pointer-pressPosition).sqrMagnitude>Mathf.Pow(12*PlayfieldMetrics.Unit(mainCamera),2))
             {
                 dragging=true;
-                ClockStarted=true;
                 View.SetTrayDragging(selected,true);
                 Audio.Sfx("pluck_001",.92f,.26f);
             }
@@ -193,15 +192,27 @@ namespace Bluzzle.Presentation
 
             var lifted=pointer+grabOffset+Vector2.up*DragLiftPixels;
             draggedCenter=World(lifted,PlayfieldMetrics.PlaneHeight);var piece=pieces[selected];candidate=View.PieceOrigin(piece,draggedCenter);
-            bool inReturnZone=liftingPuzzleTile&&PlayfieldMetrics.TrayReturnRect(mainCamera).Contains(pointer);
+            bool changedTarget=!hasPreview||previewAt!=candidate||previewSlot!=selected;
+            if(changedTarget)candidateValid=CanPlace(selected,candidate);
+            bool inReturnZone=liftingPuzzleTile&&PlayfieldMetrics.IsTrayReturn(mainCamera,pointer,
+                candidateValid&&candidate!=Puzzle.Placed[selected]);
+            if(liftingPuzzleTile)hud.ShowTrayReturnCue(true,inReturnZone);
             // Lift the mesh along the projection line, not by adding world Y: this avoids
             // z-fighting on occupied cells without shifting its screen-space anchor.
-            dragged.position=World(lifted,PlayfieldMetrics.PlaneHeight+View.Pitch*1.05f);dragged.localScale=Vector3.one*View.Pitch;
-            if(!hasPreview||previewAt!=candidate||previewSlot!=selected||previewInReturnZone!=inReturnZone)
+            float shrink=0;
+            if(inReturnZone)
             {
-                candidateValid=!inReturnZone&&CanPlace(selected,candidate);
+                var safe=PlayfieldMetrics.SafeRect(mainCamera);
+                float u=PlayfieldMetrics.Unit(mainCamera);
+                shrink=Mathf.SmoothStep(0,1,Mathf.InverseLerp(PlayfieldMetrics.TrayReturnRect(mainCamera).yMax,safe.yMin+315*u,pointer.y));
+                lifted=Vector2.Lerp(lifted,pointer+grabOffset*(View.TrayScale/View.Pitch)+Vector2.up*20*u,shrink);
+            }
+            dragged.position=World(lifted,PlayfieldMetrics.PlaneHeight+View.Pitch*1.05f);
+            dragged.localScale=Vector3.one*Mathf.Lerp(View.Pitch,View.TrayScale,shrink);
+            if(changedTarget||previewInReturnZone!=inReturnZone)
+            {
                 previewAt=candidate;previewSlot=selected;previewInReturnZone=inReturnZone;hasPreview=true;
-                View.Preview(piece,candidate,candidateValid,null,selected,Flip);
+                View.Preview(piece,candidate,candidateValid&&!inReturnZone,null,selected,Flip);
             }
         }
         public float DragLiftPixels=>110*PlayfieldMetrics.Unit(mainCamera);
@@ -215,14 +226,14 @@ namespace Bluzzle.Presentation
             if(ScreenState==GameScreen.Won)
             {
                 View.ClearTray();
-                if(Flip!=null)View.BloomFlip(winningStamp,true);
-                else if(hud.HasMosaicPrint)View.ShowPrintedMosaic(1);
+                if(Flip!=null)View.BloomFlip(winningCells,true);
                 hud.RelayoutResult();
             }
             else
             {
                 RefreshTray(false);
                 RefreshRecoveryHint();
+                RefreshGuide();
             }
         }
 
@@ -231,19 +242,24 @@ namespace Bluzzle.Presentation
             if(selected<0)return;
             // A release can carry a newer position than the last held frame.
             MovePointer(pointer);
+            hud.ShowTrayReturnCue(false,false);
             int slot=selected;selected=-1;hasPreview=false;ClearHint();View.ClearPreview();
             bool wasDragging=dragging;
             bool wasLifting=liftingPuzzleTile;
+            bool returnToTray=previewInReturnZone;
+            previewInReturnZone=false;
             dragging=liftingPuzzleTile=false;
             if(wasLifting)
             {
-                if(wasDragging&&PlayfieldMetrics.TrayReturnRect(mainCamera).Contains(pointer))
+                if(wasDragging&&returnToTray)
                 {
                     Puzzle.TakeBack(slot);
                     roundChanged=true;
                     View.ShowPuzzle(Puzzle);
                     RefreshTray(false);
+                    Audio.Sfx("minimize_008",1,.55f);
                     if(recoverySlot>=0)RefreshRecoveryHint(recalculate:true);
+                    RefreshGuide();
                     return;
                 }
                 if(!wasDragging||!candidateValid||Puzzle.Placed[slot]==candidate)
@@ -261,6 +277,7 @@ namespace Bluzzle.Presentation
                     roundChanged=true;
                     Audio.Sfx("switch_003",1,.7f);
                     RefreshTray(false);
+                    RefreshGuide();
                 }
                 else ReturnTray(slot);
                 return;
@@ -269,7 +286,7 @@ namespace Bluzzle.Presentation
         }
         private void ReturnTray(int slot)
         {
-            var node=View.Tray(slot);if(!node)return;var start=node.localPosition;var scale=node.localScale;var destination=View.SlotCenter(slot,pieces.Length);
+            var node=View.Tray(slot);if(!node)return;var start=node.localPosition;var scale=node.localScale;var destination=View.TrayRestPosition(slot);
             motion.Animate(node,.22f,t=>{node.localPosition=Vector3.LerpUnclamped(start,destination,Motion.Cubic(t));node.localScale=Vector3.LerpUnclamped(scale,Vector3.one*View.TrayScale,Motion.Cubic(t));},()=>View.SetTrayDragging(slot,false));
         }
         internal void CancelPointerForNavigation()=>CancelPointer();
@@ -278,7 +295,8 @@ namespace Bluzzle.Presentation
         {
             int slot=selected;
             selected=-1;
-            dragging=hasPreview=false;
+            dragging=hasPreview=previewInReturnZone=false;
+            if(hud)hud.ShowTrayReturnCue(false,false);
             ClearHint();
             View?.ClearPreview();
             if(liftingPuzzleTile)
@@ -296,23 +314,20 @@ namespace Bluzzle.Presentation
         }
         public bool Place(int slot,Cell at)
         {
-            if(ScreenState!=GameScreen.Playing||MovesRemaining<=0||Remaining<=0||!CanPlace(slot,at))return false;
+            if(ScreenState!=GameScreen.Playing||(HasMoveLimit&&MovesRemaining<=0)||(!IsTeachingLevel&&Remaining<=0)||!CanPlace(slot,at))return false;
             ClearHint();
-            roundChanged=ClockStarted=true;
+            roundChanged=true;
+            if(!IsTeachingLevel)ClockStarted=true;
             bool won;
             if(Mode==GameMode.Puzzle)
             {
                 Puzzle.Place(slot,at);
-                View.ShowPuzzle(Puzzle,true);
+                View.ShowPuzzle(Puzzle,placedSlot:slot);
                 float fitted=Puzzle.Placed.Count/(float)Puzzle.Pieces.Length;
                 Audio.Sfx("chip-lay-2",Mathf.Lerp(.94f,1.18f,fitted),.84f);
                 RefreshTray();
                 won=Puzzle.Solved;
-                if(won)
-                {
-                    Audio.Sfx("jingles_PIZZI01",1,.57f);
-                    Audio.Haptic();
-                }
+                if(won)Audio.Haptic();
             }
             else
             {
@@ -327,36 +342,34 @@ namespace Bluzzle.Presentation
                 won=Flip.Lit==0;
                 if(won)
                 {
-                    winningStamp=at;
                     winningCells=Array.ConvertAll(stamp.Cells,cell=>cell+at);
                 }
             }
-            MovesRemaining--;
+            if(HasMoveLimit)MovesRemaining--;
             if(recoverySlot>=0)RefreshRecoveryHint(recalculate:true);
             hud.Stats();
             if(won)Finish();
-            else if(MovesRemaining==0)Finish(RoundFailure.OutOfMoves);
+            else if(HasMoveLimit&&MovesRemaining==0)Finish(RoundFailure.OutOfMoves);
+            else RefreshGuide();
             return true;
         }
         private void RefreshTray(bool pop=true)
         {
             if(Mode==GameMode.Puzzle)pieces=Puzzle.Pieces.Select((p,i)=>Puzzle.Placed.ContainsKey(i)&&!(liftingPuzzleTile&&i==selected)?null:p).ToArray();
-            View.ShowTray(pieces,pop);
+            View.ShowTray(pieces,pop,Puzzle?.Pieces,liftingPuzzleTile?selected:-1);
         }
         public void StartGame(GameMode mode)
         {
             if(!Enum.IsDefined(typeof(GameMode),mode))throw new ArgumentOutOfRangeException(nameof(mode));
             CancelPointer();
             ClearRecoveryHint();
-            lessonOpen=roundChanged=freeUndoUsed=false;
+            roundChanged=false;
             winningCells=null;
             Mode=mode;
+            guideRequested=IsTeachingLevel;
             ScreenState=GameScreen.Playing;
             Failure=RoundFailure.None;
-            var limits=tuning.LimitsFor(mode,Level);
-            Remaining=limits.seconds;
-            MovesRemaining=initialMoves=limits.moves;
-            ClockStarted=Level!=1;
+            ClockStarted=mode==GameMode.Puzzle&&!IsTeachingLevel;
             HintsUsed=Par=0;
             Audio.SetPaused(false);
             View.Paused=motion.GameplayPaused=false;
@@ -378,8 +391,11 @@ namespace Bluzzle.Presentation
                 View.Layout(Flip.Width,Flip.Height,origin:new Vector3(0,0,.15f));
                 View.Flip(Flip);
             }
+            var limits=tuning.LimitsFor(mode,Level,Par);
+            Remaining=limits.seconds;
+            MovesRemaining=limits.moves;
             RefreshTray();
-            hud.Play();SetTheme();if(Application.isPlaying)Audio.Music("garden");
+            hud.Play();RefreshGuide();SetTheme();if(Application.isPlaying)Audio.Music("garden");
         }
         public void Restart()=>StartGame(Mode);
         public void RequestRestart()
@@ -396,12 +412,12 @@ namespace Bluzzle.Presentation
         {
             CancelPointer();
             ClearRecoveryHint();
-            lessonOpen=false;
+            guideRequested=false;
             ScreenState=GameScreen.Menu;
             Audio.SetPaused(false);
             Puzzle=null;
             Flip=null;
-            pieces=Array.Empty<Piece>();
+            pieces=new Piece[0];
             View.ClearBlocks();View.ClearTray();View.BoardRoot.gameObject.SetActive(false);
             hud.Menu();SetTheme();if(Application.isPlaying)Audio.Music("garden",true,.8f);
         }
@@ -413,20 +429,6 @@ namespace Bluzzle.Presentation
             if(!Enum.IsDefined(typeof(GameMode),mode))throw new ArgumentOutOfRangeException(nameof(mode));
             PlayerPrefs.SetInt(LevelKey(mode),DemoProgression.Clamp(level));
             StartGame(mode);
-        }
-        public void ChooseLevel(GameMode mode,int level)
-        {
-            SelectLevel(mode,level);
-            OfferLesson();
-        }
-        private void OfferLesson()
-        {
-            if((Level!=1&&(Mode!=GameMode.Flip||Level!=3))||PlayerPrefs.GetInt(LessonKey)!=0)return;
-            lessonOpen=true;
-            previousScreen=GameScreen.Playing;
-            ScreenState=GameScreen.Panel;
-            Audio.SetPaused(true);
-            hud.FirstSteps(Mode,Level);
         }
         public void Pause()
         {
@@ -453,21 +455,26 @@ namespace Bluzzle.Presentation
         }
         public void Tutorial()
         {
-            if(ScreenState!=GameScreen.Panel)previousScreen=ScreenState;
+            if(ScreenState!=GameScreen.Playing)return;
             CancelPointer();
-            ScreenState=GameScreen.Panel;
-            Audio.SetPaused(true);
-            hud.Tutorial(previousScreen==GameScreen.Menu?null:(GameMode?)Mode);
+            guideRequested=true;
+            RefreshGuide();
+        }
+        private void RefreshGuide()
+        {
+            if(!guideRequested)return;
+            if(Mode==GameMode.Flip&&LevelFactory.FlipHint(Flip,pieces,out var move))
+                hud.ShowPlacementGuide(pieces[move.Slot],move.Slot,move.Origin,false);
+            else if(Mode==GameMode.Puzzle&&PuzzleSolver.TryHint(Puzzle,out int slot,out var origin,out int turns,preferReady:IsTeachingLevel))
+                hud.ShowPlacementGuide(pieces[slot],slot,origin,turns>0);
+            else if(Mode==GameMode.Puzzle&&PuzzleSolver.TryRecovery(Puzzle,out int release))
+                hud.ShowReturnGuide(Puzzle.Pieces[release],Puzzle.Placed[release]);
+            else hud.ClearGuide();
         }
         public void ClosePanel()
         {
             if(ScreenState==GameScreen.Paused){Resume();return;}
             if(ScreenState==GameScreen.Over||ScreenState==GameScreen.Won){hud.Navigate(Menu);return;}
-            if(lessonOpen)
-            {
-                PlayerPrefs.SetInt(LessonKey,1);
-                lessonOpen=false;
-            }
             ScreenState=previousScreen;
             Audio.SetPaused(ScreenState==GameScreen.Paused);
             hud.CloseOverlay();
@@ -490,15 +497,15 @@ namespace Bluzzle.Presentation
                 ScreenState=GameScreen.Won;
                 var key=CompletionKey(Mode);
                 PlayerPrefs.SetInt(key,PlayerPrefs.GetInt(key)|(1<<(Level-1)));
-                Audio.Sfx("confirmation_004");
+                if(Mode==GameMode.Flip)Audio.Sfx("confirmation_004");
                 View.ClearTray();
                 hud.GardenFinish();
                 if(Mode==GameMode.Flip)
                 {
-                    View.BloomFlip(winningStamp);
+                    View.BloomFlip(winningCells);
                     hud.ShowFlipBloom(winningCells);
                 }
-                else hud.ShowMosaicPrint(Puzzle,Level);
+                else hud.ShowMosaicFlourish(Puzzle);
             }
             else
             {
@@ -520,42 +527,36 @@ namespace Bluzzle.Presentation
             }
             SelectLevel(Mode,Level+1);
         }
-        public void ContinueFromVictory()
-        {
-            NextLevel();
-            if(ScreenState==GameScreen.Playing)OfferLesson();
-        }
         public void Undo()
         {
             if(ScreenState!=GameScreen.Playing)return;
             CancelPointer();
-            bool spentMove=Mode==GameMode.Flip;
+            bool spentMove=false;
             bool changed=Mode==GameMode.Puzzle?Puzzle.Undo(out spentMove):Flip.Undo();
             if(!changed){Audio.Sfx("back_002");return;}
             Audio.Sfx("minimize_008");
             if(Mode==GameMode.Puzzle){View.ShowPuzzle(Puzzle);RefreshTray(false);}
-            else View.Flip(Flip);
-            if(recoverySlot>=0)RefreshRecoveryHint(recalculate:true);
-            if(spentMove)
+            else
             {
-                if(Level==1&&!freeUndoUsed)
-                {
-                    freeUndoUsed=true;
-                    MovesRemaining=Mathf.Min(initialMoves,MovesRemaining+1);
-                    hud.UndoNotice("Free undo. 1 move restored");
-                }
-                else if(PlayerPrefs.GetInt(UndoNoticeKey)==0)
-                {
-                    PlayerPrefs.SetInt(UndoNoticeKey,1);
-                    hud.UndoNotice("Undo keeps spent moves");
-                }
+                View.Flip(Flip);
+                MovesRemaining++;
             }
+            if(recoverySlot>=0)RefreshRecoveryHint(recalculate:true);
+            if(spentMove&&!IsTeachingLevel&&PlayerPrefs.GetInt(UndoNoticeKey)==0)
+            {
+                PlayerPrefs.SetInt(UndoNoticeKey,1);
+                hud.UndoNotice("Undo keeps spent moves");
+            }
+            RefreshGuide();
             hud.Stats();
         }
         public void Hint()
         {
             if(ScreenState!=GameScreen.Playing)return;
+            if(IsTeachingLevel){Tutorial();return;}
             CancelPointer();
+            guideRequested=false;
+            hud.ClearGuide();
             if(Mode==GameMode.Puzzle)
             {
                 ClearRecoveryHint();

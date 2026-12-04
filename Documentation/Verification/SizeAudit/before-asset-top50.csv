@@ -1,0 +1,51 @@
+﻿Rank,Path,Category,Bytes
+1,Assets/Scenes/Bluzzle.unity,Scene,1957510
+2,Assets/Audio/Music/garden.wav,Audio,768044
+3,Assets/Art/Fonts/Garden Han SDF.asset,Font,602970
+4,Assets/Art/Fonts/Garden Sans SDF.asset,Font,578823
+5,Assets/TextMesh Pro/Fonts/LiberationSans.ttf,Font,350200
+6,Assets/Art/Textures/GardenIcon.png,Texture,305542
+7,Assets/Art/Textures/PorcelainInlays.png,Texture,100747
+8,Assets/Art/Fonts/Garden Han Display.ttf,Font,39604
+9,Assets/Scripts/UI/GameHud.cs,Script,36303
+10,Assets/Scripts/Board/BoardView.cs,Script,36162
+11,Assets/Art/Models/Board backing.asset,Mesh,30365
+12,Assets/Scripts/Core/BluzzleSession.cs,Script,27771
+13,Assets/Art/Textures/Garden.jpg,Texture,18820
+14,Assets/Editor/BluzzleVisualCalibration.cs,Script,18130
+15,Assets/Scripts/Core/GameModel.cs,Script,17116
+16,Assets/Editor/BluzzleLayoutChecks.cs,Script,17096
+17,Assets/Audio/SFX/jingles_PIZZI01.ogg,Audio,16579
+18,Assets/Art/Models/Block.asset,Mesh,14233
+19,Assets/Art/Models/Frame.asset,Mesh,14233
+20,Assets/Art/Models/Tile.asset,Mesh,14233
+21,Assets/Art/Shaders/BluzzleBlock.shader,Shader,13195
+22,Assets/Editor/GardenPlateAuthoring.cs,Script,12440
+23,Assets/Audio/SFX/confirmation_004.ogg,Audio,12391
+24,Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader,Shader,12000
+25,Assets/Editor/GardenLevelChecks.cs,Script,11087
+26,Assets/TextMesh Pro/Shaders/TMP_SDF.shader,Shader,10600
+27,Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader,Shader,10585
+28,Assets/Audio/SFX/switch_003.ogg,Audio,9653
+29,Assets/Audio/SFX/minimize_008.ogg,Audio,9298
+30,Assets/Editor/BluzzleGardenTheme.cs,Script,9191
+31,Assets/Editor/BluzzleDemoValidation.cs,Script,9178
+32,Assets/Editor/BluzzleHotpathChecks.cs,Script,9027
+33,Assets/Scripts/Pieces/ReferenceDealer.cs,Script,8199
+34,Assets/Editor/BluzzleDemoChecks.cs,Script,7926
+35,Assets/Editor/BluzzleReferenceChecks.cs,Script,7850
+36,Assets/Scripts/UI/GardenArtGraphic.cs,Script,7832
+37,Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader,Shader,7822
+38,Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader,Shader,7674
+39,Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader,Shader,7643
+40,Assets/Editor/BluzzleSceneAuthoring.cs,Script,7423
+41,Assets/Scripts/UI/SymbolGraphic.cs,Script,7303
+42,Assets/Audio/SFX/back_002.ogg,Audio,7029
+43,Assets/Scripts/Pieces/ReferenceFlipGenerator.cs,Script,6846
+44,Assets/Scripts/Pieces/ReferencePuzzleGenerator.cs,Script,6531
+45,Assets/Editor/BluzzleGameBuilder.cs,Script,6506
+46,Assets/Scripts/Blocks/BlockSurface.cs,Script,6376
+47,Assets/Audio/SFX/pluck_001.ogg,Audio,6317
+48,Assets/Audio/SFX/chip-lay-2.ogg,Audio,6123
+49,Assets/Editor/BluzzleComfortChecks.cs,Script,5810
+50,Assets/Editor/BluzzlePlayChecks.cs,Script,5785
