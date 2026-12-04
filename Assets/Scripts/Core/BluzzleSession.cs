@@ -254,6 +254,7 @@ namespace Bluzzle.Presentation
                 if(wasDragging&&returnToTray)
                 {
                     Puzzle.TakeBack(slot);
+                    hud.ClearHintBudgetNotice();
                     roundChanged=true;
                     View.ShowPuzzle(Puzzle);
                     RefreshTray(false);
@@ -315,6 +316,7 @@ namespace Bluzzle.Presentation
         public bool Place(int slot,Cell at)
         {
             if(ScreenState!=GameScreen.Playing||(HasMoveLimit&&MovesRemaining<=0)||(!IsTeachingLevel&&Remaining<=0)||!CanPlace(slot,at))return false;
+            hud.ClearHintBudgetNotice();
             ClearHint();
             roundChanged=true;
             if(!IsTeachingLevel)ClockStarted=true;
@@ -457,19 +459,13 @@ namespace Bluzzle.Presentation
         {
             if(ScreenState!=GameScreen.Playing)return;
             CancelPointer();
+            ClearRecoveryHint();
             guideRequested=true;
-            RefreshGuide();
+            RefreshGuide(notify:true);
         }
-        private void RefreshGuide()
+        private void RefreshGuide(bool notify=false)
         {
-            if(!guideRequested)return;
-            if(Mode==GameMode.Flip&&LevelFactory.FlipHint(Flip,pieces,out var move))
-                hud.ShowPlacementGuide(pieces[move.Slot],move.Slot,move.Origin,false);
-            else if(Mode==GameMode.Puzzle&&PuzzleSolver.TryHint(Puzzle,out int slot,out var origin,out int turns,preferReady:IsTeachingLevel))
-                hud.ShowPlacementGuide(pieces[slot],slot,origin,turns>0);
-            else if(Mode==GameMode.Puzzle&&PuzzleSolver.TryRecovery(Puzzle,out int release))
-                hud.ShowReturnGuide(Puzzle.Pieces[release],Puzzle.Placed[release]);
-            else hud.ClearGuide();
+            if(guideRequested&&!OfferHint(gesture:true,notify:notify))hud.ClearGuide();
         }
         public void ClosePanel()
         {
@@ -534,6 +530,7 @@ namespace Bluzzle.Presentation
             bool spentMove=false;
             bool changed=Mode==GameMode.Puzzle?Puzzle.Undo(out spentMove):Flip.Undo();
             if(!changed){Audio.Sfx("back_002");return;}
+            hud.ClearHintBudgetNotice();
             Audio.Sfx("minimize_008");
             if(Mode==GameMode.Puzzle){View.ShowPuzzle(Puzzle);RefreshTray(false);}
             else
@@ -545,7 +542,7 @@ namespace Bluzzle.Presentation
             if(spentMove&&!IsTeachingLevel&&PlayerPrefs.GetInt(UndoNoticeKey)==0)
             {
                 PlayerPrefs.SetInt(UndoNoticeKey,1);
-                hud.UndoNotice("Undo keeps spent moves");
+                hud.MoveNotice("Undo keeps spent moves");
             }
             RefreshGuide();
             hud.Stats();
@@ -557,16 +554,58 @@ namespace Bluzzle.Presentation
             CancelPointer();
             guideRequested=false;
             hud.ClearGuide();
-            if(Mode==GameMode.Puzzle)
+            ClearRecoveryHint();
+            Audio.Sfx(OfferHint(gesture:false,notify:true)?"select_002":"back_002");
+        }
+
+        private bool OfferHint(bool gesture,bool notify)
+        {
+            if(Mode==GameMode.Flip)
             {
-                ClearRecoveryHint();
-                if(LevelFactory.PuzzleHint(Puzzle,out int slot,out var at,out int rotations))
-                {for(int i=0;i<rotations;i++)Puzzle.Rotate(slot);RefreshTray(false);View.Preview(pieces[slot],at,true,null);HintsUsed++;ShowHint(slot,at);}
-                else if(PuzzleSolver.TryRecovery(Puzzle,out recoverySlot)){HintsUsed++;RefreshRecoveryHint();}
+                if(!LevelFactory.FlipHint(Flip,pieces,out var flip,out int required)||!CanAffordHint(required,notify))return false;
+                PresentPlacementHint(flip.Slot,flip.Origin,0,gesture);
+                return true;
             }
-            else if(Mode==GameMode.Flip&&LevelFactory.FlipHint(Flip,pieces,out var hint))
-            {RefreshTray(false);View.Preview(pieces[hint.Slot],hint.Origin,true,null,-1,Flip);HintsUsed++;ShowHint(hint.Slot,hint.Origin);}
-            Audio.Sfx("select_002");
+            if(PuzzleSolver.TryHint(Puzzle,out int slot,out var at,out int turns,preferReady:IsTeachingLevel))
+            {
+                if(!CanAffordHint(Puzzle.Pieces.Length-Puzzle.Placed.Count,notify))return false;
+                PresentPlacementHint(slot,at,turns,gesture);
+                return true;
+            }
+            if(!PuzzleSolver.TryRecovery(Puzzle,out int release,out int recoveryMoves)||!CanAffordHint(recoveryMoves,notify))return false;
+            if(gesture)hud.ShowReturnGuide(Puzzle.Pieces[release],Puzzle.Placed[release]);
+            else
+            {
+                recoverySlot=release;
+                HintsUsed++;
+                RefreshRecoveryHint();
+            }
+            return true;
+        }
+
+        private bool CanAffordHint(int moves,bool notify)
+        {
+            if(!HasMoveLimit||moves<=MovesRemaining)
+            {
+                if(notify)hud.ClearHintBudgetNotice();
+                return true;
+            }
+            if(notify)hud.HintBudgetNotice(MovesRemaining,moves);
+            return false;
+        }
+
+        private void PresentPlacementHint(int slot,Cell at,int turns,bool gesture)
+        {
+            if(gesture)
+            {
+                hud.ShowPlacementGuide(pieces[slot],slot,at,turns>0);
+                return;
+            }
+            for(int i=0;i<turns;i++)Puzzle.Rotate(slot);
+            RefreshTray(false);
+            View.Preview(pieces[slot],at,true,null,-1,Flip);
+            HintsUsed++;
+            ShowHint(slot,at);
         }
         private void ShowHint(int slot,Cell at)
         {
@@ -586,7 +625,7 @@ namespace Bluzzle.Presentation
             if(recalculate)
             {
                 if(Puzzle.Solved||LevelFactory.PuzzleHint(Puzzle,out _,out _,out _)||
-                    !PuzzleSolver.TryRecovery(Puzzle,out int suggested))
+                    !PuzzleSolver.TryRecovery(Puzzle,out int suggested,out int required)||!CanAffordHint(required,notify:false))
                 {
                     ClearRecoveryHint();
                     return;

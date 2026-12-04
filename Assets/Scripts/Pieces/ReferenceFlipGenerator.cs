@@ -46,10 +46,15 @@ namespace Bluzzle.Game
             return moves;
         }
         public static bool Hint(FlipModel board,Piece[] pieces,out StampMove result)
+            =>Hint(board,pieces,out result,out _);
+
+        public static bool Hint(FlipModel board,Piece[] pieces,out StampMove result,out int movesRequired)
         {
             var moves=Moves(board.Width,pieces);ulong target=0;for(int y=0;y<board.Height;y++)for(int x=0;x<board.Width;x++)if(board[x,y])target|=1UL<<(y*board.Width+x);
             result=default;
+            movesRequired=0;
             if(!TrySolve(moves,target,board.Width*board.Height,out var solution))return false;
+            movesRequired=solution.Weight;
             var best=int.MaxValue;
             for(int i=0;i<moves.Count;i++)
             {

@@ -8,6 +8,7 @@ namespace Bluzzle.Presentation
         private const string LevelPrefix="LEVEL ";
         private const string LevelFormat="第 {0} 关";
         public const string MovesFormat="剩 {0} 步";
+        public const string HintBudgetFormat="剩 {0} 步，过关还要 {1} 步";
 
         // Keep the copy separate from scene keys and button names so an English
         // presentation can reuse the same layouts, saves, and editor checks.

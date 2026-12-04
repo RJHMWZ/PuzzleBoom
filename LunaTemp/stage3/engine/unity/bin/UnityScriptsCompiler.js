@@ -1,4 +1,3 @@
-if ( TRACE ) { TRACE( JSON.parse( '["Bluzzle.Art.BlockSurface#init","Bluzzle.Art.BlockSurface#init","Bluzzle.Art.BlockSurface#Accent","Bluzzle.Art.BlockSurface#Shatter","Bluzzle.Art.BlockSurface#Inlay","Bluzzle.Art.BlockSurface#ClearInlay","Bluzzle.Art.BlockSurface#OnEnable","Bluzzle.Art.BlockSurface#OnValidate","Bluzzle.Art.BlockSurface#ApplySerializedLook","Bluzzle.Art.BlockSurface#CopyLook","Bluzzle.Art.BlockSurface#SetLook","Bluzzle.Art.PortraitCamera#Configure","Bluzzle.Art.PortraitCamera#OnEnable","Bluzzle.Art.PortraitCamera#Update","Bluzzle.Art.PortraitCamera#Resize","Bluzzle.Art.VisualProfile#init","Bluzzle.Game.BoardModel#init","Bluzzle.Game.BoardModel#Width#get","Bluzzle.Game.BoardModel#Height#get","Bluzzle.Game.BoardModel#Count#get","Bluzzle.Game.BoardModel#init","Bluzzle.Game.BoardModel#ctor","Bluzzle.Game.BoardModel#getItem","Bluzzle.Game.BoardModel#Contains","Bluzzle.Game.BoardModel#CanPlace","Bluzzle.Game.BoardModel#Fits","Bluzzle.Game.BoardModel#Preview","Bluzzle.Game.BoardModel#PreviewLines","Bluzzle.Game.BoardModel#PreviewLines$1","Bluzzle.Game.BoardModel#CompletedLines","Bluzzle.Game.BoardModel#Place","Bluzzle.Game.BoardModel#SymmetryPoints","Bluzzle.Game.BoardModel#ResolveLines","Bluzzle.Game.BoardModel#ResolveLines$1","Bluzzle.Game.BoardModel#SetGold","Bluzzle.Game.BoardModel#AddStone","Bluzzle.Game.BoardModel#RestoreCell","Bluzzle.Game.BoardModel#Rise","Bluzzle.Game.BoardModel#ShiftUp","Bluzzle.Game.BoardModel#FillRisingCell","Bluzzle.Game.BoardModel#Expand","Bluzzle.Game.Cell#inherits","Bluzzle.Game.Cell#op_Addition","Bluzzle.Game.Cell#op_Equality","Bluzzle.Game.Cell#op_Inequality","Bluzzle.Game.Cell#getDefaultValue","Bluzzle.Game.Cell#$ctor1","Bluzzle.Game.Cell#ctor","Bluzzle.Game.Cell#equalsT","Bluzzle.Game.Cell#equals","Bluzzle.Game.Cell#getHashCode","Bluzzle.Game.Cell#$clone","Bluzzle.Game.DemoProgression#init","Bluzzle.Game.DemoProgression#Clamp","Bluzzle.Game.FlipModel#Width#get","Bluzzle.Game.FlipModel#Height#get","Bluzzle.Game.FlipModel#Lit#get","Bluzzle.Game.FlipModel#init","Bluzzle.Game.FlipModel#ctor","Bluzzle.Game.FlipModel#getItem","Bluzzle.Game.FlipModel#CanStamp","Bluzzle.Game.FlipModel#Stamp","Bluzzle.Game.FlipModel#Undo","Bluzzle.Game.GameTuning#init","Bluzzle.Game.GameTuning#PlateRegion","Bluzzle.Game.GameTuning#SymbolRegion","Bluzzle.Game.GameTuning#init","Bluzzle.Game.GameTuning#PlateIndex","Bluzzle.Game.GameTuning#LimitsFor","Bluzzle.Game.GameTuning.Plate#init","Bluzzle.Game.GameTuning.Plate#TransferUV","Bluzzle.Game.GameTuning.RoundLimits#getDefaultValue","Bluzzle.Game.GameTuning.RoundLimits#$ctor1","Bluzzle.Game.GameTuning.RoundLimits#ctor","Bluzzle.Game.GameTuning.RoundLimits#getHashCode","Bluzzle.Game.GameTuning.RoundLimits#equals","Bluzzle.Game.GameTuning.RoundLimits#$clone","Bluzzle.Game.LevelFactory#Puzzle","Bluzzle.Game.LevelFactory#PuzzleHint","Bluzzle.Game.LevelFactory#Flip","Bluzzle.Game.LevelFactory#Flip$1","Bluzzle.Game.LevelFactory#FlipBoard","Bluzzle.Game.LevelFactory#FlipHint","Bluzzle.Game.LevelFactory#FlipHint$1","Bluzzle.Game.Piece#FromRows","Bluzzle.Game.Piece#Width#get","Bluzzle.Game.Piece#Height#get","Bluzzle.Game.Piece#ctor","Bluzzle.Game.Piece#Rotate","Bluzzle.Game.Piece#Copy","Bluzzle.Game.Placement#init","Bluzzle.Game.PuzzleModel#Placed#get","Bluzzle.Game.PuzzleModel#Solved#get","Bluzzle.Game.PuzzleModel#init","Bluzzle.Game.PuzzleModel#ctor","Bluzzle.Game.PuzzleModel#CanPlace","Bluzzle.Game.PuzzleModel#Place","Bluzzle.Game.PuzzleModel#TakeBack","Bluzzle.Game.PuzzleModel#Rotate","Bluzzle.Game.PuzzleModel#Undo","Bluzzle.Game.PuzzleModel#Undo$1","Bluzzle.Game.PuzzleModel#Remember","Bluzzle.Game.PuzzleSolver#TryHint","Bluzzle.Game.PuzzleSolver#TryHint$1","Bluzzle.Game.PuzzleSolver#TryRecovery","Bluzzle.Game.PuzzleSolver#Consider","Bluzzle.Game.PuzzleSolver.Option#init","Bluzzle.Game.ReferenceFlipGenerator#init","Bluzzle.Game.ReferenceFlipGenerator#Create","Bluzzle.Game.ReferenceFlipGenerator#Moves","Bluzzle.Game.ReferenceFlipGenerator#Hint","Bluzzle.Game.ReferenceFlipGenerator#PopCount","Bluzzle.Game.ReferenceFlipGenerator#TrySolve","Bluzzle.Game.ReferenceFlipGenerator.Move#init","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#getDefaultValue","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Weight#get","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#ctor","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Contains","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Add","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Toggle","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#getHashCode","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#equals","Bluzzle.Game.ReferenceFlipGenerator.MoveSet#$clone","Bluzzle.Game.ReferencePuzzleGenerator#init","Bluzzle.Game.ReferencePuzzleGenerator#Create","Bluzzle.Game.ReferencePuzzleGenerator#BuildTray","Bluzzle.Game.ReferencePuzzleGenerator#Cells","Bluzzle.Game.ReferencePuzzleGenerator#Touches","Bluzzle.Game.ReferencePuzzleGenerator#Mask","Bluzzle.Game.ReferencePuzzleGenerator#CountSolutions","Bluzzle.Game.ReferencePuzzleGenerator#Consider","Bluzzle.Game.ReferencePuzzleGenerator.Option#init","Bluzzle.Game.ReferenceRandom#Mix","Bluzzle.Game.ReferenceRandom#getDefaultValue","Bluzzle.Game.ReferenceRandom#State#get","Bluzzle.Game.ReferenceRandom#$ctor1","Bluzzle.Game.ReferenceRandom#ctor","Bluzzle.Game.ReferenceRandom#Next","Bluzzle.Game.ReferenceRandom#Range","Bluzzle.Game.ReferenceRandom#getHashCode","Bluzzle.Game.ReferenceRandom#equals","Bluzzle.Game.ReferenceRandom#$clone","Bluzzle.Game.ReferenceShapes#init","Bluzzle.Game.ReferenceShapes#Create","Bluzzle.Game.ReferenceShapes#Orientations","Bluzzle.Game.StampMove#getDefaultValue","Bluzzle.Game.StampMove#init","Bluzzle.Game.StampMove#$ctor1","Bluzzle.Game.StampMove#ctor","Bluzzle.Game.StampMove#getHashCode","Bluzzle.Game.StampMove#equals","Bluzzle.Game.StampMove#$clone","Bluzzle.Game.Tile#getDefaultValue","Bluzzle.Game.Tile#Occupied#get","Bluzzle.Game.Tile#Stone#get","Bluzzle.Game.Tile#$ctor1","Bluzzle.Game.Tile#ctor","Bluzzle.Game.Tile#getHashCode","Bluzzle.Game.Tile#equals","Bluzzle.Game.Tile#$clone","Bluzzle.Presentation.ArcGraphic#Value#get","Bluzzle.Presentation.ArcGraphic#Value#set","Bluzzle.Presentation.ArcGraphic#init","Bluzzle.Presentation.ArcGraphic#OnPopulateMesh","Bluzzle.Presentation.BlockVisual#init","Bluzzle.Presentation.BlockVisual#ctor","Bluzzle.Presentation.BlockVisual#Look","Bluzzle.Presentation.BlockVisual#ResetLook","Bluzzle.Presentation.BlockVisual#Preview","Bluzzle.Presentation.BlockVisual#ClearLinePreview","Bluzzle.Presentation.BlockVisual#Sweep","Bluzzle.Presentation.BlockVisual#Gold","Bluzzle.Presentation.BlockVisual#Apply","Bluzzle.Presentation.BluzzleSession#init","Bluzzle.Presentation.BluzzleSession#LevelKey","Bluzzle.Presentation.BluzzleSession#CompletionKey","Bluzzle.Presentation.BluzzleSession#Presentation#get","Bluzzle.Presentation.BluzzleSession#Camera#get","Bluzzle.Presentation.BluzzleSession#Level#get","Bluzzle.Presentation.BluzzleSession#IsTeachingLevel#get","Bluzzle.Presentation.BluzzleSession#HasMoveLimit#get","Bluzzle.Presentation.BluzzleSession#DemoComplete#get","Bluzzle.Presentation.BluzzleSession#PuzzleLevel#get","Bluzzle.Presentation.BluzzleSession#FlipLevel#get","Bluzzle.Presentation.BluzzleSession#AvailablePieces#get","Bluzzle.Presentation.BluzzleSession#TrayPieces#get","Bluzzle.Presentation.BluzzleSession#DragLiftPixels#get","Bluzzle.Presentation.BluzzleSession#init","Bluzzle.Presentation.BluzzleSession#SetPresentation","Bluzzle.Presentation.BluzzleSession#LevelFor","Bluzzle.Presentation.BluzzleSession#IsCompleted","Bluzzle.Presentation.BluzzleSession#Awake","Bluzzle.Presentation.BluzzleSession#Configure","Bluzzle.Presentation.BluzzleSession#Update","Bluzzle.Presentation.BluzzleSession#OverUi","Bluzzle.Presentation.BluzzleSession#World","Bluzzle.Presentation.BluzzleSession#BeginPointer","Bluzzle.Presentation.BluzzleSession#MovePointer","Bluzzle.Presentation.BluzzleSession#PointerForPlacement","Bluzzle.Presentation.BluzzleSession#Relayout","Bluzzle.Presentation.BluzzleSession#ReleasePointer","Bluzzle.Presentation.BluzzleSession#ReturnTray","Bluzzle.Presentation.BluzzleSession#CancelPointerForNavigation","Bluzzle.Presentation.BluzzleSession#CancelPointer","Bluzzle.Presentation.BluzzleSession#CanPlace","Bluzzle.Presentation.BluzzleSession#Place","Bluzzle.Presentation.BluzzleSession#RefreshTray","Bluzzle.Presentation.BluzzleSession#StartGame","Bluzzle.Presentation.BluzzleSession#Restart","Bluzzle.Presentation.BluzzleSession#RequestRestart","Bluzzle.Presentation.BluzzleSession#Menu","Bluzzle.Presentation.BluzzleSession#ShowLevels","Bluzzle.Presentation.BluzzleSession#SelectLevel","Bluzzle.Presentation.BluzzleSession#Pause","Bluzzle.Presentation.BluzzleSession#Resume","Bluzzle.Presentation.BluzzleSession#Settings","Bluzzle.Presentation.BluzzleSession#Tutorial","Bluzzle.Presentation.BluzzleSession#RefreshGuide","Bluzzle.Presentation.BluzzleSession#ClosePanel","Bluzzle.Presentation.BluzzleSession#SetReducedMotion","Bluzzle.Presentation.BluzzleSession#Finish","Bluzzle.Presentation.BluzzleSession#NextLevel","Bluzzle.Presentation.BluzzleSession#Undo","Bluzzle.Presentation.BluzzleSession#Hint","Bluzzle.Presentation.BluzzleSession#ShowHint","Bluzzle.Presentation.BluzzleSession#ClearHint","Bluzzle.Presentation.BluzzleSession#RefreshRecoveryHint","Bluzzle.Presentation.BluzzleSession#ClearRecoveryHint","Bluzzle.Presentation.BluzzleSession#SetTheme","Bluzzle.Presentation.BluzzleSession#OnApplicationFocus","Bluzzle.Presentation.BluzzleSession#OnApplicationPause","Bluzzle.Presentation.BluzzleSession#OnDestroy","Bluzzle.Presentation.BoardView#init","Bluzzle.Presentation.BoardView#SymbolUV","Bluzzle.Presentation.BoardView#PreviewLineCount#get","Bluzzle.Presentation.BoardView#TrayScale#get","Bluzzle.Presentation.BoardView#PlacementPreviewCount#get","Bluzzle.Presentation.BoardView#Pitch#get","Bluzzle.Presentation.BoardView#BlockSize#get","Bluzzle.Presentation.BoardView#ActiveBlocks#get","Bluzzle.Presentation.BoardView#BoardRoot#get","Bluzzle.Presentation.BoardView#BoardCenter#get","Bluzzle.Presentation.BoardView#LayoutKey#get","Bluzzle.Presentation.BoardView#init","Bluzzle.Presentation.BoardView#Initialize","Bluzzle.Presentation.BoardView#MeshNode","Bluzzle.Presentation.BoardView#SurfaceNode","Bluzzle.Presentation.BoardView#Acquire","Bluzzle.Presentation.BoardView#Release","Bluzzle.Presentation.BoardView#Paint","Bluzzle.Presentation.BoardView#Center","Bluzzle.Presentation.BoardView#At","Bluzzle.Presentation.BoardView#PieceCenter","Bluzzle.Presentation.BoardView#PieceOrigin","Bluzzle.Presentation.BoardView#Layout","Bluzzle.Presentation.BoardView#ApplySceneLayout","Bluzzle.Presentation.BoardView#ClearBlocks","Bluzzle.Presentation.BoardView#Sync","Bluzzle.Presentation.BoardView#DetachCleared","Bluzzle.Presentation.BoardView#Flip","Bluzzle.Presentation.BoardView#TurnStamp","Bluzzle.Presentation.BoardView#BloomFlip","Bluzzle.Presentation.BoardView#TurnTile","Bluzzle.Presentation.BoardView#PaintFlipFace","Bluzzle.Presentation.BoardView#SetFlipRest","Bluzzle.Presentation.BoardView#FinishFlipTurns","Bluzzle.Presentation.BoardView#PulseFloor","Bluzzle.Presentation.BoardView#ClearFloorAccents","Bluzzle.Presentation.BoardView#PaintPuzzleCell","Bluzzle.Presentation.BoardView#PaintPlate","Bluzzle.Presentation.BoardView#ShowPuzzle","Bluzzle.Presentation.BoardView#SeatPuzzleTile","Bluzzle.Presentation.BoardView#StartMosaicReveal","Bluzzle.Presentation.BoardView#TryMosaicAnchor","Bluzzle.Presentation.BoardView#MosaicSurface","Bluzzle.Presentation.BoardView#MosaicRoute","Bluzzle.Presentation.BoardView#RevealMosaic","Bluzzle.Presentation.BoardView#ClearTray","Bluzzle.Presentation.BoardView#ShowTray","Bluzzle.Presentation.BoardView#SettleTraySlot","Bluzzle.Presentation.BoardView#SetTrayDragging","Bluzzle.Presentation.BoardView#RemoveTraySlot","Bluzzle.Presentation.BoardView#SlotCenter","Bluzzle.Presentation.BoardView#TrayCenter","Bluzzle.Presentation.BoardView#TrayRestPosition","Bluzzle.Presentation.BoardView#TrayVisualOffset","Bluzzle.Presentation.BoardView#Tray","Bluzzle.Presentation.BoardView#HitTray","Bluzzle.Presentation.BoardView#Preview","Bluzzle.Presentation.BoardView#AddPreviewFracture","Bluzzle.Presentation.BoardView#MarkFracture","Bluzzle.Presentation.BoardView#ClearPreview","Bluzzle.Presentation.BoardView#Sweep","Bluzzle.Presentation.BoardView#GoldLook","Bluzzle.Presentation.BoardView#LateUpdate","Bluzzle.Presentation.BoardView#OnDestroy","Bluzzle.Presentation.ButtonFeel#OnPointerDown","Bluzzle.Presentation.ButtonFeel#OnPointerUp","Bluzzle.Presentation.ButtonFeel#OnPointerExit","Bluzzle.Presentation.ButtonFeel#Scale","Bluzzle.Presentation.FlipBloomGraphic#init","Bluzzle.Presentation.FlipBloomGraphic#DrawPetal","Bluzzle.Presentation.FlipBloomGraphic#Alpha","Bluzzle.Presentation.FlipBloomGraphic#init","Bluzzle.Presentation.FlipBloomGraphic#Arrange","Bluzzle.Presentation.FlipBloomGraphic#Reveal","Bluzzle.Presentation.FlipBloomGraphic#OnPopulateMesh","Bluzzle.Presentation.FlipBloomGraphic#OnBoard","Bluzzle.Presentation.FlipBloomGraphic#DrawStem","Bluzzle.Presentation.FlipBloomGraphic#DrawLeaf","Bluzzle.Presentation.FlipBloomGraphic#DrawFlower","Bluzzle.Presentation.FlipBloomGraphic#Ease","Bluzzle.Presentation.FlipBloomGraphic.Stem#getDefaultValue","Bluzzle.Presentation.FlipBloomGraphic.Stem#init","Bluzzle.Presentation.FlipBloomGraphic.Stem#$ctor1","Bluzzle.Presentation.FlipBloomGraphic.Stem#ctor","Bluzzle.Presentation.FlipBloomGraphic.Stem#Point","Bluzzle.Presentation.FlipBloomGraphic.Stem#getHashCode","Bluzzle.Presentation.FlipBloomGraphic.Stem#equals","Bluzzle.Presentation.FlipBloomGraphic.Stem#$clone","Bluzzle.Presentation.FlowerTransitionGraphic#init","Bluzzle.Presentation.FlowerTransitionGraphic#mainTexture#get","Bluzzle.Presentation.FlowerTransitionGraphic#Configure","Bluzzle.Presentation.FlowerTransitionGraphic#SetOpening","Bluzzle.Presentation.FlowerTransitionGraphic#OnPopulateMesh","Bluzzle.Presentation.FlowerTransitionGraphic#AddVertex","Bluzzle.Presentation.GameAudio#init","Bluzzle.Presentation.GameAudio#Initialize","Bluzzle.Presentation.GameAudio#MakeSource","Bluzzle.Presentation.GameAudio#Find","Bluzzle.Presentation.GameAudio#Music","Bluzzle.Presentation.GameAudio#Sfx","Bluzzle.Presentation.GameAudio#SetMusic","Bluzzle.Presentation.GameAudio#SetSound","Bluzzle.Presentation.GameAudio#SetVibration","Bluzzle.Presentation.GameAudio#SetPaused","Bluzzle.Presentation.GameAudio#Haptic","Bluzzle.Presentation.GameAudio#Update","Bluzzle.Presentation.GameAudio#OnApplicationPause","Bluzzle.Presentation.GameHud#init","Bluzzle.Presentation.GameHud#ModeLabel","Bluzzle.Presentation.GameHud#GardenArt","Bluzzle.Presentation.GameHud#RectFromPoints","Bluzzle.Presentation.GameHud#Dispose","Bluzzle.Presentation.GameHud#IsTransitioning#get","Bluzzle.Presentation.GameHud#init","Bluzzle.Presentation.GameHud#LateUpdate","Bluzzle.Presentation.GameHud#Initialize","Bluzzle.Presentation.GameHud#Navigate","Bluzzle.Presentation.GameHud#ApplySafeArea","Bluzzle.Presentation.GameHud#Update","Bluzzle.Presentation.GameHud#Stretch","Bluzzle.Presentation.GameHud#Rect","Bluzzle.Presentation.GameHud#Box","Bluzzle.Presentation.GameHud#Label","Bluzzle.Presentation.GameHud#Icon","Bluzzle.Presentation.GameHud#Button","Bluzzle.Presentation.GameHud#Circle","Bluzzle.Presentation.GameHud#NewPage","Bluzzle.Presentation.GameHud#Menu","Bluzzle.Presentation.GameHud#TextButton","Bluzzle.Presentation.GameHud#ModeCard","Bluzzle.Presentation.GameHud#Play","Bluzzle.Presentation.GameHud#Stats","Bluzzle.Presentation.GameHud#Modal","Bluzzle.Presentation.GameHud#RelayoutResult","Bluzzle.Presentation.GameHud#CloseOverlay","Bluzzle.Presentation.GameHud#Pause","Bluzzle.Presentation.GameHud#Settings","Bluzzle.Presentation.GameHud#SettingRow","Bluzzle.Presentation.GameHud#Defeat","Bluzzle.Presentation.GameHud#GardenFinish","Bluzzle.Presentation.GameHud#ShowFlipBloom","Bluzzle.Presentation.GameHud#LayoutBloom","Bluzzle.Presentation.GameHud#ShowMosaicFlourish","Bluzzle.Presentation.GameHud#ShowHint","Bluzzle.Presentation.GameHud#HintCells","Bluzzle.Presentation.GameHud#ShowPlacementGuide","Bluzzle.Presentation.GameHud#ShowReturnGuide","Bluzzle.Presentation.GameHud#GuideArt","Bluzzle.Presentation.GameHud#SetGuideVisible","Bluzzle.Presentation.GameHud#ClearGuide","Bluzzle.Presentation.GameHud#ShowTrayReturnCue","Bluzzle.Presentation.GameHud#ShowRecovery","Bluzzle.Presentation.GameHud#ClearRecovery","Bluzzle.Presentation.GameHud#UndoNotice","Bluzzle.Presentation.GameHud#ShowCoach","Bluzzle.Presentation.GameHud#HideHintSource","Bluzzle.Presentation.GameHud#ClearHint","Bluzzle.Presentation.GameHud#LocalPoint","Bluzzle.Presentation.GameHud#Levels","Bluzzle.Presentation.GameHud#LevelTile","Bluzzle.Presentation.GameHud#LayoutLevelPicker","Bluzzle.Presentation.GameHud#RestartConfirm","Bluzzle.Presentation.GameHud#OnDestroy","Bluzzle.Presentation.GameText#init","Bluzzle.Presentation.GameText#Display","Bluzzle.Presentation.GardenArtGraphic#Disc","Bluzzle.Presentation.GardenArtGraphic#Brackets","Bluzzle.Presentation.GardenArtGraphic#Brackets$1","Bluzzle.Presentation.GardenArtGraphic#Segment","Bluzzle.Presentation.GardenArtGraphic#Leaf","Bluzzle.Presentation.GardenArtGraphic#init","Bluzzle.Presentation.GardenArtGraphic#SetReturnArea","Bluzzle.Presentation.GardenArtGraphic#SetReturnReady","Bluzzle.Presentation.GardenArtGraphic#Configure","Bluzzle.Presentation.GardenArtGraphic#ShowHint","Bluzzle.Presentation.GardenArtGraphic#HideSource","Bluzzle.Presentation.GardenArtGraphic#ShowGesture","Bluzzle.Presentation.GardenArtGraphic#ClearGesture","Bluzzle.Presentation.GardenArtGraphic#Update","Bluzzle.Presentation.GardenArtGraphic#ShowStem","Bluzzle.Presentation.GardenArtGraphic#Reveal","Bluzzle.Presentation.GardenArtGraphic#OnPopulateMesh","Bluzzle.Presentation.GardenArtGraphic#DrawGesture","Bluzzle.Presentation.GardenArtGraphic#DrawReturnArea","Bluzzle.Presentation.MosaicFlourishGraphic#init","Bluzzle.Presentation.MosaicFlourishGraphic#FlowerSpots","Bluzzle.Presentation.MosaicFlourishGraphic#Petal","Bluzzle.Presentation.MosaicFlourishGraphic#Spark","Bluzzle.Presentation.MosaicFlourishGraphic#Axis","Bluzzle.Presentation.MosaicFlourishGraphic#Theme","Bluzzle.Presentation.MosaicFlourishGraphic#SmoothFade","Bluzzle.Presentation.MosaicFlourishGraphic#Tint","Bluzzle.Presentation.MosaicFlourishGraphic#init","Bluzzle.Presentation.MosaicFlourishGraphic#Arrange","Bluzzle.Presentation.MosaicFlourishGraphic#Reveal","Bluzzle.Presentation.MosaicFlourishGraphic#OnPopulateMesh","Bluzzle.Presentation.MosaicFlourishGraphic#DrawThread","Bluzzle.Presentation.MosaicFlourishGraphic#ThreadPoint","Bluzzle.Presentation.MosaicFlourishGraphic#DrawCrown","Bluzzle.Presentation.MosaicFlourishGraphic#DrawDrift","Bluzzle.Presentation.MosaicFlourishGraphic#Ease","Bluzzle.Presentation.Motion#Cubic","Bluzzle.Presentation.Motion#Back","Bluzzle.Presentation.Motion#Spring","Bluzzle.Presentation.Motion#init","Bluzzle.Presentation.Motion#Animate","Bluzzle.Presentation.Motion#Cancel","Bluzzle.Presentation.Motion#Update","Bluzzle.Presentation.Motion#OnDisable","Bluzzle.Presentation.Motion.Track#init","Bluzzle.Presentation.PlayfieldMetrics#init","Bluzzle.Presentation.PlayfieldMetrics#SafeRect","Bluzzle.Presentation.PlayfieldMetrics#Unit","Bluzzle.Presentation.PlayfieldMetrics#BoardRect","Bluzzle.Presentation.PlayfieldMetrics#TrayReturnRect","Bluzzle.Presentation.PlayfieldMetrics#IsTrayReturn","Bluzzle.Presentation.PlayfieldMetrics#TrayReturnHighlight","Bluzzle.Presentation.PlayfieldMetrics#OnPlane","Bluzzle.Presentation.PointerReader#init","Bluzzle.Presentation.PointerReader#Read","Bluzzle.Presentation.ScenePresentation#init","Bluzzle.Presentation.ScenePresentation#Find","Bluzzle.Presentation.ScenePresentation#Apply","Bluzzle.Presentation.ScenePresentation#HideTemplates","Bluzzle.Presentation.ScenePresentation.Node#init","Bluzzle.Presentation.ScenePresentation.Template#init","Bluzzle.Presentation.SoftGraphic#init","Bluzzle.Presentation.SoftGraphic#OnPopulateMesh","Bluzzle.Presentation.SoftGraphic#Add","Bluzzle.Presentation.SymbolGraphic#OnPopulateMesh","Bluzzle.Presentation.SymbolGraphic#PuzzleFit","Bluzzle.Presentation.SymbolGraphic#Vertex","Bluzzle.Presentation.SymbolGraphic#Polygon","Bluzzle.Presentation.SymbolGraphic#Quad","Bluzzle.Presentation.SymbolGraphic#Rect","Bluzzle.Presentation.SymbolGraphic#Line","Bluzzle.Presentation.SymbolGraphic#RoundedLine","Bluzzle.Presentation.SymbolGraphic#Disc","Bluzzle.Presentation.SymbolGraphic#Ring","Url#init","Url#init","Url#SetStoreJumpEnabled","Url#ClickButton","Url#ClickButtonAndroid","Url#ClickButtonIOS","Url#OpenStoreByDevice","Url#Install"]' ) ); }
 /**
  * @compiler Bridge.NET 17.9.42-luna
  */
@@ -28,8 +27,6 @@ Bridge.assembly("UnityScriptsCompiler", function ($asm, globals) {
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#init", this ); }
-
                     this.ActionAccent = UnityEngine.Shader.PropertyToID("_ActionAccent");
                     this.ShatterMotion = UnityEngine.Shader.PropertyToID("_ShatterMotion");
                     this.ClearPreview = UnityEngine.Shader.PropertyToID("_ClearPreview");
@@ -78,8 +75,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#init", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#init", this ); }
-
                 this.actionAccent = new UnityEngine.Vector4();
                 this.shatterMotion = new UnityEngine.Vector4();
                 this.paint = new UnityEngine.Color();
@@ -101,8 +96,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#init", this ); }
         methods: {
             /*Bluzzle.Art.BlockSurface.Accent start.*/
             Accent: function (strength, progress, kind) {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#Accent", this ); }
-
                 if (progress === void 0) { progress = 0.0; }
                 if (kind === void 0) { kind = 0; }
                 var value = ((strength > 0.0) ? new pc.Vec4( strength, progress, kind, 0.0 ) : pc.Vec4.ZERO.clone());
@@ -119,8 +112,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#Accent", this ); }
 
             /*Bluzzle.Art.BlockSurface.Shatter start.*/
             Shatter: function (progress, intensity) {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#Shatter", this ); }
-
                 if (intensity === void 0) { intensity = 0.0; }
                 var state = new pc.Vec4( progress, intensity, 0.0, 0.0 );
                 if (!(pc.Vec4.equals( this.shatterMotion, state ))) {
@@ -136,8 +127,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#Shatter", this ); }
 
             /*Bluzzle.Art.BlockSurface.Inlay start.*/
             Inlay: function (uv, opacity, tint, plate) {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#Inlay", this ); }
-
                 if (plate === void 0) { plate = -1; }
                 if (!(pc.Vec4.equals( this.inlayUV, uv )) || this.inlayOpacity !== opacity || !(pc.Color.equals( this.inlayTint, tint )) || this.plateIndex !== plate) {
                     this.inlayUV = uv.$clone();
@@ -158,16 +147,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#Inlay", this ); }
 
             /*Bluzzle.Art.BlockSurface.ClearInlay start.*/
             ClearInlay: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#ClearInlay", this ); }
-
                 this.Inlay(Bridge.getDefaultValue(UnityEngine.Vector4), 0.0, new pc.Color( 1, 1, 1, 1 ));
             },
             /*Bluzzle.Art.BlockSurface.ClearInlay end.*/
 
             /*Bluzzle.Art.BlockSurface.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#OnEnable", this ); }
-
                 this.applied = false;
                 this.ApplySerializedLook();
             },
@@ -175,8 +160,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#OnEnable", this ); }
 
             /*Bluzzle.Art.BlockSurface.OnValidate start.*/
             OnValidate: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#OnValidate", this ); }
-
                 this.applied = false;
                 this.ApplySerializedLook();
             },
@@ -184,8 +167,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#OnValidate", this ); }
 
             /*Bluzzle.Art.BlockSurface.ApplySerializedLook start.*/
             ApplySerializedLook: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#ApplySerializedLook", this ); }
-
                 var color = this.paint.$clone();
                 var num = this.gloss;
                 var num2 = this.rim;
@@ -199,8 +180,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#ApplySerializedLook", this ); }
 
             /*Bluzzle.Art.BlockSurface.CopyLook start.*/
             CopyLook: function (source) {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#CopyLook", this ); }
-
                 var color = source.paint.$clone();
                 var num = source.gloss;
                 var num2 = source.rim;
@@ -213,8 +192,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#CopyLook", this ); }
 
             /*Bluzzle.Art.BlockSurface.SetLook start.*/
             SetLook: function (paint, gloss, rim, sweep, flash, dim, emission, emissionColor, clearPreview) {
-if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#SetLook", this ); }
-
                 if (sweep === void 0) { sweep = new UnityEngine.Vector4(); }
                 if (flash === void 0) { flash = 0.0; }
                 if (dim === void 0) { dim = 0.0; }
@@ -285,8 +262,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.BlockSurface#SetLook", this ); }
         methods: {
             /*Bluzzle.Art.PortraitCamera.Configure start.*/
             Configure: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#Configure", this ); }
-
                 this.profile = value;
                 this.Resize();
             },
@@ -294,16 +269,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#Configure", this ); }
 
             /*Bluzzle.Art.PortraitCamera.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#OnEnable", this ); }
-
                 this.Resize();
             },
             /*Bluzzle.Art.PortraitCamera.OnEnable end.*/
 
             /*Bluzzle.Art.PortraitCamera.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#Update", this ); }
-
                 if (this.width !== UnityEngine.Screen.width || this.height !== UnityEngine.Screen.height) {
                     this.Resize();
                 }
@@ -312,8 +283,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#Update", this ); }
 
             /*Bluzzle.Art.PortraitCamera.Resize start.*/
             Resize: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#Resize", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.profile)) {
                     this.target = this.GetComponent(UnityEngine.Camera);
                     this.width = UnityEngine.Screen.width;
@@ -368,8 +337,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.PortraitCamera#Resize", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Art.VisualProfile#init", this ); }
-
                 this.boardSize = new UnityEngine.Vector2Int();
                 this.blockSize = new UnityEngine.Vector3();
                 this.top = new UnityEngine.Color();
@@ -410,8 +377,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Art.VisualProfile#init", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#init", this ); }
-
                     this.Neighbours = System.Array.init([new Bluzzle.Game.Cell.$ctor1(-1, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, -1), new Bluzzle.Game.Cell.$ctor1(0, 1)], Bluzzle.Game.Cell);
                 }
             }
@@ -423,22 +388,16 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#init", this ); }
         props: {
             Width: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Width#get", this ); }
-
                     return System.Array.getLength(this.tiles, 0);
                 }
             },
             Height: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Height#get", this ); }
-
                     return System.Array.getLength(this.tiles, 1);
                 }
             },
             Count: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Count#get", this ); }
-
                     var i = 0;
                     var array = this.tiles;
                     var upperBound = (System.Array.getLength(array, 0) - 1);
@@ -457,13 +416,9 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Count#get", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#init", this ); }
-
                 this.nextPiece = 1;
             },
             ctor: function (width, height) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ctor", this ); }
-
                 this.$initialize();
                 if (width < 1 || height < 1) {
                     throw new System.ArgumentOutOfRangeException.ctor();
@@ -475,22 +430,16 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ctor", this ); }
         },
         methods: {
             getItem: function (x, y) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#getItem", this ); }
-
                 return this.tiles.get([x, y]);
             },
             /*Bluzzle.Game.BoardModel.Contains start.*/
             Contains: function (c) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Contains", this ); }
-
                 return c.X >= 0 && c.Y >= 0 && c.X < this.Width && c.Y < this.Height;
             },
             /*Bluzzle.Game.BoardModel.Contains end.*/
 
             /*Bluzzle.Game.BoardModel.CanPlace start.*/
             CanPlace: function (piece, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#CanPlace", this ); }
-
                 var $t;
                 if (piece == null) {
                     return false;
@@ -516,8 +465,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#CanPlace", this ); }
 
             /*Bluzzle.Game.BoardModel.Fits start.*/
             Fits: function (piece, rotations) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Fits", this ); }
-
                 var $t, $t1;
                 if (rotations === void 0) { rotations = 0; }
                 if (piece == null) {
@@ -582,8 +529,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Fits", this ); }
 
             /*Bluzzle.Game.BoardModel.Preview start.*/
             Preview: function (piece, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Preview", this ); }
-
                 var $t, $t1;
                 if (!this.CanPlace(piece, origin)) {
                     return new (System.Collections.Generic.HashSet$1(Bluzzle.Game.Cell)).ctor();
@@ -625,8 +570,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Preview", this ); }
 
             /*Bluzzle.Game.BoardModel.PreviewLines start.*/
             PreviewLines: function (piece, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#PreviewLines", this ); }
-
                 var cells = new (System.Collections.Generic.HashSet$1(Bluzzle.Game.Cell)).ctor();
                 this.PreviewLines$1(piece, origin, cells);
                 return cells;
@@ -635,8 +578,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#PreviewLines", this ); }
 
             /*Bluzzle.Game.BoardModel.PreviewLines$1 start.*/
             PreviewLines$1: function (piece, origin, cells) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#PreviewLines$1", this ); }
-
                 var $t, $t1;
                 cells.clear();
                 if (!this.CanPlace(piece, origin)) {
@@ -678,8 +619,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#PreviewLines$1", this ); }
 
             /*Bluzzle.Game.BoardModel.CompletedLines start.*/
             CompletedLines: function (lines, buffer, placement) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#CompletedLines", this ); }
-
                 if (buffer === void 0) { buffer = null; }
                 if (placement === void 0) { placement = null; }
                 var clear = buffer || new (System.Collections.Generic.HashSet$1(Bluzzle.Game.Cell)).ctor();
@@ -722,8 +661,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#CompletedLines", this ); }
 
             /*Bluzzle.Game.BoardModel.Place start.*/
             Place: function (piece, origin, time, previousCombo, lineValue) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Place", this ); }
-
                 var $t, $t1;
                 if (lineValue === void 0) { lineValue = 10; }
                 if (!this.CanPlace(piece, origin)) {
@@ -784,8 +721,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Place", this ); }
 
             /*Bluzzle.Game.BoardModel.SymmetryPoints start.*/
             SymmetryPoints: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#SymmetryPoints", this ); }
-
                 var count = this.Count;
                 if (count < 12) {
                     return 0;
@@ -852,8 +787,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#SymmetryPoints", this ); }
 
             /*Bluzzle.Game.BoardModel.ResolveLines start.*/
             ResolveLines: function (lines, groups) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ResolveLines", this ); }
-
                 var bondCells = { };
                 return this.ResolveLines$1(lines, groups, bondCells);
             },
@@ -861,8 +794,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ResolveLines", this ); }
 
             /*Bluzzle.Game.BoardModel.ResolveLines$1 start.*/
             ResolveLines$1: function (lines, groups, bondCells, placement) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ResolveLines$1", this ); }
-
                 var $t, $t1;
                 if (placement === void 0) { placement = null; }
                 var clear = this.CompletedLines(lines, null, placement);
@@ -932,8 +863,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ResolveLines$1", this ); }
 
             /*Bluzzle.Game.BoardModel.SetGold start.*/
             SetGold: function (c, expires) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#SetGold", this ); }
-
                 if (!this.Contains(c) || !this.tiles.get([c.X, c.Y]).Occupied || this.tiles.get([c.X, c.Y]).Stone) {
                     return;
                 }
@@ -952,8 +881,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#SetGold", this ); }
 
             /*Bluzzle.Game.BoardModel.AddStone start.*/
             AddStone: function (c, hits) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#AddStone", this ); }
-
                 if (this.Contains(c) && !this.tiles.get([c.X, c.Y]).Occupied) {
                     this.tiles.set([c.X, c.Y], new Bluzzle.Game.Tile.$ctor1(7, Bridge.identity(this.nextPiece, ((this.nextPiece = (this.nextPiece + 1) | 0))), Math.max(1, hits)));
                 }
@@ -962,8 +889,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#AddStone", this ); }
 
             /*Bluzzle.Game.BoardModel.RestoreCell start.*/
             RestoreCell: function (c, tile) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#RestoreCell", this ); }
-
                 if (!this.Contains(c)) {
                     throw new System.ArgumentOutOfRangeException.ctor();
                 }
@@ -974,8 +899,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#RestoreCell", this ); }
 
             /*Bluzzle.Game.BoardModel.Rise start.*/
             Rise: function (gap, color) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Rise", this ); }
-
                 var overflow = false;
                 for (var x = 0; x < this.Width; x = (x + 1) | 0) {
                     if (this.tiles.get([x, 0]).Occupied) {
@@ -997,8 +920,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Rise", this ); }
 
             /*Bluzzle.Game.BoardModel.ShiftUp start.*/
             ShiftUp: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ShiftUp", this ); }
-
                 for (var y = 0; y < ((this.Height - 1) | 0); y = (y + 1) | 0) {
                     for (var x = 0; x < this.Width; x = (x + 1) | 0) {
                         this.tiles.set([x, y], this.tiles.get([x, ((y + 1) | 0)]));
@@ -1012,8 +933,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#ShiftUp", this ); }
 
             /*Bluzzle.Game.BoardModel.FillRisingCell start.*/
             FillRisingCell: function (x, color) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#FillRisingCell", this ); }
-
                 if (x >= 0 && x < this.Width) {
                     this.tiles.set([x, ((this.Height - 1) | 0)], new Bluzzle.Game.Tile.$ctor1(color, Bridge.identity(this.nextPiece, ((this.nextPiece = (this.nextPiece + 1) | 0)))));
                 }
@@ -1022,8 +941,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#FillRisingCell", this ); }
 
             /*Bluzzle.Game.BoardModel.Expand start.*/
             Expand: function (width, height) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Expand", this ); }
-
                 if (width < this.Width || height < this.Height) {
                     throw new System.ArgumentException.$ctor1("Board growth cannot discard cells");
                 }
@@ -1052,30 +969,20 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.BoardModel#Expand", this ); }
 
     /*Bluzzle.Game.Cell start.*/
     Bridge.define("Bluzzle.Game.Cell", {
-        inherits: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#inherits", this ); }
- return [System.IEquatable$1(Bluzzle.Game.Cell)]; },
+        inherits: function () { return [System.IEquatable$1(Bluzzle.Game.Cell)]; },
         $kind: 4,
         statics: {
             methods: {
                 op_Addition: function (a, b) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#op_Addition", this ); }
-
                     return new Bluzzle.Game.Cell.$ctor1(((a.X + b.X) | 0), ((a.Y + b.Y) | 0));
                 },
                 op_Equality: function (a, b) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#op_Equality", this ); }
-
                     return a.equalsT(b);
                 },
                 op_Inequality: function (a, b) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#op_Inequality", this ); }
-
                     return !a.equalsT(b);
                 },
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#getDefaultValue", this ); }
- return new Bluzzle.Game.Cell(); }
+                getDefaultValue: function () { return new Bluzzle.Game.Cell(); }
             }
         },
         fields: {
@@ -1085,31 +992,23 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#getDefaultValue", this ); }
         alias: ["equalsT", "System$IEquatable$1$Bluzzle$Game$Cell$equalsT"],
         ctors: {
             $ctor1: function (x, y) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#$ctor1", this ); }
-
                 this.$initialize();
                 this.X = x;
                 this.Y = y;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*Bluzzle.Game.Cell.equalsT start.*/
             equalsT: function (c) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#equalsT", this ); }
-
                 return this.X === c.X && this.Y === c.Y;
             },
             /*Bluzzle.Game.Cell.equalsT end.*/
 
             /*Bluzzle.Game.Cell.equals start.*/
             equals: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#equals", this ); }
-
                 var c = new Bluzzle.Game.Cell();
                 return System.Nullable.liftne(Bluzzle.Game.Cell.op_Inequality, ((c = Bridge.is(value, Bluzzle.Game.Cell) ? System.Nullable.getValue(Bridge.cast(Bridge.unbox(value, Bluzzle.Game.Cell), Bluzzle.Game.Cell)) : null)), null) && this.equalsT(c);
             },
@@ -1117,15 +1016,11 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#equals", this ); }
 
             /*Bluzzle.Game.Cell.getHashCode start.*/
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#getHashCode", this ); }
-
                 return (Bridge.Int.mul(this.X, 397)) ^ this.Y;
             },
             /*Bluzzle.Game.Cell.getHashCode end.*/
 
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#$clone", this ); }
-
                 var s = to || new Bluzzle.Game.Cell();
                 s.X = this.X;
                 s.Y = this.Y;
@@ -1148,16 +1043,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Cell#$clone", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.DemoProgression#init", this ); }
-
                     this.LevelCount = 10;
                 }
             },
             methods: {
                 /*Bluzzle.Game.DemoProgression.Clamp:static start.*/
                 Clamp: function (level) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.DemoProgression#Clamp", this ); }
-
                     return Math.max(1, Math.min(10, level));
                 },
                 /*Bluzzle.Game.DemoProgression.Clamp:static end.*/
@@ -1178,22 +1069,16 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.DemoProgression#Clamp", this ); }
         props: {
             Width: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Width#get", this ); }
-
                     return System.Array.getLength(this.lit, 0);
                 }
             },
             Height: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Height#get", this ); }
-
                     return System.Array.getLength(this.lit, 1);
                 }
             },
             Lit: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Lit#get", this ); }
-
                     var i = 0;
                     var array = this.lit;
                     var upperBound = (System.Array.getLength(array, 0) - 1);
@@ -1211,13 +1096,9 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Lit#get", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#init", this ); }
-
                 this.history = new (System.Collections.Generic.Stack$1(System.Array.type(System.Boolean, 2))).ctor();
             },
             ctor: function (width, height, initial) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#ctor", this ); }
-
                 if (initial === void 0) { initial = null; }
                 var $t;
 
@@ -1241,14 +1122,10 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#ctor", this ); }
         },
         methods: {
             getItem: function (x, y) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#getItem", this ); }
-
                 return this.lit.get([x, y]);
             },
             /*Bluzzle.Game.FlipModel.CanStamp start.*/
             CanStamp: function (stamp, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#CanStamp", this ); }
-
                 var cells = stamp.Cells;
                 for (var i = 0; i < cells.length; i = (i + 1) | 0) {
                     var c = cells[i];
@@ -1262,8 +1139,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#CanStamp", this ); }
 
             /*Bluzzle.Game.FlipModel.Stamp start.*/
             Stamp: function (stamp, origin, record) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Stamp", this ); }
-
                 var $t;
                 if (record === void 0) { record = true; }
                 if (!this.CanStamp(stamp, origin)) {
@@ -1292,8 +1167,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Stamp", this ); }
 
             /*Bluzzle.Game.FlipModel.Undo start.*/
             Undo: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Undo", this ); }
-
                 if (this.history.Count === 0) {
                     return false;
                 }
@@ -1318,8 +1191,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.FlipModel#Undo", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#init", this ); }
-
                     this.DefaultFlipLimits = System.Array.init([new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(45, 3), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(90, 4), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(95, 4), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(105, 5), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(110, 5), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(120, 6), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(125, 6), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(135, 7), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(145, 7), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(150, 8)], Bluzzle.Game.GameTuning.RoundLimits);
                     this.DefaultMosaicLimits = System.Array.init([new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(65, 7), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(70, 7), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(75, 8), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(90, 9), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(100, 10), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(105, 10), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(115, 11), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(120, 11), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(130, 12), new Bluzzle.Game.GameTuning.RoundLimits.$ctor1(145, 13)], Bluzzle.Game.GameTuning.RoundLimits);
                 }
@@ -1327,16 +1198,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#init", this ); }
             methods: {
                 /*Bluzzle.Game.GameTuning.PlateRegion:static start.*/
                 PlateRegion: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#PlateRegion", this ); }
-
                     return new UnityEngine.Rect.$ctor1((index % 2) * 0.5, (((2 - ((Bridge.Int.div(index, 2)) | 0)) | 0)) / 3.0, 0.5, 0.333333343);
                 },
                 /*Bluzzle.Game.GameTuning.PlateRegion:static end.*/
 
                 /*Bluzzle.Game.GameTuning.SymbolRegion:static start.*/
                 SymbolRegion: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#SymbolRegion", this ); }
-
                     return new UnityEngine.Rect.$ctor1(0.5 + (index % 3) / 6.0, (((1 - ((Bridge.Int.div(index, 3)) | 0)) | 0)) / 6.0, 0.166666672, 0.166666672);
                 },
                 /*Bluzzle.Game.GameTuning.SymbolRegion:static end.*/
@@ -1375,8 +1242,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#SymbolRegion", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#init", this ); }
-
                 var $t;
                 this.puzzleClay = new UnityEngine.Color();
                 this.puzzleGuideTint = new UnityEngine.Color();
@@ -1400,16 +1265,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#init", this ); }
         methods: {
             /*Bluzzle.Game.GameTuning.PlateIndex start.*/
             PlateIndex: function (level) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#PlateIndex", this ); }
-
                 return (this.plates != null && this.plates.length !== 0) ? ((((level - 1) | 0)) % UnityEngine.Mathf.Min(this.plates.length, 5)) : (-1);
             },
             /*Bluzzle.Game.GameTuning.PlateIndex end.*/
 
             /*Bluzzle.Game.GameTuning.LimitsFor start.*/
             LimitsFor: function (mode, level, par) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#LimitsFor", this ); }
-
                 var $t;
                 if (par === void 0) { par = 0; }
                 var flip = mode === Bluzzle.Presentation.GameMode.Flip;
@@ -1439,8 +1300,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning#LimitsFor", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.Plate#init", this ); }
-
                 this.offsetInCells = new UnityEngine.Vector2();
                 this.tint = new UnityEngine.Color();
                 this.scale = 1.0;
@@ -1450,8 +1309,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.Plate#init", this ); }
         methods: {
             /*Bluzzle.Game.GameTuning+Plate.TransferUV start.*/
             TransferUV: function (index, localCenter, size) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.Plate#TransferUV", this ); }
-
                 var $t;
                 var region = Bluzzle.Game.GameTuning.PlateRegion(index);
                 var extent = new pc.Vec2( region.width / size.x, region.height / size.y ).scale( 1.0 / ( UnityEngine.Mathf.Max(0.01, this.scale) ) );
@@ -1470,9 +1327,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.Plate#TransferUV", this ); }
         $kind: 1004,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#getDefaultValue", this ); }
- return new Bluzzle.Game.GameTuning.RoundLimits(); }
+                getDefaultValue: function () { return new Bluzzle.Game.GameTuning.RoundLimits(); }
             }
         },
         fields: {
@@ -1481,36 +1336,26 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#getDefaultValue", thi
         },
         ctors: {
             $ctor1: function (seconds, moves) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#$ctor1", this ); }
-
                 this.$initialize();
                 this.seconds = seconds;
                 this.moves = moves;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#getHashCode", this ); }
-
                 var h = Bridge.addHash([3696373791, this.seconds, this.moves]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#equals", this ); }
-
                 if (!Bridge.is(o, Bluzzle.Game.GameTuning.RoundLimits)) {
                     return false;
                 }
                 return Bridge.equals(this.seconds, o.seconds) && Bridge.equals(this.moves, o.moves);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#$clone", this ); }
-
                 var s = to || new Bluzzle.Game.GameTuning.RoundLimits();
                 s.seconds = this.seconds;
                 s.moves = this.moves;
@@ -1526,8 +1371,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.GameTuning.RoundLimits#$clone", this ); }
             methods: {
                 /*Bluzzle.Game.LevelFactory.Puzzle:static start.*/
                 Puzzle: function (level, solution) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#Puzzle", this ); }
-
                     if (level === 1) {
                         solution.v = System.Array.init([new Bluzzle.Game.Cell.$ctor1(2, 3), new Bluzzle.Game.Cell.$ctor1(3, 4)], Bluzzle.Game.Cell);
                         var corner = Bluzzle.Game.Piece.FromRows("XX/X.", 0);
@@ -1542,16 +1385,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#Puzzle", this ); }
 
                 /*Bluzzle.Game.LevelFactory.PuzzleHint:static start.*/
                 PuzzleHint: function (model, index, origin, rotation) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#PuzzleHint", this ); }
-
                     return Bluzzle.Game.PuzzleSolver.TryHint(model, index, origin, rotation);
                 },
                 /*Bluzzle.Game.LevelFactory.PuzzleHint:static end.*/
 
                 /*Bluzzle.Game.LevelFactory.Flip:static start.*/
                 Flip: function (level, par) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#Flip", this ); }
-
                     var pieces = { };
                     return Bluzzle.Game.LevelFactory.Flip$1(level, par, pieces);
                 },
@@ -1559,8 +1398,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#Flip", this ); }
 
                 /*Bluzzle.Game.LevelFactory.Flip$1:static start.*/
                 Flip$1: function (level, par, pieces) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#Flip$1", this ); }
-
                     if (level > 10) {
                         return Bluzzle.Game.ReferenceFlipGenerator.Create(level, par, pieces);
                     }
@@ -1613,8 +1450,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#Flip$1", this ); }
 
                 /*Bluzzle.Game.LevelFactory.FlipBoard:static start.*/
                 FlipBoard: function (painting) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#FlipBoard", this ); }
-
                     var rows = System.String.split(painting, [47].map(function (i) {{ return String.fromCharCode(i); }}));
                     var cells = new (System.Collections.Generic.List$1(Bluzzle.Game.Cell)).ctor();
                     for (var y = 0; y < rows.length; y = (y + 1) | 0) {
@@ -1630,19 +1465,21 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#FlipBoard", this ); }
 
                 /*Bluzzle.Game.LevelFactory.FlipHint:static start.*/
                 FlipHint: function (board, stamp, result) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#FlipHint", this ); }
-
                     return Bluzzle.Game.ReferenceFlipGenerator.Hint(board, System.Array.init([stamp], Bluzzle.Game.Piece), result);
                 },
                 /*Bluzzle.Game.LevelFactory.FlipHint:static end.*/
 
                 /*Bluzzle.Game.LevelFactory.FlipHint$1:static start.*/
                 FlipHint$1: function (board, stamps, result) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#FlipHint$1", this ); }
-
                     return Bluzzle.Game.ReferenceFlipGenerator.Hint(board, stamps, result);
                 },
                 /*Bluzzle.Game.LevelFactory.FlipHint$1:static end.*/
+
+                /*Bluzzle.Game.LevelFactory.FlipHint$2:static start.*/
+                FlipHint$2: function (board, stamps, result, movesRequired) {
+                    return Bluzzle.Game.ReferenceFlipGenerator.Hint$1(board, stamps, result, movesRequired);
+                },
+                /*Bluzzle.Game.LevelFactory.FlipHint$2:static end.*/
 
 
             }
@@ -1656,8 +1493,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.LevelFactory#FlipHint$1", this ); }
             methods: {
                 /*Bluzzle.Game.Piece.FromRows:static start.*/
                 FromRows: function (rows, color) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#FromRows", this ); }
-
                     var cells = new (System.Collections.Generic.List$1(Bluzzle.Game.Cell)).ctor();
                     var lines = System.String.split(rows, [47].map(function (i) {{ return String.fromCharCode(i); }}));
                     for (var y = 0; y < lines.length; y = (y + 1) | 0) {
@@ -1681,8 +1516,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#FromRows", this ); }
         props: {
             Width: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Width#get", this ); }
-
                     var $t, $t1;
                     var max = ($t = this.Cells)[0].X;
                     for (var i = 1; i < this.Cells.length; i = (i + 1) | 0) {
@@ -1693,8 +1526,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Width#get", this ); }
             },
             Height: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Height#get", this ); }
-
                     var $t, $t1;
                     var max = ($t = this.Cells)[0].Y;
                     for (var i = 1; i < this.Cells.length; i = (i + 1) | 0) {
@@ -1706,8 +1537,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Height#get", this ); }
         },
         ctors: {
             ctor: function (cells, color) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#ctor", this ); }
-
                 this.$initialize();
                 var points = System.Linq.Enumerable.from(cells, Bluzzle.Game.Cell).distinct().ToArray(Bluzzle.Game.Cell);
                 if (points.length === 0) {
@@ -1728,8 +1557,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#ctor", this ); }
         methods: {
             /*Bluzzle.Game.Piece.Rotate start.*/
             Rotate: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Rotate", this ); }
-
                 var $t;
                 var height = this.Height;
                 var rotated = System.Array.init(this.Cells.length, function (){
@@ -1745,8 +1572,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Rotate", this ); }
 
             /*Bluzzle.Game.Piece.Copy start.*/
             Copy: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Copy", this ); }
-
                 return new Bluzzle.Game.Piece(this.Cells, this.Color);
             },
             /*Bluzzle.Game.Piece.Copy end.*/
@@ -1776,8 +1601,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Piece#Copy", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Placement#init", this ); }
-
                 this.Placed = new (System.Collections.Generic.List$1(Bluzzle.Game.Cell)).ctor();
                 this.Cleared = new (System.Collections.Generic.List$1(Bluzzle.Game.Cell)).ctor();
                 this.Damaged = new (System.Collections.Generic.List$1(Bluzzle.Game.Cell)).ctor();
@@ -1800,29 +1623,21 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Placement#init", this ); }
         props: {
             Placed: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Placed#get", this ); }
-
                     return this.placed;
                 }
             },
             Solved: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Solved#get", this ); }
-
                     return this.placed.Count === this.Pieces.length;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#init", this ); }
-
                 this.placed = new (System.Collections.Generic.Dictionary$2(System.Int32,Bluzzle.Game.Cell)).ctor();
-                this.history = new (System.Collections.Generic.Stack$1(Bluzzle.Game.PuzzleModel.Snapshot)).ctor();
+                this.history = new (System.Collections.Generic.Stack$1(Bluzzle.Game.PuzzleModel.PlacementChange)).ctor();
             },
             ctor: function (target, pieces) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#ctor", this ); }
-
                 this.$initialize();
                 this.Target = new (System.Collections.Generic.HashSet$1(Bluzzle.Game.Cell)).$ctor1(target);
                 this.Pieces = pieces;
@@ -1831,8 +1646,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#ctor", this ); }
         methods: {
             /*Bluzzle.Game.PuzzleModel.CanPlace start.*/
             CanPlace: function (index, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#CanPlace", this ); }
-
                 var $t, $t1, $t2;
                 var cells = this.Pieces[index].Cells;
                 $t = Bridge.getEnumerator(cells);
@@ -1882,12 +1695,10 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#CanPlace", this ); }
 
             /*Bluzzle.Game.PuzzleModel.Place start.*/
             Place: function (index, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Place", this ); }
-
                 if (!this.CanPlace(index, origin)) {
                     return false;
                 }
-                this.Remember(true);
+                this.Remember(index, true);
                 this.placed.setItem(index, origin);
                 return true;
             },
@@ -1895,10 +1706,8 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Place", this ); }
 
             /*Bluzzle.Game.PuzzleModel.TakeBack start.*/
             TakeBack: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#TakeBack", this ); }
-
                 if (this.placed.containsKey(index)) {
-                    this.Remember();
+                    this.Remember(index, false);
                     this.placed.remove(index);
                 }
             },
@@ -1906,10 +1715,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#TakeBack", this ); }
 
             /*Bluzzle.Game.PuzzleModel.Rotate start.*/
             Rotate: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Rotate", this ); }
-
                 if (!this.placed.containsKey(index)) {
-                    this.Remember();
                     this.Pieces[index].Rotate();
                 }
             },
@@ -1917,8 +1723,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Rotate", this ); }
 
             /*Bluzzle.Game.PuzzleModel.Undo start.*/
             Undo: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Undo", this ); }
-
                 var spentMove = { };
                 return this.Undo$1(spentMove);
             },
@@ -1926,43 +1730,27 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Undo", this ); }
 
             /*Bluzzle.Game.PuzzleModel.Undo$1 start.*/
             Undo$1: function (spentMove) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Undo$1", this ); }
-
-                var $t;
                 spentMove.v = false;
                 if (this.history.Count === 0) {
                     return false;
                 }
                 var previous = this.history.Pop();
                 spentMove.v = previous.SpentMove;
-                this.placed.clear();
-                $t = Bridge.getEnumerator(previous.Placed);
-                try {
-                    while ($t.moveNext()) {
-                        var entry = $t.Current;
-                        this.placed.add(entry.key, entry.value);
-                    }
-                } finally {
-                    if (Bridge.is($t, System.IDisposable)) {
-                        $t.System$IDisposable$Dispose();
-                    }
-                }
-                for (var i = 0; i < this.Pieces.length; i = (i + 1) | 0) {
-                    this.Pieces[i] = previous.Pieces[i];
+                if (previous.PreviousPiece == null) {
+                    this.placed.remove(previous.Slot);
+                } else {
+                    this.placed.setItem(previous.Slot, previous.Origin);
+                    this.Pieces[previous.Slot] = previous.PreviousPiece;
                 }
                 return true;
             },
             /*Bluzzle.Game.PuzzleModel.Undo$1 end.*/
 
             /*Bluzzle.Game.PuzzleModel.Remember start.*/
-            Remember: function (spentMove) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Remember", this ); }
-
-                var $t;
-                if (spentMove === void 0) { spentMove = false; }
-                this.history.Push(($t = new Bluzzle.Game.PuzzleModel.Snapshot(), $t.Placed = new (System.Collections.Generic.Dictionary$2(System.Int32,Bluzzle.Game.Cell)).$ctor1(this.placed), $t.Pieces = System.Linq.Enumerable.from(this.Pieces, Bluzzle.Game.Piece).select(function (p) {
-                        return p.Copy();
-                    }).ToArray(Bluzzle.Game.Piece), $t.SpentMove = spentMove, $t));
+            Remember: function (slot, spentMove) {
+                var origin = { v : new Bluzzle.Game.Cell() };
+                var wasPlaced = this.placed.tryGetValue(slot, origin);
+                this.history.Push(new Bluzzle.Game.PuzzleModel.PlacementChange.$ctor1(slot, origin.v, wasPlaced ? this.Pieces[slot].Copy() : null, spentMove));
             },
             /*Bluzzle.Game.PuzzleModel.Remember end.*/
 
@@ -1974,16 +1762,57 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Remember", this ); }
     });
     /*Bluzzle.Game.PuzzleModel end.*/
 
-    /*Bluzzle.Game.PuzzleModel+Snapshot start.*/
-    Bridge.define("Bluzzle.Game.PuzzleModel.Snapshot", {
-        $kind: 1002,
+    /*Bluzzle.Game.PuzzleModel+PlacementChange start.*/
+    Bridge.define("Bluzzle.Game.PuzzleModel.PlacementChange", {
+        $kind: 1004,
+        statics: {
+            methods: {
+                getDefaultValue: function () { return new Bluzzle.Game.PuzzleModel.PlacementChange(); }
+            }
+        },
         fields: {
-            Placed: null,
-            Pieces: null,
+            Slot: 0,
+            Origin: null,
+            PreviousPiece: null,
             SpentMove: false
+        },
+        ctors: {
+            init: function () {
+                this.Origin = new Bluzzle.Game.Cell();
+            },
+            $ctor1: function (slot, origin, previousPiece, spentMove) {
+                this.$initialize();
+                this.Slot = slot;
+                this.Origin = origin;
+                this.PreviousPiece = previousPiece;
+                this.SpentMove = spentMove;
+            },
+            ctor: function () {
+                this.$initialize();
+            }
+        },
+        methods: {
+            getHashCode: function () {
+                var h = Bridge.addHash([5160338583, this.Slot, this.Origin, this.PreviousPiece, this.SpentMove]);
+                return h;
+            },
+            equals: function (o) {
+                if (!Bridge.is(o, Bluzzle.Game.PuzzleModel.PlacementChange)) {
+                    return false;
+                }
+                return Bridge.equals(this.Slot, o.Slot) && Bridge.equals(this.Origin, o.Origin) && Bridge.equals(this.PreviousPiece, o.PreviousPiece) && Bridge.equals(this.SpentMove, o.SpentMove);
+            },
+            $clone: function (to) {
+                var s = to || new Bluzzle.Game.PuzzleModel.PlacementChange();
+                s.Slot = this.Slot;
+                s.Origin = this.Origin;
+                s.PreviousPiece = this.PreviousPiece;
+                s.SpentMove = this.SpentMove;
+                return s;
+            }
         }
     });
-    /*Bluzzle.Game.PuzzleModel+Snapshot end.*/
+    /*Bluzzle.Game.PuzzleModel+PlacementChange end.*/
 
     /*Bluzzle.Game.PuzzleSolver start.*/
     Bridge.define("Bluzzle.Game.PuzzleSolver", {
@@ -1991,8 +1820,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleModel#Remember", this ); }
             methods: {
                 /*Bluzzle.Game.PuzzleSolver.TryHint:static start.*/
                 TryHint: function (model, index, origin, rotation, preferReady) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#TryHint", this ); }
-
                     if (preferReady === void 0) { preferReady = false; }
                     return Bluzzle.Game.PuzzleSolver.TryHint$1(model, 0, index, origin, rotation, preferReady);
                 },
@@ -2000,8 +1827,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#TryHint", this ); }
 
                 /*Bluzzle.Game.PuzzleSolver.TryHint$1:static start.*/
                 TryHint$1: function (model, release, index, origin, rotation, preferReady) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#TryHint$1", this ); }
-
                     var $t, $t1, $t2;
                     if (preferReady === void 0) { preferReady = false; }
                     var Search = null;
@@ -2158,8 +1983,13 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#TryHint$1", this ); }
 
                 /*Bluzzle.Game.PuzzleSolver.TryRecovery:static start.*/
                 TryRecovery: function (model, index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#TryRecovery", this ); }
+                    var placementsRequired = { };
+                    return Bluzzle.Game.PuzzleSolver.TryRecovery$1(model, index, placementsRequired);
+                },
+                /*Bluzzle.Game.PuzzleSolver.TryRecovery:static end.*/
 
+                /*Bluzzle.Game.PuzzleSolver.TryRecovery$1:static start.*/
+                TryRecovery$1: function (model, index, placementsRequired) {
                     var FindRelease = null;
                     var placed = System.Linq.Enumerable.from(model.Placed.System$Collections$Generic$IReadOnlyDictionary$2$System$Int32$Bluzzle$Game$Cell$Keys, System.Int32).orderBy(function (slot) {
                             return slot;
@@ -2190,19 +2020,19 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#TryRecovery", this ); }
                                         return (release.v & (1 << slot)) !== 0;
                                     };
                                 })(this, release));
+                            placementsRequired.v = (((model.Pieces.length - placed.length) | 0) + count2) | 0;
                             return true;
                         }
                     }
                     index.v = -1;
+                    placementsRequired.v = 0;
                     return false;
 
                 },
-                /*Bluzzle.Game.PuzzleSolver.TryRecovery:static end.*/
+                /*Bluzzle.Game.PuzzleSolver.TryRecovery$1:static end.*/
 
                 /*Bluzzle.Game.PuzzleSolver.Consider:static start.*/
                 Consider: function (candidates, used, placed, best, fewest) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#Consider", this ); }
-
                     var $t;
                     var count = 0;
                     $t = Bridge.getEnumerator(candidates);
@@ -2242,8 +2072,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver#Consider", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver.Option#init", this ); }
-
                 this.At = new Bluzzle.Game.Cell();
             }
         }
@@ -2259,8 +2087,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.PuzzleSolver.Option#init", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#init", this ); }
-
                     this.cache = new (System.Collections.Generic.Dictionary$2(System.Int32,Bluzzle.Game.ReferenceFlipGenerator.Level)).ctor();
                     this.roots = System.Array.init([1, 3, 9, 13, 29, 17, 33, 11], System.Int32);
                 }
@@ -2268,8 +2094,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#init", this ); }
             methods: {
                 /*Bluzzle.Game.ReferenceFlipGenerator.Create:static start.*/
                 Create: function (level, par, pieces) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Create", this ); }
-
                     var $t;
                     level = Math.max(1, level);
                     var data = { };
@@ -2332,8 +2156,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Create", this ); }
 
                 /*Bluzzle.Game.ReferenceFlipGenerator.Moves:static start.*/
                 Moves: function (size, pieces) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Moves", this ); }
-
                     var $t;
                     var moves = new (System.Collections.Generic.List$1(Bluzzle.Game.ReferenceFlipGenerator.Move)).ctor();
                     for (var slot = 0; slot < pieces.length; slot = (slot + 1) | 0) {
@@ -2356,8 +2178,13 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Moves", this ); }
 
                 /*Bluzzle.Game.ReferenceFlipGenerator.Hint:static start.*/
                 Hint: function (board, pieces, result) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Hint", this ); }
+                    var movesRequired = { };
+                    return Bluzzle.Game.ReferenceFlipGenerator.Hint$1(board, pieces, result, movesRequired);
+                },
+                /*Bluzzle.Game.ReferenceFlipGenerator.Hint:static end.*/
 
+                /*Bluzzle.Game.ReferenceFlipGenerator.Hint$1:static start.*/
+                Hint$1: function (board, pieces, result, movesRequired) {
                     var moves = Bluzzle.Game.ReferenceFlipGenerator.Moves(board.Width, pieces);
                     var target = System.UInt64(0);
                     for (var y = 0; y < board.Height; y = (y + 1) | 0) {
@@ -2368,10 +2195,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Hint", this ); }
                         }
                     }
                     result.v = Bridge.getDefaultValue(Bluzzle.Game.StampMove);
+                    movesRequired.v = 0;
                     var solution = { v : new Bluzzle.Game.ReferenceFlipGenerator.MoveSet() };
                     if (!Bluzzle.Game.ReferenceFlipGenerator.TrySolve(moves, target, Bridge.Int.mul(board.Width, board.Height), solution)) {
                         return false;
                     }
+                    movesRequired.v = solution.v.Weight;
                     var best = 2147483647;
                     for (var i = 0; i < moves.Count; i = (i + 1) | 0) {
                         if (solution.v.Contains(i)) {
@@ -2384,12 +2213,10 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#Hint", this ); }
                     }
                     return best !== 2147483647;
                 },
-                /*Bluzzle.Game.ReferenceFlipGenerator.Hint:static end.*/
+                /*Bluzzle.Game.ReferenceFlipGenerator.Hint$1:static end.*/
 
                 /*Bluzzle.Game.ReferenceFlipGenerator.PopCount:static start.*/
                 PopCount: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#PopCount", this ); }
-
                     value = value.sub(((value.shru(1)).and(System.UInt64(System.Int64([1431655765,1431655765])))));
                     value = (value.and(System.UInt64(System.Int64([858993459,858993459])))).add(((value.shru(2)).and(System.UInt64(System.Int64([858993459,858993459])))));
                     return System.Int64.clip32(((value.add((value.shru(4)))).and(System.UInt64(System.Int64([252645135,252645135])))).mul(System.UInt64(System.Int64([16843009,16843009]))).shru(56));
@@ -2398,8 +2225,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#PopCount", this ); }
 
                 /*Bluzzle.Game.ReferenceFlipGenerator.TrySolve:static start.*/
                 TrySolve: function (moves, target, cells, best) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#TrySolve", this ); }
-
                     best.v = Bridge.getDefaultValue(Bluzzle.Game.ReferenceFlipGenerator.MoveSet);
                     var variables = moves.Count;
                     if (variables > 128) {
@@ -2537,8 +2362,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator#TrySolve", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.Move#init", this ); }
-
                 this.At = new Bluzzle.Game.Cell();
             }
         }
@@ -2550,9 +2373,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.Move#init", this ); }
         $kind: 1004,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#getDefaultValue", this ); }
- return new Bluzzle.Game.ReferenceFlipGenerator.MoveSet(); }
+                getDefaultValue: function () { return new Bluzzle.Game.ReferenceFlipGenerator.MoveSet(); }
             }
         },
         fields: {
@@ -2562,32 +2383,24 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#getDefaultVal
         props: {
             Weight: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Weight#get", this ); }
-
                     return ((Bluzzle.Game.ReferenceFlipGenerator.PopCount(this.Low) + Bluzzle.Game.ReferenceFlipGenerator.PopCount(this.High)) | 0);
                 }
             }
         },
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*Bluzzle.Game.ReferenceFlipGenerator+MoveSet.Contains start.*/
             Contains: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Contains", this ); }
-
                 return (index < 64) ? ((this.Low.and(System.Int64.clipu64((System.Int64(1).shl(index))))).ne(System.UInt64(0))) : ((this.High.and(System.Int64.clipu64((System.Int64(1).shl(((index - 64) | 0)))))).ne(System.UInt64(0)));
             },
             /*Bluzzle.Game.ReferenceFlipGenerator+MoveSet.Contains end.*/
 
             /*Bluzzle.Game.ReferenceFlipGenerator+MoveSet.Add start.*/
             Add: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Add", this ); }
-
                 if (index < 64) {
                     this.Low = this.Low.or((System.Int64.clipu64(System.Int64(1).shl(index))));
                 } else {
@@ -2598,30 +2411,22 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Add", this );
 
             /*Bluzzle.Game.ReferenceFlipGenerator+MoveSet.Toggle start.*/
             Toggle: function (other) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#Toggle", this ); }
-
                 this.Low = this.Low.xor(other.Low);
                 this.High = this.High.xor(other.High);
             },
             /*Bluzzle.Game.ReferenceFlipGenerator+MoveSet.Toggle end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#getHashCode", this ); }
-
                 var h = Bridge.addHash([1709888672, this.Low, this.High]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#equals", this ); }
-
                 if (!Bridge.is(o, Bluzzle.Game.ReferenceFlipGenerator.MoveSet)) {
                     return false;
                 }
                 return Bridge.equals(this.Low, o.Low) && Bridge.equals(this.High, o.High);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#$clone", this ); }
-
                 var s = to || new Bluzzle.Game.ReferenceFlipGenerator.MoveSet();
                 s.Low = this.Low;
                 s.High = this.High;
@@ -2641,8 +2446,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceFlipGenerator.MoveSet#$clone", this
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#init", this ); }
-
                     this.cache = new (System.Collections.Generic.Dictionary$2(System.Int32,System.ValueTuple$2(Bluzzle.Game.PuzzleModel,System.Array.type(Bluzzle.Game.Cell)))).ctor();
                     this.campaignPieceCounts = System.Array.init([2, 3, 4, 4, 5, 5, 6, 6, 7, 8], System.Int32);
                     this.campaignTurns = System.Array.init([0, 1, 2, 2, 3, 4, 5, 6, 7, 8], System.Int32);
@@ -2651,8 +2454,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#init", this ); }
             methods: {
                 /*Bluzzle.Game.ReferencePuzzleGenerator.Create:static start.*/
                 Create: function (level, solution) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Create", this ); }
-
                     level = Math.max(1, level);
                     var cached = { v : new (System.ValueTuple$2(Bluzzle.Game.PuzzleModel,System.Array.type(Bluzzle.Game.Cell)))() };
                     if (Bluzzle.Game.ReferencePuzzleGenerator.cache.tryGetValue(level, cached)) {
@@ -2726,8 +2527,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Create", this ); }
 
                 /*Bluzzle.Game.ReferencePuzzleGenerator.BuildTray:static start.*/
                 BuildTray: function (placements, roots, requiredTurns, campaign, seed) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#BuildTray", this ); }
-
                     var pieces = System.Array.init(placements.length, null, Bluzzle.Game.Piece);
                     var periods = System.Linq.Enumerable.from(placements, Bluzzle.Game.ReferencePuzzleGenerator.Option).select(function (option) {
                             return Bluzzle.Game.ReferenceShapes.Orientations(option.Variant).length;
@@ -2762,8 +2561,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#BuildTray", this );
 
                 /*Bluzzle.Game.ReferencePuzzleGenerator.Cells:static start.*/
                 Cells: function (mask) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Cells", this ); }
-
                     return new (Bridge.GeneratorEnumerable$1(Bluzzle.Game.Cell))(Bridge.fn.bind(this, function (mask) {
                         var $step = 0,
                             $jumpFromFinally,
@@ -2834,16 +2631,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Cells", this ); }
 
                 /*Bluzzle.Game.ReferencePuzzleGenerator.Touches:static start.*/
                 Touches: function (mask, x, y) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Touches", this ); }
-
                     return (x > 0 && (mask.and(System.Int64.clipu64((System.Int64(1).shl(((((Bridge.Int.mul(y, 8) + x) | 0) - 1) | 0)))))).ne(System.UInt64(System.Int64(0)))) || (x < 7 && (mask.and(System.Int64.clipu64((System.Int64(1).shl(((((Bridge.Int.mul(y, 8) + x) | 0) + 1) | 0)))))).ne(System.UInt64(System.Int64(0)))) || (y > 0 && (mask.and(System.Int64.clipu64((System.Int64(1).shl(((Bridge.Int.mul((((y - 1) | 0)), 8) + x) | 0)))))).ne(System.UInt64(System.Int64(0)))) || (y < 7 && (mask.and(System.Int64.clipu64((System.Int64(1).shl(((Bridge.Int.mul((((y + 1) | 0)), 8) + x) | 0)))))).ne(System.UInt64(0)));
                 },
                 /*Bluzzle.Game.ReferencePuzzleGenerator.Touches:static end.*/
 
                 /*Bluzzle.Game.ReferencePuzzleGenerator.Mask:static start.*/
                 Mask: function (shape, x, y) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Mask", this ); }
-
                     var mask = System.UInt64(0);
                     var cells = shape.Cells;
                     for (var i = 0; i < cells.length; i = (i + 1) | 0) {
@@ -2856,8 +2649,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Mask", this ); }
 
                 /*Bluzzle.Game.ReferencePuzzleGenerator.CountSolutions:static start.*/
                 CountSolutions: function (target, pieces, solution) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#CountSolutions", this ); }
-
                     var $t, $t1;
                     var Search = null;
                     var byCell = System.Array.init(64, null, System.Collections.Generic.List$1(Bluzzle.Game.ReferencePuzzleGenerator.Option));
@@ -2957,8 +2748,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#CountSolutions", th
 
                 /*Bluzzle.Game.ReferencePuzzleGenerator.Consider:static start.*/
                 Consider: function (candidates, used, usedPieces, best, fewest) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Consider", this ); }
-
                     var $t;
                     var legal = 0;
                     $t = Bridge.getEnumerator(candidates);
@@ -2998,8 +2787,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator#Consider", this ); 
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator.Option#init", this ); }
-
                 this.At = new Bluzzle.Game.Cell();
             }
         }
@@ -3013,17 +2800,13 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferencePuzzleGenerator.Option#init", this 
             methods: {
                 /*Bluzzle.Game.ReferenceRandom.Mix:static start.*/
                 Mix: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#Mix", this ); }
-
                     value = (value.xor((value.shru(30)))).mul(System.UInt64([484763065,-1084733587]));
                     value = (value.xor((value.shru(27)))).mul(System.UInt64([321982955,-1798288965]));
                     return value.xor((value.shru(31)));
                 },
                 /*Bluzzle.Game.ReferenceRandom.Mix:static end.*/
 
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#getDefaultValue", this ); }
- return new Bluzzle.Game.ReferenceRandom(); }
+                getDefaultValue: function () { return new Bluzzle.Game.ReferenceRandom(); }
             }
         },
         fields: {
@@ -3032,30 +2815,22 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#getDefaultValue", this ); }
         props: {
             State: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#State#get", this ); }
-
                     return this.state;
                 }
             }
         },
         ctors: {
             $ctor1: function (seed) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#$ctor1", this ); }
-
                 this.$initialize();
                 this.state = seed;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*Bluzzle.Game.ReferenceRandom.Next start.*/
             Next: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#Next", this ); }
-
                 this.state = this.state.add(System.UInt64([2135587861,-1640531527]));
                 return Bluzzle.Game.ReferenceRandom.Mix(this.state);
             },
@@ -3063,29 +2838,21 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#Next", this ); }
 
             /*Bluzzle.Game.ReferenceRandom.Range start.*/
             Range: function (count) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#Range", this ); }
-
                 return System.Int64.clip32((count > 0) ? ((this.Next().shru(32)).mul(System.UInt64((count >>> 0))).shru(32)) : System.UInt64(0));
             },
             /*Bluzzle.Game.ReferenceRandom.Range end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#getHashCode", this ); }
-
                 var h = Bridge.addHash([5228432525, this.state]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#equals", this ); }
-
                 if (!Bridge.is(o, Bluzzle.Game.ReferenceRandom)) {
                     return false;
                 }
                 return Bridge.equals(this.state, o.state);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#$clone", this ); }
-
                 var s = to || new Bluzzle.Game.ReferenceRandom();
                 s.state = this.state;
                 return s;
@@ -3104,8 +2871,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceRandom#$clone", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceShapes#init", this ); }
-
                     this.PuzzleRoots = System.Array.init([1, 3, 5, 7, 9, 10, 11, 13, 17, 21, 25, 29, 33, 35], System.Int32);
                     this.Next = System.Array.init([0, 2, 1, 4, 3, 6, 5, 8, 7, 9, 10, 12, 11, 14, 15, 16, 13, 18, 19, 20, 17, 22, 23, 24, 21, 26, 27, 28, 25, 30, 31, 32, 29, 34, 33, 36, 35], System.Int32);
                     this.cells = System.Array.init([System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(3, 0)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(0, 3)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(3, 0), new Bluzzle.Game.Cell.$ctor1(4, 0)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(0, 3), new Bluzzle.Game.Cell.$ctor1(0, 4)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(2, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(1, 2), new Bluzzle.Game.Cell.$ctor1(2, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(2, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(1, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(1, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(2, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(2, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(1, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(2, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(1, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(0, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(1, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(1, 2), new Bluzzle.Game.Cell.$ctor1(2, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(0, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(2, 1), new Bluzzle.Game.Cell.$ctor1(2, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(2, 1), new Bluzzle.Game.Cell.$ctor1(0, 2), new Bluzzle.Game.Cell.$ctor1(1, 2), new Bluzzle.Game.Cell.$ctor1(2, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(2, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(0, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(1, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(1, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(2, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(1, 2)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(0, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(2, 1)], Bluzzle.Game.Cell), System.Array.init([new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, 1), new Bluzzle.Game.Cell.$ctor1(1, 1), new Bluzzle.Game.Cell.$ctor1(0, 2)], Bluzzle.Game.Cell)], System.Array.type(Bluzzle.Game.Cell));
@@ -3114,16 +2879,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceShapes#init", this ); }
             methods: {
                 /*Bluzzle.Game.ReferenceShapes.Create:static start.*/
                 Create: function (index, color) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceShapes#Create", this ); }
-
                     return new Bluzzle.Game.Piece(Bluzzle.Game.ReferenceShapes.cells[index], color);
                 },
                 /*Bluzzle.Game.ReferenceShapes.Create:static end.*/
 
                 /*Bluzzle.Game.ReferenceShapes.Orientations:static start.*/
                 Orientations: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceShapes#Orientations", this ); }
-
                     var result = new (System.Collections.Generic.List$1(System.Int32)).ctor();
                     var next = index;
                     do {
@@ -3145,9 +2906,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.ReferenceShapes#Orientations", this ); }
         $kind: 4,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#getDefaultValue", this ); }
- return new Bluzzle.Game.StampMove(); }
+                getDefaultValue: function () { return new Bluzzle.Game.StampMove(); }
             }
         },
         fields: {
@@ -3157,13 +2916,9 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#getDefaultValue", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#init", this ); }
-
                 this.Origin = new Bluzzle.Game.Cell();
             },
             $ctor1: function (origin, rotation, slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#$ctor1", this ); }
-
                 if (slot === void 0) { slot = 0; }
 
                 this.$initialize();
@@ -3172,29 +2927,21 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#$ctor1", this ); }
                 this.Slot = slot;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#getHashCode", this ); }
-
                 var h = Bridge.addHash([3822109224, this.Origin, this.Rotation, this.Slot]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#equals", this ); }
-
                 if (!Bridge.is(o, Bluzzle.Game.StampMove)) {
                     return false;
                 }
                 return Bridge.equals(this.Origin, o.Origin) && Bridge.equals(this.Rotation, o.Rotation) && Bridge.equals(this.Slot, o.Slot);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#$clone", this ); }
-
                 var s = to || new Bluzzle.Game.StampMove();
                 s.Origin = this.Origin;
                 s.Rotation = this.Rotation;
@@ -3210,9 +2957,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.StampMove#$clone", this ); }
         $kind: 4,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#getDefaultValue", this ); }
- return new Bluzzle.Game.Tile(); }
+                getDefaultValue: function () { return new Bluzzle.Game.Tile(); }
             }
         },
         fields: {
@@ -3224,23 +2969,17 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#getDefaultValue", this ); }
         props: {
             Occupied: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#Occupied#get", this ); }
-
                     return this.PieceId !== 0;
                 }
             },
             Stone: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#Stone#get", this ); }
-
                     return this.StoneHits > 0;
                 }
             }
         },
         ctors: {
             $ctor1: function (color, pieceId, stoneHits, goldUntil) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#$ctor1", this ); }
-
                 if (stoneHits === void 0) { stoneHits = 0; }
                 if (goldUntil === void 0) { goldUntil = 0.0; }
 
@@ -3251,29 +2990,21 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#$ctor1", this ); }
                 this.GoldUntil = goldUntil;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#getHashCode", this ); }
-
                 var h = Bridge.addHash([1701603668, this.Color, this.PieceId, this.StoneHits, this.GoldUntil]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#equals", this ); }
-
                 if (!Bridge.is(o, Bluzzle.Game.Tile)) {
                     return false;
                 }
                 return Bridge.equals(this.Color, o.Color) && Bridge.equals(this.PieceId, o.PieceId) && Bridge.equals(this.StoneHits, o.StoneHits) && Bridge.equals(this.GoldUntil, o.GoldUntil);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#$clone", this ); }
-
                 var s = to || new Bluzzle.Game.Tile();
                 s.Color = this.Color;
                 s.PieceId = this.PieceId;
@@ -3295,13 +3026,9 @@ if ( TRACE ) { TRACE( "Bluzzle.Game.Tile#$clone", this ); }
         props: {
             Value: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#Value#get", this ); }
-
                     return this.value;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#Value#set", this ); }
-
                     var v = Math.max(0, Math.min(1, value));
                     if (Math.abs(this.value - v) > 0.0001) {
                         this.value = v;
@@ -3312,8 +3039,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#Value#set", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#init", this ); }
-
                 this.value = 1.0;
                 this.Thickness = 8.0;
             }
@@ -3321,8 +3046,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#init", this ); }
         methods: {
             /*Bluzzle.Presentation.ArcGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#OnPopulateMesh", this ); }
-
                 mesh.Clear();
                 if (this.value <= 0.0) {
                     return;
@@ -3378,15 +3101,11 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ArcGraphic#OnPopulateMesh", this ); 
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#init", this ); }
-
                 this.Color = new UnityEngine.Color();
                 this.glint = new UnityEngine.Vector4();
                 this.clearPreview = new UnityEngine.Vector4();
             },
             ctor: function (node) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#ctor", this ); }
-
                 this.$initialize();
                 this.Transform = node.transform;
                 this.Surface = node.GetComponent(Bluzzle.Art.BlockSurface);
@@ -3397,8 +3116,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#ctor", this ); }
         methods: {
             /*Bluzzle.Presentation.BlockVisual.Look start.*/
             Look: function (flash, dim, emission, sweep) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Look", this ); }
-
                 if (flash === void 0) { flash = 0.0; }
                 if (dim === void 0) { dim = 0.0; }
                 if (emission === void 0) { emission = 0.0; }
@@ -3413,8 +3130,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Look", this ); }
 
             /*Bluzzle.Presentation.BlockVisual.ResetLook start.*/
             ResetLook: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#ResetLook", this ); }
-
                 this.Surface.ClearInlay();
                 this.Surface.Shatter(0.0);
                 this.Surface.Accent(0.0);
@@ -3429,8 +3144,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#ResetLook", this ); }
 
             /*Bluzzle.Presentation.BlockVisual.Preview start.*/
             Preview: function (dim, flash) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Preview", this ); }
-
                 if (dim === void 0) { dim = 0.0; }
                 if (flash === void 0) { flash = 0.0; }
                 this.previewDim = dim;
@@ -3441,8 +3154,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Preview", this ); }
 
             /*Bluzzle.Presentation.BlockVisual.ClearLinePreview start.*/
             ClearLinePreview: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#ClearLinePreview", this ); }
-
                 this.clearPreview = value.$clone();
                 this.Apply();
             },
@@ -3450,8 +3161,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#ClearLinePreview", this 
 
             /*Bluzzle.Presentation.BlockVisual.Sweep start.*/
             Sweep: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Sweep", this ); }
-
                 this.glint = value.$clone();
                 this.Apply();
             },
@@ -3459,8 +3168,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Sweep", this ); }
 
             /*Bluzzle.Presentation.BlockVisual.Gold start.*/
             Gold: function (active, phase) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Gold", this ); }
-
                 this.gold = active;
                 this.goldEmission = (active ? 0.1 : 0.0);
                 this.Apply();
@@ -3469,8 +3176,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Gold", this ); }
 
             /*Bluzzle.Presentation.BlockVisual.Apply start.*/
             Apply: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Apply", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.Transform)) {
                     var glow = UnityEngine.Mathf.Max(this.emission, this.goldEmission);
                     this.Surface.SetLook(this.gold ? pc.Color.lerp( this.Color, new pc.Color( 1.0, 0.94, 0.63, 1 ), 0.7 ) : this.Color.$clone(), this.Gloss, this.Rim, this.glint.$clone(), UnityEngine.Mathf.Max(this.flash, this.previewFlash), UnityEngine.Mathf.Max(this.dim, this.previewDim), glow, (glow > 0.0) ? new pc.Color( 1.0, 0.55, 0.06, 1 ) : Bridge.getDefaultValue(UnityEngine.Color), this.clearPreview.$clone());
@@ -3492,24 +3197,18 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BlockVisual#Apply", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#init", this ); }
-
                     this.UndoNoticeKey = "Bluzzle.UndoNotice";
                 }
             },
             methods: {
                 /*Bluzzle.Presentation.BluzzleSession.LevelKey:static start.*/
                 LevelKey: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#LevelKey", this ); }
-
                     return (mode === Bluzzle.Presentation.GameMode.Puzzle) ? "Bluzzle.PuzzleLevel" : "Bluzzle.FlipLevel";
                 },
                 /*Bluzzle.Presentation.BluzzleSession.LevelKey:static end.*/
 
                 /*Bluzzle.Presentation.BluzzleSession.CompletionKey:static start.*/
                 CompletionKey: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CompletionKey", this ); }
-
                     return (mode === Bluzzle.Presentation.GameMode.Puzzle) ? "Bluzzle.PuzzleCompleted" : "Bluzzle.FlipCompleted";
                 },
                 /*Bluzzle.Presentation.BluzzleSession.CompletionKey:static end.*/
@@ -3568,64 +3267,46 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CompletionKey", this 
         props: {
             Presentation: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Presentation#get", this ); }
-
                     return this.scenePresentation;
                 }
             },
             Camera: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Camera#get", this ); }
-
                     return this.mainCamera;
                 }
             },
             Level: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Level#get", this ); }
-
                     return this.LevelFor(this.Mode);
                 }
             },
             IsTeachingLevel: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#IsTeachingLevel#get", this ); }
-
                     return this.Level === 1;
                 }
             },
             HasMoveLimit: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#HasMoveLimit#get", this ); }
-
                     return this.Mode === Bluzzle.Presentation.GameMode.Flip || !this.IsTeachingLevel;
                 }
             },
             DemoComplete: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#DemoComplete#get", this ); }
-
                     return this.ScreenState === Bluzzle.Presentation.GameScreen.Won && this.Level === 10;
                 }
             },
             PuzzleLevel: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#PuzzleLevel#get", this ); }
-
                     return this.LevelFor(Bluzzle.Presentation.GameMode.Puzzle);
                 }
             },
             FlipLevel: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#FlipLevel#get", this ); }
-
                     return this.LevelFor(Bluzzle.Presentation.GameMode.Flip);
                 }
             },
             AvailablePieces: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#AvailablePieces#get", this ); }
-
                     var $t;
                     return ($t = (this.pieces != null ? System.Linq.Enumerable.from(this.pieces, Bluzzle.Game.Piece).count(function (p) {
                             return p != null;
@@ -3634,23 +3315,17 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#AvailablePieces#get",
             },
             TrayPieces: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#TrayPieces#get", this ); }
-
                     return this.pieces;
                 }
             },
             DragLiftPixels: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#DragLiftPixels#get", this ); }
-
                     return 110.0 * Bluzzle.Presentation.PlayfieldMetrics.Unit(this.mainCamera);
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#init", this ); }
-
                 this.pressPosition = new UnityEngine.Vector2();
                 this.grabOffset = new UnityEngine.Vector2();
                 this.candidate = new Bluzzle.Game.Cell();
@@ -3666,32 +3341,24 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#init", this ); }
         methods: {
             /*Bluzzle.Presentation.BluzzleSession.SetPresentation start.*/
             SetPresentation: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SetPresentation", this ); }
-
                 this.scenePresentation = value;
             },
             /*Bluzzle.Presentation.BluzzleSession.SetPresentation end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.LevelFor start.*/
             LevelFor: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#LevelFor", this ); }
-
                 return Bluzzle.Game.DemoProgression.Clamp(UnityEngine.PlayerPrefs.GetInt(Bluzzle.Presentation.BluzzleSession.LevelKey(mode), 1));
             },
             /*Bluzzle.Presentation.BluzzleSession.LevelFor end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.IsCompleted start.*/
             IsCompleted: function (mode, level) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#IsCompleted", this ); }
-
                 return (UnityEngine.PlayerPrefs.GetInt(Bluzzle.Presentation.BluzzleSession.CompletionKey(mode)) & (1 << ((Bluzzle.Game.DemoProgression.Clamp(level) - 1) | 0))) !== 0;
             },
             /*Bluzzle.Presentation.BluzzleSession.IsCompleted end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.Awake start.*/
             Awake: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Awake", this ); }
-
                 var $t;
                 if (!UnityEngine.Object.op_Implicit(this.tuning) || !UnityEngine.Object.op_Implicit(this.tuning.visuals) || !UnityEngine.Object.op_Implicit(this.tuning.font)) {
                     UnityEngine.Debug.LogError$2("Bluzzle: GameTuning is incomplete", this);
@@ -3727,8 +3394,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Awake", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Configure start.*/
             Configure: function (config, camera, backdrop) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Configure", this ); }
-
                 this.tuning = config;
                 this.mainCamera = camera;
                 this.floor = backdrop;
@@ -3737,8 +3402,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Configure", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Update", this ); }
-
                 var $t;
                 if (!UnityEngine.Object.op_Implicit(this.hud)) {
                     return;
@@ -3808,8 +3471,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Update", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.OverUi start.*/
             OverUi: function (pointer) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OverUi", this ); }
-
                 var events = UnityEngine.EventSystems.EventSystem.current;
                 if (!UnityEngine.Object.op_Implicit(events)) {
                     return false;
@@ -3827,8 +3488,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OverUi", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.World start.*/
             World: function (pointer, planeHeight) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#World", this ); }
-
                 if (planeHeight === void 0) { planeHeight = 0.0; }
                 return Bluzzle.Presentation.PlayfieldMetrics.OnPlane(this.mainCamera, pointer.$clone(), planeHeight);
             },
@@ -3836,8 +3495,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#World", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.BeginPointer start.*/
             BeginPointer: function (pointer) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#BeginPointer", this ); }
-
                 var $t;
                 this.selected = this.View.HitTray(pointer.$clone(), this.pieces);
                 this.pressPosition = pointer.$clone();
@@ -3891,8 +3548,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#BeginPointer", this )
 
             /*Bluzzle.Presentation.BluzzleSession.MovePointer start.*/
             MovePointer: function (pointer) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#MovePointer", this ); }
-
                 if (this.selected < 0 || !UnityEngine.Object.op_Implicit(this.dragged)) {
                     return;
                 }
@@ -3936,16 +3591,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#MovePointer", this );
 
             /*Bluzzle.Presentation.BluzzleSession.PointerForPlacement start.*/
             PointerForPlacement: function (slot, at) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#PointerForPlacement", this ); }
-
                 return UnityEngine.Vector2.FromVector3(this.mainCamera.WorldToScreenPoint(this.View.PieceCenter(this.pieces[slot], at))).sub( this.grabOffset ).sub( pc.Vec2.UP.clone().scale( this.DragLiftPixels ) );
             },
             /*Bluzzle.Presentation.BluzzleSession.PointerForPlacement end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.Relayout start.*/
             Relayout: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Relayout", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.View, null) || (this.Puzzle == null && this.Flip == null)) {
                     return;
                 }
@@ -3975,8 +3626,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Relayout", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.ReleasePointer start.*/
             ReleasePointer: function (pointer) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ReleasePointer", this ); }
-
                 if (this.selected < 0) {
                     return;
                 }
@@ -3995,6 +3644,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ReleasePointer", this
                 if (wasLifting) {
                     if (wasDragging && returnToTray) {
                         this.Puzzle.TakeBack(slot);
+                        this.hud.ClearHintBudgetNotice();
                         this.roundChanged = true;
                         this.View.ShowPuzzle(this.Puzzle);
                         this.RefreshTray(false);
@@ -4030,8 +3680,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ReleasePointer", this
 
             /*Bluzzle.Presentation.BluzzleSession.ReturnTray start.*/
             ReturnTray: function (slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ReturnTray", this ); }
-
                 var node = this.View.Tray(slot);
                 if (UnityEngine.Object.op_Implicit(node)) {
                     var start = node.localPosition.$clone();
@@ -4049,16 +3697,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ReturnTray", this ); 
 
             /*Bluzzle.Presentation.BluzzleSession.CancelPointerForNavigation start.*/
             CancelPointerForNavigation: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CancelPointerForNavigation", this ); }
-
                 this.CancelPointer();
             },
             /*Bluzzle.Presentation.BluzzleSession.CancelPointerForNavigation end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.CancelPointer start.*/
             CancelPointer: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CancelPointer", this ); }
-
                 var $t;
                 var slot = this.selected;
                 this.selected = -1;
@@ -4080,8 +3724,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CancelPointer", this 
 
             /*Bluzzle.Presentation.BluzzleSession.CanPlace start.*/
             CanPlace: function (slot, at) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CanPlace", this ); }
-
                 if (this.pieces == null || slot < 0 || slot >= this.pieces.length || this.pieces[slot] == null) {
                     return false;
                 }
@@ -4091,11 +3733,10 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#CanPlace", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Place start.*/
             Place: function (slot, at) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Place", this ); }
-
                 if (this.ScreenState !== Bluzzle.Presentation.GameScreen.Playing || (this.HasMoveLimit && this.MovesRemaining <= 0) || (!this.IsTeachingLevel && this.Remaining <= 0.0) || !this.CanPlace(slot, at)) {
                     return false;
                 }
+                this.hud.ClearHintBudgetNotice();
                 this.ClearHint();
                 this.roundChanged = true;
                 if (!this.IsTeachingLevel) {
@@ -4148,8 +3789,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Place", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.RefreshTray start.*/
             RefreshTray: function (pop) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RefreshTray", this ); }
-
                 var $t;
                 if (pop === void 0) { pop = true; }
                 if (this.Mode === Bluzzle.Presentation.GameMode.Puzzle) {
@@ -4163,8 +3802,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RefreshTray", this );
 
             /*Bluzzle.Presentation.BluzzleSession.StartGame start.*/
             StartGame: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#StartGame", this ); }
-
                 var $t;
                 if (!System.Enum.isDefined(Bluzzle.Presentation.GameMode, Bridge.box(mode, Bluzzle.Presentation.GameMode, System.Enum.toStringFn(Bluzzle.Presentation.GameMode)))) {
                     throw new System.ArgumentOutOfRangeException.$ctor1("mode");
@@ -4215,16 +3852,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#StartGame", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Restart start.*/
             Restart: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Restart", this ); }
-
                 this.StartGame(this.Mode);
             },
             /*Bluzzle.Presentation.BluzzleSession.Restart end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.RequestRestart start.*/
             RequestRestart: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RequestRestart", this ); }
-
                 if (this.ScreenState === Bluzzle.Presentation.GameScreen.Playing || this.ScreenState === Bluzzle.Presentation.GameScreen.Paused) {
                     if (!this.roundChanged) {
                         this.Restart();
@@ -4241,8 +3874,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RequestRestart", this
 
             /*Bluzzle.Presentation.BluzzleSession.Menu start.*/
             Menu: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Menu", this ); }
-
                 this.CancelPointer();
                 this.ClearRecoveryHint();
                 this.guideRequested = false;
@@ -4264,8 +3895,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Menu", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.ShowLevels start.*/
             ShowLevels: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ShowLevels", this ); }
-
                 if (this.ScreenState !== Bluzzle.Presentation.GameScreen.Panel) {
                     this.previousScreen = this.ScreenState;
                 }
@@ -4276,8 +3905,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ShowLevels", this ); 
 
             /*Bluzzle.Presentation.BluzzleSession.SelectLevel start.*/
             SelectLevel: function (mode, level) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SelectLevel", this ); }
-
                 if (!System.Enum.isDefined(Bluzzle.Presentation.GameMode, Bridge.box(mode, Bluzzle.Presentation.GameMode, System.Enum.toStringFn(Bluzzle.Presentation.GameMode)))) {
                     throw new System.ArgumentOutOfRangeException.$ctor1("mode");
                 }
@@ -4288,8 +3915,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SelectLevel", this );
 
             /*Bluzzle.Presentation.BluzzleSession.Pause start.*/
             Pause: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Pause", this ); }
-
                 if (this.ScreenState === Bluzzle.Presentation.GameScreen.Playing) {
                     this.CancelPointer();
                     this.ScreenState = Bluzzle.Presentation.GameScreen.Paused;
@@ -4301,8 +3926,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Pause", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Resume start.*/
             Resume: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Resume", this ); }
-
                 if (this.ScreenState === Bluzzle.Presentation.GameScreen.Paused) {
                     this.ScreenState = Bluzzle.Presentation.GameScreen.Playing;
                     this.Audio.SetPaused(false);
@@ -4313,8 +3936,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Resume", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Settings start.*/
             Settings: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Settings", this ); }
-
                 if (this.ScreenState !== Bluzzle.Presentation.GameScreen.Panel) {
                     this.previousScreen = this.ScreenState;
                 }
@@ -4327,44 +3948,26 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Settings", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Tutorial start.*/
             Tutorial: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Tutorial", this ); }
-
                 if (this.ScreenState === Bluzzle.Presentation.GameScreen.Playing) {
                     this.CancelPointer();
+                    this.ClearRecoveryHint();
                     this.guideRequested = true;
-                    this.RefreshGuide();
+                    this.RefreshGuide(true);
                 }
             },
             /*Bluzzle.Presentation.BluzzleSession.Tutorial end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.RefreshGuide start.*/
-            RefreshGuide: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RefreshGuide", this ); }
-
-                var $t;
-                if (this.guideRequested) {
-                    var slot = { };
-                    var origin = { v : new Bluzzle.Game.Cell() };
-                    var turns = { };
-                    var release = { };
-                    var move = { v : new Bluzzle.Game.StampMove() };
-                    if (this.Mode === Bluzzle.Presentation.GameMode.Flip && Bluzzle.Game.LevelFactory.FlipHint$1(this.Flip, this.pieces, move)) {
-                        this.hud.ShowPlacementGuide(this.pieces[move.v.Slot], move.v.Slot, move.v.Origin, false);
-                    } else if (this.Mode === Bluzzle.Presentation.GameMode.Puzzle && Bluzzle.Game.PuzzleSolver.TryHint(this.Puzzle, slot, origin, turns, this.IsTeachingLevel)) {
-                        this.hud.ShowPlacementGuide(this.pieces[slot.v], slot.v, origin.v, turns.v > 0);
-                    } else if (this.Mode === Bluzzle.Presentation.GameMode.Puzzle && Bluzzle.Game.PuzzleSolver.TryRecovery(this.Puzzle, release)) {
-                        this.hud.ShowReturnGuide(($t = this.Puzzle.Pieces)[release.v], this.Puzzle.Placed.System$Collections$Generic$IReadOnlyDictionary$2$System$Int32$Bluzzle$Game$Cell$getItem(release.v));
-                    } else {
-                        this.hud.ClearGuide();
-                    }
+            RefreshGuide: function (notify) {
+                if (notify === void 0) { notify = false; }
+                if (this.guideRequested && !this.OfferHint(true, notify)) {
+                    this.hud.ClearGuide();
                 }
             },
             /*Bluzzle.Presentation.BluzzleSession.RefreshGuide end.*/
 
             /*Bluzzle.Presentation.BluzzleSession.ClosePanel start.*/
             ClosePanel: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ClosePanel", this ); }
-
                 if (this.ScreenState === Bluzzle.Presentation.GameScreen.Paused) {
                     this.Resume();
                     return;
@@ -4386,8 +3989,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ClosePanel", this ); 
 
             /*Bluzzle.Presentation.BluzzleSession.SetReducedMotion start.*/
             SetReducedMotion: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SetReducedMotion", this ); }
-
                 var reducedMotion = ((this.View.ReducedMotion = value, value));
                 this.ReducedMotion = reducedMotion;
                 UnityEngine.PlayerPrefs.SetInt("Bluzzle.ReduceMotion", value ? 1 : 0);
@@ -4400,8 +4001,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SetReducedMotion", th
 
             /*Bluzzle.Presentation.BluzzleSession.Finish start.*/
             Finish: function (reason) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Finish", this ); }
-
                 if (reason === void 0) { reason = 0; }
                 this.CancelPointer();
                 this.ClearRecoveryHint();
@@ -4432,8 +4031,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Finish", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.NextLevel start.*/
             NextLevel: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#NextLevel", this ); }
-
                 if (this.ScreenState === Bluzzle.Presentation.GameScreen.Won) {
                     if (this.DemoComplete) {
                         var mode = this.Mode;
@@ -4448,8 +4045,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#NextLevel", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Undo start.*/
             Undo: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Undo", this ); }
-
                 if (this.ScreenState !== Bluzzle.Presentation.GameScreen.Playing) {
                     return;
                 }
@@ -4459,6 +4054,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Undo", this ); }
                     this.Audio.Sfx("back_002");
                     return;
                 }
+                this.hud.ClearHintBudgetNotice();
                 this.Audio.Sfx("minimize_008");
                 if (this.Mode === Bluzzle.Presentation.GameMode.Puzzle) {
                     this.View.ShowPuzzle(this.Puzzle);
@@ -4472,7 +4068,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Undo", this ); }
                 }
                 if (spentMove.v && !this.IsTeachingLevel && UnityEngine.PlayerPrefs.GetInt("Bluzzle.UndoNotice") === 0) {
                     UnityEngine.PlayerPrefs.SetInt("Bluzzle.UndoNotice", 1);
-                    this.hud.UndoNotice("Undo keeps spent moves");
+                    this.hud.MoveNotice("Undo keeps spent moves");
                 }
                 this.RefreshGuide();
                 this.hud.Stats();
@@ -4481,50 +4077,91 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Undo", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.Hint start.*/
             Hint: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#Hint", this ); }
-
-                if (this.ScreenState !== Bluzzle.Presentation.GameScreen.Playing) {
-                    return;
-                }
-                if (this.IsTeachingLevel) {
-                    this.Tutorial();
-                    return;
-                }
-                this.CancelPointer();
-                this.guideRequested = false;
-                this.hud.ClearGuide();
-                var hint = { v : new Bluzzle.Game.StampMove() };
-                if (this.Mode === Bluzzle.Presentation.GameMode.Puzzle) {
-                    this.ClearRecoveryHint();
-                    var slot = { };
-                    var at = { v : new Bluzzle.Game.Cell() };
-                    var rotations = { };
-                    if (Bluzzle.Game.LevelFactory.PuzzleHint(this.Puzzle, slot, at, rotations)) {
-                        for (var i = 0; i < rotations.v; i = (i + 1) | 0) {
-                            this.Puzzle.Rotate(slot.v);
-                        }
-                        this.RefreshTray(false);
-                        this.View.Preview(this.pieces[slot.v], at.v, true, null);
-                        this.HintsUsed = (this.HintsUsed + 1) | 0;
-                        this.ShowHint(slot.v, at.v);
-                    } else if (Bluzzle.Game.PuzzleSolver.TryRecovery(this.Puzzle, Bridge.ref(this, "recoverySlot"))) {
-                        this.HintsUsed = (this.HintsUsed + 1) | 0;
-                        this.RefreshRecoveryHint();
+                if (this.ScreenState === Bluzzle.Presentation.GameScreen.Playing) {
+                    if (this.IsTeachingLevel) {
+                        this.Tutorial();
+                        return;
                     }
-                } else if (this.Mode === Bluzzle.Presentation.GameMode.Flip && Bluzzle.Game.LevelFactory.FlipHint$1(this.Flip, this.pieces, hint)) {
-                    this.RefreshTray(false);
-                    this.View.Preview(this.pieces[hint.v.Slot], hint.v.Origin, true, null, -1, this.Flip);
-                    this.HintsUsed = (this.HintsUsed + 1) | 0;
-                    this.ShowHint(hint.v.Slot, hint.v.Origin);
+                    this.CancelPointer();
+                    this.guideRequested = false;
+                    this.hud.ClearGuide();
+                    this.ClearRecoveryHint();
+                    this.Audio.Sfx(this.OfferHint(false, true) ? "select_002" : "back_002");
                 }
-                this.Audio.Sfx("select_002");
             },
             /*Bluzzle.Presentation.BluzzleSession.Hint end.*/
 
+            /*Bluzzle.Presentation.BluzzleSession.OfferHint start.*/
+            OfferHint: function (gesture, notify) {
+                var $t;
+                if (this.Mode === Bluzzle.Presentation.GameMode.Flip) {
+                    var flip = { v : new Bluzzle.Game.StampMove() };
+                    var required = { };
+                    if (!Bluzzle.Game.LevelFactory.FlipHint$2(this.Flip, this.pieces, flip, required) || !this.CanAffordHint(required.v, notify)) {
+                        return false;
+                    }
+                    this.PresentPlacementHint(flip.v.Slot, flip.v.Origin, 0, gesture);
+                    return true;
+                }
+                var slot = { };
+                var at = { v : new Bluzzle.Game.Cell() };
+                var turns = { };
+                if (Bluzzle.Game.PuzzleSolver.TryHint(this.Puzzle, slot, at, turns, this.IsTeachingLevel)) {
+                    if (!this.CanAffordHint(((this.Puzzle.Pieces.length - System.Array.getCount(this.Puzzle.Placed, System.Collections.Generic.KeyValuePair$2(System.Int32,Bluzzle.Game.Cell))) | 0), notify)) {
+                        return false;
+                    }
+                    this.PresentPlacementHint(slot.v, at.v, turns.v, gesture);
+                    return true;
+                }
+                var release = { };
+                var recoveryMoves = { };
+                if (!Bluzzle.Game.PuzzleSolver.TryRecovery$1(this.Puzzle, release, recoveryMoves) || !this.CanAffordHint(recoveryMoves.v, notify)) {
+                    return false;
+                }
+                if (gesture) {
+                    this.hud.ShowReturnGuide(($t = this.Puzzle.Pieces)[release.v], this.Puzzle.Placed.System$Collections$Generic$IReadOnlyDictionary$2$System$Int32$Bluzzle$Game$Cell$getItem(release.v));
+                } else {
+                    this.recoverySlot = release.v;
+                    this.HintsUsed = (this.HintsUsed + 1) | 0;
+                    this.RefreshRecoveryHint();
+                }
+                return true;
+            },
+            /*Bluzzle.Presentation.BluzzleSession.OfferHint end.*/
+
+            /*Bluzzle.Presentation.BluzzleSession.CanAffordHint start.*/
+            CanAffordHint: function (moves, notify) {
+                if (!this.HasMoveLimit || moves <= this.MovesRemaining) {
+                    if (notify) {
+                        this.hud.ClearHintBudgetNotice();
+                    }
+                    return true;
+                }
+                if (notify) {
+                    this.hud.HintBudgetNotice(this.MovesRemaining, moves);
+                }
+                return false;
+            },
+            /*Bluzzle.Presentation.BluzzleSession.CanAffordHint end.*/
+
+            /*Bluzzle.Presentation.BluzzleSession.PresentPlacementHint start.*/
+            PresentPlacementHint: function (slot, at, turns, gesture) {
+                if (gesture) {
+                    this.hud.ShowPlacementGuide(this.pieces[slot], slot, at, turns > 0);
+                    return;
+                }
+                for (var i = 0; i < turns; i = (i + 1) | 0) {
+                    this.Puzzle.Rotate(slot);
+                }
+                this.RefreshTray(false);
+                this.View.Preview(this.pieces[slot], at, true, null, -1, this.Flip);
+                this.HintsUsed = (this.HintsUsed + 1) | 0;
+                this.ShowHint(slot, at);
+            },
+            /*Bluzzle.Presentation.BluzzleSession.PresentPlacementHint end.*/
+
             /*Bluzzle.Presentation.BluzzleSession.ShowHint start.*/
             ShowHint: function (slot, at) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ShowHint", this ); }
-
                 this.hintSlot = slot;
                 this.hud.ShowHint(this.pieces[slot], at, slot);
             },
@@ -4532,8 +4169,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ShowHint", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.ClearHint start.*/
             ClearHint: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ClearHint", this ); }
-
                 if (this.hintSlot >= 0) {
                     this.hintSlot = -1;
                     this.hud.ClearHint();
@@ -4544,8 +4179,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ClearHint", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.RefreshRecoveryHint start.*/
             RefreshRecoveryHint: function (recalculate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RefreshRecoveryHint", this ); }
-
                 var $t;
                 if (recalculate === void 0) { recalculate = false; }
                 if (this.recoverySlot < 0) {
@@ -4556,7 +4189,8 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RefreshRecoveryHint",
                     var _discard3 = { v : new Bluzzle.Game.Cell() };
                     var _discard4 = { };
                     var suggested = { };
-                    if (this.Puzzle.Solved || Bluzzle.Game.LevelFactory.PuzzleHint(this.Puzzle, _discard2, _discard3, _discard4) || !Bluzzle.Game.PuzzleSolver.TryRecovery(this.Puzzle, suggested)) {
+                    var required = { };
+                    if (this.Puzzle.Solved || Bluzzle.Game.LevelFactory.PuzzleHint(this.Puzzle, _discard2, _discard3, _discard4) || !Bluzzle.Game.PuzzleSolver.TryRecovery$1(this.Puzzle, suggested, required) || !this.CanAffordHint(required.v, false)) {
                         this.ClearRecoveryHint();
                         return;
                     }
@@ -4571,8 +4205,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#RefreshRecoveryHint",
 
             /*Bluzzle.Presentation.BluzzleSession.ClearRecoveryHint start.*/
             ClearRecoveryHint: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ClearRecoveryHint", this ); }
-
                 if (this.recoverySlot >= 0) {
                     this.recoverySlot = -1;
                     this.hud.ClearRecovery();
@@ -4582,8 +4214,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#ClearRecoveryHint", t
 
             /*Bluzzle.Presentation.BluzzleSession.SetTheme start.*/
             SetTheme: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SetTheme", this ); }
-
                 this.background.SetFloat$1("_ArtStrength", (this.ScreenState === Bluzzle.Presentation.GameScreen.Menu) ? 1.0 : 0.22);
                 this.background.SetColor$1("_Top", this.tuning.visuals.top);
                 this.background.SetColor$1("_Bottom", this.tuning.visuals.bottom);
@@ -4593,8 +4223,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#SetTheme", this ); }
 
             /*Bluzzle.Presentation.BluzzleSession.OnApplicationFocus start.*/
             OnApplicationFocus: function (focused) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OnApplicationFocus", this ); }
-
                 if (!focused && this.ScreenState === Bluzzle.Presentation.GameScreen.Playing) {
                     this.Pause();
                 }
@@ -4603,8 +4231,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OnApplicationFocus", 
 
             /*Bluzzle.Presentation.BluzzleSession.OnApplicationPause start.*/
             OnApplicationPause: function (paused) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OnApplicationPause", this ); }
-
                 if (paused && this.ScreenState === Bluzzle.Presentation.GameScreen.Playing) {
                     this.Pause();
                 }
@@ -4616,8 +4242,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OnApplicationPause", 
 
             /*Bluzzle.Presentation.BluzzleSession.OnDestroy start.*/
             OnDestroy: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OnDestroy", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.background)) {
                     if (UnityEngine.Application.isPlaying) {
                         UnityEngine.Object.Destroy(this.background);
@@ -4646,8 +4270,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BluzzleSession#OnDestroy", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#init", this ); }
-
                     this.MosaicSeatSeconds = 0.2;
                     this.AdjacentCells = System.Array.init([new Bluzzle.Game.Cell.$ctor1(-1, 0), new Bluzzle.Game.Cell.$ctor1(1, 0), new Bluzzle.Game.Cell.$ctor1(0, -1), new Bluzzle.Game.Cell.$ctor1(0, 1)], Bluzzle.Game.Cell);
                 }
@@ -4655,8 +4277,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#init", this ); }
             methods: {
                 /*Bluzzle.Presentation.BoardView.SymbolUV:static start.*/
                 SymbolUV: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SymbolUV", this ); }
-
                     var r = Bluzzle.Game.GameTuning.SymbolRegion(index);
                     return new pc.Vec4( r.center.x, r.center.y, r.width, r.height );
                 },
@@ -4710,72 +4330,52 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SymbolUV", this ); }
         props: {
             PreviewLineCount: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PreviewLineCount#get", this ); }
-
                     return this.previewLineCells.Count;
                 }
             },
             TrayScale: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TrayScale#get", this ); }
-
                     return this.trayScale;
                 }
             },
             PlacementPreviewCount: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PlacementPreviewCount#get", this ); }
-
                     return this.ghost.Count;
                 }
             },
             Pitch: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Pitch#get", this ); }
-
                     return this.pitch;
                 }
             },
             BlockSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#BlockSize#get", this ); }
-
                     return this.tuning.blockMesh.bounds.halfExtents.$clone().scale( 2 ).$clone();
                 }
             },
             ActiveBlocks: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ActiveBlocks#get", this ); }
-
                     return this.blocks.Count;
                 }
             },
             BoardRoot: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#BoardRoot#get", this ); }
-
                     return this.boardRoot;
                 }
             },
             BoardCenter: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#BoardCenter#get", this ); }
-
                     return this.offset.$clone().add( pc.Vec3.UP.clone().clone().scale( 0.048 ) );
                 }
             },
             LayoutKey: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#LayoutKey#get", this ); }
-
                     return "Board " + this.width + "x" + this.height + ((this.PuzzleTray ? " Puzzle" : "") || "");
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#init", this ); }
-
                 this.offset = new UnityEngine.Vector3();
                 this.patternOrigin = new UnityEngine.Vector2Int();
                 this.patternSize = new UnityEngine.Vector2Int();
@@ -4810,8 +4410,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#init", this ); }
         methods: {
             /*Bluzzle.Presentation.BoardView.Initialize start.*/
             Initialize: function (value, animator) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Initialize", this ); }
-
                 var $t;
                 this.tuning = value;
                 this.motion = animator;
@@ -4823,8 +4421,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Initialize", this ); }
 
             /*Bluzzle.Presentation.BoardView.MeshNode start.*/
             MeshNode: function (title, mesh, mat, parent) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MeshNode", this ); }
-
                 var node = new UnityEngine.GameObject.$ctor4(title, [UnityEngine.MeshFilter, UnityEngine.MeshRenderer, Bluzzle.Art.BlockSurface]);
                 node.transform.SetParent(parent, false);
                 node.GetComponent(UnityEngine.MeshFilter).sharedMesh = mesh;
@@ -4838,8 +4434,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MeshNode", this ); }
 
             /*Bluzzle.Presentation.BoardView.SurfaceNode start.*/
             SurfaceNode: function (title, mesh, castsShadow) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SurfaceNode", this ); }
-
                 if (castsShadow === void 0) { castsShadow = false; }
                 var node = ((this.surfacePool.Count > 0) ? this.surfacePool.Pop() : this.MeshNode(title, mesh, this.tuning.blockMaterial, this.boardRoot));
                 node.GetComponent(Bluzzle.Art.BlockSurface).ClearInlay();
@@ -4855,8 +4449,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SurfaceNode", this ); }
 
             /*Bluzzle.Presentation.BoardView.Acquire start.*/
             Acquire: function (paint, parent) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Acquire", this ); }
-
                 if (parent === void 0) { parent = null; }
                 var item = ((this.pool.Count > 0) ? this.pool.Pop() : new Bluzzle.Presentation.BlockVisual(this.MeshNode("Painted block", this.tuning.blockMesh, this.tuning.blockMaterial, this.transform)));
                 item.Transform.SetParent(UnityEngine.Object.op_Implicit(parent) ? parent : this.boardRoot, false);
@@ -4876,8 +4468,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Acquire", this ); }
 
             /*Bluzzle.Presentation.BoardView.Release start.*/
             Release: function (item) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Release", this ); }
-
                 if (UnityEngine.Object.op_Implicit(item.Transform)) {
                     item.Transform.gameObject.SetActive(false);
                     item.Filter.sharedMesh = this.tuning.blockMesh;
@@ -4892,8 +4482,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Release", this ); }
 
             /*Bluzzle.Presentation.BoardView.Paint start.*/
             Paint: function (index) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Paint", this ); }
-
                 var $t;
                 return (index < this.tuning.visuals.palette.length) ? ($t = this.tuning.visuals.palette)[UnityEngine.Mathf.Max(0, index)].$clone() : UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(131, 137, 159, 255));
             },
@@ -4901,40 +4489,30 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Paint", this ); }
 
             /*Bluzzle.Presentation.BoardView.Center start.*/
             Center: function (cell) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Center", this ); }
-
                 return this.offset.$clone().add( new pc.Vec3( (cell.X - (((this.width - 1) | 0)) * 0.5) * this.pitch, 0.048, ((((this.height - 1) | 0)) * 0.5 - cell.Y) * this.pitch ) );
             },
             /*Bluzzle.Presentation.BoardView.Center end.*/
 
             /*Bluzzle.Presentation.BoardView.At start.*/
             At: function (world) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#At", this ); }
-
                 return new Bluzzle.Game.Cell.$ctor1(Math.round((world.x - this.offset.x) / this.pitch + (((this.width - 1) | 0)) * 0.5), Math.round((((this.height - 1) | 0)) * 0.5 - (world.z - this.offset.z) / this.pitch));
             },
             /*Bluzzle.Presentation.BoardView.At end.*/
 
             /*Bluzzle.Presentation.BoardView.PieceCenter start.*/
             PieceCenter: function (piece, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PieceCenter", this ); }
-
                 return this.Center(origin).add( new pc.Vec3( (((piece.Width - 1) | 0)) * this.pitch * 0.5, 0.0, (((-(((piece.Height - 1) | 0))) | 0)) * this.pitch * 0.5 ) );
             },
             /*Bluzzle.Presentation.BoardView.PieceCenter end.*/
 
             /*Bluzzle.Presentation.BoardView.PieceOrigin start.*/
             PieceOrigin: function (piece, center) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PieceOrigin", this ); }
-
                 return this.At(center.$clone().sub( new pc.Vec3( (((piece.Width - 1) | 0)) * this.pitch * 0.5, 0.0, (((-(((piece.Height - 1) | 0))) | 0)) * this.pitch * 0.5 ) ));
             },
             /*Bluzzle.Presentation.BoardView.PieceOrigin end.*/
 
             /*Bluzzle.Presentation.BoardView.Layout start.*/
             Layout: function (columns, rows, target, scale, origin, frame, dim, puzzleLevel) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Layout", this ); }
-
                 var $t, $t1;
                 if (target === void 0) { target = null; }
                 if (scale === void 0) { scale = 1.0; }
@@ -5041,8 +4619,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Layout", this ); }
 
             /*Bluzzle.Presentation.BoardView.ApplySceneLayout start.*/
             ApplySceneLayout: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ApplySceneLayout", this ); }
-
                 var session = this.GetComponent(Bluzzle.Presentation.BluzzleSession);
                 if (UnityEngine.Object.op_Implicit(session) && UnityEngine.Object.op_Implicit(session.Presentation)) {
                     session.Presentation.Apply(this.LayoutKey, this.boardRoot);
@@ -5052,8 +4628,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ApplySceneLayout", this );
 
             /*Bluzzle.Presentation.BoardView.ClearBlocks start.*/
             ClearBlocks: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearBlocks", this ); }
-
                 var $t;
                 this.motion.Cancel(this.boardRoot);
                 this.mosaicRevealing = false;
@@ -5077,8 +4651,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearBlocks", this ); }
 
             /*Bluzzle.Presentation.BoardView.Sync start.*/
             Sync: function (model, time, placed, dragCenter, entrance) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Sync", this ); }
-
                 if (placed === void 0) { placed = null; }
                 if (dragCenter === void 0) { dragCenter = null; }
                 if (entrance === void 0) { entrance = false; }
@@ -5120,8 +4692,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Sync", this ); }
 
             /*Bluzzle.Presentation.BoardView.DetachCleared start.*/
             DetachCleared: function (move) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#DetachCleared", this ); }
-
                 var $t, $t1;
                 var result = new (System.Collections.Generic.List$1(Bluzzle.Presentation.BlockVisual)).ctor();
                 $t = Bridge.getEnumerator(move.Cleared);
@@ -5172,8 +4742,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#DetachCleared", this ); }
 
             /*Bluzzle.Presentation.BoardView.Flip start.*/
             Flip: function (model) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Flip", this ); }
-
                 this.FinishFlipTurns();
                 this.ClearFloorAccents();
                 for (var y = 0; y < model.Height; y = (y + 1) | 0) {
@@ -5202,8 +4770,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Flip", this ); }
 
             /*Bluzzle.Presentation.BoardView.TurnStamp start.*/
             TurnStamp: function (model, stamp, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TurnStamp", this ); }
-
                 var $t;
                 if (this.ReducedMotion) {
                     this.Flip(model);
@@ -5249,8 +4815,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TurnStamp", this ); }
 
             /*Bluzzle.Presentation.BoardView.BloomFlip start.*/
             BloomFlip: function (stampCells, immediate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#BloomFlip", this ); }
-
                 if (immediate === void 0) { immediate = false; }
                 var PaintBloom = null;
                 this.motion.Cancel(this.boardRoot);
@@ -5295,8 +4859,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#BloomFlip", this ); }
 
             /*Bluzzle.Presentation.BoardView.TurnTile start.*/
             TurnTile: function (tile, cell, lit, t) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TurnTile", this ); }
-
                 var time = pc.math.smoothstep(0.0, 1.0, t);
                 var after = t >= 0.5;
                 var faceLit = (after ? lit : (!lit));
@@ -5317,8 +4879,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TurnTile", this ); }
 
             /*Bluzzle.Presentation.BoardView.PaintFlipFace start.*/
             PaintFlipFace: function (tile, lit) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PaintFlipFace", this ); }
-
                 tile.Color = (lit ? this.Paint(1) : this.BoardPaint.$clone());
                 tile.Look();
                 tile.Surface.Inlay(Bluzzle.Presentation.BoardView.SymbolUV(lit ? 3 : 4), lit ? 0.95 : 0.66, new pc.Color( 1, 1, 1, 1 ));
@@ -5327,8 +4887,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PaintFlipFace", this ); }
 
             /*Bluzzle.Presentation.BoardView.SetFlipRest start.*/
             SetFlipRest: function (tile, cell, lit) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SetFlipRest", this ); }
-
                 tile.Transform.localPosition = this.Center(cell);
                 tile.Transform.localRotation = pc.Quat.IDENTITY.clone();
                 tile.Transform.localScale = new pc.Vec3( 1.0, lit ? 1.0 : 0.12, 1.0 ).clone().scale( this.pitch );
@@ -5340,8 +4898,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SetFlipRest", this ); }
 
             /*Bluzzle.Presentation.BoardView.FinishFlipTurns start.*/
             FinishFlipTurns: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#FinishFlipTurns", this ); }
-
                 var $t;
                 $t = Bridge.getEnumerator(this.flipTurns);
                 try {
@@ -5366,8 +4922,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#FinishFlipTurns", this ); 
 
             /*Bluzzle.Presentation.BoardView.PulseFloor start.*/
             PulseFloor: function (cell, kind, strength, delay) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PulseFloor", this ); }
-
                 var skin = { };
                 if (!this.ReducedMotion && !(strength <= 0.0) && this.floorTiles.tryGetValue(cell, skin)) {
                     this.motion.Cancel(skin.v);
@@ -5384,8 +4938,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PulseFloor", this ); }
 
             /*Bluzzle.Presentation.BoardView.ClearFloorAccents start.*/
             ClearFloorAccents: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearFloorAccents", this ); }
-
                 var $t;
                 $t = Bridge.getEnumerator(this.floorTiles.Values);
                 try {
@@ -5404,8 +4956,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearFloorAccents", this )
 
             /*Bluzzle.Presentation.BoardView.PaintPuzzleCell start.*/
             PaintPuzzleCell: function (surface, cell, amount, tint) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PaintPuzzleCell", this ); }
-
                 var $t;
                 var plate = ($t = this.tuning.plates)[this.plateIndex];
                 var relative = new pc.Vec2( (((cell.X - this.patternOrigin.x) | 0)) + 0.5 - this.patternSize.x * 0.5, this.patternSize.y * 0.5 - ((((cell.Y - this.patternOrigin.y) | 0)) + 0.5) );
@@ -5415,8 +4965,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PaintPuzzleCell", this ); 
 
             /*Bluzzle.Presentation.BoardView.PaintPlate start.*/
             PaintPlate: function (amount) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PaintPlate", this ); }
-
                 var $t;
                 $t = Bridge.getEnumerator(this.blocks);
                 try {
@@ -5434,8 +4982,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#PaintPlate", this ); }
 
             /*Bluzzle.Presentation.BoardView.ShowPuzzle start.*/
             ShowPuzzle: function (model, placedSlot, liftedSlot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ShowPuzzle", this ); }
-
                 var $t, $t1, $t2, $t3, $t4, $t5;
                 if (placedSlot === void 0) { placedSlot = -1; }
                 if (liftedSlot === void 0) { liftedSlot = -1; }
@@ -5553,8 +5099,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ShowPuzzle", this ); }
 
             /*Bluzzle.Presentation.BoardView.SeatPuzzleTile start.*/
             SeatPuzzleTile: function (tile) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SeatPuzzleTile", this ); }
-
                 var pose = tile.Transform;
                 var rest = pose.localPosition.$clone();
                 pose.localPosition = rest.$clone().add( pc.Vec3.UP.clone().clone().scale( (0.14 * this.pitch) ) );
@@ -5574,8 +5118,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SeatPuzzleTile", this ); }
 
             /*Bluzzle.Presentation.BoardView.StartMosaicReveal start.*/
             StartMosaicReveal: function (puzzle, lastSlot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#StartMosaicReveal", this ); }
-
                 var $t, $t1;
                 var distances = new (System.Collections.Generic.Dictionary$2(Bluzzle.Game.Cell,System.Int32)).ctor();
                 var queue = new (System.Collections.Generic.Queue$1(Bluzzle.Game.Cell)).ctor();
@@ -5631,8 +5173,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#StartMosaicReveal", this )
 
             /*Bluzzle.Presentation.BoardView.TryMosaicAnchor start.*/
             TryMosaicAnchor: function (plateSpot, cell, offsetInCell) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TryMosaicAnchor", this ); }
-
                 var $t;
                 var relative = plateSpot.$clone().sub( pc.Vec2.ONE.clone().scale( 0.5 ) );
                 relative = new pc.Vec2( relative.x * UnityEngine.Vector2Int.op_Implicit(this.patternSize).x, relative.y * UnityEngine.Vector2Int.op_Implicit(this.patternSize).y );
@@ -5650,8 +5190,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TryMosaicAnchor", this ); 
 
             /*Bluzzle.Presentation.BoardView.MosaicSurface start.*/
             MosaicSurface: function (cell, offsetInCell) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MosaicSurface", this ); }
-
                 var tile = { };
                 var height = (this.blocks.tryGetValue(cell, tile) ? tile.v.Transform.localScale.y : this.Pitch);
                 return this.Center(cell).add( new pc.Vec3( offsetInCell.x * this.Pitch, height * this.tuning.blockMesh.bounds.max.y, offsetInCell.y * this.Pitch ) );
@@ -5660,8 +5198,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MosaicSurface", this ); }
 
             /*Bluzzle.Presentation.BoardView.MosaicRoute start.*/
             MosaicRoute: function (cell) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MosaicRoute", this ); }
-
                 var $t;
                 var route = function (_o1) {
                         _o1.add(cell);
@@ -5697,8 +5233,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MosaicRoute", this ); }
 
             /*Bluzzle.Presentation.BoardView.RevealMosaic start.*/
             RevealMosaic: function (t, distances, furthest) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#RevealMosaic", this ); }
-
                 var $t;
                 var $window = Math.max(0.15, Math.min(this.tuning.revealSeconds / this.tuning.mosaicBloomSeconds, 1.0));
                 $t = Bridge.getEnumerator(this.blocks);
@@ -5735,8 +5269,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#RevealMosaic", this ); }
 
             /*Bluzzle.Presentation.BoardView.ClearTray start.*/
             ClearTray: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearTray", this ); }
-
                 var $t, $t1, $t2;
                 $t = Bridge.getEnumerator(this.trayBlocks);
                 try {
@@ -5787,8 +5319,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearTray", this ); }
 
             /*Bluzzle.Presentation.BoardView.ShowTray start.*/
             ShowTray: function (pieces, pop, puzzlePieces, liftedSlot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ShowTray", this ); }
-
                 var $t, $t1;
                 if (pop === void 0) { pop = true; }
                 if (puzzlePieces === void 0) { puzzlePieces = null; }
@@ -5914,8 +5444,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ShowTray", this ); }
 
             /*Bluzzle.Presentation.BoardView.SettleTraySlot start.*/
             SettleTraySlot: function (slot, destination) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SettleTraySlot", this ); }
-
                 var root = this.tray.getItem(slot);
                 this.motion.Cancel(root);
                 this.SetTrayDragging(slot, false);
@@ -5937,8 +5465,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SettleTraySlot", this ); }
 
             /*Bluzzle.Presentation.BoardView.SetTrayDragging start.*/
             SetTrayDragging: function (slot, active) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SetTrayDragging", this ); }
-
                 var $t;
                 var visuals = { };
                 if (!this.slotBlocks.tryGetValue(slot, visuals)) {
@@ -5966,8 +5492,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SetTrayDragging", this ); 
 
             /*Bluzzle.Presentation.BoardView.RemoveTraySlot start.*/
             RemoveTraySlot: function (slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#RemoveTraySlot", this ); }
-
                 var $t;
                 var visuals = { };
                 if (this.slotBlocks.tryGetValue(slot, visuals)) {
@@ -6002,8 +5526,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#RemoveTraySlot", this ); }
 
             /*Bluzzle.Presentation.BoardView.SlotCenter start.*/
             SlotCenter: function (index, count) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SlotCenter", this ); }
-
                 var twoRows = this.PuzzleTray && this.trayCount >= 5 && count > ((Bridge.Int.div((((this.trayCount + 1) | 0)), 2)) | 0);
                 var columns = (twoRows ? (((Bridge.Int.div((((count + 1) | 0)), 2)) | 0)) : UnityEngine.Mathf.Max(1, count));
                 var row = (Bridge.Int.div(index, columns)) | 0;
@@ -6023,24 +5545,18 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#SlotCenter", this ); }
 
             /*Bluzzle.Presentation.BoardView.TrayCenter start.*/
             TrayCenter: function (slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TrayCenter", this ); }
-
                 return this.trayCenters.getItem(slot).$clone();
             },
             /*Bluzzle.Presentation.BoardView.TrayCenter end.*/
 
             /*Bluzzle.Presentation.BoardView.TrayRestPosition start.*/
             TrayRestPosition: function (slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TrayRestPosition", this ); }
-
                 return this.TrayCenter(slot).sub( this.TrayVisualOffset(this.trayPieces.getItem(slot)).clone().scale( this.TrayScale ) );
             },
             /*Bluzzle.Presentation.BoardView.TrayRestPosition end.*/
 
             /*Bluzzle.Presentation.BoardView.TrayVisualOffset start.*/
             TrayVisualOffset: function (piece) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TrayVisualOffset", this ); }
-
                 if (!this.PuzzleTray) {
                     return pc.Vec3.ZERO.clone();
                 }
@@ -6056,8 +5572,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#TrayVisualOffset", this );
 
             /*Bluzzle.Presentation.BoardView.Tray start.*/
             Tray: function (slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Tray", this ); }
-
                 var item = { };
                 return this.tray.tryGetValue(slot, item) ? item.v : null;
             },
@@ -6065,8 +5579,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Tray", this ); }
 
             /*Bluzzle.Presentation.BoardView.HitTray start.*/
             HitTray: function (pointer, pieces) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#HitTray", this ); }
-
                 var best = -1;
                 var touchRadius = 56.0 * Bluzzle.Presentation.PlayfieldMetrics.Unit(this.mainCamera);
                 var nearest = 3.40282347E+38;
@@ -6099,8 +5611,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#HitTray", this ); }
 
             /*Bluzzle.Presentation.BoardView.Preview start.*/
             Preview: function (piece, origin, valid, lines, slot, flip) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Preview", this ); }
-
                 var $t, $t1;
                 if (slot === void 0) { slot = -1; }
                 if (flip === void 0) { flip = null; }
@@ -6198,8 +5708,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Preview", this ); }
 
             /*Bluzzle.Presentation.BoardView.AddPreviewFracture start.*/
             AddPreviewFracture: function (block, cell) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#AddPreviewFracture", this ); }
-
                 this.MarkFracture(block, cell);
                 this.previewTargets.add(block);
             },
@@ -6207,8 +5715,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#AddPreviewFracture", this 
 
             /*Bluzzle.Presentation.BoardView.MarkFracture start.*/
             MarkFracture: function (block, cell) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MarkFracture", this ); }
-
                 block.FractureTurns = (((((Bridge.Int.mul(cell.X, 3) + cell.Y) | 0) + Bridge.Int.mul(cell.X, cell.Y)) | 0)) & 3;
                 block.ClearLinePreview(new pc.Vec4( ((block.FractureTurns + 1) | 0), -1.0, 0.0, this.tuning.predictionInk ));
             },
@@ -6216,8 +5722,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#MarkFracture", this ); }
 
             /*Bluzzle.Presentation.BoardView.ClearPreview start.*/
             ClearPreview: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearPreview", this ); }
-
                 var $t, $t1, $t2;
                 $t = Bridge.getEnumerator(this.previewTargets);
                 try {
@@ -6264,8 +5768,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#ClearPreview", this ); }
 
             /*Bluzzle.Presentation.BoardView.Sweep start.*/
             Sweep: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Sweep", this ); }
-
                 if (!this.ReducedMotion) {
                     this.glint = -4.0;
                 }
@@ -6274,8 +5776,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#Sweep", this ); }
 
             /*Bluzzle.Presentation.BoardView.GoldLook start.*/
             GoldLook: function (cell, active, phase) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#GoldLook", this ); }
-
                 var block = { };
                 if (this.blocks.tryGetValue(cell, block)) {
                     block.v.Gold(active, phase);
@@ -6285,8 +5785,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#GoldLook", this ); }
 
             /*Bluzzle.Presentation.BoardView.LateUpdate start.*/
             LateUpdate: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#LateUpdate", this ); }
-
                 var $t, $t1, $t2;
                 if (this.Paused) {
                     return;
@@ -6340,8 +5838,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#LateUpdate", this ); }
 
             /*Bluzzle.Presentation.BoardView.OnDestroy start.*/
             OnDestroy: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#OnDestroy", this ); }
-
                 UnityEngine.MonoBehaviour.op_Inequality(this.motion, null) ? this.motion.Cancel(this.transform) : null;
                 if (UnityEngine.Object.op_Implicit(this.dragMaterial)) {
                     if (UnityEngine.Application.isPlaying) {
@@ -6372,32 +5868,24 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.BoardView#OnDestroy", this ); }
         methods: {
             /*Bluzzle.Presentation.ButtonFeel.OnPointerDown start.*/
             OnPointerDown: function (e) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ButtonFeel#OnPointerDown", this ); }
-
                 this.Scale(0.98);
             },
             /*Bluzzle.Presentation.ButtonFeel.OnPointerDown end.*/
 
             /*Bluzzle.Presentation.ButtonFeel.OnPointerUp start.*/
             OnPointerUp: function (e) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ButtonFeel#OnPointerUp", this ); }
-
                 this.Scale(1.0);
             },
             /*Bluzzle.Presentation.ButtonFeel.OnPointerUp end.*/
 
             /*Bluzzle.Presentation.ButtonFeel.OnPointerExit start.*/
             OnPointerExit: function (e) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ButtonFeel#OnPointerExit", this ); }
-
                 this.Scale(1.0);
             },
             /*Bluzzle.Presentation.ButtonFeel.OnPointerExit end.*/
 
             /*Bluzzle.Presentation.ButtonFeel.Scale start.*/
             Scale: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ButtonFeel#Scale", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.Motion)) {
                     this.Motion.Cancel(this.transform);
                     var from = this.transform.localScale.$clone();
@@ -6431,8 +5919,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ButtonFeel#Scale", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#init", this ); }
-
                     this.StemInk = new UnityEngine.Color();
                     this.LeafInk = new UnityEngine.Color();
                     this.LeafLight = new UnityEngine.Color();
@@ -6457,8 +5943,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#init", this ); }
             methods: {
                 /*Bluzzle.Presentation.FlipBloomGraphic.DrawPetal:static start.*/
                 DrawPetal: function (mesh, from, axis, length, width, baseTint, light) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawPetal", this ); }
-
                     var first = mesh.currentVertCount;
                     var side = new pc.Vec2( 0.0 - axis.y, axis.x );
                     mesh.AddVert$1(UnityEngine.Vector3.FromVector2(from.$clone().add( axis.$clone().scale( length ).scale( 0.61 ) )), UnityEngine.Color32.op_Implicit$1(pc.Color.lerp( baseTint, light, 0.93 )), pc.Vec2.ZERO.clone());
@@ -6475,8 +5959,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawPetal", this );
 
                 /*Bluzzle.Presentation.FlipBloomGraphic.Alpha:static start.*/
                 Alpha: function (tint, amount) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Alpha", this ); }
-
                     tint.a *= amount;
                     return tint.$clone();
                 },
@@ -6493,8 +5975,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Alpha", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#init", this ); }
-
                 this.board = new UnityEngine.Rect();
                 this.progress = 1.0;
             }
@@ -6502,8 +5982,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#init", this ); }
         methods: {
             /*Bluzzle.Presentation.FlipBloomGraphic.Arrange start.*/
             Arrange: function (area, stamp) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Arrange", this ); }
-
                 this.board = area.$clone();
                 this.unit = UnityEngine.Mathf.Min(area.width, area.height);
                 this.mirrored = stamp.x > area.center.x;
@@ -6513,8 +5991,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Arrange", this ); }
 
             /*Bluzzle.Presentation.FlipBloomGraphic.Reveal start.*/
             Reveal: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Reveal", this ); }
-
                 this.progress = value;
                 this.SetVerticesDirty();
             },
@@ -6522,8 +5998,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Reveal", this ); }
 
             /*Bluzzle.Presentation.FlipBloomGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#OnPopulateMesh", this ); }
-
                 mesh.Clear();
                 if (this.unit <= 0.0 || this.progress <= 0.0) {
                     return;
@@ -6554,8 +6028,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#OnPopulateMesh", th
 
             /*Bluzzle.Presentation.FlipBloomGraphic.OnBoard start.*/
             OnBoard: function (point) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#OnBoard", this ); }
-
                 var x = (this.mirrored ? (1.0 - point.x) : point.x);
                 return new pc.Vec2( this.board.xMin + x * this.board.width, this.board.yMin + point.y * this.board.height );
             },
@@ -6563,8 +6035,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#OnBoard", this ); }
 
             /*Bluzzle.Presentation.FlipBloomGraphic.DrawStem start.*/
             DrawStem: function (mesh, stem, growth, width) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawStem", this ); }
-
                 var first = mesh.currentVertCount;
                 for (var i = 0; i <= 24; i = (i + 1) | 0) {
                     var t = growth * i / 24.0;
@@ -6586,8 +6056,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawStem", this ); 
 
             /*Bluzzle.Presentation.FlipBloomGraphic.DrawLeaf start.*/
             DrawLeaf: function (mesh, stem, at, side, size) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawLeaf", this ); }
-
                 var arrival = pc.math.lerp(stem.Start, stem.End, at);
                 var growth = this.Ease(arrival, arrival + 0.21);
                 if (!(growth <= 0.0)) {
@@ -6607,8 +6075,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawLeaf", this ); 
 
             /*Bluzzle.Presentation.FlipBloomGraphic.DrawFlower start.*/
             DrawFlower: function (mesh, stem, index) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawFlower", this ); }
-
                 var opening = this.Ease(stem.End - 0.01, stem.End + 0.1);
                 if (opening <= 0.0) {
                     return;
@@ -6643,8 +6109,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#DrawFlower", this )
 
             /*Bluzzle.Presentation.FlipBloomGraphic.Ease start.*/
             Ease: function (start, end) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Ease", this ); }
-
                 return pc.math.smoothstep(0.0, 1.0, pc.math.inverseLerp(start, end, this.progress));
             },
             /*Bluzzle.Presentation.FlipBloomGraphic.Ease end.*/
@@ -6659,9 +6123,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic#Ease", this ); }
         $kind: 1004,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#getDefaultValue", this ); }
- return new Bluzzle.Presentation.FlipBloomGraphic.Stem(); }
+                getDefaultValue: function () { return new Bluzzle.Presentation.FlipBloomGraphic.Stem(); }
             }
         },
         fields: {
@@ -6675,16 +6137,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#getDefaultValu
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#init", this ); }
-
                 this.root = new UnityEngine.Vector2();
                 this.first = new UnityEngine.Vector2();
                 this.second = new UnityEngine.Vector2();
                 this.Tip = new UnityEngine.Vector2();
             },
             $ctor1: function (root, first, second, tip, start, end, flowerSize) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#$ctor1", this ); }
-
                 this.$initialize();
                 this.root = root.$clone();
                 this.first = first.$clone();
@@ -6695,38 +6153,28 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#$ctor1", this 
                 this.FlowerSize = flowerSize;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*Bluzzle.Presentation.FlipBloomGraphic+Stem.Point start.*/
             Point: function (t) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#Point", this ); }
-
                 var rest = 1.0 - t;
                 return this.root.$clone().scale( (rest * rest * rest) ).add( this.first.$clone().scale( (3.0 * rest * rest * t) ) ).add( this.second.$clone().scale( (3.0 * rest * t * t) ) ).add( this.Tip.$clone().scale( (t * t * t) ) );
             },
             /*Bluzzle.Presentation.FlipBloomGraphic+Stem.Point end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#getHashCode", this ); }
-
                 var h = Bridge.addHash([1835365459, this.root, this.first, this.second, this.Tip, this.Start, this.End, this.FlowerSize]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#equals", this ); }
-
                 if (!Bridge.is(o, Bluzzle.Presentation.FlipBloomGraphic.Stem)) {
                     return false;
                 }
                 return Bridge.equals(this.root, o.root) && Bridge.equals(this.first, o.first) && Bridge.equals(this.second, o.second) && Bridge.equals(this.Tip, o.Tip) && Bridge.equals(this.Start, o.Start) && Bridge.equals(this.End, o.End) && Bridge.equals(this.FlowerSize, o.FlowerSize);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#$clone", this ); }
-
                 var s = to || new Bluzzle.Presentation.FlipBloomGraphic.Stem();
                 s.root = this.root.$clone();
                 s.first = this.first.$clone();
@@ -6750,8 +6198,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlipBloomGraphic.Stem#$clone", this 
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#init", this ); }
-
                     this.Segments = 128;
                 }
             }
@@ -6763,8 +6209,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#init", this 
         props: {
             mainTexture: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#mainTexture#get", this ); }
-
                     return UnityEngine.Object.op_Implicit(this.backdrop) ? this.backdrop : UnityEngine.Texture2D.whiteTexture;
                 }
             }
@@ -6772,8 +6216,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#mainTexture#
         methods: {
             /*Bluzzle.Presentation.FlowerTransitionGraphic.Configure start.*/
             Configure: function (texture) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#Configure", this ); }
-
                 this.backdrop = texture;
                 this.color = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(255, 249, 234, 255));
                 this.SetAllDirty();
@@ -6782,8 +6224,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#Configure", 
 
             /*Bluzzle.Presentation.FlowerTransitionGraphic.SetOpening start.*/
             SetOpening: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#SetOpening", this ); }
-
                 this.opening = value;
                 this.SetVerticesDirty();
             },
@@ -6791,8 +6231,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#SetOpening",
 
             /*Bluzzle.Presentation.FlowerTransitionGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#OnPopulateMesh", this ); }
-
                 mesh.Clear();
                 var rect = this.rectTransform.rect.$clone();
                 if (!(this.opening >= 1.0) && !(rect.width <= 0.0) && !(rect.height <= 0.0)) {
@@ -6820,8 +6258,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#OnPopulateMe
 
             /*Bluzzle.Presentation.FlowerTransitionGraphic.AddVertex start.*/
             AddVertex: function (mesh, rect, point, scale) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#AddVertex", this ); }
-
                 var centered = point.$clone().sub( rect.center );
                 var uv = new pc.Vec2( centered.x / rect.width, centered.y / rect.height );
                 mesh.AddVert$1(UnityEngine.Vector3.FromVector2(point), UnityEngine.Color32.op_Implicit$1(this.color), pc.Vec2.ONE.clone().scale( 0.5 ).add( new pc.Vec2( uv.x * scale.x, uv.y * scale.y ) ));
@@ -6853,8 +6289,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.FlowerTransitionGraphic#AddVertex", 
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#init", this ); }
-
                 this.fade = 1.0;
                 this.fadeSeconds = 1.0;
             }
@@ -6862,8 +6296,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#init", this ); }
         methods: {
             /*Bluzzle.Presentation.GameAudio.Initialize start.*/
             Initialize: function (music, sounds) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Initialize", this ); }
-
                 this.tracks = music;
                 this.clips = sounds;
                 this.MusicEnabled = UnityEngine.PlayerPrefs.GetInt("Bluzzle.Music", 1) !== 0;
@@ -6883,8 +6315,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Initialize", this ); }
 
             /*Bluzzle.Presentation.GameAudio.MakeSource start.*/
             MakeSource: function (title) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#MakeSource", this ); }
-
                 var node = new UnityEngine.GameObject.$ctor2(title);
                 node.transform.SetParent(this.transform, false);
                 var source = node.AddComponent(UnityEngine.AudioSource);
@@ -6895,8 +6325,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#MakeSource", this ); }
 
             /*Bluzzle.Presentation.GameAudio.Find start.*/
             Find: function (source, name) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Find", this ); }
-
                 return System.Array.find(UnityEngine.AudioClip, source, function (c) {
                         return UnityEngine.Object.op_Implicit(c) && Bridge.referenceEquals(c.name, name);
                     });
@@ -6905,8 +6333,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Find", this ); }
 
             /*Bluzzle.Presentation.GameAudio.Music start.*/
             Music: function (name, loop, seconds) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Music", this ); }
-
                 if (loop === void 0) { loop = true; }
                 if (seconds === void 0) { seconds = 0.6; }
                 if (!(Bridge.referenceEquals(this.playing, name))) {
@@ -6930,8 +6356,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Music", this ); }
 
             /*Bluzzle.Presentation.GameAudio.Sfx start.*/
             Sfx: function (name, pitch, volume) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Sfx", this ); }
-
                 if (pitch === void 0) { pitch = 1.0; }
                 if (volume === void 0) { volume = 1.0; }
                 if (UnityEngine.Application.isPlaying && this.SoundEnabled && this.voices != null) {
@@ -6950,8 +6374,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Sfx", this ); }
 
             /*Bluzzle.Presentation.GameAudio.SetMusic start.*/
             SetMusic: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetMusic", this ); }
-
                 this.MusicEnabled = value;
                 UnityEngine.PlayerPrefs.SetInt("Bluzzle.Music", value ? 1 : 0);
             },
@@ -6959,8 +6381,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetMusic", this ); }
 
             /*Bluzzle.Presentation.GameAudio.SetSound start.*/
             SetSound: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetSound", this ); }
-
                 this.SoundEnabled = value;
                 UnityEngine.PlayerPrefs.SetInt("Bluzzle.Sound", value ? 1 : 0);
             },
@@ -6968,8 +6388,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetSound", this ); }
 
             /*Bluzzle.Presentation.GameAudio.SetVibration start.*/
             SetVibration: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetVibration", this ); }
-
                 this.Vibration = value;
                 UnityEngine.PlayerPrefs.SetInt("Bluzzle.Vibration", value ? 1 : 0);
             },
@@ -6977,16 +6395,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetVibration", this ); }
 
             /*Bluzzle.Presentation.GameAudio.SetPaused start.*/
             SetPaused: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#SetPaused", this ); }
-
                 this.paused = value;
             },
             /*Bluzzle.Presentation.GameAudio.SetPaused end.*/
 
             /*Bluzzle.Presentation.GameAudio.Haptic start.*/
             Haptic: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Haptic", this ); }
-
                 if (this.Vibration) {
                 }
             },
@@ -6994,8 +6408,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Haptic", this ); }
 
             /*Bluzzle.Presentation.GameAudio.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Update", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.current)) {
                     this.fade = UnityEngine.Mathf.Min(1.0, this.fade + UnityEngine.Time.unscaledDeltaTime / this.fadeSeconds);
                     var volume = ((!this.MusicEnabled) ? 0.0 : (this.paused ? 0.12 : 0.28));
@@ -7010,8 +6422,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#Update", this ); }
 
             /*Bluzzle.Presentation.GameAudio.OnApplicationPause start.*/
             OnApplicationPause: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#OnApplicationPause", this ); }
-
                 if (value) {
                     UnityEngine.PlayerPrefs.Save();
                 }
@@ -7040,8 +6450,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameAudio#OnApplicationPause", this 
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#init", this ); }
-
                     this.Gold = new UnityEngine.Color();
                     this.White = new UnityEngine.Color();
                     this.Muted = new UnityEngine.Color();
@@ -7065,16 +6473,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#init", this ); }
             methods: {
                 /*Bluzzle.Presentation.GameHud.ModeLabel:static start.*/
                 ModeLabel: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ModeLabel", this ); }
-
                     return (mode === Bluzzle.Presentation.GameMode.Puzzle) ? "MOSAIC" : System.Enum.toString(Bluzzle.Presentation.GameMode, mode).toUpperCase();
                 },
                 /*Bluzzle.Presentation.GameHud.ModeLabel:static end.*/
 
                 /*Bluzzle.Presentation.GameHud.GardenArt:static start.*/
                 GardenArt: function (rect, artwork) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#GardenArt", this ); }
-
                     var graphic = rect.gameObject.AddComponent(Bluzzle.Presentation.GardenArtGraphic);
                     graphic.Configure(artwork);
                     return graphic;
@@ -7083,8 +6487,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#GardenArt", this ); }
 
                 /*Bluzzle.Presentation.GameHud.RectFromPoints:static start.*/
                 RectFromPoints: function (a, b) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#RectFromPoints", this ); }
-
                     var min = new pc.Vec2( Math.min( a.x, b.x ), Math.min( a.y, b.y ) );
                     var max = new pc.Vec2( Math.max( a.x, b.x ), Math.max( a.y, b.y ) );
                     return UnityEngine.Rect.MinMaxRect(min.x, min.y, max.x, max.y);
@@ -7093,8 +6495,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#RectFromPoints", this ); }
 
                 /*Bluzzle.Presentation.GameHud.Dispose:static start.*/
                 Dispose: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Dispose", this ); }
-
                     if (UnityEngine.Application.isPlaying) {
                         UnityEngine.Object.Destroy(value);
                     } else {
@@ -7135,6 +6535,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Dispose", this ); }
             flipBloom: null,
             mosaicFlourish: null,
             coach: null,
+            coachShowsHintBudget: false,
             bloomCells: null,
             levelPicker: null,
             lastSafeArea: null,
@@ -7143,16 +6544,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Dispose", this ); }
         props: {
             IsTransitioning: {
                 get: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#IsTransitioning#get", this ); }
-
                     return UnityEngine.Object.op_Implicit(this.transition) && this.transition.gameObject.activeSelf;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#init", this ); }
-
                 this.lastSafeArea = new UnityEngine.Rect();
                 this.lastScreenSize = new UnityEngine.Vector2Int();
                 this.displayedClock = -1;
@@ -7162,8 +6559,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#init", this ); }
         methods: {
             /*Bluzzle.Presentation.GameHud.LateUpdate start.*/
             LateUpdate: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LateUpdate", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.game) && UnityEngine.Object.op_Implicit(this.game.Presentation)) {
                     if (this.applyPage) {
                         this.game.Presentation.Apply(this.pageTemplate, this.page);
@@ -7179,8 +6574,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LateUpdate", this ); }
 
             /*Bluzzle.Presentation.GameHud.Initialize start.*/
             Initialize: function (session, config, animator, camera) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Initialize", this ); }
-
                 this.game = session;
                 this.tuning = config;
                 this.motion = animator;
@@ -7205,8 +6598,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Initialize", this ); }
 
             /*Bluzzle.Presentation.GameHud.Navigate start.*/
             Navigate: function (changeScreen) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Navigate", this ); }
-
                 if (this.IsTransitioning) {
                     return;
                 }
@@ -7240,8 +6631,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Navigate", this ); }
 
             /*Bluzzle.Presentation.GameHud.ApplySafeArea start.*/
             ApplySafeArea: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ApplySafeArea", this ); }
-
                 var $t, $t1;
                 if (UnityEngine.Object.op_Implicit(this.root) && UnityEngine.Screen.width > 0 && UnityEngine.Screen.height > 0) {
                     var safe = Bluzzle.Presentation.PlayfieldMetrics.SafeRect(this.game.Camera);
@@ -7263,8 +6652,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ApplySafeArea", this ); }
 
             /*Bluzzle.Presentation.GameHud.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Update", this ); }
-
                 if (this.lastScreenSize.x !== UnityEngine.Screen.width || this.lastScreenSize.y !== UnityEngine.Screen.height || UnityEngine.Rect.op_Inequality(this.lastSafeArea.$clone(), UnityEngine.Screen.safeArea.$clone())) {
                     this.ApplySafeArea();
                 }
@@ -7273,8 +6660,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Update", this ); }
 
             /*Bluzzle.Presentation.GameHud.Stretch start.*/
             Stretch: function (title, parent) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Stretch", this ); }
-
                 var $t, $t1;
                 var node = new UnityEngine.GameObject.$ctor3(title, UnityEngine.RectTransform).GetComponent(UnityEngine.RectTransform);
                 node.SetParent(parent, false);
@@ -7287,8 +6672,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Stretch", this ); }
 
             /*Bluzzle.Presentation.GameHud.Rect start.*/
             Rect: function (title, parent, x, y, width, height, bottom) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Rect", this ); }
-
                 var $t, $t1;
                 if (bottom === void 0) { bottom = false; }
                 var node = new UnityEngine.GameObject.$ctor4(title, [UnityEngine.RectTransform, UnityEngine.CanvasRenderer]).GetComponent(UnityEngine.RectTransform);
@@ -7303,8 +6686,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Rect", this ); }
 
             /*Bluzzle.Presentation.GameHud.Box start.*/
             Box: function (parent, x, y, width, height, color, radius, bottom) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Box", this ); }
-
                 if (radius === void 0) { radius = 28.0; }
                 if (bottom === void 0) { bottom = false; }
                 var rect = this.Rect("Rounded surface", parent, x, y, width, height, bottom);
@@ -7319,8 +6700,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Box", this ); }
 
             /*Bluzzle.Presentation.GameHud.Label start.*/
             Label: function (parent, value, x, y, size, color, width, height, bottom) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Label", this ); }
-
                 if (width === void 0) { width = 850.0; }
                 if (height === void 0) { height = 130.0; }
                 if (bottom === void 0) { bottom = false; }
@@ -7343,8 +6722,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Label", this ); }
 
             /*Bluzzle.Presentation.GameHud.Icon start.*/
             Icon: function (parent, symbol, x, y, size, color, bottom) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Icon", this ); }
-
                 if (bottom === void 0) { bottom = false; }
                 var rect = this.Rect(System.Enum.toString(Bluzzle.Presentation.Symbol, symbol), parent, x, y, size, size, bottom);
                 var graphic = rect.gameObject.AddComponent(Bluzzle.Presentation.SymbolGraphic);
@@ -7357,8 +6734,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Icon", this ); }
 
             /*Bluzzle.Presentation.GameHud.Button start.*/
             Button: function (parent, title, x, y, width, height, color, action, icon, bottom, textSize, radius) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Button", this ); }
-
                 var $t, $t1;
                 if (icon === void 0) { icon = null; }
                 if (bottom === void 0) { bottom = false; }
@@ -7399,16 +6774,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Button", this ); }
 
             /*Bluzzle.Presentation.GameHud.Circle start.*/
             Circle: function (parent, symbol, x, y, size, action) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Circle", this ); }
-
                 this.Button(parent, "", x, y, size, size, Bluzzle.Presentation.GameHud.Slate.$clone(), action, symbol, false, 49.0, size * 0.5);
             },
             /*Bluzzle.Presentation.GameHud.Circle end.*/
 
             /*Bluzzle.Presentation.GameHud.NewPage start.*/
             NewPage: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#NewPage", this ); }
-
                 this.ClearHint();
                 this.ClearRecovery();
                 this.CloseOverlay(true);
@@ -7423,6 +6794,7 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#NewPage", this ); }
                     Bluzzle.Presentation.GameHud.Dispose(this.page.gameObject);
                 }
                 this.coach = null;
+                this.coachShowsHintBudget = false;
                 this.recoveryArt = ((this.guide = ((this.trayReturnArt = null))));
                 this.flipBloom = null;
                 this.mosaicFlourish = null;
@@ -7436,8 +6808,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#NewPage", this ); }
 
             /*Bluzzle.Presentation.GameHud.Menu start.*/
             Menu: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Menu", this ); }
-
                 this.NewPage();
                 this.pageTemplate = "Menu UI";
                 this.applyPage = true;
@@ -7450,8 +6820,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Menu", this ); }
 
             /*Bluzzle.Presentation.GameHud.TextButton start.*/
             TextButton: function (parent, title, x, y, width, height, size, action) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#TextButton", this ); }
-
                 var label = this.Label(parent, title, x, y, size, Bluzzle.Presentation.GameHud.Muted.$clone(), width, height);
                 label.raycastTarget = true;
                 var button = label.gameObject.AddComponent(UnityEngine.UI.Button);
@@ -7467,8 +6835,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#TextButton", this ); }
 
             /*Bluzzle.Presentation.GameHud.ModeCard start.*/
             ModeCard: function (y, mode, color) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ModeCard", this ); }
-
                 var title = Bluzzle.Presentation.GameHud.ModeLabel(mode);
                 var card = this.Button(this.page, (title || "") + " card", 450.0, y, 760.0, 246.0, Bluzzle.Presentation.GameHud.Paper.$clone(), Bridge.fn.bind(this, function () {
                     this.game.ShowLevels(mode);
@@ -7496,8 +6862,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ModeCard", this ); }
 
             /*Bluzzle.Presentation.GameHud.Play start.*/
             Play: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Play", this ); }
-
                 this.NewPage();
                 this.pageTemplate = (System.Enum.toString(Bluzzle.Presentation.GameMode, this.game.Mode) || "") + " UI";
                 this.applyPage = true;
@@ -7530,8 +6894,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Play", this ); }
 
             /*Bluzzle.Presentation.GameHud.Stats start.*/
             Stats: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Stats", this ); }
-
                 var $t, $t1;
                 if (!UnityEngine.Object.op_Implicit(this.clockLabel) || !UnityEngine.Object.op_Implicit(this.movesLabel)) {
                     return;
@@ -7561,8 +6923,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Stats", this ); }
 
             /*Bluzzle.Presentation.GameHud.Modal start.*/
             Modal: function (title, height) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Modal", this ); }
-
                 if (height === void 0) { height = 900.0; }
                 this.CloseOverlay();
                 this.overlayTemplate = title;
@@ -7593,8 +6953,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Modal", this ); }
 
             /*Bluzzle.Presentation.GameHud.RelayoutResult start.*/
             RelayoutResult: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#RelayoutResult", this ); }
-
                 this.LayoutBloom();
                 if (UnityEngine.Object.op_Implicit(this.mosaicFlourish)) {
                     this.motion.Cancel(this.mosaicFlourish);
@@ -7605,8 +6963,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#RelayoutResult", this ); }
 
             /*Bluzzle.Presentation.GameHud.CloseOverlay start.*/
             CloseOverlay: function (immediate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#CloseOverlay", this ); }
-
                 if (immediate === void 0) { immediate = false; }
                 if (UnityEngine.Object.op_Implicit(this.overlay)) {
                     var old = this.overlay;
@@ -7634,8 +6990,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#CloseOverlay", this ); }
 
             /*Bluzzle.Presentation.GameHud.Pause start.*/
             Pause: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Pause", this ); }
-
                 this.Modal("PAUSED");
                 this.Button(this.modal, "RESUME", 450.0, 600.0, 622.0, 136.0, Bluzzle.Presentation.GameHud.Gold.$clone(), Bridge.fn.cacheBind(this.game, this.game.Resume), Bluzzle.Presentation.Symbol.Play);
                 this.Button(this.modal, "RESTART", 450.0, 768.0, 622.0, 136.0, Bluzzle.Presentation.GameHud.Slate.$clone(), Bridge.fn.cacheBind(this.game, this.game.RequestRestart), Bluzzle.Presentation.Symbol.Restart);
@@ -7656,8 +7010,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Pause", this ); }
 
             /*Bluzzle.Presentation.GameHud.Settings start.*/
             Settings: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Settings", this ); }
-
                 this.Modal("SETTINGS", 686.0);
                 this.SettingRow("MUSIC", 695.0, Bluzzle.Presentation.Symbol.Music, this.game.Audio.MusicEnabled, Bridge.fn.bind(this, function () {
                     this.game.Audio.SetMusic(!this.game.Audio.MusicEnabled);
@@ -7676,8 +7028,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Settings", this ); }
 
             /*Bluzzle.Presentation.GameHud.SettingRow start.*/
             SettingRow: function (title, y, symbol, value, action) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#SettingRow", this ); }
-
                 this.Button(this.modal, "", 450.0, y, 666.0, 128.0, UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(238, 243, 230, 255)), action);
                 this.Box(this.modal, 181.0, y, 88.0, 88.0, Bluzzle.Presentation.GameHud.Slate.$clone(), 25.0);
                 this.Icon(this.modal, symbol, 181.0, y, 55.0, Bluzzle.Presentation.GameHud.White.$clone());
@@ -7690,8 +7040,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#SettingRow", this ); }
 
             /*Bluzzle.Presentation.GameHud.Defeat start.*/
             Defeat: function (reason) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Defeat", this ); }
-
                 this.Modal((reason === Bluzzle.Presentation.RoundFailure.TimeUp) ? "TIME UP" : "OUT OF MOVES", 590.0);
                 this.Button(this.modal, "TRY AGAIN", 450.0, 805.0, 622.0, 126.0, Bluzzle.Presentation.GameHud.Gold.$clone(), Bridge.fn.cacheBind(this.game, this.game.Restart), Bluzzle.Presentation.Symbol.Restart, false, 44.0);
                 this.Button(this.modal, "MENU", 450.0, 966.0, 622.0, 126.0, Bluzzle.Presentation.GameHud.Slate.$clone(), Bridge.fn.bind(this, function () {
@@ -7707,8 +7055,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Defeat", this ); }
 
             /*Bluzzle.Presentation.GameHud.GardenFinish start.*/
             GardenFinish: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#GardenFinish", this ); }
-
                 this.NewPage();
                 this.pageTemplate = "Garden finish UI";
                 this.applyPage = true;
@@ -7737,8 +7083,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#GardenFinish", this ); }
 
             /*Bluzzle.Presentation.GameHud.ShowFlipBloom start.*/
             ShowFlipBloom: function (finalCells) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowFlipBloom", this ); }
-
                 if (finalCells != null && finalCells.length !== 0) {
                     this.bloomCells = finalCells;
                     this.flipBloom = this.Stretch("Flip celebration", this.page).gameObject.AddComponent(Bluzzle.Presentation.FlipBloomGraphic);
@@ -7754,8 +7098,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowFlipBloom", this ); }
 
             /*Bluzzle.Presentation.GameHud.LayoutBloom start.*/
             LayoutBloom: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LayoutBloom", this ); }
-
                 var $t;
                 if (UnityEngine.Object.op_Implicit(this.flipBloom) && this.bloomCells != null) {
                     var layer = this.flipBloom.rectTransform;
@@ -7787,8 +7129,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LayoutBloom", this ); }
 
             /*Bluzzle.Presentation.GameHud.ShowMosaicFlourish start.*/
             ShowMosaicFlourish: function (puzzle) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowMosaicFlourish", this ); }
-
                 var $t, $t1, $t2;
                 var Project = null;
                 if (!UnityEngine.Application.isPlaying || puzzle.Target.Count === 0) {
@@ -7883,8 +7223,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowMosaicFlourish", this );
 
             /*Bluzzle.Presentation.GameHud.ShowHint start.*/
             ShowHint: function (piece, origin, slot) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowHint", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.hintArt)) {
                     this.hintArt = Bluzzle.Presentation.GameHud.GardenArt(this.Stretch("Hint overlay", this.root), Bluzzle.Presentation.GardenArtGraphic.Artwork.Hint);
                 }
@@ -7907,8 +7245,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowHint", this ); }
 
             /*Bluzzle.Presentation.GameHud.HintCells start.*/
             HintCells: function (piece, origin, layer) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#HintCells", this ); }
-
                 var $t;
                 var targets = System.Array.init(piece.Cells.length, function (){
                     return new UnityEngine.Rect();
@@ -7926,8 +7262,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#HintCells", this ); }
 
             /*Bluzzle.Presentation.GameHud.ShowPlacementGuide start.*/
             ShowPlacementGuide: function (piece, slot, origin, rotate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowPlacementGuide", this ); }
-
                 var art = this.GuideArt();
                 var layer = art.rectTransform;
                 var tray = this.game.View.transform.TransformPoint$1(this.game.View.TrayCenter(slot));
@@ -7940,8 +7274,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowPlacementGuide", this );
 
             /*Bluzzle.Presentation.GameHud.ShowReturnGuide start.*/
             ShowReturnGuide: function (piece, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowReturnGuide", this ); }
-
                 var art = this.GuideArt();
                 var layer = art.rectTransform;
                 var source = this.LocalPoint(UnityEngine.Vector2.FromVector3(this.game.Camera.WorldToScreenPoint(this.game.View.PieceCenter(piece, origin))), layer);
@@ -7952,8 +7284,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowReturnGuide", this ); }
 
             /*Bluzzle.Presentation.GameHud.GuideArt start.*/
             GuideArt: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#GuideArt", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.guide)) {
                     this.guide = Bluzzle.Presentation.GameHud.GardenArt(this.Stretch("Gesture guide", this.page), Bluzzle.Presentation.GardenArtGraphic.Artwork.Gesture);
                 }
@@ -7964,8 +7294,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#GuideArt", this ); }
 
             /*Bluzzle.Presentation.GameHud.SetGuideVisible start.*/
             SetGuideVisible: function (visible) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#SetGuideVisible", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.guide)) {
                     this.guide.gameObject.SetActive(visible && this.guide.HasGesture);
                 }
@@ -7974,8 +7302,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#SetGuideVisible", this ); }
 
             /*Bluzzle.Presentation.GameHud.ClearGuide start.*/
             ClearGuide: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ClearGuide", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.guide)) {
                     this.guide.ClearGesture();
                 }
@@ -7984,8 +7310,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ClearGuide", this ); }
 
             /*Bluzzle.Presentation.GameHud.ShowTrayReturnCue start.*/
             ShowTrayReturnCue: function (visible, ready) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowTrayReturnCue", this ); }
-
                 if (!visible) {
                     if (UnityEngine.Object.op_Implicit(this.trayReturnArt)) {
                         this.trayReturnArt.gameObject.SetActive(false);
@@ -8008,8 +7332,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowTrayReturnCue", this ); 
 
             /*Bluzzle.Presentation.GameHud.ShowRecovery start.*/
             ShowRecovery: function (piece, origin) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowRecovery", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.recoveryArt)) {
                     this.recoveryArt = Bluzzle.Presentation.GameHud.GardenArt(this.Stretch("Mosaic recovery highlight", this.page), Bluzzle.Presentation.GardenArtGraphic.Artwork.Recovery);
                 }
@@ -8021,8 +7343,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowRecovery", this ); }
 
             /*Bluzzle.Presentation.GameHud.ClearRecovery start.*/
             ClearRecovery: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ClearRecovery", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.recoveryArt) && this.recoveryArt.gameObject.activeSelf) {
                     this.recoveryArt.gameObject.SetActive(false);
                     if (UnityEngine.Object.op_Implicit(this.coach)) {
@@ -8033,18 +7353,32 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ClearRecovery", this ); }
             },
             /*Bluzzle.Presentation.GameHud.ClearRecovery end.*/
 
-            /*Bluzzle.Presentation.GameHud.UndoNotice start.*/
-            UndoNotice: function (message) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#UndoNotice", this ); }
-
+            /*Bluzzle.Presentation.GameHud.MoveNotice start.*/
+            MoveNotice: function (message) {
                 this.ShowCoach(message, false);
             },
-            /*Bluzzle.Presentation.GameHud.UndoNotice end.*/
+            /*Bluzzle.Presentation.GameHud.MoveNotice end.*/
+
+            /*Bluzzle.Presentation.GameHud.HintBudgetNotice start.*/
+            HintBudgetNotice: function (available, required) {
+                this.ShowCoach(System.String.format("\u5269 {0} \u6b65\uff0c\u8fc7\u5173\u8fd8\u8981 {1} \u6b65", Bridge.box(available, System.Int32), Bridge.box(required, System.Int32)), false);
+                this.coachShowsHintBudget = true;
+            },
+            /*Bluzzle.Presentation.GameHud.HintBudgetNotice end.*/
+
+            /*Bluzzle.Presentation.GameHud.ClearHintBudgetNotice start.*/
+            ClearHintBudgetNotice: function () {
+                if (this.coachShowsHintBudget && UnityEngine.Object.op_Implicit(this.coach)) {
+                    this.coachShowsHintBudget = false;
+                    this.motion.Cancel(this.coach);
+                    this.coach.gameObject.SetActive(false);
+                }
+            },
+            /*Bluzzle.Presentation.GameHud.ClearHintBudgetNotice end.*/
 
             /*Bluzzle.Presentation.GameHud.ShowCoach start.*/
             ShowCoach: function (message, persistent) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowCoach", this ); }
-
+                this.coachShowsHintBudget = false;
                 if (!UnityEngine.Object.op_Implicit(this.coach)) {
                     this.coach = this.Label(this.page, message, 450.0, 248.0, 32.0, Bluzzle.Presentation.GameHud.WarningInk.$clone(), 690.0, 51.0);
                     this.coach.gameObject.name = "Move feedback";
@@ -8071,8 +7405,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ShowCoach", this ); }
 
             /*Bluzzle.Presentation.GameHud.HideHintSource start.*/
             HideHintSource: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#HideHintSource", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.hintArt)) {
                     this.hintArt.HideSource();
                 }
@@ -8081,8 +7413,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#HideHintSource", this ); }
 
             /*Bluzzle.Presentation.GameHud.ClearHint start.*/
             ClearHint: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ClearHint", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.hintArt)) {
                     this.hintArt.gameObject.SetActive(false);
                 }
@@ -8091,8 +7421,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#ClearHint", this ); }
 
             /*Bluzzle.Presentation.GameHud.LocalPoint start.*/
             LocalPoint: function (screen, target) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LocalPoint", this ); }
-
                 var point = { v : new UnityEngine.Vector2() };
                 UnityEngine.RectTransformUtility.ScreenPointToLocalPointInRectangle(target, screen, this.game.Camera, point);
                 return point.v.$clone();
@@ -8101,8 +7429,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LocalPoint", this ); }
 
             /*Bluzzle.Presentation.GameHud.Levels start.*/
             Levels: function (mode) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Levels", this ); }
-
                 var $t, $t1;
                 this.CloseOverlay(true);
                 this.overlayTemplate = null;
@@ -8176,8 +7502,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#Levels", this ); }
 
             /*Bluzzle.Presentation.GameHud.LevelTile start.*/
             LevelTile: function (panel, mode, level, x, y, width, height, difficulty, tint) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LevelTile", this ); }
-
                 var selected = this.game.LevelFor(mode) === level;
                 var completed = this.game.IsCompleted(mode, level);
                 var face = (selected ? UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(249, 217, 143, 255)) : tint.$clone());
@@ -8210,8 +7534,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LevelTile", this ); }
 
             /*Bluzzle.Presentation.GameHud.LayoutLevelPicker start.*/
             LayoutLevelPicker: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LayoutLevelPicker", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.levelPicker)) {
                     var fit = UnityEngine.Mathf.Min(1.0, this.root.rect.width / 850.0, this.root.rect.height / 1140.0);
                     if (fit > 0.0) {
@@ -8223,8 +7545,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#LayoutLevelPicker", this ); 
 
             /*Bluzzle.Presentation.GameHud.RestartConfirm start.*/
             RestartConfirm: function (paused) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#RestartConfirm", this ); }
-
                 if (paused === void 0) { paused = false; }
                 this.Modal("RESTART LEVEL?", 510.0);
                 this.Label(this.modal, "Start this level from the beginning?", 450.0, 725.0, 36.0, Bluzzle.Presentation.GameHud.Ink.$clone(), 608.0, 105.0);
@@ -8235,8 +7555,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#RestartConfirm", this ); }
 
             /*Bluzzle.Presentation.GameHud.OnDestroy start.*/
             OnDestroy: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#OnDestroy", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.inkMaterial)) {
                     Bluzzle.Presentation.GameHud.Dispose(this.inkMaterial);
                 }
@@ -8286,15 +7604,15 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameHud#OnDestroy", this ); }
                 LevelPrefix: null,
                 LevelFormat: null,
                 MovesFormat: null,
+                HintBudgetFormat: null,
                 SimplifiedChinese: null
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameText#init", this ); }
-
                     this.LevelPrefix = "LEVEL ";
                     this.LevelFormat = "\u7b2c {0} \u5173";
                     this.MovesFormat = "\u5269 {0} \u6b65";
+                    this.HintBudgetFormat = "\u5269 {0} \u6b65\uff0c\u8fc7\u5173\u8fd8\u8981 {1} \u6b65";
                     this.SimplifiedChinese = function (_o1) {
                             _o1.setItem("BLUZZLE", "Puzzle");
                             _o1.setItem("FLIP", "\u82b1\u6735\u7ffb\u8f6c");
@@ -8351,8 +7669,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameText#init", this ); }
             methods: {
                 /*Bluzzle.Presentation.GameText.Display:static start.*/
                 Display: function (label) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameText#Display", this ); }
-
                     if (System.String.isNullOrEmpty(label)) {
                         return label;
                     }
@@ -8381,8 +7697,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GameText#Display", this ); }
             methods: {
                 /*Bluzzle.Presentation.GardenArtGraphic.Disc:static start.*/
                 Disc: function (mesh, center, radius, tint, sides) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Disc", this ); }
-
                     if (sides === void 0) { sides = 16; }
                     var first = mesh.currentVertCount;
                     mesh.AddVert$1(UnityEngine.Vector3.FromVector2(center), UnityEngine.Color32.op_Implicit$1(tint), pc.Vec2.ZERO.clone());
@@ -8396,8 +7710,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Disc", this ); }
 
                 /*Bluzzle.Presentation.GardenArtGraphic.Brackets:static start.*/
                 Brackets: function (mesh, cell, recovery) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Brackets", this ); }
-
                     var outline = new UnityEngine.Color32.$ctor1(48, 66, 49, 255);
                     var ivory = (recovery ? new UnityEngine.Color32.$ctor1(255, 200, 166, 255) : new UnityEngine.Color32.$ctor1(255, 232, 157, 255));
                     Bluzzle.Presentation.GardenArtGraphic.Brackets$1(mesh, cell.$clone(), UnityEngine.Color32.op_Implicit(outline.$clone()), UnityEngine.Color32.op_Implicit(ivory.$clone()));
@@ -8406,8 +7718,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Brackets", this ); 
 
                 /*Bluzzle.Presentation.GardenArtGraphic.Brackets$1:static start.*/
                 Brackets$1: function (mesh, cell, outline, ivory) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Brackets$1", this ); }
-
                     var length = Math.max(8.0, Math.min(UnityEngine.Mathf.Min(cell.width, cell.height) * 0.3, 26.0));
                     for (var sx = -1; sx <= 1; sx = (sx + 2) | 0) {
                         for (var sy = -1; sy <= 1; sy = (sy + 2) | 0) {
@@ -8425,8 +7735,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Brackets$1", this )
 
                 /*Bluzzle.Presentation.GardenArtGraphic.Segment:static start.*/
                 Segment: function (mesh, a, b, thickness, tint, roundCaps) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Segment", this ); }
-
                     if (roundCaps === void 0) { roundCaps = false; }
                     var axis = (b.$clone().sub( a )).clone().normalize().$clone();
                     var normal = new pc.Vec2( 0.0 - axis.y, axis.x ).scale( (thickness * 0.5) );
@@ -8443,8 +7751,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Segment", this ); }
 
                 /*Bluzzle.Presentation.GardenArtGraphic.Leaf:static start.*/
                 Leaf: function (mesh, center, angle, length, width, tint) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Leaf", this ); }
-
                     var radians = angle * (0.0174532924);
                     var axis = new pc.Vec2( Math.cos(radians), Math.sin(radians) );
                     var normal = new pc.Vec2( 0.0 - axis.y, axis.x );
@@ -8482,8 +7788,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Leaf", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#init", this ); }
-
                 this.tray = new UnityEngine.Rect();
                 this.gestureSource = new UnityEngine.Vector2();
                 this.gestureDestination = new UnityEngine.Vector2();
@@ -8494,8 +7798,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#init", this ); }
         methods: {
             /*Bluzzle.Presentation.GardenArtGraphic.SetReturnArea start.*/
             SetReturnArea: function (area) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#SetReturnArea", this ); }
-
                 this.returnArea = area.$clone();
                 this.SetVerticesDirty();
             },
@@ -8503,8 +7805,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#SetReturnArea", thi
 
             /*Bluzzle.Presentation.GardenArtGraphic.SetReturnReady start.*/
             SetReturnReady: function (ready) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#SetReturnReady", this ); }
-
                 if (this.returnReady !== ready) {
                     this.returnReady = ready;
                     this.SetVerticesDirty();
@@ -8514,8 +7814,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#SetReturnReady", th
 
             /*Bluzzle.Presentation.GardenArtGraphic.Configure start.*/
             Configure: function (kind) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Configure", this ); }
-
                 this.artwork = kind;
                 this.raycastTarget = false;
                 this.SetVerticesDirty();
@@ -8524,8 +7822,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Configure", this );
 
             /*Bluzzle.Presentation.GardenArtGraphic.ShowHint start.*/
             ShowHint: function (cells, source) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ShowHint", this ); }
-
                 this.destinations = cells;
                 this.tray = source.$clone();
                 this.SetVerticesDirty();
@@ -8534,8 +7830,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ShowHint", this ); 
 
             /*Bluzzle.Presentation.GardenArtGraphic.HideSource start.*/
             HideSource: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#HideSource", this ); }
-
                 if (this.tray.width !== 0.0) {
                     this.tray = Bridge.getDefaultValue(UnityEngine.Rect);
                     this.SetVerticesDirty();
@@ -8545,8 +7839,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#HideSource", this )
 
             /*Bluzzle.Presentation.GardenArtGraphic.ShowGesture start.*/
             ShowGesture: function (source, destination, cells, tap, reducedMotion) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ShowGesture", this ); }
-
                 this.gestureSource = source.$clone();
                 this.gestureDestination = destination.$clone();
                 this.destinations = cells;
@@ -8560,8 +7852,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ShowGesture", this 
 
             /*Bluzzle.Presentation.GardenArtGraphic.ClearGesture start.*/
             ClearGesture: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ClearGesture", this ); }
-
                 this.HasGesture = false;
                 Bridge.ensureBaseProperty(this, "gameObject").$UnityEngine$Component$gameObject.SetActive(false);
             },
@@ -8569,8 +7859,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ClearGesture", this
 
             /*Bluzzle.Presentation.GardenArtGraphic.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Update", this ); }
-
                 if (this.artwork === Bluzzle.Presentation.GardenArtGraphic.Artwork.Gesture && this.HasGesture && !this.staticGesture) {
                     this.SetVerticesDirty();
                 }
@@ -8579,8 +7867,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Update", this ); }
 
             /*Bluzzle.Presentation.GardenArtGraphic.ShowStem start.*/
             ShowStem: function (points, branches, unit) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ShowStem", this ); }
-
                 this.stem = points;
                 this.shoots = branches;
                 this.stemUnit = unit;
@@ -8590,8 +7876,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#ShowStem", this ); 
 
             /*Bluzzle.Presentation.GardenArtGraphic.Reveal start.*/
             Reveal: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Reveal", this ); }
-
                 this.progress = value;
                 this.SetVerticesDirty();
             },
@@ -8599,8 +7883,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#Reveal", this ); }
 
             /*Bluzzle.Presentation.GardenArtGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#OnPopulateMesh", this ); }
-
                 var $t;
                 mesh.Clear();
                 if (this.artwork === Bluzzle.Presentation.GardenArtGraphic.Artwork.TrayReturn) {
@@ -8700,8 +7982,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#OnPopulateMesh", th
 
             /*Bluzzle.Presentation.GardenArtGraphic.DrawGesture start.*/
             DrawGesture: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#DrawGesture", this ); }
-
                 var $t, $t1;
                 var HandStroke = null;
                 var ArcPoint = null;
@@ -8795,8 +8075,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#DrawGesture", this 
 
             /*Bluzzle.Presentation.GardenArtGraphic.DrawReturnArea start.*/
             DrawReturnArea: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#DrawReturnArea", this ); }
-
                 var ink = (this.returnReady ? new UnityEngine.Color32.$ctor1(61, 107, 76, 245) : new UnityEngine.Color32.$ctor1(102, 131, 96, 150));
                 var cream = (this.returnReady ? new UnityEngine.Color32.$ctor1(255, 248, 209, 250) : new UnityEngine.Color32.$ctor1(252, 245, 220, 175));
                 Bluzzle.Presentation.GardenArtGraphic.Brackets$1(mesh, this.returnArea.$clone(), UnityEngine.Color32.op_Implicit(ink.$clone()), UnityEngine.Color32.op_Implicit(cream.$clone()));
@@ -8845,8 +8123,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.GardenArtGraphic#DrawReturnArea", th
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#init", this ); }
-
                     this.Honey = new UnityEngine.Color();
                     this.Ivory = new UnityEngine.Color();
                     this.Honey = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(231, 168, 68, 255));
@@ -8858,16 +8134,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#init", this );
             methods: {
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.FlowerSpots:static start.*/
                 FlowerSpots: function (plate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#FlowerSpots", this ); }
-
                     return Bluzzle.Presentation.MosaicFlourishGraphic.AtlasSpots[Bluzzle.Presentation.MosaicFlourishGraphic.Theme(plate)];
                 },
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.FlowerSpots:static end.*/
 
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Petal:static start.*/
                 Petal: function (mesh, from, axis, length, width, edge, core) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Petal", this ); }
-
                     var normal = new pc.Vec2( 0.0 - axis.y, axis.x );
                     var first = mesh.currentVertCount;
                     mesh.AddVert$1(UnityEngine.Vector3.FromVector2(from.$clone().add( axis.$clone().scale( length ).scale( 0.61 ) )), UnityEngine.Color32.op_Implicit$1(core), pc.Vec2.ZERO.clone());
@@ -8883,8 +8155,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Petal", this )
 
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Spark:static start.*/
                 Spark: function (mesh, point, size, center, edge) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Spark", this ); }
-
                     var first = mesh.currentVertCount;
                     mesh.AddVert$1(UnityEngine.Vector3.FromVector2(point), UnityEngine.Color32.op_Implicit$1(center), pc.Vec2.ZERO.clone());
                     for (var i = 0; i < 8; i = (i + 1) | 0) {
@@ -8896,32 +8166,24 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Spark", this )
 
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Axis:static start.*/
                 Axis: function (angle) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Axis", this ); }
-
                     return new pc.Vec2( Math.cos(angle), Math.sin(angle) );
                 },
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Axis:static end.*/
 
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Theme:static start.*/
                 Theme: function (plate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Theme", this ); }
-
                     return Math.max(0, Math.min(plate, ((Bluzzle.Presentation.MosaicFlourishGraphic.PetalColors.length - 1) | 0)));
                 },
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Theme:static end.*/
 
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.SmoothFade:static start.*/
                 SmoothFade: function (time, from, to) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#SmoothFade", this ); }
-
                     return pc.math.smoothstep(0.0, 1.0, pc.math.inverseLerp(from, to, time));
                 },
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.SmoothFade:static end.*/
 
                 /*Bluzzle.Presentation.MosaicFlourishGraphic.Tint:static start.*/
                 Tint: function (color, alpha) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Tint", this ); }
-
                     color.a *= alpha;
                     return color.$clone();
                 },
@@ -8939,16 +8201,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Tint", this );
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#init", this ); }
-
                 this.origin = new UnityEngine.Vector2();
             }
         },
         methods: {
             /*Bluzzle.Presentation.MosaicFlourishGraphic.Arrange start.*/
             Arrange: function (path, flower, tilePitch, plate) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Arrange", this ); }
-
                 this.trail = path;
                 this.origin = flower.$clone();
                 this.unit = Math.max(62.0, Math.min(tilePitch, 123.0));
@@ -8960,8 +8218,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Arrange", this
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.Reveal start.*/
             Reveal: function (value) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Reveal", this ); }
-
                 this.progress = value;
                 this.SetVerticesDirty();
             },
@@ -8969,8 +8225,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Reveal", this 
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#OnPopulateMesh", this ); }
-
                 mesh.Clear();
                 if (this.trail != null && !(this.progress <= 0.0) && !(this.progress >= 1.0)) {
                     this.DrawThread(mesh);
@@ -8983,8 +8237,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#OnPopulateMesh
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.DrawThread start.*/
             DrawThread: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#DrawThread", this ); }
-
                 var travel = this.Ease(0.0, 0.37);
                 var opacity = this.Ease(0.0, 0.1) * (1.0 - this.Ease(0.37, 0.61));
                 if (opacity <= 0.0) {
@@ -9008,8 +8260,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#DrawThread", t
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.ThreadPoint start.*/
             ThreadPoint: function (at) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#ThreadPoint", this ); }
-
                 if (this.trail.length < 2 || (this.trail.length === 2 && pc.Vec2.equals( this.trail[0], this.trail[1] ))) {
                     var angle = (1.0 - at) * 3.14159274 * 1.65;
                     return this.origin.$clone().add( new pc.Vec2( Math.cos(angle), Math.sin(angle) ).scale( this.unit ).scale( (1.0 - at) ).scale( 0.48 ) );
@@ -9025,8 +8275,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#ThreadPoint", 
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.DrawCrown start.*/
             DrawCrown: function (mesh, center) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#DrawCrown", this ); }
-
                 var lift = this.Ease(0.26, 0.52);
                 var opacity = this.Ease(0.25, 0.39) * (1.0 - this.Ease(0.62, 0.89));
                 if (opacity <= 0.0) {
@@ -9064,8 +8312,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#DrawCrown", th
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.DrawDrift start.*/
             DrawDrift: function (mesh, crown) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#DrawDrift", this ); }
-
                 for (var i = 0; i < 16; i = (i + 1) | 0) {
                     var life = pc.math.inverseLerp(0.46 + (i % 4) * 0.037, 1.0, this.progress);
                     if (!(life <= 0.0)) {
@@ -9088,8 +8334,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#DrawDrift", th
 
             /*Bluzzle.Presentation.MosaicFlourishGraphic.Ease start.*/
             Ease: function (from, to) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Ease", this ); }
-
                 return Bluzzle.Presentation.MosaicFlourishGraphic.SmoothFade(this.progress, from, to);
             },
             /*Bluzzle.Presentation.MosaicFlourishGraphic.Ease end.*/
@@ -9106,16 +8350,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.MosaicFlourishGraphic#Ease", this );
             methods: {
                 /*Bluzzle.Presentation.Motion.Cubic:static start.*/
                 Cubic: function (t) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Cubic", this ); }
-
                     return 1.0 - Math.pow(1.0 - t, 3.0);
                 },
                 /*Bluzzle.Presentation.Motion.Cubic:static end.*/
 
                 /*Bluzzle.Presentation.Motion.Back:static start.*/
                 Back: function (t) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Back", this ); }
-
                     var u = t - 1.0;
                     return 1.0 + 2.70158 * u * u * u + 1.70158 * u * u;
                 },
@@ -9123,8 +8363,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Back", this ); }
 
                 /*Bluzzle.Presentation.Motion.Spring:static start.*/
                 Spring: function (t) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Spring", this ); }
-
                     return 1.0 - UnityEngine.Mathf.Exp(-8.0 * t) * Math.cos(12.0 * t);
                 },
                 /*Bluzzle.Presentation.Motion.Spring:static end.*/
@@ -9139,8 +8377,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Spring", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#init", this ); }
-
                 this.tracks = new (System.Collections.Generic.List$1(Bluzzle.Presentation.Motion.Track)).ctor();
                 this.frameTracks = new (System.Collections.Generic.List$1(Bluzzle.Presentation.Motion.Track)).ctor();
             }
@@ -9148,8 +8384,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#init", this ); }
         methods: {
             /*Bluzzle.Presentation.Motion.Animate start.*/
             Animate: function (owner, seconds, sample, done, delay, useScaledTime) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Animate", this ); }
-
                 var $t;
                 if (done === void 0) { done = null; }
                 if (delay === void 0) { delay = 0.0; }
@@ -9160,8 +8394,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Animate", this ); }
 
             /*Bluzzle.Presentation.Motion.Cancel start.*/
             Cancel: function (owner) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Cancel", this ); }
-
                 var $t;
                 $t = Bridge.getEnumerator(this.tracks);
                 try {
@@ -9181,8 +8413,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Cancel", this ); }
 
             /*Bluzzle.Presentation.Motion.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Update", this ); }
-
                 var $t;
                 this.frameTracks.clear();
                 this.frameTracks.AddRange(this.tracks);
@@ -9230,8 +8460,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#Update", this ); }
 
             /*Bluzzle.Presentation.Motion.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#OnDisable", this ); }
-
                 var $t;
                 $t = Bridge.getEnumerator(this.tracks);
                 try {
@@ -9268,8 +8496,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion#OnDisable", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion.Track#init", this ); }
-
                 this.Active = true;
             }
         }
@@ -9284,16 +8510,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.Motion.Track#init", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#init", this ); }
-
                     this.PlaneHeight = 0.048;
                 }
             },
             methods: {
                 /*Bluzzle.Presentation.PlayfieldMetrics.SafeRect:static start.*/
                 SafeRect: function (camera) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#SafeRect", this ); }
-
                     var viewport = camera.pixelRect.$clone();
                     var safe = UnityEngine.Screen.safeArea.$clone();
                     if (UnityEngine.Object.op_Implicit(camera.targetTexture) || safe.width <= 0.0 || safe.height <= 0.0) {
@@ -9309,8 +8531,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#SafeRect", this ); 
 
                 /*Bluzzle.Presentation.PlayfieldMetrics.Unit:static start.*/
                 Unit: function (camera) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#Unit", this ); }
-
                     var r = camera.pixelRect.$clone();
                     return UnityEngine.Mathf.Min(r.width / 900.0, r.height / 1600.0);
                 },
@@ -9318,8 +8538,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#Unit", this ); }
 
                 /*Bluzzle.Presentation.PlayfieldMetrics.BoardRect:static start.*/
                 BoardRect: function (camera) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#BoardRect", this ); }
-
                     var safe = Bluzzle.Presentation.PlayfieldMetrics.SafeRect(camera);
                     var u = Bluzzle.Presentation.PlayfieldMetrics.Unit(camera);
                     return UnityEngine.Rect.MinMaxRect(safe.xMin + 58.0 * u, safe.yMin + 460.0 * u, safe.xMax - 58.0 * u, safe.yMax - 305.0 * u);
@@ -9328,8 +8546,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#BoardRect", this );
 
                 /*Bluzzle.Presentation.PlayfieldMetrics.TrayReturnRect:static start.*/
                 TrayReturnRect: function (camera) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#TrayReturnRect", this ); }
-
                     var viewport = camera.pixelRect.$clone();
                     var u = Bluzzle.Presentation.PlayfieldMetrics.Unit(camera);
                     return UnityEngine.Rect.MinMaxRect(viewport.xMin - 32.0 * u, viewport.yMin - 48.0 * u, viewport.xMax + 32.0 * u, Bluzzle.Presentation.PlayfieldMetrics.BoardRect(camera).yMin + 42.0 * u);
@@ -9338,16 +8554,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#TrayReturnRect", th
 
                 /*Bluzzle.Presentation.PlayfieldMetrics.IsTrayReturn:static start.*/
                 IsTrayReturn: function (camera, pointer, canReposition) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#IsTrayReturn", this ); }
-
                     return Bluzzle.Presentation.PlayfieldMetrics.TrayReturnRect(camera).Contains(pointer) && (!canReposition || pointer.y < Bluzzle.Presentation.PlayfieldMetrics.SafeRect(camera).yMin + 335.0 * Bluzzle.Presentation.PlayfieldMetrics.Unit(camera));
                 },
                 /*Bluzzle.Presentation.PlayfieldMetrics.IsTrayReturn:static end.*/
 
                 /*Bluzzle.Presentation.PlayfieldMetrics.TrayReturnHighlight:static start.*/
                 TrayReturnHighlight: function (camera) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#TrayReturnHighlight", this ); }
-
                     var safe = Bluzzle.Presentation.PlayfieldMetrics.SafeRect(camera);
                     var u = Bluzzle.Presentation.PlayfieldMetrics.Unit(camera);
                     return UnityEngine.Rect.MinMaxRect(safe.xMin + 24.0 * u, safe.yMin + 164.0 * u, safe.xMax - 24.0 * u, Bluzzle.Presentation.PlayfieldMetrics.BoardRect(camera).yMin - 10.0 * u);
@@ -9356,8 +8568,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#TrayReturnHighlight
 
                 /*Bluzzle.Presentation.PlayfieldMetrics.OnPlane:static start.*/
                 OnPlane: function (camera, screen, height) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#OnPlane", this ); }
-
                     if (height === void 0) { height = 0.048; }
                     var ray = camera.ScreenPointToRay(UnityEngine.Vector3.FromVector2(screen));
                     var denominator = ray.direction.y;
@@ -9383,16 +8593,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PlayfieldMetrics#OnPlane", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PointerReader#init", this ); }
-
                     this.PressPosition = new UnityEngine.Vector2();
                 }
             },
             methods: {
                 /*Bluzzle.Presentation.PointerReader.Read:static start.*/
                 Read: function (position, down, held, up, back) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.PointerReader#Read", this ); }
-
                     position.v = pc.Vec2.ZERO.clone();
                     var num = ((Bluzzle.Presentation.PointerReader.Canceled = false, false));
                     var flag2 = num;
@@ -9443,16 +8649,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.PointerReader#Read", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#init", this ); }
-
                 this.templates = new (System.Collections.Generic.List$1(Bluzzle.Presentation.ScenePresentation.Template)).ctor();
             }
         },
         methods: {
             /*Bluzzle.Presentation.ScenePresentation.Find start.*/
             Find: function (key) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#Find", this ); }
-
                 return this.templates.Find(function (t) {
                     return Bridge.referenceEquals(t.key, key);
                 });
@@ -9461,8 +8663,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#Find", this ); }
 
             /*Bluzzle.Presentation.ScenePresentation.Apply start.*/
             Apply: function (key, destination) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#Apply", this ); }
-
                 var $t, $t1, $t2, $t3;
                 var template = this.Find(key);
                 if (template == null || !UnityEngine.Object.op_Implicit(destination)) {
@@ -9593,8 +8793,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#Apply", this ); }
 
             /*Bluzzle.Presentation.ScenePresentation.HideTemplates start.*/
             HideTemplates: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#HideTemplates", this ); }
-
                 var $t;
                 $t = Bridge.getEnumerator(this.templates);
                 try {
@@ -9639,8 +8837,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation#HideTemplates", th
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation.Node#init", this ); }
-
                 this.position = new UnityEngine.Vector3();
                 this.scale = new UnityEngine.Vector3();
                 this.rotation = new UnityEngine.Quaternion();
@@ -9666,8 +8862,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation.Node#init", this )
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation.Template#init", this ); }
-
                 this.nodes = new (System.Collections.Generic.List$1(Bluzzle.Presentation.ScenePresentation.Node)).ctor();
             }
         }
@@ -9683,8 +8877,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.ScenePresentation.Template#init", th
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SoftGraphic#init", this ); }
-
                 this.bottom = new UnityEngine.Color();
                 this.radius = 28.0;
                 this.bottom = new pc.Color( 1, 1, 1, 1 );
@@ -9693,8 +8885,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SoftGraphic#init", this ); }
         methods: {
             /*Bluzzle.Presentation.SoftGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (mesh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SoftGraphic#OnPopulateMesh", this ); }
-
                 mesh.Clear();
                 var rect = this.rectTransform.rect.$clone();
                 var r = UnityEngine.Mathf.Min(this.radius, UnityEngine.Mathf.Min(rect.width, rect.height) * 0.5);
@@ -9716,8 +8906,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SoftGraphic#OnPopulateMesh", this );
 
             /*Bluzzle.Presentation.SoftGraphic.Add start.*/
             Add: function (mesh, p, tint, rect) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SoftGraphic#Add", this ); }
-
                 var vertex = UnityEngine.UIVertex.simpleVert.$clone();
                 vertex.position = UnityEngine.Vector3.FromVector2(p.$clone());
                 vertex.color = UnityEngine.Color32.op_Implicit$1(pc.Color.lerp( this.bottom, tint, pc.math.inverseLerp(rect.yMin, rect.yMax, p.y) ));
@@ -9770,8 +8958,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SoftGraphic#Add", this ); }
         methods: {
             /*Bluzzle.Presentation.SymbolGraphic.OnPopulateMesh start.*/
             OnPopulateMesh: function (vh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#OnPopulateMesh", this ); }
-
                 vh.Clear();
                 switch (this.symbol) {
                     case Bluzzle.Presentation.Symbol.Play: 
@@ -9895,8 +9081,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#OnPopulateMesh", this 
 
             /*Bluzzle.Presentation.SymbolGraphic.PuzzleFit start.*/
             PuzzleFit: function (vh) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#PuzzleFit", this ); }
-
                 this.Rect(vh, -0.47, -0.42, 0.34, 0.34);
                 this.Rect(vh, -0.47, -0.025, 0.34, 0.34);
                 this.Rect(vh, -0.075, -0.025, 0.34, 0.34);
@@ -9908,8 +9092,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#PuzzleFit", this ); }
 
             /*Bluzzle.Presentation.SymbolGraphic.Vertex start.*/
             Vertex: function (vh, p) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Vertex", this ); }
-
                 var v = UnityEngine.UIVertex.simpleVert.$clone();
                 var r = this.rectTransform.rect.$clone();
                 v.position = new pc.Vec3( r.center.x + p.x * r.width, r.center.y + p.y * r.height, 0.0 );
@@ -9920,8 +9102,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Vertex", this ); }
 
             /*Bluzzle.Presentation.SymbolGraphic.Polygon start.*/
             Polygon: function (vh, points) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Polygon", this ); }
-
                 var $t;
                 var start = vh.currentVertCount;
                 $t = Bridge.getEnumerator(points);
@@ -9943,8 +9123,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Polygon", this ); }
 
             /*Bluzzle.Presentation.SymbolGraphic.Quad start.*/
             Quad: function (vh, a, b, c, d) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Quad", this ); }
-
                 var start = vh.currentVertCount;
                 this.Vertex(vh, a.$clone());
                 this.Vertex(vh, b.$clone());
@@ -9957,16 +9135,12 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Quad", this ); }
 
             /*Bluzzle.Presentation.SymbolGraphic.Rect start.*/
             Rect: function (vh, x, y, w, h) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Rect", this ); }
-
                 this.Quad(vh, new pc.Vec2( x, y ), new pc.Vec2( x, y + h ), new pc.Vec2( x + w, y + h ), new pc.Vec2( x + w, y ));
             },
             /*Bluzzle.Presentation.SymbolGraphic.Rect end.*/
 
             /*Bluzzle.Presentation.SymbolGraphic.Line start.*/
             Line: function (vh, a, b, thickness) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Line", this ); }
-
                 var i = new pc.Vec2( 0.0 - (b.$clone().sub( a )).y, (b.$clone().sub( a )).x ).clone().normalize().$clone().scale( thickness ).scale( 0.5 );
                 this.Quad(vh, a.$clone().add( i ), b.$clone().add( i ), b.$clone().sub( i ), a.$clone().sub( i ));
             },
@@ -9974,8 +9148,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Line", this ); }
 
             /*Bluzzle.Presentation.SymbolGraphic.RoundedLine start.*/
             RoundedLine: function (vh, a, b, thickness) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#RoundedLine", this ); }
-
                 this.Line(vh, a.$clone(), b.$clone(), thickness);
                 this.Disc(vh, a.$clone(), thickness * 0.5);
                 this.Disc(vh, b.$clone(), thickness * 0.5);
@@ -9984,8 +9156,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#RoundedLine", this ); 
 
             /*Bluzzle.Presentation.SymbolGraphic.Disc start.*/
             Disc: function (vh, center, radius) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Disc", this ); }
-
                 var start = vh.currentVertCount;
                 for (var j = 0; j < 24; j = (j + 1) | 0) {
                     var a = j * 3.14159274 * 2.0 / 24.0;
@@ -9999,8 +9169,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Disc", this ); }
 
             /*Bluzzle.Presentation.SymbolGraphic.Ring start.*/
             Ring: function (vh, radius, thickness, from, to, center) {
-if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Ring", this ); }
-
                 if (center === void 0) { center = new UnityEngine.Vector2(); }
                 for (var i = 0; i < 64; i = (i + 1) | 0) {
                     var a = pc.math.lerp(from, to, i / 64.0) * (0.0174532924);
@@ -10027,8 +9195,6 @@ if ( TRACE ) { TRACE( "Bluzzle.Presentation.SymbolGraphic#Ring", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "Url#init", this ); }
-
                     this.DefaultAndroidUrl = "https://play.google.com/store/apps/details?id=com.merge.match3mystery";
                     this.DefaultIOSUrl = "https://apps.apple.com/us/app/matching-mystery/id6746231183";
                 }
@@ -10041,8 +9207,6 @@ if ( TRACE ) { TRACE( "Url#init", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "Url#init", this ); }
-
                 this.enableStoreJump = true;
                 this.androidUrl = "https://play.google.com/store/apps/details?id=com.merge.match3mystery";
                 this.iosUrl = "https://apps.apple.com/us/app/matching-mystery/id6746231183";
@@ -10051,48 +9215,36 @@ if ( TRACE ) { TRACE( "Url#init", this ); }
         methods: {
             /*Url.SetStoreJumpEnabled start.*/
             SetStoreJumpEnabled: function (enabled) {
-if ( TRACE ) { TRACE( "Url#SetStoreJumpEnabled", this ); }
-
                 this.enableStoreJump = enabled;
             },
             /*Url.SetStoreJumpEnabled end.*/
 
             /*Url.ClickButton start.*/
             ClickButton: function () {
-if ( TRACE ) { TRACE( "Url#ClickButton", this ); }
-
                 this.Install(this.iosUrl, this.androidUrl);
             },
             /*Url.ClickButton end.*/
 
             /*Url.ClickButtonAndroid start.*/
             ClickButtonAndroid: function () {
-if ( TRACE ) { TRACE( "Url#ClickButtonAndroid", this ); }
-
                 this.Install(this.androidUrl, this.androidUrl);
             },
             /*Url.ClickButtonAndroid end.*/
 
             /*Url.ClickButtonIOS start.*/
             ClickButtonIOS: function () {
-if ( TRACE ) { TRACE( "Url#ClickButtonIOS", this ); }
-
                 this.Install(this.iosUrl, this.iosUrl);
             },
             /*Url.ClickButtonIOS end.*/
 
             /*Url.OpenStoreByDevice start.*/
             OpenStoreByDevice: function () {
-if ( TRACE ) { TRACE( "Url#OpenStoreByDevice", this ); }
-
                 this.ClickButton();
             },
             /*Url.OpenStoreByDevice end.*/
 
             /*Url.Install start.*/
             Install: function (iosUrl, androidUrl) {
-if ( TRACE ) { TRACE( "Url#Install", this ); }
-
                 if (!this.enableStoreJump) {
                     UnityEngine.Debug.Log$1("Store jump is disabled on Url.");
                     return;
@@ -10124,7 +9276,7 @@ if ( TRACE ) { TRACE( "Url#Install", this ); }
     /*Bluzzle.Presentation.BlockVisual end.*/
 
     /*Bluzzle.Presentation.BluzzleSession start.*/
-    $m("Bluzzle.Presentation.BluzzleSession", function () { return {"att":1048833,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[0].Void},{"a":1,"n":"BeginPointer","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"BeginPointer","rt":$n[0].Void,"p":[$n[2].Vector2]},{"a":2,"n":"CanPlace","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"CanPlace","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"CancelPointer","t":8,"sn":"CancelPointer","rt":$n[0].Void},{"a":4,"n":"CancelPointerForNavigation","t":8,"sn":"CancelPointerForNavigation","rt":$n[0].Void},{"a":1,"n":"ClearHint","t":8,"sn":"ClearHint","rt":$n[0].Void},{"a":1,"n":"ClearRecoveryHint","t":8,"sn":"ClearRecoveryHint","rt":$n[0].Void},{"a":2,"n":"ClosePanel","t":8,"sn":"ClosePanel","rt":$n[0].Void},{"a":1,"n":"CompletionKey","is":true,"t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"CompletionKey","rt":$n[0].String,"p":[$n[5].GameMode]},{"a":2,"n":"Configure","t":8,"pi":[{"n":"config","pt":$n[4].GameTuning,"ps":0},{"n":"camera","pt":$n[2].Camera,"ps":1},{"n":"backdrop","pt":$n[2].Renderer,"ps":2}],"sn":"Configure","rt":$n[0].Void,"p":[$n[4].GameTuning,$n[2].Camera,$n[2].Renderer]},{"a":1,"n":"Finish","t":8,"pi":[{"n":"reason","dv":0,"o":true,"pt":$n[5].RoundFailure,"ps":0}],"sn":"Finish","rt":$n[0].Void,"p":[$n[5].RoundFailure]},{"a":2,"n":"Hint","t":8,"sn":"Hint","rt":$n[0].Void},{"a":2,"n":"IsCompleted","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0},{"n":"level","pt":$n[0].Int32,"ps":1}],"sn":"IsCompleted","rt":$n[0].Boolean,"p":[$n[5].GameMode,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"LevelFor","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"LevelFor","rt":$n[0].Int32,"p":[$n[5].GameMode],"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"LevelKey","is":true,"t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"LevelKey","rt":$n[0].String,"p":[$n[5].GameMode]},{"a":2,"n":"Menu","t":8,"sn":"Menu","rt":$n[0].Void},{"a":1,"n":"MovePointer","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"MovePointer","rt":$n[0].Void,"p":[$n[2].Vector2]},{"a":2,"n":"NextLevel","t":8,"sn":"NextLevel","rt":$n[0].Void},{"a":1,"n":"OnApplicationFocus","t":8,"pi":[{"n":"focused","pt":$n[0].Boolean,"ps":0}],"sn":"OnApplicationFocus","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"OnApplicationPause","t":8,"pi":[{"n":"paused","pt":$n[0].Boolean,"ps":0}],"sn":"OnApplicationPause","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"OnDestroy","t":8,"sn":"OnDestroy","rt":$n[0].Void},{"a":1,"n":"OverUi","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"OverUi","rt":$n[0].Boolean,"p":[$n[2].Vector2],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Pause","t":8,"sn":"Pause","rt":$n[0].Void},{"a":2,"n":"Place","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"Place","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"PointerForPlacement","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"PointerForPlacement","rt":$n[2].Vector2,"p":[$n[0].Int32,$n[4].Cell]},{"a":1,"n":"RefreshGuide","t":8,"sn":"RefreshGuide","rt":$n[0].Void},{"a":1,"n":"RefreshRecoveryHint","t":8,"pi":[{"n":"recalculate","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RefreshRecoveryHint","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"RefreshTray","t":8,"pi":[{"n":"pop","dv":true,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RefreshTray","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"Relayout","t":8,"sn":"Relayout","rt":$n[0].Void},{"a":1,"n":"ReleasePointer","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"ReleasePointer","rt":$n[0].Void,"p":[$n[2].Vector2]},{"a":2,"n":"RequestRestart","t":8,"sn":"RequestRestart","rt":$n[0].Void},{"a":2,"n":"Restart","t":8,"sn":"Restart","rt":$n[0].Void},{"a":2,"n":"Resume","t":8,"sn":"Resume","rt":$n[0].Void},{"a":1,"n":"ReturnTray","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0}],"sn":"ReturnTray","rt":$n[0].Void,"p":[$n[0].Int32]},{"a":2,"n":"SelectLevel","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0},{"n":"level","pt":$n[0].Int32,"ps":1}],"sn":"SelectLevel","rt":$n[0].Void,"p":[$n[5].GameMode,$n[0].Int32]},{"a":2,"n":"SetPresentation","t":8,"pi":[{"n":"value","pt":$n[5].ScenePresentation,"ps":0}],"sn":"SetPresentation","rt":$n[0].Void,"p":[$n[5].ScenePresentation]},{"a":2,"n":"SetReducedMotion","t":8,"pi":[{"n":"value","pt":$n[0].Boolean,"ps":0}],"sn":"SetReducedMotion","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"SetTheme","t":8,"sn":"SetTheme","rt":$n[0].Void},{"a":2,"n":"Settings","t":8,"sn":"Settings","rt":$n[0].Void},{"a":1,"n":"ShowHint","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"ShowHint","rt":$n[0].Void,"p":[$n[0].Int32,$n[4].Cell]},{"a":2,"n":"ShowLevels","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"ShowLevels","rt":$n[0].Void,"p":[$n[5].GameMode]},{"a":2,"n":"StartGame","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"StartGame","rt":$n[0].Void,"p":[$n[5].GameMode]},{"a":2,"n":"Tutorial","t":8,"sn":"Tutorial","rt":$n[0].Void},{"a":2,"n":"Undo","t":8,"sn":"Undo","rt":$n[0].Void},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[0].Void},{"a":1,"n":"World","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0},{"n":"planeHeight","dv":0.0,"o":true,"pt":$n[0].Single,"ps":1}],"sn":"World","rt":$n[2].Vector3,"p":[$n[2].Vector2,$n[0].Single]},{"a":2,"n":"Audio","t":16,"rt":$n[5].GameAudio,"g":{"a":2,"n":"get_Audio","t":8,"rt":$n[5].GameAudio,"fg":"Audio"},"s":{"a":1,"n":"set_Audio","t":8,"p":[$n[5].GameAudio],"rt":$n[0].Void,"fs":"Audio"},"fn":"Audio"},{"a":2,"n":"AvailablePieces","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_AvailablePieces","t":8,"rt":$n[0].Int32,"fg":"AvailablePieces","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"AvailablePieces"},{"a":2,"n":"Camera","t":16,"rt":$n[2].Camera,"g":{"a":2,"n":"get_Camera","t":8,"rt":$n[2].Camera,"fg":"Camera"},"fn":"Camera"},{"a":2,"n":"ClockStarted","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_ClockStarted","t":8,"rt":$n[0].Boolean,"fg":"ClockStarted","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_ClockStarted","t":8,"p":[$n[0].Boolean],"rt":$n[0].Void,"fs":"ClockStarted"},"fn":"ClockStarted"},{"a":2,"n":"DemoComplete","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_DemoComplete","t":8,"rt":$n[0].Boolean,"fg":"DemoComplete","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"DemoComplete"},{"a":2,"n":"DragLiftPixels","t":16,"rt":$n[0].Single,"g":{"a":2,"n":"get_DragLiftPixels","t":8,"rt":$n[0].Single,"fg":"DragLiftPixels","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"fn":"DragLiftPixels"},{"a":2,"n":"Failure","t":16,"rt":$n[5].RoundFailure,"g":{"a":2,"n":"get_Failure","t":8,"rt":$n[5].RoundFailure,"fg":"Failure","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.RoundFailure, System.Enum.toStringFn(Bluzzle.Presentation.RoundFailure));}},"s":{"a":1,"n":"set_Failure","t":8,"p":[$n[5].RoundFailure],"rt":$n[0].Void,"fs":"Failure"},"fn":"Failure"},{"a":2,"n":"Flip","t":16,"rt":$n[4].FlipModel,"g":{"a":2,"n":"get_Flip","t":8,"rt":$n[4].FlipModel,"fg":"Flip"},"s":{"a":1,"n":"set_Flip","t":8,"p":[$n[4].FlipModel],"rt":$n[0].Void,"fs":"Flip"},"fn":"Flip"},{"a":2,"n":"FlipLevel","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_FlipLevel","t":8,"rt":$n[0].Int32,"fg":"FlipLevel","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"FlipLevel"},{"a":2,"n":"HasMoveLimit","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_HasMoveLimit","t":8,"rt":$n[0].Boolean,"fg":"HasMoveLimit","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"HasMoveLimit"},{"a":2,"n":"HintsUsed","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_HintsUsed","t":8,"rt":$n[0].Int32,"fg":"HintsUsed","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_HintsUsed","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"HintsUsed"},"fn":"HintsUsed"},{"a":2,"n":"IsTeachingLevel","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_IsTeachingLevel","t":8,"rt":$n[0].Boolean,"fg":"IsTeachingLevel","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"IsTeachingLevel"},{"a":2,"n":"Level","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_Level","t":8,"rt":$n[0].Int32,"fg":"Level","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"Level"},{"a":2,"n":"Mode","t":16,"rt":$n[5].GameMode,"g":{"a":2,"n":"get_Mode","t":8,"rt":$n[5].GameMode,"fg":"Mode","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameMode, System.Enum.toStringFn(Bluzzle.Presentation.GameMode));}},"s":{"a":1,"n":"set_Mode","t":8,"p":[$n[5].GameMode],"rt":$n[0].Void,"fs":"Mode"},"fn":"Mode"},{"a":2,"n":"MovesRemaining","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_MovesRemaining","t":8,"rt":$n[0].Int32,"fg":"MovesRemaining","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_MovesRemaining","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"MovesRemaining"},"fn":"MovesRemaining"},{"a":2,"n":"Par","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_Par","t":8,"rt":$n[0].Int32,"fg":"Par","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_Par","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"Par"},"fn":"Par"},{"a":2,"n":"Presentation","t":16,"rt":$n[5].ScenePresentation,"g":{"a":2,"n":"get_Presentation","t":8,"rt":$n[5].ScenePresentation,"fg":"Presentation"},"fn":"Presentation"},{"a":2,"n":"Puzzle","t":16,"rt":$n[4].PuzzleModel,"g":{"a":2,"n":"get_Puzzle","t":8,"rt":$n[4].PuzzleModel,"fg":"Puzzle"},"s":{"a":1,"n":"set_Puzzle","t":8,"p":[$n[4].PuzzleModel],"rt":$n[0].Void,"fs":"Puzzle"},"fn":"Puzzle"},{"a":2,"n":"PuzzleLevel","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_PuzzleLevel","t":8,"rt":$n[0].Int32,"fg":"PuzzleLevel","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"PuzzleLevel"},{"a":2,"n":"ReducedMotion","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_ReducedMotion","t":8,"rt":$n[0].Boolean,"fg":"ReducedMotion","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_ReducedMotion","t":8,"p":[$n[0].Boolean],"rt":$n[0].Void,"fs":"ReducedMotion"},"fn":"ReducedMotion"},{"a":2,"n":"Remaining","t":16,"rt":$n[0].Single,"g":{"a":2,"n":"get_Remaining","t":8,"rt":$n[0].Single,"fg":"Remaining","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"s":{"a":1,"n":"set_Remaining","t":8,"p":[$n[0].Single],"rt":$n[0].Void,"fs":"Remaining"},"fn":"Remaining"},{"a":2,"n":"ScreenState","t":16,"rt":$n[5].GameScreen,"g":{"a":2,"n":"get_ScreenState","t":8,"rt":$n[5].GameScreen,"fg":"ScreenState","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameScreen, System.Enum.toStringFn(Bluzzle.Presentation.GameScreen));}},"s":{"a":1,"n":"set_ScreenState","t":8,"p":[$n[5].GameScreen],"rt":$n[0].Void,"fs":"ScreenState"},"fn":"ScreenState"},{"a":2,"n":"TrayPieces","t":16,"rt":System.Array.type(Bluzzle.Game.Piece),"g":{"a":2,"n":"get_TrayPieces","t":8,"rt":System.Array.type(Bluzzle.Game.Piece),"fg":"TrayPieces"},"fn":"TrayPieces"},{"a":2,"n":"View","t":16,"rt":$n[5].BoardView,"g":{"a":2,"n":"get_View","t":8,"rt":$n[5].BoardView,"fg":"View"},"s":{"a":1,"n":"set_View","t":8,"p":[$n[5].BoardView],"rt":$n[0].Void,"fs":"View"},"fn":"View"},{"a":2,"n":"UndoNoticeKey","is":true,"t":4,"rt":$n[0].String,"sn":"UndoNoticeKey"},{"a":1,"n":"background","t":4,"rt":$n[2].Material,"sn":"background"},{"a":1,"n":"candidate","t":4,"rt":$n[4].Cell,"sn":"candidate"},{"a":1,"n":"candidateValid","t":4,"rt":$n[0].Boolean,"sn":"candidateValid","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"dragged","t":4,"rt":$n[2].Transform,"sn":"dragged"},{"a":1,"n":"draggedCenter","t":4,"rt":$n[2].Vector3,"sn":"draggedCenter"},{"a":1,"n":"dragging","t":4,"rt":$n[0].Boolean,"sn":"dragging","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"floor","t":4,"rt":$n[2].Renderer,"sn":"floor"},{"a":1,"n":"gameStartFrame","t":4,"rt":$n[0].Int32,"sn":"gameStartFrame","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"grabOffset","t":4,"rt":$n[2].Vector2,"sn":"grabOffset"},{"a":1,"n":"guideRequested","t":4,"rt":$n[0].Boolean,"sn":"guideRequested","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"hasPreview","t":4,"rt":$n[0].Boolean,"sn":"hasPreview","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"hintSlot","t":4,"rt":$n[0].Int32,"sn":"hintSlot","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"hud","t":4,"rt":$n[5].GameHud,"sn":"hud"},{"a":1,"n":"lastPlayfield","t":4,"rt":$n[2].Rect,"sn":"lastPlayfield"},{"a":1,"n":"liftingPuzzleTile","t":4,"rt":$n[0].Boolean,"sn":"liftingPuzzleTile","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"mainCamera","t":4,"rt":$n[2].Camera,"sn":"mainCamera"},{"a":1,"n":"motion","t":4,"rt":$n[5].Motion,"sn":"motion"},{"a":1,"n":"pieces","t":4,"rt":System.Array.type(Bluzzle.Game.Piece),"sn":"pieces"},{"a":1,"n":"pointerRaycast","t":4,"rt":$n[6].PointerEventData,"sn":"pointerRaycast"},{"a":1,"n":"pressPosition","t":4,"rt":$n[2].Vector2,"sn":"pressPosition"},{"a":1,"n":"previewAt","t":4,"rt":$n[4].Cell,"sn":"previewAt"},{"a":1,"n":"previewInReturnZone","t":4,"rt":$n[0].Boolean,"sn":"previewInReturnZone","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"previewSlot","t":4,"rt":$n[0].Int32,"sn":"previewSlot","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"previousScreen","t":4,"rt":$n[5].GameScreen,"sn":"previousScreen","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameScreen, System.Enum.toStringFn(Bluzzle.Presentation.GameScreen));}},{"a":1,"n":"raycasts","t":4,"rt":$n[7].List$1(UnityEngine.EventSystems.RaycastResult),"sn":"raycasts","ro":true},{"a":1,"n":"recoverySlot","t":4,"rt":$n[0].Int32,"sn":"recoverySlot","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"roundChanged","t":4,"rt":$n[0].Boolean,"sn":"roundChanged","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"scenePresentation","t":4,"rt":$n[5].ScenePresentation,"sn":"scenePresentation"},{"a":1,"n":"screenHeight","t":4,"rt":$n[0].Int32,"sn":"screenHeight","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"screenWidth","t":4,"rt":$n[0].Int32,"sn":"screenWidth","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"selected","t":4,"rt":$n[0].Int32,"sn":"selected","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tuning","t":4,"rt":$n[4].GameTuning,"sn":"tuning"},{"a":1,"n":"winningCells","t":4,"rt":System.Array.type(Bluzzle.Game.Cell),"sn":"winningCells"},{"a":1,"backing":true,"n":"<Audio>k__BackingField","t":4,"rt":$n[5].GameAudio,"sn":"Audio"},{"a":1,"backing":true,"n":"<ClockStarted>k__BackingField","t":4,"rt":$n[0].Boolean,"sn":"ClockStarted","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Failure>k__BackingField","t":4,"rt":$n[5].RoundFailure,"sn":"Failure","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.RoundFailure, System.Enum.toStringFn(Bluzzle.Presentation.RoundFailure));}},{"a":1,"backing":true,"n":"<Flip>k__BackingField","t":4,"rt":$n[4].FlipModel,"sn":"Flip"},{"a":1,"backing":true,"n":"<HintsUsed>k__BackingField","t":4,"rt":$n[0].Int32,"sn":"HintsUsed","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Mode>k__BackingField","t":4,"rt":$n[5].GameMode,"sn":"Mode","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameMode, System.Enum.toStringFn(Bluzzle.Presentation.GameMode));}},{"a":1,"backing":true,"n":"<MovesRemaining>k__BackingField","t":4,"rt":$n[0].Int32,"sn":"MovesRemaining","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Par>k__BackingField","t":4,"rt":$n[0].Int32,"sn":"Par","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Puzzle>k__BackingField","t":4,"rt":$n[4].PuzzleModel,"sn":"Puzzle"},{"a":1,"backing":true,"n":"<ReducedMotion>k__BackingField","t":4,"rt":$n[0].Boolean,"sn":"ReducedMotion","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Remaining>k__BackingField","t":4,"rt":$n[0].Single,"sn":"Remaining","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"backing":true,"n":"<ScreenState>k__BackingField","t":4,"rt":$n[5].GameScreen,"sn":"ScreenState","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameScreen, System.Enum.toStringFn(Bluzzle.Presentation.GameScreen));}},{"a":1,"backing":true,"n":"<View>k__BackingField","t":4,"rt":$n[5].BoardView,"sn":"View"}]}; }, $n);
+    $m("Bluzzle.Presentation.BluzzleSession", function () { return {"att":1048833,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":1,"n":"Awake","t":8,"sn":"Awake","rt":$n[0].Void},{"a":1,"n":"BeginPointer","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"BeginPointer","rt":$n[0].Void,"p":[$n[2].Vector2]},{"a":1,"n":"CanAffordHint","t":8,"pi":[{"n":"moves","pt":$n[0].Int32,"ps":0},{"n":"notify","pt":$n[0].Boolean,"ps":1}],"sn":"CanAffordHint","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"CanPlace","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"CanPlace","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"CancelPointer","t":8,"sn":"CancelPointer","rt":$n[0].Void},{"a":4,"n":"CancelPointerForNavigation","t":8,"sn":"CancelPointerForNavigation","rt":$n[0].Void},{"a":1,"n":"ClearHint","t":8,"sn":"ClearHint","rt":$n[0].Void},{"a":1,"n":"ClearRecoveryHint","t":8,"sn":"ClearRecoveryHint","rt":$n[0].Void},{"a":2,"n":"ClosePanel","t":8,"sn":"ClosePanel","rt":$n[0].Void},{"a":1,"n":"CompletionKey","is":true,"t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"CompletionKey","rt":$n[0].String,"p":[$n[5].GameMode]},{"a":2,"n":"Configure","t":8,"pi":[{"n":"config","pt":$n[4].GameTuning,"ps":0},{"n":"camera","pt":$n[2].Camera,"ps":1},{"n":"backdrop","pt":$n[2].Renderer,"ps":2}],"sn":"Configure","rt":$n[0].Void,"p":[$n[4].GameTuning,$n[2].Camera,$n[2].Renderer]},{"a":1,"n":"Finish","t":8,"pi":[{"n":"reason","dv":0,"o":true,"pt":$n[5].RoundFailure,"ps":0}],"sn":"Finish","rt":$n[0].Void,"p":[$n[5].RoundFailure]},{"a":2,"n":"Hint","t":8,"sn":"Hint","rt":$n[0].Void},{"a":2,"n":"IsCompleted","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0},{"n":"level","pt":$n[0].Int32,"ps":1}],"sn":"IsCompleted","rt":$n[0].Boolean,"p":[$n[5].GameMode,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"LevelFor","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"LevelFor","rt":$n[0].Int32,"p":[$n[5].GameMode],"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"LevelKey","is":true,"t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"LevelKey","rt":$n[0].String,"p":[$n[5].GameMode]},{"a":2,"n":"Menu","t":8,"sn":"Menu","rt":$n[0].Void},{"a":1,"n":"MovePointer","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"MovePointer","rt":$n[0].Void,"p":[$n[2].Vector2]},{"a":2,"n":"NextLevel","t":8,"sn":"NextLevel","rt":$n[0].Void},{"a":1,"n":"OfferHint","t":8,"pi":[{"n":"gesture","pt":$n[0].Boolean,"ps":0},{"n":"notify","pt":$n[0].Boolean,"ps":1}],"sn":"OfferHint","rt":$n[0].Boolean,"p":[$n[0].Boolean,$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"OnApplicationFocus","t":8,"pi":[{"n":"focused","pt":$n[0].Boolean,"ps":0}],"sn":"OnApplicationFocus","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"OnApplicationPause","t":8,"pi":[{"n":"paused","pt":$n[0].Boolean,"ps":0}],"sn":"OnApplicationPause","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"OnDestroy","t":8,"sn":"OnDestroy","rt":$n[0].Void},{"a":1,"n":"OverUi","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"OverUi","rt":$n[0].Boolean,"p":[$n[2].Vector2],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Pause","t":8,"sn":"Pause","rt":$n[0].Void},{"a":2,"n":"Place","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"Place","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"PointerForPlacement","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"PointerForPlacement","rt":$n[2].Vector2,"p":[$n[0].Int32,$n[4].Cell]},{"a":1,"n":"PresentPlacementHint","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1},{"n":"turns","pt":$n[0].Int32,"ps":2},{"n":"gesture","pt":$n[0].Boolean,"ps":3}],"sn":"PresentPlacementHint","rt":$n[0].Void,"p":[$n[0].Int32,$n[4].Cell,$n[0].Int32,$n[0].Boolean]},{"a":1,"n":"RefreshGuide","t":8,"pi":[{"n":"notify","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RefreshGuide","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"RefreshRecoveryHint","t":8,"pi":[{"n":"recalculate","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RefreshRecoveryHint","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"RefreshTray","t":8,"pi":[{"n":"pop","dv":true,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RefreshTray","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"Relayout","t":8,"sn":"Relayout","rt":$n[0].Void},{"a":1,"n":"ReleasePointer","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0}],"sn":"ReleasePointer","rt":$n[0].Void,"p":[$n[2].Vector2]},{"a":2,"n":"RequestRestart","t":8,"sn":"RequestRestart","rt":$n[0].Void},{"a":2,"n":"Restart","t":8,"sn":"Restart","rt":$n[0].Void},{"a":2,"n":"Resume","t":8,"sn":"Resume","rt":$n[0].Void},{"a":1,"n":"ReturnTray","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0}],"sn":"ReturnTray","rt":$n[0].Void,"p":[$n[0].Int32]},{"a":2,"n":"SelectLevel","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0},{"n":"level","pt":$n[0].Int32,"ps":1}],"sn":"SelectLevel","rt":$n[0].Void,"p":[$n[5].GameMode,$n[0].Int32]},{"a":2,"n":"SetPresentation","t":8,"pi":[{"n":"value","pt":$n[5].ScenePresentation,"ps":0}],"sn":"SetPresentation","rt":$n[0].Void,"p":[$n[5].ScenePresentation]},{"a":2,"n":"SetReducedMotion","t":8,"pi":[{"n":"value","pt":$n[0].Boolean,"ps":0}],"sn":"SetReducedMotion","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"SetTheme","t":8,"sn":"SetTheme","rt":$n[0].Void},{"a":2,"n":"Settings","t":8,"sn":"Settings","rt":$n[0].Void},{"a":1,"n":"ShowHint","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"at","pt":$n[4].Cell,"ps":1}],"sn":"ShowHint","rt":$n[0].Void,"p":[$n[0].Int32,$n[4].Cell]},{"a":2,"n":"ShowLevels","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"ShowLevels","rt":$n[0].Void,"p":[$n[5].GameMode]},{"a":2,"n":"StartGame","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"StartGame","rt":$n[0].Void,"p":[$n[5].GameMode]},{"a":2,"n":"Tutorial","t":8,"sn":"Tutorial","rt":$n[0].Void},{"a":2,"n":"Undo","t":8,"sn":"Undo","rt":$n[0].Void},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[0].Void},{"a":1,"n":"World","t":8,"pi":[{"n":"pointer","pt":$n[2].Vector2,"ps":0},{"n":"planeHeight","dv":0.0,"o":true,"pt":$n[0].Single,"ps":1}],"sn":"World","rt":$n[2].Vector3,"p":[$n[2].Vector2,$n[0].Single]},{"a":2,"n":"Audio","t":16,"rt":$n[5].GameAudio,"g":{"a":2,"n":"get_Audio","t":8,"rt":$n[5].GameAudio,"fg":"Audio"},"s":{"a":1,"n":"set_Audio","t":8,"p":[$n[5].GameAudio],"rt":$n[0].Void,"fs":"Audio"},"fn":"Audio"},{"a":2,"n":"AvailablePieces","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_AvailablePieces","t":8,"rt":$n[0].Int32,"fg":"AvailablePieces","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"AvailablePieces"},{"a":2,"n":"Camera","t":16,"rt":$n[2].Camera,"g":{"a":2,"n":"get_Camera","t":8,"rt":$n[2].Camera,"fg":"Camera"},"fn":"Camera"},{"a":2,"n":"ClockStarted","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_ClockStarted","t":8,"rt":$n[0].Boolean,"fg":"ClockStarted","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_ClockStarted","t":8,"p":[$n[0].Boolean],"rt":$n[0].Void,"fs":"ClockStarted"},"fn":"ClockStarted"},{"a":2,"n":"DemoComplete","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_DemoComplete","t":8,"rt":$n[0].Boolean,"fg":"DemoComplete","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"DemoComplete"},{"a":2,"n":"DragLiftPixels","t":16,"rt":$n[0].Single,"g":{"a":2,"n":"get_DragLiftPixels","t":8,"rt":$n[0].Single,"fg":"DragLiftPixels","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"fn":"DragLiftPixels"},{"a":2,"n":"Failure","t":16,"rt":$n[5].RoundFailure,"g":{"a":2,"n":"get_Failure","t":8,"rt":$n[5].RoundFailure,"fg":"Failure","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.RoundFailure, System.Enum.toStringFn(Bluzzle.Presentation.RoundFailure));}},"s":{"a":1,"n":"set_Failure","t":8,"p":[$n[5].RoundFailure],"rt":$n[0].Void,"fs":"Failure"},"fn":"Failure"},{"a":2,"n":"Flip","t":16,"rt":$n[4].FlipModel,"g":{"a":2,"n":"get_Flip","t":8,"rt":$n[4].FlipModel,"fg":"Flip"},"s":{"a":1,"n":"set_Flip","t":8,"p":[$n[4].FlipModel],"rt":$n[0].Void,"fs":"Flip"},"fn":"Flip"},{"a":2,"n":"FlipLevel","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_FlipLevel","t":8,"rt":$n[0].Int32,"fg":"FlipLevel","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"FlipLevel"},{"a":2,"n":"HasMoveLimit","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_HasMoveLimit","t":8,"rt":$n[0].Boolean,"fg":"HasMoveLimit","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"HasMoveLimit"},{"a":2,"n":"HintsUsed","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_HintsUsed","t":8,"rt":$n[0].Int32,"fg":"HintsUsed","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_HintsUsed","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"HintsUsed"},"fn":"HintsUsed"},{"a":2,"n":"IsTeachingLevel","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_IsTeachingLevel","t":8,"rt":$n[0].Boolean,"fg":"IsTeachingLevel","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"IsTeachingLevel"},{"a":2,"n":"Level","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_Level","t":8,"rt":$n[0].Int32,"fg":"Level","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"Level"},{"a":2,"n":"Mode","t":16,"rt":$n[5].GameMode,"g":{"a":2,"n":"get_Mode","t":8,"rt":$n[5].GameMode,"fg":"Mode","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameMode, System.Enum.toStringFn(Bluzzle.Presentation.GameMode));}},"s":{"a":1,"n":"set_Mode","t":8,"p":[$n[5].GameMode],"rt":$n[0].Void,"fs":"Mode"},"fn":"Mode"},{"a":2,"n":"MovesRemaining","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_MovesRemaining","t":8,"rt":$n[0].Int32,"fg":"MovesRemaining","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_MovesRemaining","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"MovesRemaining"},"fn":"MovesRemaining"},{"a":2,"n":"Par","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_Par","t":8,"rt":$n[0].Int32,"fg":"Par","box":function ($v) { return Bridge.box($v, System.Int32);}},"s":{"a":1,"n":"set_Par","t":8,"p":[$n[0].Int32],"rt":$n[0].Void,"fs":"Par"},"fn":"Par"},{"a":2,"n":"Presentation","t":16,"rt":$n[5].ScenePresentation,"g":{"a":2,"n":"get_Presentation","t":8,"rt":$n[5].ScenePresentation,"fg":"Presentation"},"fn":"Presentation"},{"a":2,"n":"Puzzle","t":16,"rt":$n[4].PuzzleModel,"g":{"a":2,"n":"get_Puzzle","t":8,"rt":$n[4].PuzzleModel,"fg":"Puzzle"},"s":{"a":1,"n":"set_Puzzle","t":8,"p":[$n[4].PuzzleModel],"rt":$n[0].Void,"fs":"Puzzle"},"fn":"Puzzle"},{"a":2,"n":"PuzzleLevel","t":16,"rt":$n[0].Int32,"g":{"a":2,"n":"get_PuzzleLevel","t":8,"rt":$n[0].Int32,"fg":"PuzzleLevel","box":function ($v) { return Bridge.box($v, System.Int32);}},"fn":"PuzzleLevel"},{"a":2,"n":"ReducedMotion","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_ReducedMotion","t":8,"rt":$n[0].Boolean,"fg":"ReducedMotion","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"s":{"a":1,"n":"set_ReducedMotion","t":8,"p":[$n[0].Boolean],"rt":$n[0].Void,"fs":"ReducedMotion"},"fn":"ReducedMotion"},{"a":2,"n":"Remaining","t":16,"rt":$n[0].Single,"g":{"a":2,"n":"get_Remaining","t":8,"rt":$n[0].Single,"fg":"Remaining","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},"s":{"a":1,"n":"set_Remaining","t":8,"p":[$n[0].Single],"rt":$n[0].Void,"fs":"Remaining"},"fn":"Remaining"},{"a":2,"n":"ScreenState","t":16,"rt":$n[5].GameScreen,"g":{"a":2,"n":"get_ScreenState","t":8,"rt":$n[5].GameScreen,"fg":"ScreenState","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameScreen, System.Enum.toStringFn(Bluzzle.Presentation.GameScreen));}},"s":{"a":1,"n":"set_ScreenState","t":8,"p":[$n[5].GameScreen],"rt":$n[0].Void,"fs":"ScreenState"},"fn":"ScreenState"},{"a":2,"n":"TrayPieces","t":16,"rt":System.Array.type(Bluzzle.Game.Piece),"g":{"a":2,"n":"get_TrayPieces","t":8,"rt":System.Array.type(Bluzzle.Game.Piece),"fg":"TrayPieces"},"fn":"TrayPieces"},{"a":2,"n":"View","t":16,"rt":$n[5].BoardView,"g":{"a":2,"n":"get_View","t":8,"rt":$n[5].BoardView,"fg":"View"},"s":{"a":1,"n":"set_View","t":8,"p":[$n[5].BoardView],"rt":$n[0].Void,"fs":"View"},"fn":"View"},{"a":2,"n":"UndoNoticeKey","is":true,"t":4,"rt":$n[0].String,"sn":"UndoNoticeKey"},{"a":1,"n":"background","t":4,"rt":$n[2].Material,"sn":"background"},{"a":1,"n":"candidate","t":4,"rt":$n[4].Cell,"sn":"candidate"},{"a":1,"n":"candidateValid","t":4,"rt":$n[0].Boolean,"sn":"candidateValid","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"dragged","t":4,"rt":$n[2].Transform,"sn":"dragged"},{"a":1,"n":"draggedCenter","t":4,"rt":$n[2].Vector3,"sn":"draggedCenter"},{"a":1,"n":"dragging","t":4,"rt":$n[0].Boolean,"sn":"dragging","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"floor","t":4,"rt":$n[2].Renderer,"sn":"floor"},{"a":1,"n":"gameStartFrame","t":4,"rt":$n[0].Int32,"sn":"gameStartFrame","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"grabOffset","t":4,"rt":$n[2].Vector2,"sn":"grabOffset"},{"a":1,"n":"guideRequested","t":4,"rt":$n[0].Boolean,"sn":"guideRequested","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"hasPreview","t":4,"rt":$n[0].Boolean,"sn":"hasPreview","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"hintSlot","t":4,"rt":$n[0].Int32,"sn":"hintSlot","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"hud","t":4,"rt":$n[5].GameHud,"sn":"hud"},{"a":1,"n":"lastPlayfield","t":4,"rt":$n[2].Rect,"sn":"lastPlayfield"},{"a":1,"n":"liftingPuzzleTile","t":4,"rt":$n[0].Boolean,"sn":"liftingPuzzleTile","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"mainCamera","t":4,"rt":$n[2].Camera,"sn":"mainCamera"},{"a":1,"n":"motion","t":4,"rt":$n[5].Motion,"sn":"motion"},{"a":1,"n":"pieces","t":4,"rt":System.Array.type(Bluzzle.Game.Piece),"sn":"pieces"},{"a":1,"n":"pointerRaycast","t":4,"rt":$n[6].PointerEventData,"sn":"pointerRaycast"},{"a":1,"n":"pressPosition","t":4,"rt":$n[2].Vector2,"sn":"pressPosition"},{"a":1,"n":"previewAt","t":4,"rt":$n[4].Cell,"sn":"previewAt"},{"a":1,"n":"previewInReturnZone","t":4,"rt":$n[0].Boolean,"sn":"previewInReturnZone","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"previewSlot","t":4,"rt":$n[0].Int32,"sn":"previewSlot","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"previousScreen","t":4,"rt":$n[5].GameScreen,"sn":"previousScreen","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameScreen, System.Enum.toStringFn(Bluzzle.Presentation.GameScreen));}},{"a":1,"n":"raycasts","t":4,"rt":$n[7].List$1(UnityEngine.EventSystems.RaycastResult),"sn":"raycasts","ro":true},{"a":1,"n":"recoverySlot","t":4,"rt":$n[0].Int32,"sn":"recoverySlot","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"roundChanged","t":4,"rt":$n[0].Boolean,"sn":"roundChanged","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"scenePresentation","t":4,"rt":$n[5].ScenePresentation,"sn":"scenePresentation"},{"a":1,"n":"screenHeight","t":4,"rt":$n[0].Int32,"sn":"screenHeight","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"screenWidth","t":4,"rt":$n[0].Int32,"sn":"screenWidth","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"selected","t":4,"rt":$n[0].Int32,"sn":"selected","box":function ($v) { return Bridge.box($v, System.Int32);}},{"at":[new UnityEngine.SerializeFieldAttribute()],"a":1,"n":"tuning","t":4,"rt":$n[4].GameTuning,"sn":"tuning"},{"a":1,"n":"winningCells","t":4,"rt":System.Array.type(Bluzzle.Game.Cell),"sn":"winningCells"},{"a":1,"backing":true,"n":"<Audio>k__BackingField","t":4,"rt":$n[5].GameAudio,"sn":"Audio"},{"a":1,"backing":true,"n":"<ClockStarted>k__BackingField","t":4,"rt":$n[0].Boolean,"sn":"ClockStarted","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Failure>k__BackingField","t":4,"rt":$n[5].RoundFailure,"sn":"Failure","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.RoundFailure, System.Enum.toStringFn(Bluzzle.Presentation.RoundFailure));}},{"a":1,"backing":true,"n":"<Flip>k__BackingField","t":4,"rt":$n[4].FlipModel,"sn":"Flip"},{"a":1,"backing":true,"n":"<HintsUsed>k__BackingField","t":4,"rt":$n[0].Int32,"sn":"HintsUsed","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Mode>k__BackingField","t":4,"rt":$n[5].GameMode,"sn":"Mode","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameMode, System.Enum.toStringFn(Bluzzle.Presentation.GameMode));}},{"a":1,"backing":true,"n":"<MovesRemaining>k__BackingField","t":4,"rt":$n[0].Int32,"sn":"MovesRemaining","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Par>k__BackingField","t":4,"rt":$n[0].Int32,"sn":"Par","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"backing":true,"n":"<Puzzle>k__BackingField","t":4,"rt":$n[4].PuzzleModel,"sn":"Puzzle"},{"a":1,"backing":true,"n":"<ReducedMotion>k__BackingField","t":4,"rt":$n[0].Boolean,"sn":"ReducedMotion","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"backing":true,"n":"<Remaining>k__BackingField","t":4,"rt":$n[0].Single,"sn":"Remaining","box":function ($v) { return Bridge.box($v, System.Single, System.Single.format, System.Single.getHashCode);}},{"a":1,"backing":true,"n":"<ScreenState>k__BackingField","t":4,"rt":$n[5].GameScreen,"sn":"ScreenState","box":function ($v) { return Bridge.box($v, Bluzzle.Presentation.GameScreen, System.Enum.toStringFn(Bluzzle.Presentation.GameScreen));}},{"a":1,"backing":true,"n":"<View>k__BackingField","t":4,"rt":$n[5].BoardView,"sn":"View"}]}; }, $n);
     /*Bluzzle.Presentation.BluzzleSession end.*/
 
     /*Bluzzle.Presentation.BoardView start.*/
@@ -10152,7 +9304,7 @@ if ( TRACE ) { TRACE( "Url#Install", this ); }
     /*Bluzzle.Presentation.GameAudio end.*/
 
     /*Bluzzle.Presentation.GameHud start.*/
-    $m("Bluzzle.Presentation.GameHud", function () { return {"att":1048833,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":"ApplySafeArea","t":8,"sn":"ApplySafeArea","rt":$n[0].Void},{"a":1,"n":"Box","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"x","pt":$n[0].Single,"ps":1},{"n":"y","pt":$n[0].Single,"ps":2},{"n":"width","pt":$n[0].Single,"ps":3},{"n":"height","pt":$n[0].Single,"ps":4},{"n":"color","pt":$n[2].Color,"ps":5},{"n":"radius","dv":28.0,"o":true,"pt":$n[0].Single,"ps":6},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":7}],"sn":"Box","rt":$n[5].SoftGraphic,"p":[$n[2].Transform,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,$n[0].Single,$n[0].Boolean]},{"a":1,"n":"Button","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"title","pt":$n[0].String,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"width","pt":$n[0].Single,"ps":4},{"n":"height","pt":$n[0].Single,"ps":5},{"n":"color","pt":$n[2].Color,"ps":6},{"n":"action","pt":Function,"ps":7},{"n":"icon","dv":null,"o":true,"pt":$n[0].Nullable$1(Bluzzle.Presentation.Symbol),"ps":8},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":9},{"n":"textSize","dv":49.0,"o":true,"pt":$n[0].Single,"ps":10},{"n":"radius","dv":-1.0,"o":true,"pt":$n[0].Single,"ps":11}],"sn":"Button","rt":$n[2].RectTransform,"p":[$n[2].Transform,$n[0].String,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,Function,$n[0].Nullable$1(Bluzzle.Presentation.Symbol),$n[0].Boolean,$n[0].Single,$n[0].Single]},{"a":1,"n":"Circle","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"symbol","pt":$n[5].Symbol,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"size","pt":$n[0].Single,"ps":4},{"n":"action","pt":Function,"ps":5}],"sn":"Circle","rt":$n[0].Void,"p":[$n[2].Transform,$n[5].Symbol,$n[0].Single,$n[0].Single,$n[0].Single,Function]},{"a":2,"n":"ClearGuide","t":8,"sn":"ClearGuide","rt":$n[0].Void},{"a":2,"n":"ClearHint","t":8,"sn":"ClearHint","rt":$n[0].Void},{"a":2,"n":"ClearRecovery","t":8,"sn":"ClearRecovery","rt":$n[0].Void},{"a":2,"n":"CloseOverlay","t":8,"pi":[{"n":"immediate","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"CloseOverlay","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"Defeat","t":8,"pi":[{"n":"reason","pt":$n[5].RoundFailure,"ps":0}],"sn":"Defeat","rt":$n[0].Void,"p":[$n[5].RoundFailure]},{"a":1,"n":"Dispose","is":true,"t":8,"pi":[{"n":"value","pt":$n[2].Object,"ps":0}],"sn":"Dispose","rt":$n[0].Void,"p":[$n[2].Object]},{"a":1,"n":"GardenArt","is":true,"t":8,"pi":[{"n":"rect","pt":$n[2].RectTransform,"ps":0},{"n":"artwork","pt":$n[5].GardenArtGraphic.Artwork,"ps":1}],"sn":"GardenArt","rt":$n[5].GardenArtGraphic,"p":[$n[2].RectTransform,$n[5].GardenArtGraphic.Artwork]},{"a":2,"n":"GardenFinish","t":8,"sn":"GardenFinish","rt":$n[0].Void},{"a":1,"n":"GuideArt","t":8,"sn":"GuideArt","rt":$n[5].GardenArtGraphic},{"a":2,"n":"HideHintSource","t":8,"sn":"HideHintSource","rt":$n[0].Void},{"a":1,"n":"HintCells","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1},{"n":"layer","pt":$n[2].RectTransform,"ps":2}],"sn":"HintCells","rt":System.Array.type(UnityEngine.Rect),"p":[$n[4].Piece,$n[4].Cell,$n[2].RectTransform]},{"a":1,"n":"Icon","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"symbol","pt":$n[5].Symbol,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"size","pt":$n[0].Single,"ps":4},{"n":"color","pt":$n[2].Color,"ps":5},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":6}],"sn":"Icon","rt":$n[2].RectTransform,"p":[$n[2].Transform,$n[5].Symbol,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,$n[0].Boolean]},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"session","pt":$n[5].BluzzleSession,"ps":0},{"n":"config","pt":$n[4].GameTuning,"ps":1},{"n":"animator","pt":$n[5].Motion,"ps":2},{"n":"camera","pt":$n[2].Camera,"ps":3}],"sn":"Initialize","rt":$n[0].Void,"p":[$n[5].BluzzleSession,$n[4].GameTuning,$n[5].Motion,$n[2].Camera]},{"a":1,"n":"Label","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"value","pt":$n[0].String,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"size","pt":$n[0].Single,"ps":4},{"n":"color","pt":$n[2].Color,"ps":5},{"n":"width","dv":850.0,"o":true,"pt":$n[0].Single,"ps":6},{"n":"height","dv":130.0,"o":true,"pt":$n[0].Single,"ps":7},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":8}],"sn":"Label","rt":$n[8].TextMeshProUGUI,"p":[$n[2].Transform,$n[0].String,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,$n[0].Single,$n[0].Single,$n[0].Boolean]},{"a":1,"n":"LateUpdate","t":8,"sn":"LateUpdate","rt":$n[0].Void},{"a":1,"n":"LayoutBloom","t":8,"sn":"LayoutBloom","rt":$n[0].Void},{"a":1,"n":"LayoutLevelPicker","t":8,"sn":"LayoutLevelPicker","rt":$n[0].Void},{"a":1,"n":"LevelTile","t":8,"pi":[{"n":"panel","pt":$n[2].Transform,"ps":0},{"n":"mode","pt":$n[5].GameMode,"ps":1},{"n":"level","pt":$n[0].Int32,"ps":2},{"n":"x","pt":$n[0].Single,"ps":3},{"n":"y","pt":$n[0].Single,"ps":4},{"n":"width","pt":$n[0].Single,"ps":5},{"n":"height","pt":$n[0].Single,"ps":6},{"n":"difficulty","pt":$n[0].Int32,"ps":7},{"n":"tint","pt":$n[2].Color,"ps":8}],"sn":"LevelTile","rt":$n[0].Void,"p":[$n[2].Transform,$n[5].GameMode,$n[0].Int32,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Int32,$n[2].Color]},{"a":2,"n":"Levels","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"Levels","rt":$n[0].Void,"p":[$n[5].GameMode]},{"a":1,"n":"LocalPoint","t":8,"pi":[{"n":"screen","pt":$n[2].Vector2,"ps":0},{"n":"target","pt":$n[2].RectTransform,"ps":1}],"sn":"LocalPoint","rt":$n[2].Vector2,"p":[$n[2].Vector2,$n[2].RectTransform]},{"a":2,"n":"Menu","t":8,"sn":"Menu","rt":$n[0].Void},{"a":1,"n":"Modal","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"height","dv":900.0,"o":true,"pt":$n[0].Single,"ps":1}],"sn":"Modal","rt":$n[0].Void,"p":[$n[0].String,$n[0].Single]},{"a":1,"n":"ModeCard","t":8,"pi":[{"n":"y","pt":$n[0].Single,"ps":0},{"n":"mode","pt":$n[5].GameMode,"ps":1},{"n":"color","pt":$n[2].Color,"ps":2}],"sn":"ModeCard","rt":$n[0].Void,"p":[$n[0].Single,$n[5].GameMode,$n[2].Color]},{"a":2,"n":"ModeLabel","is":true,"t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"ModeLabel","rt":$n[0].String,"p":[$n[5].GameMode]},{"a":2,"n":"Navigate","t":8,"pi":[{"n":"changeScreen","pt":Function,"ps":0}],"sn":"Navigate","rt":$n[0].Void,"p":[Function]},{"a":1,"n":"NewPage","t":8,"sn":"NewPage","rt":$n[0].Void},{"a":1,"n":"OnDestroy","t":8,"sn":"OnDestroy","rt":$n[0].Void},{"a":2,"n":"Pause","t":8,"sn":"Pause","rt":$n[0].Void},{"a":2,"n":"Play","t":8,"sn":"Play","rt":$n[0].Void},{"a":1,"n":"Rect","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"parent","pt":$n[2].Transform,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"width","pt":$n[0].Single,"ps":4},{"n":"height","pt":$n[0].Single,"ps":5},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":6}],"sn":"Rect","rt":$n[2].RectTransform,"p":[$n[0].String,$n[2].Transform,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Boolean]},{"a":1,"n":"RectFromPoints","is":true,"t":8,"pi":[{"n":"a","pt":$n[2].Vector2,"ps":0},{"n":"b","pt":$n[2].Vector2,"ps":1}],"sn":"RectFromPoints","rt":$n[2].Rect,"p":[$n[2].Vector2,$n[2].Vector2]},{"a":2,"n":"RelayoutResult","t":8,"sn":"RelayoutResult","rt":$n[0].Void},{"a":2,"n":"RestartConfirm","t":8,"pi":[{"n":"paused","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RestartConfirm","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"SetGuideVisible","t":8,"pi":[{"n":"visible","pt":$n[0].Boolean,"ps":0}],"sn":"SetGuideVisible","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"SettingRow","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"y","pt":$n[0].Single,"ps":1},{"n":"symbol","pt":$n[5].Symbol,"ps":2},{"n":"value","pt":$n[0].Boolean,"ps":3},{"n":"action","pt":Function,"ps":4}],"sn":"SettingRow","rt":$n[0].Void,"p":[$n[0].String,$n[0].Single,$n[5].Symbol,$n[0].Boolean,Function]},{"a":2,"n":"Settings","t":8,"sn":"Settings","rt":$n[0].Void},{"a":1,"n":"ShowCoach","t":8,"pi":[{"n":"message","pt":$n[0].String,"ps":0},{"n":"persistent","pt":$n[0].Boolean,"ps":1}],"sn":"ShowCoach","rt":$n[0].Void,"p":[$n[0].String,$n[0].Boolean]},{"a":2,"n":"ShowFlipBloom","t":8,"pi":[{"n":"finalCells","pt":System.Array.type(Bluzzle.Game.Cell),"ps":0}],"sn":"ShowFlipBloom","rt":$n[0].Void,"p":[System.Array.type(Bluzzle.Game.Cell)]},{"a":2,"n":"ShowHint","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1},{"n":"slot","pt":$n[0].Int32,"ps":2}],"sn":"ShowHint","rt":$n[0].Void,"p":[$n[4].Piece,$n[4].Cell,$n[0].Int32]},{"a":2,"n":"ShowMosaicFlourish","t":8,"pi":[{"n":"puzzle","pt":$n[4].PuzzleModel,"ps":0}],"sn":"ShowMosaicFlourish","rt":$n[0].Void,"p":[$n[4].PuzzleModel]},{"a":2,"n":"ShowPlacementGuide","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"slot","pt":$n[0].Int32,"ps":1},{"n":"origin","pt":$n[4].Cell,"ps":2},{"n":"rotate","pt":$n[0].Boolean,"ps":3}],"sn":"ShowPlacementGuide","rt":$n[0].Void,"p":[$n[4].Piece,$n[0].Int32,$n[4].Cell,$n[0].Boolean]},{"a":2,"n":"ShowRecovery","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"ShowRecovery","rt":$n[0].Void,"p":[$n[4].Piece,$n[4].Cell]},{"a":2,"n":"ShowReturnGuide","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"ShowReturnGuide","rt":$n[0].Void,"p":[$n[4].Piece,$n[4].Cell]},{"a":2,"n":"ShowTrayReturnCue","t":8,"pi":[{"n":"visible","pt":$n[0].Boolean,"ps":0},{"n":"ready","pt":$n[0].Boolean,"ps":1}],"sn":"ShowTrayReturnCue","rt":$n[0].Void,"p":[$n[0].Boolean,$n[0].Boolean]},{"a":2,"n":"Stats","t":8,"sn":"Stats","rt":$n[0].Void},{"a":1,"n":"Stretch","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"parent","pt":$n[2].Transform,"ps":1}],"sn":"Stretch","rt":$n[2].RectTransform,"p":[$n[0].String,$n[2].Transform]},{"a":1,"n":"TextButton","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"title","pt":$n[0].String,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"width","pt":$n[0].Single,"ps":4},{"n":"height","pt":$n[0].Single,"ps":5},{"n":"size","pt":$n[0].Single,"ps":6},{"n":"action","pt":Function,"ps":7}],"sn":"TextButton","rt":$n[0].Void,"p":[$n[2].Transform,$n[0].String,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,Function]},{"a":2,"n":"UndoNotice","t":8,"pi":[{"n":"message","pt":$n[0].String,"ps":0}],"sn":"UndoNotice","rt":$n[0].Void,"p":[$n[0].String]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[0].Void},{"a":2,"n":"IsTransitioning","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_IsTransitioning","t":8,"rt":$n[0].Boolean,"fg":"IsTransitioning","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"IsTransitioning"},{"a":1,"n":"ClockPaper","is":true,"t":4,"rt":$n[2].Color,"sn":"ClockPaper","ro":true},{"a":2,"n":"Gold","is":true,"t":4,"rt":$n[2].Color,"sn":"Gold","ro":true},{"a":2,"n":"Ink","is":true,"t":4,"rt":$n[2].Color,"sn":"Ink","ro":true},{"a":2,"n":"Muted","is":true,"t":4,"rt":$n[2].Color,"sn":"Muted","ro":true},{"a":2,"n":"Paper","is":true,"t":4,"rt":$n[2].Color,"sn":"Paper","ro":true},{"a":2,"n":"Slate","is":true,"t":4,"rt":$n[2].Color,"sn":"Slate","ro":true},{"a":1,"n":"WarningInk","is":true,"t":4,"rt":$n[2].Color,"sn":"WarningInk","ro":true},{"a":1,"n":"WarningPaper","is":true,"t":4,"rt":$n[2].Color,"sn":"WarningPaper","ro":true},{"a":2,"n":"White","is":true,"t":4,"rt":$n[2].Color,"sn":"White","ro":true},{"a":1,"n":"applyOverlay","t":4,"rt":$n[0].Boolean,"sn":"applyOverlay","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"applyPage","t":4,"rt":$n[0].Boolean,"sn":"applyPage","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"bloomCells","t":4,"rt":System.Array.type(Bluzzle.Game.Cell),"sn":"bloomCells"},{"a":1,"n":"clockFace","t":4,"rt":$n[5].SoftGraphic,"sn":"clockFace"},{"a":1,"n":"clockLabel","t":4,"rt":$n[8].TextMeshProUGUI,"sn":"clockLabel"},{"a":1,"n":"coach","t":4,"rt":$n[8].TextMeshProUGUI,"sn":"coach"},{"a":1,"n":"displayedClock","t":4,"rt":$n[0].Int32,"sn":"displayedClock","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"displayedMoves","t":4,"rt":$n[0].Int32,"sn":"displayedMoves","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"flipBloom","t":4,"rt":$n[5].FlipBloomGraphic,"sn":"flipBloom"},{"a":1,"n":"game","t":4,"rt":$n[5].BluzzleSession,"sn":"game"},{"a":1,"n":"guide","t":4,"rt":$n[5].GardenArtGraphic,"sn":"guide"},{"a":1,"n":"hintArt","t":4,"rt":$n[5].GardenArtGraphic,"sn":"hintArt"},{"a":1,"n":"inkMaterial","t":4,"rt":$n[2].Material,"sn":"inkMaterial"},{"a":1,"n":"lastSafeArea","t":4,"rt":$n[2].Rect,"sn":"lastSafeArea"},{"a":1,"n":"lastScreenSize","t":4,"rt":$n[2].Vector2Int,"sn":"lastScreenSize"},{"a":1,"n":"levelPicker","t":4,"rt":$n[2].RectTransform,"sn":"levelPicker"},{"a":1,"n":"modal","t":4,"rt":$n[2].RectTransform,"sn":"modal"},{"a":1,"n":"mosaicFlourish","t":4,"rt":$n[5].MosaicFlourishGraphic,"sn":"mosaicFlourish"},{"a":1,"n":"motion","t":4,"rt":$n[5].Motion,"sn":"motion"},{"a":1,"n":"movesFace","t":4,"rt":$n[5].SoftGraphic,"sn":"movesFace"},{"a":1,"n":"movesLabel","t":4,"rt":$n[8].TextMeshProUGUI,"sn":"movesLabel"},{"a":1,"n":"outlinedMaterial","t":4,"rt":$n[2].Material,"sn":"outlinedMaterial"},{"a":1,"n":"overlay","t":4,"rt":$n[2].RectTransform,"sn":"overlay"},{"a":1,"n":"overlayTemplate","t":4,"rt":$n[0].String,"sn":"overlayTemplate"},{"a":1,"n":"page","t":4,"rt":$n[2].RectTransform,"sn":"page"},{"a":1,"n":"pageTemplate","t":4,"rt":$n[0].String,"sn":"pageTemplate"},{"a":1,"n":"recoveryArt","t":4,"rt":$n[5].GardenArtGraphic,"sn":"recoveryArt"},{"a":1,"n":"root","t":4,"rt":$n[2].RectTransform,"sn":"root"},{"a":1,"n":"scaler","t":4,"rt":$n[1].CanvasScaler,"sn":"scaler"},{"a":1,"n":"transition","t":4,"rt":$n[5].FlowerTransitionGraphic,"sn":"transition"},{"a":1,"n":"trayReturnArt","t":4,"rt":$n[5].GardenArtGraphic,"sn":"trayReturnArt"},{"a":1,"n":"tuning","t":4,"rt":$n[4].GameTuning,"sn":"tuning"}]}; }, $n);
+    $m("Bluzzle.Presentation.GameHud", function () { return {"att":1048833,"a":2,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":"ApplySafeArea","t":8,"sn":"ApplySafeArea","rt":$n[0].Void},{"a":1,"n":"Box","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"x","pt":$n[0].Single,"ps":1},{"n":"y","pt":$n[0].Single,"ps":2},{"n":"width","pt":$n[0].Single,"ps":3},{"n":"height","pt":$n[0].Single,"ps":4},{"n":"color","pt":$n[2].Color,"ps":5},{"n":"radius","dv":28.0,"o":true,"pt":$n[0].Single,"ps":6},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":7}],"sn":"Box","rt":$n[5].SoftGraphic,"p":[$n[2].Transform,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,$n[0].Single,$n[0].Boolean]},{"a":1,"n":"Button","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"title","pt":$n[0].String,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"width","pt":$n[0].Single,"ps":4},{"n":"height","pt":$n[0].Single,"ps":5},{"n":"color","pt":$n[2].Color,"ps":6},{"n":"action","pt":Function,"ps":7},{"n":"icon","dv":null,"o":true,"pt":$n[0].Nullable$1(Bluzzle.Presentation.Symbol),"ps":8},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":9},{"n":"textSize","dv":49.0,"o":true,"pt":$n[0].Single,"ps":10},{"n":"radius","dv":-1.0,"o":true,"pt":$n[0].Single,"ps":11}],"sn":"Button","rt":$n[2].RectTransform,"p":[$n[2].Transform,$n[0].String,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,Function,$n[0].Nullable$1(Bluzzle.Presentation.Symbol),$n[0].Boolean,$n[0].Single,$n[0].Single]},{"a":1,"n":"Circle","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"symbol","pt":$n[5].Symbol,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"size","pt":$n[0].Single,"ps":4},{"n":"action","pt":Function,"ps":5}],"sn":"Circle","rt":$n[0].Void,"p":[$n[2].Transform,$n[5].Symbol,$n[0].Single,$n[0].Single,$n[0].Single,Function]},{"a":2,"n":"ClearGuide","t":8,"sn":"ClearGuide","rt":$n[0].Void},{"a":2,"n":"ClearHint","t":8,"sn":"ClearHint","rt":$n[0].Void},{"a":2,"n":"ClearHintBudgetNotice","t":8,"sn":"ClearHintBudgetNotice","rt":$n[0].Void},{"a":2,"n":"ClearRecovery","t":8,"sn":"ClearRecovery","rt":$n[0].Void},{"a":2,"n":"CloseOverlay","t":8,"pi":[{"n":"immediate","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"CloseOverlay","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"Defeat","t":8,"pi":[{"n":"reason","pt":$n[5].RoundFailure,"ps":0}],"sn":"Defeat","rt":$n[0].Void,"p":[$n[5].RoundFailure]},{"a":1,"n":"Dispose","is":true,"t":8,"pi":[{"n":"value","pt":$n[2].Object,"ps":0}],"sn":"Dispose","rt":$n[0].Void,"p":[$n[2].Object]},{"a":1,"n":"GardenArt","is":true,"t":8,"pi":[{"n":"rect","pt":$n[2].RectTransform,"ps":0},{"n":"artwork","pt":$n[5].GardenArtGraphic.Artwork,"ps":1}],"sn":"GardenArt","rt":$n[5].GardenArtGraphic,"p":[$n[2].RectTransform,$n[5].GardenArtGraphic.Artwork]},{"a":2,"n":"GardenFinish","t":8,"sn":"GardenFinish","rt":$n[0].Void},{"a":1,"n":"GuideArt","t":8,"sn":"GuideArt","rt":$n[5].GardenArtGraphic},{"a":2,"n":"HideHintSource","t":8,"sn":"HideHintSource","rt":$n[0].Void},{"a":2,"n":"HintBudgetNotice","t":8,"pi":[{"n":"available","pt":$n[0].Int32,"ps":0},{"n":"required","pt":$n[0].Int32,"ps":1}],"sn":"HintBudgetNotice","rt":$n[0].Void,"p":[$n[0].Int32,$n[0].Int32]},{"a":1,"n":"HintCells","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1},{"n":"layer","pt":$n[2].RectTransform,"ps":2}],"sn":"HintCells","rt":System.Array.type(UnityEngine.Rect),"p":[$n[4].Piece,$n[4].Cell,$n[2].RectTransform]},{"a":1,"n":"Icon","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"symbol","pt":$n[5].Symbol,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"size","pt":$n[0].Single,"ps":4},{"n":"color","pt":$n[2].Color,"ps":5},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":6}],"sn":"Icon","rt":$n[2].RectTransform,"p":[$n[2].Transform,$n[5].Symbol,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,$n[0].Boolean]},{"a":2,"n":"Initialize","t":8,"pi":[{"n":"session","pt":$n[5].BluzzleSession,"ps":0},{"n":"config","pt":$n[4].GameTuning,"ps":1},{"n":"animator","pt":$n[5].Motion,"ps":2},{"n":"camera","pt":$n[2].Camera,"ps":3}],"sn":"Initialize","rt":$n[0].Void,"p":[$n[5].BluzzleSession,$n[4].GameTuning,$n[5].Motion,$n[2].Camera]},{"a":1,"n":"Label","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"value","pt":$n[0].String,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"size","pt":$n[0].Single,"ps":4},{"n":"color","pt":$n[2].Color,"ps":5},{"n":"width","dv":850.0,"o":true,"pt":$n[0].Single,"ps":6},{"n":"height","dv":130.0,"o":true,"pt":$n[0].Single,"ps":7},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":8}],"sn":"Label","rt":$n[8].TextMeshProUGUI,"p":[$n[2].Transform,$n[0].String,$n[0].Single,$n[0].Single,$n[0].Single,$n[2].Color,$n[0].Single,$n[0].Single,$n[0].Boolean]},{"a":1,"n":"LateUpdate","t":8,"sn":"LateUpdate","rt":$n[0].Void},{"a":1,"n":"LayoutBloom","t":8,"sn":"LayoutBloom","rt":$n[0].Void},{"a":1,"n":"LayoutLevelPicker","t":8,"sn":"LayoutLevelPicker","rt":$n[0].Void},{"a":1,"n":"LevelTile","t":8,"pi":[{"n":"panel","pt":$n[2].Transform,"ps":0},{"n":"mode","pt":$n[5].GameMode,"ps":1},{"n":"level","pt":$n[0].Int32,"ps":2},{"n":"x","pt":$n[0].Single,"ps":3},{"n":"y","pt":$n[0].Single,"ps":4},{"n":"width","pt":$n[0].Single,"ps":5},{"n":"height","pt":$n[0].Single,"ps":6},{"n":"difficulty","pt":$n[0].Int32,"ps":7},{"n":"tint","pt":$n[2].Color,"ps":8}],"sn":"LevelTile","rt":$n[0].Void,"p":[$n[2].Transform,$n[5].GameMode,$n[0].Int32,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Int32,$n[2].Color]},{"a":2,"n":"Levels","t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"Levels","rt":$n[0].Void,"p":[$n[5].GameMode]},{"a":1,"n":"LocalPoint","t":8,"pi":[{"n":"screen","pt":$n[2].Vector2,"ps":0},{"n":"target","pt":$n[2].RectTransform,"ps":1}],"sn":"LocalPoint","rt":$n[2].Vector2,"p":[$n[2].Vector2,$n[2].RectTransform]},{"a":2,"n":"Menu","t":8,"sn":"Menu","rt":$n[0].Void},{"a":1,"n":"Modal","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"height","dv":900.0,"o":true,"pt":$n[0].Single,"ps":1}],"sn":"Modal","rt":$n[0].Void,"p":[$n[0].String,$n[0].Single]},{"a":1,"n":"ModeCard","t":8,"pi":[{"n":"y","pt":$n[0].Single,"ps":0},{"n":"mode","pt":$n[5].GameMode,"ps":1},{"n":"color","pt":$n[2].Color,"ps":2}],"sn":"ModeCard","rt":$n[0].Void,"p":[$n[0].Single,$n[5].GameMode,$n[2].Color]},{"a":2,"n":"ModeLabel","is":true,"t":8,"pi":[{"n":"mode","pt":$n[5].GameMode,"ps":0}],"sn":"ModeLabel","rt":$n[0].String,"p":[$n[5].GameMode]},{"a":2,"n":"MoveNotice","t":8,"pi":[{"n":"message","pt":$n[0].String,"ps":0}],"sn":"MoveNotice","rt":$n[0].Void,"p":[$n[0].String]},{"a":2,"n":"Navigate","t":8,"pi":[{"n":"changeScreen","pt":Function,"ps":0}],"sn":"Navigate","rt":$n[0].Void,"p":[Function]},{"a":1,"n":"NewPage","t":8,"sn":"NewPage","rt":$n[0].Void},{"a":1,"n":"OnDestroy","t":8,"sn":"OnDestroy","rt":$n[0].Void},{"a":2,"n":"Pause","t":8,"sn":"Pause","rt":$n[0].Void},{"a":2,"n":"Play","t":8,"sn":"Play","rt":$n[0].Void},{"a":1,"n":"Rect","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"parent","pt":$n[2].Transform,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"width","pt":$n[0].Single,"ps":4},{"n":"height","pt":$n[0].Single,"ps":5},{"n":"bottom","dv":false,"o":true,"pt":$n[0].Boolean,"ps":6}],"sn":"Rect","rt":$n[2].RectTransform,"p":[$n[0].String,$n[2].Transform,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Boolean]},{"a":1,"n":"RectFromPoints","is":true,"t":8,"pi":[{"n":"a","pt":$n[2].Vector2,"ps":0},{"n":"b","pt":$n[2].Vector2,"ps":1}],"sn":"RectFromPoints","rt":$n[2].Rect,"p":[$n[2].Vector2,$n[2].Vector2]},{"a":2,"n":"RelayoutResult","t":8,"sn":"RelayoutResult","rt":$n[0].Void},{"a":2,"n":"RestartConfirm","t":8,"pi":[{"n":"paused","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"RestartConfirm","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"SetGuideVisible","t":8,"pi":[{"n":"visible","pt":$n[0].Boolean,"ps":0}],"sn":"SetGuideVisible","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":1,"n":"SettingRow","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"y","pt":$n[0].Single,"ps":1},{"n":"symbol","pt":$n[5].Symbol,"ps":2},{"n":"value","pt":$n[0].Boolean,"ps":3},{"n":"action","pt":Function,"ps":4}],"sn":"SettingRow","rt":$n[0].Void,"p":[$n[0].String,$n[0].Single,$n[5].Symbol,$n[0].Boolean,Function]},{"a":2,"n":"Settings","t":8,"sn":"Settings","rt":$n[0].Void},{"a":1,"n":"ShowCoach","t":8,"pi":[{"n":"message","pt":$n[0].String,"ps":0},{"n":"persistent","pt":$n[0].Boolean,"ps":1}],"sn":"ShowCoach","rt":$n[0].Void,"p":[$n[0].String,$n[0].Boolean]},{"a":2,"n":"ShowFlipBloom","t":8,"pi":[{"n":"finalCells","pt":System.Array.type(Bluzzle.Game.Cell),"ps":0}],"sn":"ShowFlipBloom","rt":$n[0].Void,"p":[System.Array.type(Bluzzle.Game.Cell)]},{"a":2,"n":"ShowHint","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1},{"n":"slot","pt":$n[0].Int32,"ps":2}],"sn":"ShowHint","rt":$n[0].Void,"p":[$n[4].Piece,$n[4].Cell,$n[0].Int32]},{"a":2,"n":"ShowMosaicFlourish","t":8,"pi":[{"n":"puzzle","pt":$n[4].PuzzleModel,"ps":0}],"sn":"ShowMosaicFlourish","rt":$n[0].Void,"p":[$n[4].PuzzleModel]},{"a":2,"n":"ShowPlacementGuide","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"slot","pt":$n[0].Int32,"ps":1},{"n":"origin","pt":$n[4].Cell,"ps":2},{"n":"rotate","pt":$n[0].Boolean,"ps":3}],"sn":"ShowPlacementGuide","rt":$n[0].Void,"p":[$n[4].Piece,$n[0].Int32,$n[4].Cell,$n[0].Boolean]},{"a":2,"n":"ShowRecovery","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"ShowRecovery","rt":$n[0].Void,"p":[$n[4].Piece,$n[4].Cell]},{"a":2,"n":"ShowReturnGuide","t":8,"pi":[{"n":"piece","pt":$n[4].Piece,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"ShowReturnGuide","rt":$n[0].Void,"p":[$n[4].Piece,$n[4].Cell]},{"a":2,"n":"ShowTrayReturnCue","t":8,"pi":[{"n":"visible","pt":$n[0].Boolean,"ps":0},{"n":"ready","pt":$n[0].Boolean,"ps":1}],"sn":"ShowTrayReturnCue","rt":$n[0].Void,"p":[$n[0].Boolean,$n[0].Boolean]},{"a":2,"n":"Stats","t":8,"sn":"Stats","rt":$n[0].Void},{"a":1,"n":"Stretch","t":8,"pi":[{"n":"title","pt":$n[0].String,"ps":0},{"n":"parent","pt":$n[2].Transform,"ps":1}],"sn":"Stretch","rt":$n[2].RectTransform,"p":[$n[0].String,$n[2].Transform]},{"a":1,"n":"TextButton","t":8,"pi":[{"n":"parent","pt":$n[2].Transform,"ps":0},{"n":"title","pt":$n[0].String,"ps":1},{"n":"x","pt":$n[0].Single,"ps":2},{"n":"y","pt":$n[0].Single,"ps":3},{"n":"width","pt":$n[0].Single,"ps":4},{"n":"height","pt":$n[0].Single,"ps":5},{"n":"size","pt":$n[0].Single,"ps":6},{"n":"action","pt":Function,"ps":7}],"sn":"TextButton","rt":$n[0].Void,"p":[$n[2].Transform,$n[0].String,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,$n[0].Single,Function]},{"a":1,"n":"Update","t":8,"sn":"Update","rt":$n[0].Void},{"a":2,"n":"IsTransitioning","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_IsTransitioning","t":8,"rt":$n[0].Boolean,"fg":"IsTransitioning","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"IsTransitioning"},{"a":1,"n":"ClockPaper","is":true,"t":4,"rt":$n[2].Color,"sn":"ClockPaper","ro":true},{"a":2,"n":"Gold","is":true,"t":4,"rt":$n[2].Color,"sn":"Gold","ro":true},{"a":2,"n":"Ink","is":true,"t":4,"rt":$n[2].Color,"sn":"Ink","ro":true},{"a":2,"n":"Muted","is":true,"t":4,"rt":$n[2].Color,"sn":"Muted","ro":true},{"a":2,"n":"Paper","is":true,"t":4,"rt":$n[2].Color,"sn":"Paper","ro":true},{"a":2,"n":"Slate","is":true,"t":4,"rt":$n[2].Color,"sn":"Slate","ro":true},{"a":1,"n":"WarningInk","is":true,"t":4,"rt":$n[2].Color,"sn":"WarningInk","ro":true},{"a":1,"n":"WarningPaper","is":true,"t":4,"rt":$n[2].Color,"sn":"WarningPaper","ro":true},{"a":2,"n":"White","is":true,"t":4,"rt":$n[2].Color,"sn":"White","ro":true},{"a":1,"n":"applyOverlay","t":4,"rt":$n[0].Boolean,"sn":"applyOverlay","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"applyPage","t":4,"rt":$n[0].Boolean,"sn":"applyPage","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"bloomCells","t":4,"rt":System.Array.type(Bluzzle.Game.Cell),"sn":"bloomCells"},{"a":1,"n":"clockFace","t":4,"rt":$n[5].SoftGraphic,"sn":"clockFace"},{"a":1,"n":"clockLabel","t":4,"rt":$n[8].TextMeshProUGUI,"sn":"clockLabel"},{"a":1,"n":"coach","t":4,"rt":$n[8].TextMeshProUGUI,"sn":"coach"},{"a":1,"n":"coachShowsHintBudget","t":4,"rt":$n[0].Boolean,"sn":"coachShowsHintBudget","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"displayedClock","t":4,"rt":$n[0].Int32,"sn":"displayedClock","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"displayedMoves","t":4,"rt":$n[0].Int32,"sn":"displayedMoves","box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"flipBloom","t":4,"rt":$n[5].FlipBloomGraphic,"sn":"flipBloom"},{"a":1,"n":"game","t":4,"rt":$n[5].BluzzleSession,"sn":"game"},{"a":1,"n":"guide","t":4,"rt":$n[5].GardenArtGraphic,"sn":"guide"},{"a":1,"n":"hintArt","t":4,"rt":$n[5].GardenArtGraphic,"sn":"hintArt"},{"a":1,"n":"inkMaterial","t":4,"rt":$n[2].Material,"sn":"inkMaterial"},{"a":1,"n":"lastSafeArea","t":4,"rt":$n[2].Rect,"sn":"lastSafeArea"},{"a":1,"n":"lastScreenSize","t":4,"rt":$n[2].Vector2Int,"sn":"lastScreenSize"},{"a":1,"n":"levelPicker","t":4,"rt":$n[2].RectTransform,"sn":"levelPicker"},{"a":1,"n":"modal","t":4,"rt":$n[2].RectTransform,"sn":"modal"},{"a":1,"n":"mosaicFlourish","t":4,"rt":$n[5].MosaicFlourishGraphic,"sn":"mosaicFlourish"},{"a":1,"n":"motion","t":4,"rt":$n[5].Motion,"sn":"motion"},{"a":1,"n":"movesFace","t":4,"rt":$n[5].SoftGraphic,"sn":"movesFace"},{"a":1,"n":"movesLabel","t":4,"rt":$n[8].TextMeshProUGUI,"sn":"movesLabel"},{"a":1,"n":"outlinedMaterial","t":4,"rt":$n[2].Material,"sn":"outlinedMaterial"},{"a":1,"n":"overlay","t":4,"rt":$n[2].RectTransform,"sn":"overlay"},{"a":1,"n":"overlayTemplate","t":4,"rt":$n[0].String,"sn":"overlayTemplate"},{"a":1,"n":"page","t":4,"rt":$n[2].RectTransform,"sn":"page"},{"a":1,"n":"pageTemplate","t":4,"rt":$n[0].String,"sn":"pageTemplate"},{"a":1,"n":"recoveryArt","t":4,"rt":$n[5].GardenArtGraphic,"sn":"recoveryArt"},{"a":1,"n":"root","t":4,"rt":$n[2].RectTransform,"sn":"root"},{"a":1,"n":"scaler","t":4,"rt":$n[1].CanvasScaler,"sn":"scaler"},{"a":1,"n":"transition","t":4,"rt":$n[5].FlowerTransitionGraphic,"sn":"transition"},{"a":1,"n":"trayReturnArt","t":4,"rt":$n[5].GardenArtGraphic,"sn":"trayReturnArt"},{"a":1,"n":"tuning","t":4,"rt":$n[4].GameTuning,"sn":"tuning"}]}; }, $n);
     /*Bluzzle.Presentation.GameHud end.*/
 
     /*Bluzzle.Presentation.GameMode start.*/
@@ -10164,7 +9316,7 @@ if ( TRACE ) { TRACE( "Url#Install", this ); }
     /*Bluzzle.Presentation.GameScreen end.*/
 
     /*Bluzzle.Presentation.GameText start.*/
-    $m("Bluzzle.Presentation.GameText", function () { return {"att":1048961,"a":2,"s":true,"m":[{"a":2,"n":"Display","is":true,"t":8,"pi":[{"n":"label","pt":$n[0].String,"ps":0}],"sn":"Display","rt":$n[0].String,"p":[$n[0].String]},{"a":1,"n":"LevelFormat","is":true,"t":4,"rt":$n[0].String,"sn":"LevelFormat"},{"a":1,"n":"LevelPrefix","is":true,"t":4,"rt":$n[0].String,"sn":"LevelPrefix"},{"a":2,"n":"MovesFormat","is":true,"t":4,"rt":$n[0].String,"sn":"MovesFormat"},{"a":1,"n":"SimplifiedChinese","is":true,"t":4,"rt":$n[7].Dictionary$2(System.String,System.String),"sn":"SimplifiedChinese","ro":true}]}; }, $n);
+    $m("Bluzzle.Presentation.GameText", function () { return {"att":1048961,"a":2,"s":true,"m":[{"a":2,"n":"Display","is":true,"t":8,"pi":[{"n":"label","pt":$n[0].String,"ps":0}],"sn":"Display","rt":$n[0].String,"p":[$n[0].String]},{"a":2,"n":"HintBudgetFormat","is":true,"t":4,"rt":$n[0].String,"sn":"HintBudgetFormat"},{"a":1,"n":"LevelFormat","is":true,"t":4,"rt":$n[0].String,"sn":"LevelFormat"},{"a":1,"n":"LevelPrefix","is":true,"t":4,"rt":$n[0].String,"sn":"LevelPrefix"},{"a":2,"n":"MovesFormat","is":true,"t":4,"rt":$n[0].String,"sn":"MovesFormat"},{"a":1,"n":"SimplifiedChinese","is":true,"t":4,"rt":$n[7].Dictionary$2(System.String,System.String),"sn":"SimplifiedChinese","ro":true}]}; }, $n);
     /*Bluzzle.Presentation.GameText end.*/
 
     /*Bluzzle.Presentation.GardenArtGraphic start.*/
@@ -10254,7 +9406,7 @@ if ( TRACE ) { TRACE( "Url#Install", this ); }
     /*Bluzzle.Game.GameTuning+RoundLimits end.*/
 
     /*Bluzzle.Game.LevelFactory start.*/
-    $m("Bluzzle.Game.LevelFactory", function () { return {"att":1048961,"a":2,"s":true,"m":[{"a":2,"n":"Flip","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"par","out":true,"pt":$n[0].Int32,"ps":1}],"sn":"Flip","rt":$n[4].FlipModel,"p":[$n[0].Int32,$n[0].Int32]},{"a":2,"n":"Flip","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"par","out":true,"pt":$n[0].Int32,"ps":1},{"n":"pieces","out":true,"pt":System.Array.type(Bluzzle.Game.Piece),"ps":2}],"sn":"Flip$1","rt":$n[4].FlipModel,"p":[$n[0].Int32,$n[0].Int32,System.Array.type(Bluzzle.Game.Piece)]},{"a":1,"n":"FlipBoard","is":true,"t":8,"pi":[{"n":"painting","pt":$n[0].String,"ps":0}],"sn":"FlipBoard","rt":$n[4].FlipModel,"p":[$n[0].String]},{"a":2,"n":"FlipHint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"stamp","pt":$n[4].Piece,"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2}],"sn":"FlipHint","rt":$n[0].Boolean,"p":[$n[4].FlipModel,$n[4].Piece,$n[4].StampMove],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"FlipHint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"stamps","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2}],"sn":"FlipHint$1","rt":$n[0].Boolean,"p":[$n[4].FlipModel,System.Array.type(Bluzzle.Game.Piece),$n[4].StampMove],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Puzzle","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"solution","out":true,"pt":System.Array.type(Bluzzle.Game.Cell),"ps":1}],"sn":"Puzzle","rt":$n[4].PuzzleModel,"p":[$n[0].Int32,System.Array.type(Bluzzle.Game.Cell)]},{"a":2,"n":"PuzzleHint","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1},{"n":"origin","out":true,"pt":$n[4].Cell,"ps":2},{"n":"rotation","out":true,"pt":$n[0].Int32,"ps":3}],"sn":"PuzzleHint","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[4].Cell,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
+    $m("Bluzzle.Game.LevelFactory", function () { return {"att":1048961,"a":2,"s":true,"m":[{"a":2,"n":"Flip","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"par","out":true,"pt":$n[0].Int32,"ps":1}],"sn":"Flip","rt":$n[4].FlipModel,"p":[$n[0].Int32,$n[0].Int32]},{"a":2,"n":"Flip","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"par","out":true,"pt":$n[0].Int32,"ps":1},{"n":"pieces","out":true,"pt":System.Array.type(Bluzzle.Game.Piece),"ps":2}],"sn":"Flip$1","rt":$n[4].FlipModel,"p":[$n[0].Int32,$n[0].Int32,System.Array.type(Bluzzle.Game.Piece)]},{"a":1,"n":"FlipBoard","is":true,"t":8,"pi":[{"n":"painting","pt":$n[0].String,"ps":0}],"sn":"FlipBoard","rt":$n[4].FlipModel,"p":[$n[0].String]},{"a":2,"n":"FlipHint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"stamp","pt":$n[4].Piece,"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2}],"sn":"FlipHint","rt":$n[0].Boolean,"p":[$n[4].FlipModel,$n[4].Piece,$n[4].StampMove],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"FlipHint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"stamps","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2}],"sn":"FlipHint$1","rt":$n[0].Boolean,"p":[$n[4].FlipModel,System.Array.type(Bluzzle.Game.Piece),$n[4].StampMove],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"FlipHint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"stamps","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2},{"n":"movesRequired","out":true,"pt":$n[0].Int32,"ps":3}],"sn":"FlipHint$2","rt":$n[0].Boolean,"p":[$n[4].FlipModel,System.Array.type(Bluzzle.Game.Piece),$n[4].StampMove,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Puzzle","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"solution","out":true,"pt":System.Array.type(Bluzzle.Game.Cell),"ps":1}],"sn":"Puzzle","rt":$n[4].PuzzleModel,"p":[$n[0].Int32,System.Array.type(Bluzzle.Game.Cell)]},{"a":2,"n":"PuzzleHint","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1},{"n":"origin","out":true,"pt":$n[4].Cell,"ps":2},{"n":"rotation","out":true,"pt":$n[0].Int32,"ps":3}],"sn":"PuzzleHint","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[4].Cell,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
     /*Bluzzle.Game.LevelFactory end.*/
 
     /*Bluzzle.Game.Piece start.*/
@@ -10266,15 +9418,15 @@ if ( TRACE ) { TRACE( "Url#Install", this ); }
     /*Bluzzle.Game.Placement end.*/
 
     /*Bluzzle.Game.PuzzleModel start.*/
-    $m("Bluzzle.Game.PuzzleModel", function () { return {"nested":[$n[4].PuzzleModel.Snapshot],"att":1048833,"a":2,"m":[{"a":2,"n":".ctor","t":1,"p":[$n[7].IEnumerable$1(Bluzzle.Game.Cell),System.Array.type(Bluzzle.Game.Piece)],"pi":[{"n":"target","pt":$n[7].IEnumerable$1(Bluzzle.Game.Cell),"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1}],"sn":"ctor"},{"a":2,"n":"CanPlace","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"CanPlace","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Place","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"Place","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Remember","t":8,"pi":[{"n":"spentMove","dv":false,"o":true,"pt":$n[0].Boolean,"ps":0}],"sn":"Remember","rt":$n[0].Void,"p":[$n[0].Boolean]},{"a":2,"n":"Rotate","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0}],"sn":"Rotate","rt":$n[0].Void,"p":[$n[0].Int32]},{"a":2,"n":"TakeBack","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0}],"sn":"TakeBack","rt":$n[0].Void,"p":[$n[0].Int32]},{"a":2,"n":"Undo","t":8,"sn":"Undo","rt":$n[0].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Undo","t":8,"pi":[{"n":"spentMove","out":true,"pt":$n[0].Boolean,"ps":0}],"sn":"Undo$1","rt":$n[0].Boolean,"p":[$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Placed","t":16,"rt":$n[7].IReadOnlyDictionary$2(System.Int32,Bluzzle.Game.Cell),"g":{"a":2,"n":"get_Placed","t":8,"rt":$n[7].IReadOnlyDictionary$2(System.Int32,Bluzzle.Game.Cell),"fg":"Placed"},"fn":"Placed"},{"a":2,"n":"Solved","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_Solved","t":8,"rt":$n[0].Boolean,"fg":"Solved","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"Solved"},{"a":2,"n":"Pieces","t":4,"rt":System.Array.type(Bluzzle.Game.Piece),"sn":"Pieces","ro":true},{"a":2,"n":"Target","t":4,"rt":$n[7].HashSet$1(Bluzzle.Game.Cell),"sn":"Target","ro":true},{"a":1,"n":"history","t":4,"rt":$n[7].Stack$1(Bluzzle.Game.PuzzleModel.Snapshot),"sn":"history","ro":true},{"a":1,"n":"placed","t":4,"rt":$n[7].Dictionary$2(System.Int32,Bluzzle.Game.Cell),"sn":"placed","ro":true}]}; }, $n);
+    $m("Bluzzle.Game.PuzzleModel", function () { return {"nested":[$n[4].PuzzleModel.PlacementChange],"att":1048833,"a":2,"m":[{"a":2,"n":".ctor","t":1,"p":[$n[7].IEnumerable$1(Bluzzle.Game.Cell),System.Array.type(Bluzzle.Game.Piece)],"pi":[{"n":"target","pt":$n[7].IEnumerable$1(Bluzzle.Game.Cell),"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1}],"sn":"ctor"},{"a":2,"n":"CanPlace","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"CanPlace","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Place","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1}],"sn":"Place","rt":$n[0].Boolean,"p":[$n[0].Int32,$n[4].Cell],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Remember","t":8,"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"spentMove","pt":$n[0].Boolean,"ps":1}],"sn":"Remember","rt":$n[0].Void,"p":[$n[0].Int32,$n[0].Boolean]},{"a":2,"n":"Rotate","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0}],"sn":"Rotate","rt":$n[0].Void,"p":[$n[0].Int32]},{"a":2,"n":"TakeBack","t":8,"pi":[{"n":"index","pt":$n[0].Int32,"ps":0}],"sn":"TakeBack","rt":$n[0].Void,"p":[$n[0].Int32]},{"a":2,"n":"Undo","t":8,"sn":"Undo","rt":$n[0].Boolean,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Undo","t":8,"pi":[{"n":"spentMove","out":true,"pt":$n[0].Boolean,"ps":0}],"sn":"Undo$1","rt":$n[0].Boolean,"p":[$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Placed","t":16,"rt":$n[7].IReadOnlyDictionary$2(System.Int32,Bluzzle.Game.Cell),"g":{"a":2,"n":"get_Placed","t":8,"rt":$n[7].IReadOnlyDictionary$2(System.Int32,Bluzzle.Game.Cell),"fg":"Placed"},"fn":"Placed"},{"a":2,"n":"Solved","t":16,"rt":$n[0].Boolean,"g":{"a":2,"n":"get_Solved","t":8,"rt":$n[0].Boolean,"fg":"Solved","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},"fn":"Solved"},{"a":2,"n":"Pieces","t":4,"rt":System.Array.type(Bluzzle.Game.Piece),"sn":"Pieces","ro":true},{"a":2,"n":"Target","t":4,"rt":$n[7].HashSet$1(Bluzzle.Game.Cell),"sn":"Target","ro":true},{"a":1,"n":"history","t":4,"rt":$n[7].Stack$1(Bluzzle.Game.PuzzleModel.PlacementChange),"sn":"history","ro":true},{"a":1,"n":"placed","t":4,"rt":$n[7].Dictionary$2(System.Int32,Bluzzle.Game.Cell),"sn":"placed","ro":true}]}; }, $n);
     /*Bluzzle.Game.PuzzleModel end.*/
 
-    /*Bluzzle.Game.PuzzleModel+Snapshot start.*/
-    $m("Bluzzle.Game.PuzzleModel.Snapshot", function () { return {"td":$n[4].PuzzleModel,"att":1048835,"a":1,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":"Pieces","t":4,"rt":System.Array.type(Bluzzle.Game.Piece),"sn":"Pieces"},{"a":2,"n":"Placed","t":4,"rt":$n[7].Dictionary$2(System.Int32,Bluzzle.Game.Cell),"sn":"Placed"},{"a":2,"n":"SpentMove","t":4,"rt":$n[0].Boolean,"sn":"SpentMove","box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
-    /*Bluzzle.Game.PuzzleModel+Snapshot end.*/
+    /*Bluzzle.Game.PuzzleModel+PlacementChange start.*/
+    $m("Bluzzle.Game.PuzzleModel.PlacementChange", function () { return {"td":$n[4].PuzzleModel,"att":1048843,"a":1,"m":[{"a":2,"isSynthetic":true,"n":".ctor","t":1,"sn":"ctor"},{"a":2,"n":".ctor","t":1,"p":[$n[0].Int32,$n[4].Cell,$n[4].Piece,$n[0].Boolean],"pi":[{"n":"slot","pt":$n[0].Int32,"ps":0},{"n":"origin","pt":$n[4].Cell,"ps":1},{"n":"previousPiece","pt":$n[4].Piece,"ps":2},{"n":"spentMove","pt":$n[0].Boolean,"ps":3}],"sn":"$ctor1"},{"a":2,"n":"Origin","t":4,"rt":$n[4].Cell,"sn":"Origin","ro":true},{"a":2,"n":"PreviousPiece","t":4,"rt":$n[4].Piece,"sn":"PreviousPiece","ro":true},{"a":2,"n":"Slot","t":4,"rt":$n[0].Int32,"sn":"Slot","ro":true,"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":2,"n":"SpentMove","t":4,"rt":$n[0].Boolean,"sn":"SpentMove","ro":true,"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
+    /*Bluzzle.Game.PuzzleModel+PlacementChange end.*/
 
     /*Bluzzle.Game.PuzzleSolver start.*/
-    $m("Bluzzle.Game.PuzzleSolver", function () { return {"nested":[$n[4].PuzzleSolver.Option],"att":1048961,"a":2,"s":true,"m":[{"a":1,"n":"Consider","is":true,"t":8,"pi":[{"n":"candidates","pt":$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),"ps":0},{"n":"used","pt":$n[0].UInt64,"ps":1},{"n":"placed","pt":$n[0].Int32,"ps":2},{"n":"best","ref":true,"pt":$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),"ps":3},{"n":"fewest","ref":true,"pt":$n[0].Int32,"ps":4}],"sn":"Consider","rt":$n[0].Void,"p":[$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),$n[0].UInt64,$n[0].Int32,$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),$n[0].Int32]},{"a":2,"n":"TryHint","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1},{"n":"origin","out":true,"pt":$n[4].Cell,"ps":2},{"n":"rotation","out":true,"pt":$n[0].Int32,"ps":3},{"n":"preferReady","dv":false,"o":true,"pt":$n[0].Boolean,"ps":4}],"sn":"TryHint","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[4].Cell,$n[0].Int32,$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"TryHint","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"release","pt":$n[0].Int32,"ps":1},{"n":"index","out":true,"pt":$n[0].Int32,"ps":2},{"n":"origin","out":true,"pt":$n[4].Cell,"ps":3},{"n":"rotation","out":true,"pt":$n[0].Int32,"ps":4},{"n":"preferReady","dv":false,"o":true,"pt":$n[0].Boolean,"ps":5}],"sn":"TryHint$1","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[0].Int32,$n[4].Cell,$n[0].Int32,$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"TryRecovery","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1}],"sn":"TryRecovery","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
+    $m("Bluzzle.Game.PuzzleSolver", function () { return {"nested":[$n[4].PuzzleSolver.Option],"att":1048961,"a":2,"s":true,"m":[{"a":1,"n":"Consider","is":true,"t":8,"pi":[{"n":"candidates","pt":$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),"ps":0},{"n":"used","pt":$n[0].UInt64,"ps":1},{"n":"placed","pt":$n[0].Int32,"ps":2},{"n":"best","ref":true,"pt":$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),"ps":3},{"n":"fewest","ref":true,"pt":$n[0].Int32,"ps":4}],"sn":"Consider","rt":$n[0].Void,"p":[$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),$n[0].UInt64,$n[0].Int32,$n[7].List$1(Bluzzle.Game.PuzzleSolver.Option),$n[0].Int32]},{"a":2,"n":"TryHint","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1},{"n":"origin","out":true,"pt":$n[4].Cell,"ps":2},{"n":"rotation","out":true,"pt":$n[0].Int32,"ps":3},{"n":"preferReady","dv":false,"o":true,"pt":$n[0].Boolean,"ps":4}],"sn":"TryHint","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[4].Cell,$n[0].Int32,$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"TryHint","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"release","pt":$n[0].Int32,"ps":1},{"n":"index","out":true,"pt":$n[0].Int32,"ps":2},{"n":"origin","out":true,"pt":$n[4].Cell,"ps":3},{"n":"rotation","out":true,"pt":$n[0].Int32,"ps":4},{"n":"preferReady","dv":false,"o":true,"pt":$n[0].Boolean,"ps":5}],"sn":"TryHint$1","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[0].Int32,$n[4].Cell,$n[0].Int32,$n[0].Boolean],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"TryRecovery","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1}],"sn":"TryRecovery","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"TryRecovery","is":true,"t":8,"pi":[{"n":"model","pt":$n[4].PuzzleModel,"ps":0},{"n":"index","out":true,"pt":$n[0].Int32,"ps":1},{"n":"placementsRequired","out":true,"pt":$n[0].Int32,"ps":2}],"sn":"TryRecovery$1","rt":$n[0].Boolean,"p":[$n[4].PuzzleModel,$n[0].Int32,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}}]}; }, $n);
     /*Bluzzle.Game.PuzzleSolver end.*/
 
     /*Bluzzle.Game.PuzzleSolver+Option start.*/
@@ -10282,7 +9434,7 @@ if ( TRACE ) { TRACE( "Url#Install", this ); }
     /*Bluzzle.Game.PuzzleSolver+Option end.*/
 
     /*Bluzzle.Game.ReferenceFlipGenerator start.*/
-    $m("Bluzzle.Game.ReferenceFlipGenerator", function () { return {"nested":[$n[4].ReferenceFlipGenerator.Move,$n[4].ReferenceFlipGenerator.Level,$n[4].ReferenceFlipGenerator.MoveSet],"att":1048961,"a":2,"s":true,"m":[{"a":2,"n":"Create","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"par","out":true,"pt":$n[0].Int32,"ps":1},{"n":"pieces","out":true,"pt":System.Array.type(Bluzzle.Game.Piece),"ps":2}],"sn":"Create","rt":$n[4].FlipModel,"p":[$n[0].Int32,$n[0].Int32,System.Array.type(Bluzzle.Game.Piece)]},{"a":2,"n":"Hint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2}],"sn":"Hint","rt":$n[0].Boolean,"p":[$n[4].FlipModel,System.Array.type(Bluzzle.Game.Piece),$n[4].StampMove],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Moves","is":true,"t":8,"pi":[{"n":"size","pt":$n[0].Int32,"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1}],"sn":"Moves","rt":$n[7].List$1(Bluzzle.Game.ReferenceFlipGenerator.Move),"p":[$n[0].Int32,System.Array.type(Bluzzle.Game.Piece)]},{"a":1,"n":"PopCount","is":true,"t":8,"pi":[{"n":"value","pt":$n[0].UInt64,"ps":0}],"sn":"PopCount","rt":$n[0].Int32,"p":[$n[0].UInt64],"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"TrySolve","is":true,"t":8,"pi":[{"n":"moves","pt":$n[7].List$1(Bluzzle.Game.ReferenceFlipGenerator.Move),"ps":0},{"n":"target","pt":$n[0].UInt64,"ps":1},{"n":"cells","pt":$n[0].Int32,"ps":2},{"n":"best","out":true,"pt":$n[4].ReferenceFlipGenerator.MoveSet,"ps":3}],"sn":"TrySolve","rt":$n[0].Boolean,"p":[$n[7].List$1(Bluzzle.Game.ReferenceFlipGenerator.Move),$n[0].UInt64,$n[0].Int32,$n[4].ReferenceFlipGenerator.MoveSet],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"cache","is":true,"t":4,"rt":$n[7].Dictionary$2(System.Int32,Bluzzle.Game.ReferenceFlipGenerator.Level),"sn":"cache","ro":true},{"a":1,"n":"roots","is":true,"t":4,"rt":$n[0].Array.type(System.Int32),"sn":"roots","ro":true}]}; }, $n);
+    $m("Bluzzle.Game.ReferenceFlipGenerator", function () { return {"nested":[$n[4].ReferenceFlipGenerator.Move,$n[4].ReferenceFlipGenerator.Level,$n[4].ReferenceFlipGenerator.MoveSet],"att":1048961,"a":2,"s":true,"m":[{"a":2,"n":"Create","is":true,"t":8,"pi":[{"n":"level","pt":$n[0].Int32,"ps":0},{"n":"par","out":true,"pt":$n[0].Int32,"ps":1},{"n":"pieces","out":true,"pt":System.Array.type(Bluzzle.Game.Piece),"ps":2}],"sn":"Create","rt":$n[4].FlipModel,"p":[$n[0].Int32,$n[0].Int32,System.Array.type(Bluzzle.Game.Piece)]},{"a":2,"n":"Hint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2}],"sn":"Hint","rt":$n[0].Boolean,"p":[$n[4].FlipModel,System.Array.type(Bluzzle.Game.Piece),$n[4].StampMove],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":2,"n":"Hint","is":true,"t":8,"pi":[{"n":"board","pt":$n[4].FlipModel,"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1},{"n":"result","out":true,"pt":$n[4].StampMove,"ps":2},{"n":"movesRequired","out":true,"pt":$n[0].Int32,"ps":3}],"sn":"Hint$1","rt":$n[0].Boolean,"p":[$n[4].FlipModel,System.Array.type(Bluzzle.Game.Piece),$n[4].StampMove,$n[0].Int32],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"Moves","is":true,"t":8,"pi":[{"n":"size","pt":$n[0].Int32,"ps":0},{"n":"pieces","pt":System.Array.type(Bluzzle.Game.Piece),"ps":1}],"sn":"Moves","rt":$n[7].List$1(Bluzzle.Game.ReferenceFlipGenerator.Move),"p":[$n[0].Int32,System.Array.type(Bluzzle.Game.Piece)]},{"a":1,"n":"PopCount","is":true,"t":8,"pi":[{"n":"value","pt":$n[0].UInt64,"ps":0}],"sn":"PopCount","rt":$n[0].Int32,"p":[$n[0].UInt64],"box":function ($v) { return Bridge.box($v, System.Int32);}},{"a":1,"n":"TrySolve","is":true,"t":8,"pi":[{"n":"moves","pt":$n[7].List$1(Bluzzle.Game.ReferenceFlipGenerator.Move),"ps":0},{"n":"target","pt":$n[0].UInt64,"ps":1},{"n":"cells","pt":$n[0].Int32,"ps":2},{"n":"best","out":true,"pt":$n[4].ReferenceFlipGenerator.MoveSet,"ps":3}],"sn":"TrySolve","rt":$n[0].Boolean,"p":[$n[7].List$1(Bluzzle.Game.ReferenceFlipGenerator.Move),$n[0].UInt64,$n[0].Int32,$n[4].ReferenceFlipGenerator.MoveSet],"box":function ($v) { return Bridge.box($v, System.Boolean, System.Boolean.toString);}},{"a":1,"n":"cache","is":true,"t":4,"rt":$n[7].Dictionary$2(System.Int32,Bluzzle.Game.ReferenceFlipGenerator.Level),"sn":"cache","ro":true},{"a":1,"n":"roots","is":true,"t":4,"rt":$n[0].Array.type(System.Int32),"sn":"roots","ro":true}]}; }, $n);
     /*Bluzzle.Game.ReferenceFlipGenerator end.*/
 
     /*Bluzzle.Game.ReferenceFlipGenerator+Move start.*/

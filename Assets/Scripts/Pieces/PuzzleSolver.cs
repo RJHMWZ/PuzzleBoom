@@ -10,6 +10,9 @@ namespace Bluzzle.Game
             =>TryHint(model,0,out index,out origin,out rotation,preferReady);
 
         public static bool TryRecovery(PuzzleModel model,out int index)
+            =>TryRecovery(model,out index,out _);
+
+        public static bool TryRecovery(PuzzleModel model,out int index,out int placementsRequired)
         {
             var placed=model.Placed.Keys.OrderBy(slot=>slot).ToArray();
             // Keep as many fitted pieces as possible. Some traps require moving two pieces.
@@ -18,10 +21,12 @@ namespace Bluzzle.Game
                 if(FindRelease(0,count,0,out int release))
                 {
                     index=placed.First(slot=>(release&(1<<slot))!=0);
+                    placementsRequired=model.Pieces.Length-placed.Length+count;
                     return true;
                 }
             }
             index=-1;
+            placementsRequired=0;
             return false;
 
             bool FindRelease(int start,int count,int mask,out int result)

@@ -469,6 +469,7 @@ namespace Bluzzle.Presentation
 				if (wasDragging && returnToTray)
 				{
 					Puzzle.TakeBack(slot);
+					hud.ClearHintBudgetNotice();
 					roundChanged = true;
 					View.ShowPuzzle(Puzzle);
 					RefreshTray(false);
@@ -571,6 +572,7 @@ namespace Bluzzle.Presentation
 			{
 				return false;
 			}
+			hud.ClearHintBudgetNotice();
 			ClearHint();
 			roundChanged = true;
 			if (!IsTeachingLevel)
@@ -792,35 +794,17 @@ namespace Bluzzle.Presentation
 			if (ScreenState == GameScreen.Playing)
 			{
 				CancelPointer();
+				ClearRecoveryHint();
 				guideRequested = true;
-				RefreshGuide();
+				RefreshGuide(true);
 			}
 		}
 
-		private void RefreshGuide()
+		private void RefreshGuide(bool notify = false)
 		{
-			if (guideRequested)
+			if (guideRequested && !OfferHint(true, notify))
 			{
-				int slot;
-				Cell origin;
-				int turns;
-				int release;
-				if (Mode == GameMode.Flip && LevelFactory.FlipHint(Flip, pieces, out var move))
-				{
-					hud.ShowPlacementGuide(pieces[move.Slot], move.Slot, move.Origin, false);
-				}
-				else if (Mode == GameMode.Puzzle && PuzzleSolver.TryHint(Puzzle, out slot, out origin, out turns, IsTeachingLevel))
-				{
-					hud.ShowPlacementGuide(pieces[slot], slot, origin, turns > 0);
-				}
-				else if (Mode == GameMode.Puzzle && PuzzleSolver.TryRecovery(Puzzle, out release))
-				{
-					hud.ShowReturnGuide(Puzzle.Pieces[release], Puzzle.Placed[release]);
-				}
-				else
-				{
-					hud.ClearGuide();
-				}
+				hud.ClearGuide();
 			}
 		}
 
@@ -926,6 +910,7 @@ namespace Bluzzle.Presentation
 				Audio.Sfx("back_002");
 				return;
 			}
+			hud.ClearHintBudgetNotice();
 			Audio.Sfx("minimize_008");
 			if (Mode == GameMode.Puzzle)
 			{
@@ -944,7 +929,7 @@ namespace Bluzzle.Presentation
 			if (spentMove && !IsTeachingLevel && PlayerPrefs.GetInt("Bluzzle.UndoNotice") == 0)
 			{
 				PlayerPrefs.SetInt("Bluzzle.UndoNotice", 1);
-				hud.UndoNotice("Undo keeps spent moves");
+				hud.MoveNotice("Undo keeps spent moves");
 			}
 			RefreshGuide();
 			hud.Stats();
@@ -952,47 +937,90 @@ namespace Bluzzle.Presentation
 
 		public void Hint()
 		{
-			if (ScreenState != GameScreen.Playing)
+			if (ScreenState == GameScreen.Playing)
 			{
-				return;
-			}
-			if (IsTeachingLevel)
-			{
-				Tutorial();
-				return;
-			}
-			CancelPointer();
-			guideRequested = false;
-			hud.ClearGuide();
-			StampMove hint;
-			if (Mode == GameMode.Puzzle)
-			{
+				if (IsTeachingLevel)
+				{
+					Tutorial();
+					return;
+				}
+				CancelPointer();
+				guideRequested = false;
+				hud.ClearGuide();
 				ClearRecoveryHint();
-				if (LevelFactory.PuzzleHint(Puzzle, out var slot, out var at, out var rotations))
-				{
-					for (int i = 0; i < rotations; i++)
-					{
-						Puzzle.Rotate(slot);
-					}
-					RefreshTray(false);
-					View.Preview(pieces[slot], at, true, null);
-					HintsUsed++;
-					ShowHint(slot, at);
-				}
-				else if (PuzzleSolver.TryRecovery(Puzzle, out recoverySlot))
-				{
-					HintsUsed++;
-					RefreshRecoveryHint();
-				}
+				Audio.Sfx(OfferHint(false, true) ? "select_002" : "back_002");
 			}
-			else if (Mode == GameMode.Flip && LevelFactory.FlipHint(Flip, pieces, out hint))
+		}
+
+		private bool OfferHint(bool gesture, bool notify)
+		{
+			if (Mode == GameMode.Flip)
 			{
-				RefreshTray(false);
-				View.Preview(pieces[hint.Slot], hint.Origin, true, null, -1, Flip);
-				HintsUsed++;
-				ShowHint(hint.Slot, hint.Origin);
+				if (!LevelFactory.FlipHint(Flip, pieces, out var flip, out var required) || !CanAffordHint(required, notify))
+				{
+					return false;
+				}
+				PresentPlacementHint(flip.Slot, flip.Origin, 0, gesture);
+				return true;
 			}
-			Audio.Sfx("select_002");
+			if (PuzzleSolver.TryHint(Puzzle, out var slot, out var at, out var turns, IsTeachingLevel))
+			{
+				if (!CanAffordHint(Puzzle.Pieces.Length - Puzzle.Placed.Count, notify))
+				{
+					return false;
+				}
+				PresentPlacementHint(slot, at, turns, gesture);
+				return true;
+			}
+			if (!PuzzleSolver.TryRecovery(Puzzle, out var release, out var recoveryMoves) || !CanAffordHint(recoveryMoves, notify))
+			{
+				return false;
+			}
+			if (gesture)
+			{
+				hud.ShowReturnGuide(Puzzle.Pieces[release], Puzzle.Placed[release]);
+			}
+			else
+			{
+				recoverySlot = release;
+				HintsUsed++;
+				RefreshRecoveryHint();
+			}
+			return true;
+		}
+
+		private bool CanAffordHint(int moves, bool notify)
+		{
+			if (!HasMoveLimit || moves <= MovesRemaining)
+			{
+				if (notify)
+				{
+					hud.ClearHintBudgetNotice();
+				}
+				return true;
+			}
+			if (notify)
+			{
+				hud.HintBudgetNotice(MovesRemaining, moves);
+			}
+			return false;
+		}
+
+		private void PresentPlacementHint(int slot, Cell at, int turns, bool gesture)
+		{
+			if (gesture)
+			{
+				hud.ShowPlacementGuide(pieces[slot], slot, at, turns > 0);
+				return;
+			}
+			for (int i = 0; i < turns; i++)
+			{
+				Puzzle.Rotate(slot);
+			}
+			RefreshTray(false);
+			View.Preview(pieces[slot], at, true, null, -1, Flip);
+			HintsUsed++;
+			ShowHint(slot, at);
 		}
 
 		private void ShowHint(int slot, Cell at)
@@ -1019,7 +1047,7 @@ namespace Bluzzle.Presentation
 			}
 			if (recalculate)
 			{
-				if (Puzzle.Solved || LevelFactory.PuzzleHint(Puzzle, out var _, out var _, out var _) || !PuzzleSolver.TryRecovery(Puzzle, out var suggested))
+				if (Puzzle.Solved || LevelFactory.PuzzleHint(Puzzle, out var _, out var _, out var _) || !PuzzleSolver.TryRecovery(Puzzle, out var suggested, out var required) || !CanAffordHint(required, false))
 				{
 					ClearRecoveryHint();
 					return;

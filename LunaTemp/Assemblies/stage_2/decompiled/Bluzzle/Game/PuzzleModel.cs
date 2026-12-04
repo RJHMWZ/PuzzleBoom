@@ -1,17 +1,28 @@
 using System.Collections.Generic;
-using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Bluzzle.Game
 {
 	public sealed class PuzzleModel
 	{
-		private sealed class Snapshot
+		
+		private struct PlacementChange
 		{
-			public Dictionary<int, Cell> Placed;
+			public readonly int Slot;
 
-			public Piece[] Pieces;
+			public readonly Cell Origin;
 
-			public bool SpentMove;
+			public readonly Piece PreviousPiece;
+
+			public readonly bool SpentMove;
+
+			public PlacementChange(int slot, Cell origin, Piece previousPiece, bool spentMove)
+			{
+				Slot = slot;
+				Origin = origin;
+				PreviousPiece = previousPiece;
+				SpentMove = spentMove;
+			}
 		}
 
 		public readonly HashSet<Cell> Target;
@@ -20,7 +31,7 @@ namespace Bluzzle.Game
 
 		private readonly Dictionary<int, Cell> placed = new Dictionary<int, Cell>();
 
-		private readonly Stack<Snapshot> history = new Stack<Snapshot>();
+		private readonly Stack<PlacementChange> history = new Stack<PlacementChange>();
 
 		public IReadOnlyDictionary<int, Cell> Placed => placed;
 
@@ -67,7 +78,7 @@ namespace Bluzzle.Game
 			{
 				return false;
 			}
-			Remember(true);
+			Remember(index, true);
 			placed[index] = origin;
 			return true;
 		}
@@ -76,7 +87,7 @@ namespace Bluzzle.Game
 		{
 			if (placed.ContainsKey(index))
 			{
-				Remember();
+				Remember(index, false);
 				placed.Remove(index);
 			}
 		}
@@ -85,7 +96,6 @@ namespace Bluzzle.Game
 		{
 			if (!placed.ContainsKey(index))
 			{
-				Remember();
 				Pieces[index].Rotate();
 			}
 		}
@@ -103,28 +113,25 @@ namespace Bluzzle.Game
 			{
 				return false;
 			}
-			Snapshot previous = history.Pop();
+			PlacementChange previous = history.Pop();
 			spentMove = previous.SpentMove;
-			placed.Clear();
-			foreach (KeyValuePair<int, Cell> entry in previous.Placed)
+			if (previous.PreviousPiece == null)
 			{
-				placed.Add(entry.Key, entry.Value);
+				placed.Remove(previous.Slot);
 			}
-			for (int i = 0; i < Pieces.Length; i++)
+			else
 			{
-				Pieces[i] = previous.Pieces[i];
+				placed[previous.Slot] = previous.Origin;
+				Pieces[previous.Slot] = previous.PreviousPiece;
 			}
 			return true;
 		}
 
-		private void Remember(bool spentMove = false)
+		private void Remember(int slot, bool spentMove)
 		{
-			history.Push(new Snapshot
-			{
-				Placed = new Dictionary<int, Cell>(placed),
-				Pieces = Pieces.Select((Piece p) => p.Copy()).ToArray(),
-				SpentMove = spentMove
-			});
+			Cell origin;
+			bool wasPlaced = placed.TryGetValue(slot, out origin);
+			history.Push(new PlacementChange(slot, origin, wasPlaced ? Pieces[slot].Copy() : null, spentMove));
 		}
 	}
 }

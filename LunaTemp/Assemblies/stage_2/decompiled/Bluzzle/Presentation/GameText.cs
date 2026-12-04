@@ -11,6 +11,8 @@ namespace Bluzzle.Presentation
 
 		public const string MovesFormat = "剩 {0} 步";
 
+		public const string HintBudgetFormat = "剩 {0} 步，过关还要 {1} 步";
+
 		private static readonly Dictionary<string, string> SimplifiedChinese = new Dictionary<string, string>(StringComparer.Ordinal)
 		{
 			["BLUZZLE"] = "Puzzle",

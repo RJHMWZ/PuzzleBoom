@@ -1,4 +1,3 @@
-if ( TRACE ) { TRACE( JSON.parse( '["UnityEngine.EventSystems.AbstractEventData#used#get","UnityEngine.EventSystems.AbstractEventData#Reset","UnityEngine.EventSystems.AbstractEventData#Use","UnityEngine.EventSystems.UIBehaviour#ctor","UnityEngine.EventSystems.UIBehaviour#$ctor1","UnityEngine.EventSystems.UIBehaviour#IsActive","UnityEngine.EventSystems.UIBehaviour#Awake","UnityEngine.EventSystems.UIBehaviour#OnEnable","UnityEngine.EventSystems.UIBehaviour#OnDisable","UnityEngine.EventSystems.UIBehaviour#OnRectTransformDimensionsChange","UnityEngine.EventSystems.UIBehaviour#OnTransformParentChanged","UnityEngine.EventSystems.UIBehaviour#OnDestroy","UnityEngine.EventSystems.UIBehaviour#Start","UnityEngine.EventSystems.UIBehaviour#OnDidApplyAnimationProperties","UnityEngine.EventSystems.UIBehaviour#ConfigureForEntity","UnityEngine.EventSystems.UIBehaviour#OnCanvasHierarchyChanged","UnityEngine.EventSystems.UIBehaviour#OnCanvasGroupChanged","UnityEngine.EventSystems.UIBehaviour#IsDestroyed","UnityEngine.EventSystems.EventTrigger.Entry#init","UnityEngine.EventSystems.EventTrigger.Entry#ctor","UnityEngine.EventSystems.ExecuteEvents#pointerEnterHandler#get","UnityEngine.EventSystems.ExecuteEvents#pointerExitHandler#get","UnityEngine.EventSystems.ExecuteEvents#pointerDownHandler#get","UnityEngine.EventSystems.ExecuteEvents#pointerUpHandler#get","UnityEngine.EventSystems.ExecuteEvents#pointerClickHandler#get","UnityEngine.EventSystems.ExecuteEvents#initializePotentialDrag#get","UnityEngine.EventSystems.ExecuteEvents#beginDragHandler#get","UnityEngine.EventSystems.ExecuteEvents#dragHandler#get","UnityEngine.EventSystems.ExecuteEvents#endDragHandler#get","UnityEngine.EventSystems.ExecuteEvents#dropHandler#get","UnityEngine.EventSystems.ExecuteEvents#scrollHandler#get","UnityEngine.EventSystems.ExecuteEvents#updateSelectedHandler#get","UnityEngine.EventSystems.ExecuteEvents#selectHandler#get","UnityEngine.EventSystems.ExecuteEvents#deselectHandler#get","UnityEngine.EventSystems.ExecuteEvents#moveHandler#get","UnityEngine.EventSystems.ExecuteEvents#submitHandler#get","UnityEngine.EventSystems.ExecuteEvents#cancelHandler#get","UnityEngine.EventSystems.ExecuteEvents#init","UnityEngine.EventSystems.ExecuteEvents#ValidateEventData","UnityEngine.EventSystems.ExecuteEvents#Execute$11","UnityEngine.EventSystems.ExecuteEvents#Execute$12","UnityEngine.EventSystems.ExecuteEvents#Execute$10","UnityEngine.EventSystems.ExecuteEvents#Execute$13","UnityEngine.EventSystems.ExecuteEvents#Execute$9","UnityEngine.EventSystems.ExecuteEvents#Execute$7","UnityEngine.EventSystems.ExecuteEvents#Execute$1","UnityEngine.EventSystems.ExecuteEvents#Execute$4","UnityEngine.EventSystems.ExecuteEvents#Execute$6","UnityEngine.EventSystems.ExecuteEvents#Execute$5","UnityEngine.EventSystems.ExecuteEvents#Execute$14","UnityEngine.EventSystems.ExecuteEvents#Execute$17","UnityEngine.EventSystems.ExecuteEvents#Execute$15","UnityEngine.EventSystems.ExecuteEvents#Execute$3","UnityEngine.EventSystems.ExecuteEvents#Execute$8","UnityEngine.EventSystems.ExecuteEvents#Execute$16","UnityEngine.EventSystems.ExecuteEvents#Execute$2","UnityEngine.EventSystems.ExecuteEvents#Execute","UnityEngine.EventSystems.ExecuteEvents#GetEventChain","UnityEngine.EventSystems.ExecuteEvents#ExecuteHierarchy","UnityEngine.EventSystems.ExecuteEvents#ShouldSendToComponent","UnityEngine.EventSystems.ExecuteEvents#GetEventList","UnityEngine.EventSystems.ExecuteEvents#CanHandleEvent","UnityEngine.EventSystems.ExecuteEvents#GetEventHandler","UnityEngine.EventSystems.PointerInputModule.ButtonState#eventData#get","UnityEngine.EventSystems.PointerInputModule.ButtonState#eventData#set","UnityEngine.EventSystems.PointerInputModule.ButtonState#button#get","UnityEngine.EventSystems.PointerInputModule.ButtonState#button#set","UnityEngine.EventSystems.PointerInputModule.ButtonState#init","UnityEngine.EventSystems.PointerInputModule.MouseButtonEventData#PressedThisFrame","UnityEngine.EventSystems.PointerInputModule.MouseButtonEventData#ReleasedThisFrame","UnityEngine.EventSystems.PointerInputModule.MouseState#init","UnityEngine.EventSystems.PointerInputModule.MouseState#AnyPressesThisFrame","UnityEngine.EventSystems.PointerInputModule.MouseState#AnyReleasesThisFrame","UnityEngine.EventSystems.PointerInputModule.MouseState#GetButtonState","UnityEngine.EventSystems.PointerInputModule.MouseState#SetButtonState","UnityEngine.EventSystems.RaycasterManager#init","UnityEngine.EventSystems.RaycasterManager#AddRaycaster","UnityEngine.EventSystems.RaycasterManager#GetRaycasters","UnityEngine.EventSystems.RaycasterManager#RemoveRaycasters","UnityEngine.EventSystems.RaycastResult#getDefaultValue","UnityEngine.EventSystems.RaycastResult#isValid#get","UnityEngine.EventSystems.RaycastResult#init","UnityEngine.EventSystems.RaycastResult#ctor","UnityEngine.EventSystems.RaycastResult#Clear","UnityEngine.EventSystems.RaycastResult#SetFrom","UnityEngine.EventSystems.RaycastResult#getHashCode","UnityEngine.EventSystems.RaycastResult#equals","UnityEngine.EventSystems.RaycastResult#$clone","UnityEngine.UI.AnimationTriggers#init","UnityEngine.UI.AnimationTriggers#normalTrigger#get","UnityEngine.UI.AnimationTriggers#normalTrigger#set","UnityEngine.UI.AnimationTriggers#highlightedTrigger#get","UnityEngine.UI.AnimationTriggers#highlightedTrigger#set","UnityEngine.UI.AnimationTriggers#pressedTrigger#get","UnityEngine.UI.AnimationTriggers#pressedTrigger#set","UnityEngine.UI.AnimationTriggers#selectedTrigger#get","UnityEngine.UI.AnimationTriggers#selectedTrigger#set","UnityEngine.UI.AnimationTriggers#disabledTrigger#get","UnityEngine.UI.AnimationTriggers#disabledTrigger#set","UnityEngine.UI.AnimationTriggers#init","UnityEngine.UI.CanvasUpdateRegistry#instance#get","UnityEngine.UI.CanvasUpdateRegistry#RegisterCanvasElementForLayoutRebuild","UnityEngine.UI.CanvasUpdateRegistry#RegisterCanvasElementForGraphicRebuild","UnityEngine.UI.CanvasUpdateRegistry#UnRegisterCanvasElementForRebuild","UnityEngine.UI.CanvasUpdateRegistry#IsRebuildingLayout","UnityEngine.UI.CanvasUpdateRegistry#IsRebuildingGraphics","UnityEngine.UI.CanvasUpdateRegistry#GetKey","UnityEngine.UI.CanvasUpdateRegistry#init","UnityEngine.UI.CanvasUpdateRegistry#ctor","UnityEngine.UI.CanvasUpdateRegistry#PerformUpdate","UnityEngine.UI.CanvasUpdateRegistry#PerformLayoutRebuildPhases","UnityEngine.UI.CanvasUpdateRegistry#PerformGraphicsRebuildPhases","UnityEngine.UI.ClipperRegistry#instance#get","UnityEngine.UI.ClipperRegistry#Register","UnityEngine.UI.ClipperRegistry#Unregister","UnityEngine.UI.ClipperRegistry#init","UnityEngine.UI.ClipperRegistry#ctor","UnityEngine.UI.ClipperRegistry#Cull","UnityEngine.UI.Clipping#FindCullAndClipWorldRect","UnityEngine.UI.Collections.IndexedSet$1#Count#get","UnityEngine.UI.Collections.IndexedSet$1#IsReadOnly#get","UnityEngine.UI.Collections.IndexedSet$1#init","UnityEngine.UI.Collections.IndexedSet$1#getItem","UnityEngine.UI.Collections.IndexedSet$1#setItem","UnityEngine.UI.Collections.IndexedSet$1#add","UnityEngine.UI.Collections.IndexedSet$1#AddUnique","UnityEngine.UI.Collections.IndexedSet$1#remove","UnityEngine.UI.Collections.IndexedSet$1#GetEnumerator","UnityEngine.UI.Collections.IndexedSet$1#System$Collections$IEnumerable$GetEnumerator","UnityEngine.UI.Collections.IndexedSet$1#clear","UnityEngine.UI.Collections.IndexedSet$1#contains","UnityEngine.UI.Collections.IndexedSet$1#copyTo","UnityEngine.UI.Collections.IndexedSet$1#indexOf","UnityEngine.UI.Collections.IndexedSet$1#insert","UnityEngine.UI.Collections.IndexedSet$1#removeAt","UnityEngine.UI.Collections.IndexedSet$1#RemoveAll","UnityEngine.UI.Collections.IndexedSet$1#Sort","UnityEngine.UI.ColorBlock#inherits","UnityEngine.UI.ColorBlock#defaultColorBlock#get","UnityEngine.UI.ColorBlock#op_Equality","UnityEngine.UI.ColorBlock#op_Inequality","UnityEngine.UI.ColorBlock#getDefaultValue","UnityEngine.UI.ColorBlock#normalColor#get","UnityEngine.UI.ColorBlock#normalColor#set","UnityEngine.UI.ColorBlock#highlightedColor#get","UnityEngine.UI.ColorBlock#highlightedColor#set","UnityEngine.UI.ColorBlock#pressedColor#get","UnityEngine.UI.ColorBlock#pressedColor#set","UnityEngine.UI.ColorBlock#selectedColor#get","UnityEngine.UI.ColorBlock#selectedColor#set","UnityEngine.UI.ColorBlock#disabledColor#get","UnityEngine.UI.ColorBlock#disabledColor#set","UnityEngine.UI.ColorBlock#colorMultiplier#get","UnityEngine.UI.ColorBlock#colorMultiplier#set","UnityEngine.UI.ColorBlock#fadeDuration#get","UnityEngine.UI.ColorBlock#fadeDuration#set","UnityEngine.UI.ColorBlock#init","UnityEngine.UI.ColorBlock#ctor","UnityEngine.UI.ColorBlock#equalsT","UnityEngine.UI.ColorBlock#equals","UnityEngine.UI.ColorBlock#getHashCode","UnityEngine.UI.ColorBlock#$clone","UnityEngine.UI.DefaultControls#init","UnityEngine.UI.DefaultControls#CreateUIElementRoot","UnityEngine.UI.DefaultControls#CreateUIObject","UnityEngine.UI.DefaultControls#SetDefaultTextValues","UnityEngine.UI.DefaultControls#SetDefaultColorTransitionValues","UnityEngine.UI.DefaultControls#SetParentAndAlign","UnityEngine.UI.DefaultControls#SetLayerRecursively","UnityEngine.UI.DefaultControls#CreatePanel","UnityEngine.UI.DefaultControls#CreateButton","UnityEngine.UI.DefaultControls#CreateText","UnityEngine.UI.DefaultControls#CreateImage","UnityEngine.UI.DefaultControls#CreateRawImage","UnityEngine.UI.DefaultControls#CreateSlider","UnityEngine.UI.DefaultControls#CreateScrollbar","UnityEngine.UI.DefaultControls#CreateToggle","UnityEngine.UI.DefaultControls#CreateInputField","UnityEngine.UI.DefaultControls#CreateDropdown","UnityEngine.UI.DefaultControls#CreateScrollView","UnityEngine.UI.DefaultControls.Resources#getDefaultValue","UnityEngine.UI.DefaultControls.Resources#ctor","UnityEngine.UI.DefaultControls.Resources#getHashCode","UnityEngine.UI.DefaultControls.Resources#equals","UnityEngine.UI.DefaultControls.Resources#$clone","UnityEngine.UI.Dropdown.OptionData#text#get","UnityEngine.UI.Dropdown.OptionData#text#set","UnityEngine.UI.Dropdown.OptionData#image#get","UnityEngine.UI.Dropdown.OptionData#image#set","UnityEngine.UI.Dropdown.OptionData#ctor","UnityEngine.UI.Dropdown.OptionData#$ctor1","UnityEngine.UI.Dropdown.OptionData#$ctor3","UnityEngine.UI.Dropdown.OptionData#$ctor2","UnityEngine.UI.Dropdown.OptionDataList#options#get","UnityEngine.UI.Dropdown.OptionDataList#options#set","UnityEngine.UI.Dropdown.OptionDataList#ctor","UnityEngine.UI.FontData#defaultFontData#get","UnityEngine.UI.FontData#font#get","UnityEngine.UI.FontData#font#set","UnityEngine.UI.FontData#fontSize#get","UnityEngine.UI.FontData#fontSize#set","UnityEngine.UI.FontData#fontStyle#get","UnityEngine.UI.FontData#fontStyle#set","UnityEngine.UI.FontData#bestFit#get","UnityEngine.UI.FontData#bestFit#set","UnityEngine.UI.FontData#minSize#get","UnityEngine.UI.FontData#minSize#set","UnityEngine.UI.FontData#maxSize#get","UnityEngine.UI.FontData#maxSize#set","UnityEngine.UI.FontData#alignment#get","UnityEngine.UI.FontData#alignment#set","UnityEngine.UI.FontData#alignByGeometry#get","UnityEngine.UI.FontData#alignByGeometry#set","UnityEngine.UI.FontData#richText#get","UnityEngine.UI.FontData#richText#set","UnityEngine.UI.FontData#horizontalOverflow#get","UnityEngine.UI.FontData#horizontalOverflow#set","UnityEngine.UI.FontData#verticalOverflow#get","UnityEngine.UI.FontData#verticalOverflow#set","UnityEngine.UI.FontData#lineSpacing#get","UnityEngine.UI.FontData#lineSpacing#set","UnityEngine.UI.GraphicRegistry#init","UnityEngine.UI.GraphicRegistry#RegisterGraphicForCanvas","UnityEngine.UI.GraphicRegistry#UnregisterGraphicForCanvas","UnityEngine.UI.GraphicRegistry#GetGraphicsForCanvas","UnityEngine.UI.GraphicRegistry#GetGraphicsForCanvasInternal","UnityEngine.UI.GraphicRegistry#UnregisterGraphicsEverywhere","UnityEngine.UI.GraphicRegistry#init","UnityEngine.UI.GraphicRegistry#ctor","UnityEngine.UI.LayoutUtility#GetMinSize","UnityEngine.UI.LayoutUtility#GetPreferredSize","UnityEngine.UI.LayoutUtility#GetFlexibleSize","UnityEngine.UI.LayoutUtility#GetMinWidth","UnityEngine.UI.LayoutUtility#GetPreferredWidth","UnityEngine.UI.LayoutUtility#GetFlexibleWidth","UnityEngine.UI.LayoutUtility#GetMinHeight","UnityEngine.UI.LayoutUtility#GetPreferredHeight","UnityEngine.UI.LayoutUtility#GetFlexibleHeight","UnityEngine.UI.LayoutUtility#GetLayoutProperty","UnityEngine.UI.LayoutUtility#GetLayoutProperty$1","UnityEngine.UI.ListPool$1#init","UnityEngine.UI.ListPool$1#Clear","UnityEngine.UI.ListPool$1#Get","UnityEngine.UI.ListPool$1#Release","UnityEngine.UI.MaskUtilities#Notify2DMaskStateChanged","UnityEngine.UI.MaskUtilities#NotifyStencilStateChanged","UnityEngine.UI.MaskUtilities#FindRootSortOverrideCanvas","UnityEngine.UI.MaskUtilities#GetStencilDepth","UnityEngine.UI.MaskUtilities#IsDescendantOrSelf","UnityEngine.UI.MaskUtilities#GetRectMaskForClippable","UnityEngine.UI.MaskUtilities#GetRectMasksForClip","UnityEngine.UI.Misc#Destroy","UnityEngine.UI.Misc#DestroyImmediate","UnityEngine.UI.Navigation#inherits","UnityEngine.UI.Navigation#defaultNavigation#get","UnityEngine.UI.Navigation#getDefaultValue","UnityEngine.UI.Navigation#mode#get","UnityEngine.UI.Navigation#mode#set","UnityEngine.UI.Navigation#selectOnUp#get","UnityEngine.UI.Navigation#selectOnUp#set","UnityEngine.UI.Navigation#selectOnDown#get","UnityEngine.UI.Navigation#selectOnDown#set","UnityEngine.UI.Navigation#selectOnLeft#get","UnityEngine.UI.Navigation#selectOnLeft#set","UnityEngine.UI.Navigation#selectOnRight#get","UnityEngine.UI.Navigation#selectOnRight#set","UnityEngine.UI.Navigation#ctor","UnityEngine.UI.Navigation#equalsT","UnityEngine.UI.Navigation#getHashCode","UnityEngine.UI.Navigation#$clone","UnityEngine.UI.ObjectPool$1#countActive#get","UnityEngine.UI.ObjectPool$1#countInactive#get","UnityEngine.UI.ObjectPool$1#init","UnityEngine.UI.ObjectPool$1#ctor","UnityEngine.UI.ObjectPool$1#Get","UnityEngine.UI.ObjectPool$1#Release","UnityEngine.UI.RectangularVertexClipper#init","UnityEngine.UI.RectangularVertexClipper#GetCanvasRect","UnityEngine.UI.ReflectionMethodsCache#Singleton#get","UnityEngine.UI.ReflectionMethodsCache#ctor","UnityEngine.UI.SetPropertyUtility#SetColor","UnityEngine.UI.SetPropertyUtility#SetStruct","UnityEngine.UI.SetPropertyUtility#SetClass","UnityEngine.UI.SpriteState#inherits","UnityEngine.UI.SpriteState#getDefaultValue","UnityEngine.UI.SpriteState#highlightedSprite#get","UnityEngine.UI.SpriteState#highlightedSprite#set","UnityEngine.UI.SpriteState#pressedSprite#get","UnityEngine.UI.SpriteState#pressedSprite#set","UnityEngine.UI.SpriteState#selectedSprite#get","UnityEngine.UI.SpriteState#selectedSprite#set","UnityEngine.UI.SpriteState#disabledSprite#get","UnityEngine.UI.SpriteState#disabledSprite#set","UnityEngine.UI.SpriteState#ctor","UnityEngine.UI.SpriteState#equalsT","UnityEngine.UI.SpriteState#getHashCode","UnityEngine.UI.SpriteState#$clone","UnityEngine.UI.StencilMaterial#init","UnityEngine.UI.StencilMaterial#Add","UnityEngine.UI.StencilMaterial#Add$1","UnityEngine.UI.StencilMaterial#Add$2","UnityEngine.UI.StencilMaterial#Remove","UnityEngine.UI.StencilMaterial#ClearAll","UnityEngine.UI.StencilMaterial.MatEntry#init","UnityEngine.UI.VertexHelper#currentVertCount#get","UnityEngine.UI.VertexHelper#init","UnityEngine.UI.VertexHelper#ctor","UnityEngine.UI.VertexHelper#$ctor1","UnityEngine.UI.VertexHelper#AddTriangle","UnityEngine.UI.VertexHelper#AddVert","UnityEngine.UI.VertexHelper#AddVert$1","UnityEngine.UI.VertexHelper#AddVert$2","UnityEngine.UI.VertexHelper#GetUIVertexStream","UnityEngine.UI.VertexHelper#Clear","UnityEngine.UI.VertexHelper#AddUIVertexQuad","UnityEngine.UI.VertexHelper#Dispose","UnityEngine.UI.VertexHelper#PopulateUIVertex","UnityEngine.UI.VertexHelper#SetUIVertex","UnityEngine.UI.VertexHelper#AddUIVertexTriangleStream","UnityEngine.UI.VertexHelper#FillMesh","UnityEngine.UI.VertexHelper#FromMesh","UnityEngine.EventSystems.BaseEventData#ctor","UnityEngine.EventSystems.BaseInput#compositionString#get","UnityEngine.EventSystems.BaseInput#imeCompositionMode#get","UnityEngine.EventSystems.BaseInput#imeCompositionMode#set","UnityEngine.EventSystems.BaseInput#compositionCursorPos#get","UnityEngine.EventSystems.BaseInput#compositionCursorPos#set","UnityEngine.EventSystems.BaseInput#mousePresent#get","UnityEngine.EventSystems.BaseInput#mousePosition#get","UnityEngine.EventSystems.BaseInput#mouseScrollDelta#get","UnityEngine.EventSystems.BaseInput#touchSupported#get","UnityEngine.EventSystems.BaseInput#touchCount#get","UnityEngine.EventSystems.BaseInput#GetMouseButtonDown","UnityEngine.EventSystems.BaseInput#GetMouseButtonUp","UnityEngine.EventSystems.BaseInput#GetMouseButton","UnityEngine.EventSystems.BaseInput#GetTouch","UnityEngine.EventSystems.BaseInput#GetAxisRaw","UnityEngine.EventSystems.BaseInput#GetButtonDown","UnityEngine.EventSystems.BaseInputModule#FindFirstRaycast","UnityEngine.EventSystems.BaseInputModule#DetermineMoveDirection","UnityEngine.EventSystems.BaseInputModule#DetermineMoveDirection$1","UnityEngine.EventSystems.BaseInputModule#FindCommonRoot","UnityEngine.EventSystems.BaseInputModule#input#get","UnityEngine.EventSystems.BaseInputModule#inputOverride#get","UnityEngine.EventSystems.BaseInputModule#inputOverride#set","UnityEngine.EventSystems.BaseInputModule#eventSystem#get","UnityEngine.EventSystems.BaseInputModule#init","UnityEngine.EventSystems.BaseInputModule#OnEnable","UnityEngine.EventSystems.BaseInputModule#OnDisable","UnityEngine.EventSystems.BaseInputModule#HandlePointerExitAndEnter","UnityEngine.EventSystems.BaseInputModule#GetAxisEventData","UnityEngine.EventSystems.BaseInputModule#GetBaseEventData","UnityEngine.EventSystems.BaseInputModule#IsPointerOverGameObject","UnityEngine.EventSystems.BaseInputModule#ShouldActivateModule","UnityEngine.EventSystems.BaseInputModule#DeactivateModule","UnityEngine.EventSystems.BaseInputModule#ActivateModule","UnityEngine.EventSystems.BaseInputModule#UpdateModule","UnityEngine.EventSystems.BaseInputModule#IsModuleSupported","UnityEngine.EventSystems.BaseRaycaster#renderOrderPriority#get","UnityEngine.EventSystems.BaseRaycaster#sortOrderPriority#get","UnityEngine.EventSystems.BaseRaycaster#rootRaycaster#get","UnityEngine.EventSystems.BaseRaycaster#ConfigureForEntity","UnityEngine.EventSystems.BaseRaycaster#OnEnable","UnityEngine.EventSystems.BaseRaycaster#OnDisable","UnityEngine.EventSystems.BaseRaycaster#OnCanvasHierarchyChanged","UnityEngine.EventSystems.BaseRaycaster#OnTransformParentChanged","UnityEngine.EventSystems.EventSystem#current#get","UnityEngine.EventSystems.EventSystem#current#set","UnityEngine.EventSystems.EventSystem#init","UnityEngine.EventSystems.EventSystem#RaycastComparer","UnityEngine.EventSystems.EventSystem#sendNavigationEvents#get","UnityEngine.EventSystems.EventSystem#sendNavigationEvents#set","UnityEngine.EventSystems.EventSystem#pixelDragThreshold#get","UnityEngine.EventSystems.EventSystem#pixelDragThreshold#set","UnityEngine.EventSystems.EventSystem#currentInputModule#get","UnityEngine.EventSystems.EventSystem#firstSelectedGameObject#get","UnityEngine.EventSystems.EventSystem#firstSelectedGameObject#set","UnityEngine.EventSystems.EventSystem#currentSelectedGameObject#get","UnityEngine.EventSystems.EventSystem#lastSelectedGameObject#get","UnityEngine.EventSystems.EventSystem#isFocused#get","UnityEngine.EventSystems.EventSystem#alreadySelecting#get","UnityEngine.EventSystems.EventSystem#baseEventDataCache#get","UnityEngine.EventSystems.EventSystem#init","UnityEngine.EventSystems.EventSystem#ctor","UnityEngine.EventSystems.EventSystem#UpdateModules","UnityEngine.EventSystems.EventSystem#SetSelectedGameObject$1","UnityEngine.EventSystems.EventSystem#SetSelectedGameObject","UnityEngine.EventSystems.EventSystem#RaycastAll","UnityEngine.EventSystems.EventSystem#IsPointerOverGameObject","UnityEngine.EventSystems.EventSystem#IsPointerOverGameObject$1","UnityEngine.EventSystems.EventSystem#OnEnable","UnityEngine.EventSystems.EventSystem#OnDisable","UnityEngine.EventSystems.EventSystem#TickModules","UnityEngine.EventSystems.EventSystem#OnApplicationFocus","UnityEngine.EventSystems.EventSystem#Update","UnityEngine.EventSystems.EventSystem#ChangeEventModule","UnityEngine.EventSystems.EventSystem#toString","UnityEngine.UI.AspectRatioFitter#aspectMode#get","UnityEngine.UI.AspectRatioFitter#aspectMode#set","UnityEngine.UI.AspectRatioFitter#aspectRatio#get","UnityEngine.UI.AspectRatioFitter#aspectRatio#set","UnityEngine.UI.AspectRatioFitter#rectTransform#get","UnityEngine.UI.AspectRatioFitter#init","UnityEngine.UI.AspectRatioFitter#UpdateRect","UnityEngine.UI.AspectRatioFitter#GetSizeDeltaToProduceSize","UnityEngine.UI.AspectRatioFitter#GetParentSize","UnityEngine.UI.AspectRatioFitter#OnEnable","UnityEngine.UI.AspectRatioFitter#SetDirty","UnityEngine.UI.AspectRatioFitter#OnRectTransformDimensionsChange","UnityEngine.UI.BaseMeshEffect#graphic#get","UnityEngine.UI.BaseMeshEffect#OnEnable","UnityEngine.UI.BaseMeshEffect#OnDisable","UnityEngine.UI.BaseMeshEffect#OnDidApplyAnimationProperties","UnityEngine.UI.BaseMeshEffect#ModifyMesh","UnityEngine.UI.CanvasScaler#uiScaleMode#get","UnityEngine.UI.CanvasScaler#uiScaleMode#set","UnityEngine.UI.CanvasScaler#screenMatchMode#get","UnityEngine.UI.CanvasScaler#screenMatchMode#set","UnityEngine.UI.CanvasScaler#referenceResolution#get","UnityEngine.UI.CanvasScaler#referenceResolution#set","UnityEngine.UI.CanvasScaler#scaleFactor#get","UnityEngine.UI.CanvasScaler#scaleFactor#set","UnityEngine.UI.CanvasScaler#matchWidthOrHeight#get","UnityEngine.UI.CanvasScaler#matchWidthOrHeight#set","UnityEngine.UI.CanvasScaler#referencePixelsPerUnit#get","UnityEngine.UI.CanvasScaler#referencePixelsPerUnit#set","UnityEngine.UI.CanvasScaler#init","UnityEngine.UI.CanvasScaler#Awake","UnityEngine.UI.CanvasScaler#ConfigureForEntity","UnityEngine.UI.CanvasScaler#HandleScaleWithScreenSize","UnityEngine.UI.CanvasScaler#UpdateScreenMatchMode","UnityEngine.UI.CoroutineTween.ColorTween#getDefaultValue","UnityEngine.UI.CoroutineTween.ColorTween#startColor#get","UnityEngine.UI.CoroutineTween.ColorTween#startColor#set","UnityEngine.UI.CoroutineTween.ColorTween#targetColor#get","UnityEngine.UI.CoroutineTween.ColorTween#targetColor#set","UnityEngine.UI.CoroutineTween.ColorTween#tweenMode#get","UnityEngine.UI.CoroutineTween.ColorTween#tweenMode#set","UnityEngine.UI.CoroutineTween.ColorTween#duration#get","UnityEngine.UI.CoroutineTween.ColorTween#duration#set","UnityEngine.UI.CoroutineTween.ColorTween#ignoreTimeScale#get","UnityEngine.UI.CoroutineTween.ColorTween#ignoreTimeScale#set","UnityEngine.UI.CoroutineTween.ColorTween#init","UnityEngine.UI.CoroutineTween.ColorTween#ctor","UnityEngine.UI.CoroutineTween.ColorTween#TweenValue","UnityEngine.UI.CoroutineTween.ColorTween#AddOnChangedCallback","UnityEngine.UI.CoroutineTween.ColorTween#GetIgnoreTimescale","UnityEngine.UI.CoroutineTween.ColorTween#GetDuration","UnityEngine.UI.CoroutineTween.ColorTween#ValidTarget","UnityEngine.UI.CoroutineTween.ColorTween#getHashCode","UnityEngine.UI.CoroutineTween.ColorTween#equals","UnityEngine.UI.CoroutineTween.ColorTween#$clone","UnityEngine.UI.CoroutineTween.FloatTween#getDefaultValue","UnityEngine.UI.CoroutineTween.FloatTween#startValue#get","UnityEngine.UI.CoroutineTween.FloatTween#startValue#set","UnityEngine.UI.CoroutineTween.FloatTween#targetValue#get","UnityEngine.UI.CoroutineTween.FloatTween#targetValue#set","UnityEngine.UI.CoroutineTween.FloatTween#duration#get","UnityEngine.UI.CoroutineTween.FloatTween#duration#set","UnityEngine.UI.CoroutineTween.FloatTween#ignoreTimeScale#get","UnityEngine.UI.CoroutineTween.FloatTween#ignoreTimeScale#set","UnityEngine.UI.CoroutineTween.FloatTween#ctor","UnityEngine.UI.CoroutineTween.FloatTween#TweenValue","UnityEngine.UI.CoroutineTween.FloatTween#AddOnChangedCallback","UnityEngine.UI.CoroutineTween.FloatTween#GetIgnoreTimescale","UnityEngine.UI.CoroutineTween.FloatTween#GetDuration","UnityEngine.UI.CoroutineTween.FloatTween#ValidTarget","UnityEngine.UI.CoroutineTween.FloatTween#getHashCode","UnityEngine.UI.CoroutineTween.FloatTween#equals","UnityEngine.UI.CoroutineTween.FloatTween#$clone","UnityEngine.UI.CoroutineTween.TweenRunner$1#Start","UnityEngine.UI.CoroutineTween.TweenRunner$1#Init","UnityEngine.UI.CoroutineTween.TweenRunner$1#StartTween","UnityEngine.UI.CoroutineTween.TweenRunner$1#StopTween","UnityEngine.UI.Graphic#defaultGraphicMaterial#get","UnityEngine.UI.Graphic#init","UnityEngine.UI.Graphic#CreateColorFromAlpha","UnityEngine.UI.Graphic#canvas#get","UnityEngine.UI.Graphic#materialForRendering#get","UnityEngine.UI.Graphic#defaultMaterial#get","UnityEngine.UI.Graphic#canvasRenderer#get","UnityEngine.UI.Graphic#rectTransform#get","UnityEngine.UI.Graphic#rectTransform#set","UnityEngine.UI.Graphic#mainTexture#get","UnityEngine.UI.Graphic#depth#get","UnityEngine.UI.Graphic#material#get","UnityEngine.UI.Graphic#material#set","UnityEngine.UI.Graphic#raycastTarget#get","UnityEngine.UI.Graphic#raycastTarget#set","UnityEngine.UI.Graphic#color#get","UnityEngine.UI.Graphic#color#set","UnityEngine.UI.Graphic#init","UnityEngine.UI.Graphic#ctor","UnityEngine.UI.Graphic#$ctor1","UnityEngine.UI.Graphic#AssignDefaultFont","UnityEngine.UI.Graphic#Awake","UnityEngine.UI.Graphic#OnAfterDeserialize","UnityEngine.UI.Graphic#OnBeforeSerialize","UnityEngine.UI.Graphic#SetNativeSize","UnityEngine.UI.Graphic#OnPopulateMesh","UnityEngine.UI.Graphic#SetMaterialDirty","UnityEngine.UI.Graphic#SetAllDirty","UnityEngine.UI.Graphic#Rebuild","UnityEngine.UI.Graphic#GetPixelAdjustedRect","UnityEngine.UI.Graphic#OnSelect","UnityEngine.UI.Graphic#OnDeselect","UnityEngine.UI.Graphic#OnSubmit","UnityEngine.UI.Graphic#OnMove","UnityEngine.UI.Graphic#RegisterDirtyVerticesCallback","UnityEngine.UI.Graphic#UnregisterDirtyVerticesCallback","UnityEngine.UI.Graphic#RegisterDirtyMaterialCallback","UnityEngine.UI.Graphic#UnregisterDirtyMaterialCallback","UnityEngine.UI.Graphic#ConfigureForEntity","UnityEngine.UI.Graphic#CrossFadeAlpha","UnityEngine.UI.Graphic#CrossFadeColor","UnityEngine.UI.Graphic#CrossFadeColor$1","UnityEngine.UI.Graphic#SetLayoutDirty","UnityEngine.UI.Graphic#SetVerticesDirty","UnityEngine.UI.Graphic#UpdateGeometry","UnityEngine.UI.Graphic#UpdateMaterial","UnityEngine.UI.Graphic#OnCanvasGroupChanged","UnityEngine.UI.Graphic#Raycast","UnityEngine.UI.Graphic#LayoutComplete","UnityEngine.UI.Graphic#GraphicUpdateComplete","UnityEngine.UI.Graphic#OnRectTransformDimensionsChange","UnityEngine.UI.Graphic#OnDidApplyAnimationProperties","UnityEngine.UI.Graphic#OnTransformParentChanged","UnityEngine.UI.Graphic#OnEnable","UnityEngine.UI.Graphic#OnDisable","UnityEngine.UI.Graphic#OnCanvasChanged","UnityEngine.UI.Graphic#PixelAdjustPoint","UnityEngine.UI.LayoutElement#minWidth#get","UnityEngine.UI.LayoutElement#minWidth#set","UnityEngine.UI.LayoutElement#minHeight#get","UnityEngine.UI.LayoutElement#minHeight#set","UnityEngine.UI.LayoutElement#preferredWidth#get","UnityEngine.UI.LayoutElement#preferredWidth#set","UnityEngine.UI.LayoutElement#preferredHeight#get","UnityEngine.UI.LayoutElement#preferredHeight#set","UnityEngine.UI.LayoutElement#flexibleWidth#get","UnityEngine.UI.LayoutElement#flexibleWidth#set","UnityEngine.UI.LayoutElement#flexibleHeight#get","UnityEngine.UI.LayoutElement#flexibleHeight#set","UnityEngine.UI.LayoutElement#layoutPriority#get","UnityEngine.UI.LayoutElement#ignoreLayout#get","UnityEngine.UI.LayoutElement#ignoreLayout#set","UnityEngine.UI.LayoutElement#init","UnityEngine.UI.LayoutElement#OnEnable","UnityEngine.UI.LayoutElement#OnDisable","UnityEngine.UI.LayoutElement#OnDidApplyAnimationProperties","UnityEngine.UI.LayoutElement#OnTransformParentChanged","UnityEngine.UI.LayoutElement#CalculateLayoutInputHorizontal","UnityEngine.UI.LayoutElement#CalculateLayoutInputVertical","UnityEngine.UI.LayoutElement#SetDirty","UnityEngine.UI.LayoutRebuilder#init","UnityEngine.UI.LayoutRebuilder#MarkLayoutForRebuild","UnityEngine.UI.LayoutRebuilder#ForceRebuildLayoutImmediate","UnityEngine.UI.LayoutRebuilder#Allocate","UnityEngine.UI.LayoutRebuilder#MarkLayoutRootForRebuild","UnityEngine.UI.LayoutRebuilder#HasValidLayoutController","UnityEngine.UI.LayoutRebuilder#GetRectTransform","UnityEngine.UI.LayoutRebuilder#LayoutComplete","UnityEngine.UI.LayoutRebuilder#GraphicUpdateComplete","UnityEngine.UI.LayoutRebuilder#IsDestroyed","UnityEngine.UI.LayoutRebuilder#Rebuild","UnityEngine.UI.LayoutRebuilder#PerformCalculateLayoutInputHorizontal","UnityEngine.UI.LayoutRebuilder#PerformCalculateLayoutInputVertical","UnityEngine.UI.LayoutRebuilder#PerformSetLayoutHorizontal","UnityEngine.UI.LayoutRebuilder#PerformSetLayoutVertical","UnityEngine.UI.Mask#graphic#get","UnityEngine.UI.Mask#rectTransform#get","UnityEngine.UI.Mask#showMaskGraphic#get","UnityEngine.UI.Mask#showMaskGraphic#set","UnityEngine.UI.Mask#init","UnityEngine.UI.Mask#$ctor1","UnityEngine.UI.Mask#ctor","UnityEngine.UI.Mask#MaskEnabled","UnityEngine.UI.Mask#Awake","UnityEngine.UI.Mask#OnEnable","UnityEngine.UI.Mask#OnDisable","UnityEngine.UI.Mask#UpdateMaskGraphicSettings","UnityEngine.UI.Mask#GetModifiedMaterial","UnityEngine.UI.Mask#IsRaycastLocationValid","UnityEngine.UI.RectMask2D#Canvas#get","UnityEngine.UI.RectMask2D#canvasRect#get","UnityEngine.UI.RectMask2D#rectTransform#get","UnityEngine.UI.RectMask2D#rootCanvasRect#get","UnityEngine.UI.RectMask2D#init","UnityEngine.UI.RectMask2D#ctor","UnityEngine.UI.RectMask2D#OnEnable","UnityEngine.UI.RectMask2D#OnDisable","UnityEngine.UI.RectMask2D#IsRaycastLocationValid","UnityEngine.UI.RectMask2D#PerformClipping","UnityEngine.UI.RectMask2D#AddClippable","UnityEngine.UI.RectMask2D#RemoveClippable","UnityEngine.UI.RectMask2D#OnTransformParentChanged","UnityEngine.UI.RectMask2D#OnCanvasHierarchyChanged","UnityEngine.UI.ToggleGroup#allowSwitchOff#get","UnityEngine.UI.ToggleGroup#allowSwitchOff#set","UnityEngine.UI.ToggleGroup#init","UnityEngine.UI.ToggleGroup#ctor","UnityEngine.UI.ToggleGroup#ValidateToggleIsInGroup","UnityEngine.UI.ToggleGroup#NotifyToggleOn","UnityEngine.UI.ToggleGroup#UnregisterToggle","UnityEngine.UI.ToggleGroup#RegisterToggle","UnityEngine.UI.ToggleGroup#AnyTogglesOn","UnityEngine.UI.ToggleGroup#ActiveToggles","UnityEngine.UI.ToggleGroup#SetAllTogglesOff","UnityEngine.EventSystems.AxisEventData#init","UnityEngine.EventSystems.AxisEventData#ctor","UnityEngine.EventSystems.EventTrigger#triggers#get","UnityEngine.EventSystems.EventTrigger#triggers#set","UnityEngine.EventSystems.EventTrigger#init","UnityEngine.EventSystems.EventTrigger#OnPointerEnter","UnityEngine.EventSystems.EventTrigger#OnPointerExit","UnityEngine.EventSystems.EventTrigger#OnDrag","UnityEngine.EventSystems.EventTrigger#OnDrop","UnityEngine.EventSystems.EventTrigger#OnPointerDown","UnityEngine.EventSystems.EventTrigger#OnPointerUp","UnityEngine.EventSystems.EventTrigger#OnPointerClick","UnityEngine.EventSystems.EventTrigger#OnSelect","UnityEngine.EventSystems.EventTrigger#OnDeselect","UnityEngine.EventSystems.EventTrigger#OnScroll","UnityEngine.EventSystems.EventTrigger#OnMove","UnityEngine.EventSystems.EventTrigger#OnUpdateSelected","UnityEngine.EventSystems.EventTrigger#OnInitializePotentialDrag","UnityEngine.EventSystems.EventTrigger#OnBeginDrag","UnityEngine.EventSystems.EventTrigger#OnEndDrag","UnityEngine.EventSystems.EventTrigger#OnSubmit","UnityEngine.EventSystems.EventTrigger#OnCancel","UnityEngine.EventSystems.EventTrigger#Execute","UnityEngine.EventSystems.PhysicsRaycaster#init","UnityEngine.EventSystems.PhysicsRaycaster#eventCamera#get","UnityEngine.EventSystems.PhysicsRaycaster#depth#get","UnityEngine.EventSystems.PhysicsRaycaster#finalEventMask#get","UnityEngine.EventSystems.PhysicsRaycaster#eventMask#get","UnityEngine.EventSystems.PhysicsRaycaster#eventMask#set","UnityEngine.EventSystems.PhysicsRaycaster#maxRayIntersections#get","UnityEngine.EventSystems.PhysicsRaycaster#maxRayIntersections#set","UnityEngine.EventSystems.PhysicsRaycaster#init","UnityEngine.EventSystems.PhysicsRaycaster#ctor","UnityEngine.EventSystems.PhysicsRaycaster#ComputeRayAndDistance","UnityEngine.EventSystems.PhysicsRaycaster#Raycast","UnityEngine.EventSystems.PointerEventData#enterEventCamera#get","UnityEngine.EventSystems.PointerEventData#pressEventCamera#get","UnityEngine.EventSystems.PointerEventData#pointerPress#get","UnityEngine.EventSystems.PointerEventData#pointerPress#set","UnityEngine.EventSystems.PointerEventData#init","UnityEngine.EventSystems.PointerEventData#ctor","UnityEngine.EventSystems.PointerEventData#IsPointerMoving","UnityEngine.EventSystems.PointerEventData#IsScrolling","UnityEngine.EventSystems.PointerEventData#toString","UnityEngine.EventSystems.PointerInputModule#init","UnityEngine.EventSystems.PointerInputModule#ShouldStartDrag","UnityEngine.EventSystems.PointerInputModule#init","UnityEngine.EventSystems.PointerInputModule#GetPointerData","UnityEngine.EventSystems.PointerInputModule#RemovePointerData","UnityEngine.EventSystems.PointerInputModule#GetTouchPointerEventData","UnityEngine.EventSystems.PointerInputModule#CopyFromTo","UnityEngine.EventSystems.PointerInputModule#StateForMouseButton","UnityEngine.EventSystems.PointerInputModule#GetMousePointerEventData","UnityEngine.EventSystems.PointerInputModule#GetMousePointerEventData$1","UnityEngine.EventSystems.PointerInputModule#GetLastPointerEventData","UnityEngine.EventSystems.PointerInputModule#ProcessMove","UnityEngine.EventSystems.PointerInputModule#ProcessDrag","UnityEngine.EventSystems.PointerInputModule#IsPointerOverGameObject","UnityEngine.EventSystems.PointerInputModule#ClearSelection","UnityEngine.EventSystems.PointerInputModule#toString","UnityEngine.EventSystems.PointerInputModule#DeselectIfSelectionChanged","UnityEngine.UI.Selectable#allSelectablesArray#get","UnityEngine.UI.Selectable#allSelectableCount#get","UnityEngine.UI.Selectable#allSelectables#get","UnityEngine.UI.Selectable#init","UnityEngine.UI.Selectable#AllSelectablesNoAlloc","UnityEngine.UI.Selectable#RemoveInvalidSelectables","UnityEngine.UI.Selectable#GetPointOnRectEdge","UnityEngine.UI.Selectable#navigation#get","UnityEngine.UI.Selectable#navigation#set","UnityEngine.UI.Selectable#transition#get","UnityEngine.UI.Selectable#transition#set","UnityEngine.UI.Selectable#colors#get","UnityEngine.UI.Selectable#colors#set","UnityEngine.UI.Selectable#spriteState#get","UnityEngine.UI.Selectable#spriteState#set","UnityEngine.UI.Selectable#animationTriggers#get","UnityEngine.UI.Selectable#animationTriggers#set","UnityEngine.UI.Selectable#targetGraphic#get","UnityEngine.UI.Selectable#targetGraphic#set","UnityEngine.UI.Selectable#interactable#get","UnityEngine.UI.Selectable#interactable#set","UnityEngine.UI.Selectable#image#get","UnityEngine.UI.Selectable#image#set","UnityEngine.UI.Selectable#animator#get","UnityEngine.UI.Selectable#currentSelectionState#get","UnityEngine.UI.Selectable#init","UnityEngine.UI.Selectable#ctor","UnityEngine.UI.Selectable#$ctor1","UnityEngine.UI.Selectable#Awake","UnityEngine.UI.Selectable#OnCanvasGroupChanged","UnityEngine.UI.Selectable#IsInteractable","UnityEngine.UI.Selectable#OnDidApplyAnimationProperties","UnityEngine.UI.Selectable#OnEnable","UnityEngine.UI.Selectable#OnTransformParentChanged","UnityEngine.UI.Selectable#OnSetProperty","UnityEngine.UI.Selectable#OnDisable","UnityEngine.UI.Selectable#InstantClearState","UnityEngine.UI.Selectable#DoStateTransition","UnityEngine.UI.Selectable#FindSelectable","UnityEngine.UI.Selectable#Navigate","UnityEngine.UI.Selectable#FindSelectableOnLeft","UnityEngine.UI.Selectable#FindSelectableOnRight","UnityEngine.UI.Selectable#FindSelectableOnUp","UnityEngine.UI.Selectable#FindSelectableOnDown","UnityEngine.UI.Selectable#OnMove","UnityEngine.UI.Selectable#StartColorTween","UnityEngine.UI.Selectable#DoSpriteSwap","UnityEngine.UI.Selectable#TriggerAnimation","UnityEngine.UI.Selectable#IsHighlighted","UnityEngine.UI.Selectable#IsPressed","UnityEngine.UI.Selectable#EvaluateAndTransitionToSelectionState","UnityEngine.UI.Selectable#OnPointerDown","UnityEngine.UI.Selectable#OnPointerUp","UnityEngine.UI.Selectable#OnPointerEnter","UnityEngine.UI.Selectable#OnPointerExit","UnityEngine.UI.Selectable#OnSelect","UnityEngine.UI.Selectable#OnDeselect","UnityEngine.UI.Selectable#Select","UnityEngine.UI.ContentSizeFitter#horizontalFit#get","UnityEngine.UI.ContentSizeFitter#horizontalFit#set","UnityEngine.UI.ContentSizeFitter#verticalFit#get","UnityEngine.UI.ContentSizeFitter#verticalFit#set","UnityEngine.UI.ContentSizeFitter#rectTransform#get","UnityEngine.UI.ContentSizeFitter#init","UnityEngine.UI.ContentSizeFitter#ctor","UnityEngine.UI.ContentSizeFitter#OnEnable","UnityEngine.UI.ContentSizeFitter#OnDisable","UnityEngine.UI.ContentSizeFitter#OnRectTransformDimensionsChange","UnityEngine.UI.ContentSizeFitter#HandleSelfFittingAlongAxis","UnityEngine.UI.ContentSizeFitter#SetLayoutHorizontal","UnityEngine.UI.ContentSizeFitter#SetLayoutVertical","UnityEngine.UI.ContentSizeFitter#SetDirty","UnityEngine.UI.Dropdown.DropdownItem#text#get","UnityEngine.UI.Dropdown.DropdownItem#text#set","UnityEngine.UI.Dropdown.DropdownItem#image#get","UnityEngine.UI.Dropdown.DropdownItem#image#set","UnityEngine.UI.Dropdown.DropdownItem#rectTransform#get","UnityEngine.UI.Dropdown.DropdownItem#rectTransform#set","UnityEngine.UI.Dropdown.DropdownItem#toggle#get","UnityEngine.UI.Dropdown.DropdownItem#toggle#set","UnityEngine.UI.Dropdown.DropdownItem#OnPointerEnter","UnityEngine.UI.Dropdown.DropdownItem#OnCancel","UnityEngine.UI.GraphicRaycaster#init","UnityEngine.UI.GraphicRaycaster#Raycast","UnityEngine.UI.GraphicRaycaster#canvas#get","UnityEngine.UI.GraphicRaycaster#m_IgnoreReversedGraphics#get","UnityEngine.UI.GraphicRaycaster#m_IgnoreReversedGraphics#set","UnityEngine.UI.GraphicRaycaster#blockingObjects#get","UnityEngine.UI.GraphicRaycaster#blockingObjects#set","UnityEngine.UI.GraphicRaycaster#eventCamera#get","UnityEngine.UI.GraphicRaycaster#init","UnityEngine.UI.GraphicRaycaster#ctor","UnityEngine.UI.GraphicRaycaster#Raycast","UnityEngine.UI.GraphicRaycaster#GetMainCamera","UnityEngine.UI.LayoutGroup#childAlignment#get","UnityEngine.UI.LayoutGroup#childAlignment#set","UnityEngine.UI.LayoutGroup#padding#get","UnityEngine.UI.LayoutGroup#padding#set","UnityEngine.UI.LayoutGroup#minWidth#get","UnityEngine.UI.LayoutGroup#preferredWidth#get","UnityEngine.UI.LayoutGroup#flexibleWidth#get","UnityEngine.UI.LayoutGroup#minHeight#get","UnityEngine.UI.LayoutGroup#preferredHeight#get","UnityEngine.UI.LayoutGroup#flexibleHeight#get","UnityEngine.UI.LayoutGroup#layoutPriority#get","UnityEngine.UI.LayoutGroup#rectChildren#get","UnityEngine.UI.LayoutGroup#rectTransform#get","UnityEngine.UI.LayoutGroup#isRootLayoutGroup#get","UnityEngine.UI.LayoutGroup#init","UnityEngine.UI.LayoutGroup#OnEnable","UnityEngine.UI.LayoutGroup#OnDisable","UnityEngine.UI.LayoutGroup#CalculateLayoutInputHorizontal","UnityEngine.UI.LayoutGroup#SetChildAlongAxis","UnityEngine.UI.LayoutGroup#SetChildAlongAxis$1","UnityEngine.UI.LayoutGroup#SetLayoutInputForAxis","UnityEngine.UI.LayoutGroup#GetStartOffset","UnityEngine.UI.LayoutGroup#GetAlignmentOnAxis","UnityEngine.UI.LayoutGroup#GetTotalMinSize","UnityEngine.UI.LayoutGroup#GetTotalPreferredSize","UnityEngine.UI.LayoutGroup#GetTotalFlexibleSize","UnityEngine.UI.LayoutGroup#SetProperty","UnityEngine.UI.LayoutGroup#OnTransformChildrenChanged","UnityEngine.UI.LayoutGroup#OnRectTransformDimensionsChange","UnityEngine.UI.LayoutGroup#OnDidApplyAnimationProperties","UnityEngine.UI.LayoutGroup#SetDirty","UnityEngine.UI.LayoutGroup#DelayedSetDirty","UnityEngine.UI.MaskableGraphic#onCullStateChanged#get","UnityEngine.UI.MaskableGraphic#onCullStateChanged#set","UnityEngine.UI.MaskableGraphic#maskable#get","UnityEngine.UI.MaskableGraphic#maskable#set","UnityEngine.UI.MaskableGraphic#rootCanvasRect#get","UnityEngine.UI.MaskableGraphic#init","UnityEngine.UI.MaskableGraphic#$ctor1","UnityEngine.UI.MaskableGraphic#ctor","UnityEngine.UI.MaskableGraphic#GetModifiedMaterial","UnityEngine.UI.MaskableGraphic#Cull","UnityEngine.UI.MaskableGraphic#UpdateCull","UnityEngine.UI.MaskableGraphic#SetClipRect","UnityEngine.UI.MaskableGraphic#OnEnable","UnityEngine.UI.MaskableGraphic#OnDisable","UnityEngine.UI.MaskableGraphic#OnTransformParentChanged","UnityEngine.UI.MaskableGraphic#ParentMaskStateChanged","UnityEngine.UI.MaskableGraphic#OnCanvasHierarchyChanged","UnityEngine.UI.MaskableGraphic#UpdateClipParent","UnityEngine.UI.MaskableGraphic#RecalculateClipping","UnityEngine.UI.MaskableGraphic#RecalculateMasking","UnityEngine.UI.Shadow#init","UnityEngine.UI.Shadow#effectColor#get","UnityEngine.UI.Shadow#effectColor#set","UnityEngine.UI.Shadow#effectDistance#get","UnityEngine.UI.Shadow#effectDistance#set","UnityEngine.UI.Shadow#useGraphicAlpha#get","UnityEngine.UI.Shadow#useGraphicAlpha#set","UnityEngine.UI.Shadow#init","UnityEngine.UI.Shadow#ctor","UnityEngine.UI.Shadow#ApplyShadowZeroAlloc","UnityEngine.UI.Shadow#ApplyShadow","UnityEngine.UI.Shadow#ModifyMesh$1","UnityEngine.UI.ScrollRect#RubberDelta","UnityEngine.UI.ScrollRect#UpdateOneScrollbarVisibility","UnityEngine.UI.ScrollRect#AdjustBounds","UnityEngine.UI.ScrollRect#InternalGetBounds","UnityEngine.UI.ScrollRect#InternalCalculateOffset","UnityEngine.UI.ScrollRect#content#get","UnityEngine.UI.ScrollRect#content#set","UnityEngine.UI.ScrollRect#horizontal#get","UnityEngine.UI.ScrollRect#horizontal#set","UnityEngine.UI.ScrollRect#vertical#get","UnityEngine.UI.ScrollRect#vertical#set","UnityEngine.UI.ScrollRect#movementType#get","UnityEngine.UI.ScrollRect#movementType#set","UnityEngine.UI.ScrollRect#elasticity#get","UnityEngine.UI.ScrollRect#elasticity#set","UnityEngine.UI.ScrollRect#inertia#get","UnityEngine.UI.ScrollRect#inertia#set","UnityEngine.UI.ScrollRect#decelerationRate#get","UnityEngine.UI.ScrollRect#decelerationRate#set","UnityEngine.UI.ScrollRect#scrollSensitivity#get","UnityEngine.UI.ScrollRect#scrollSensitivity#set","UnityEngine.UI.ScrollRect#viewport#get","UnityEngine.UI.ScrollRect#viewport#set","UnityEngine.UI.ScrollRect#horizontalScrollbar#get","UnityEngine.UI.ScrollRect#horizontalScrollbar#set","UnityEngine.UI.ScrollRect#verticalScrollbar#get","UnityEngine.UI.ScrollRect#verticalScrollbar#set","UnityEngine.UI.ScrollRect#horizontalScrollbarVisibility#get","UnityEngine.UI.ScrollRect#horizontalScrollbarVisibility#set","UnityEngine.UI.ScrollRect#verticalScrollbarVisibility#get","UnityEngine.UI.ScrollRect#verticalScrollbarVisibility#set","UnityEngine.UI.ScrollRect#horizontalScrollbarSpacing#get","UnityEngine.UI.ScrollRect#horizontalScrollbarSpacing#set","UnityEngine.UI.ScrollRect#verticalScrollbarSpacing#get","UnityEngine.UI.ScrollRect#verticalScrollbarSpacing#set","UnityEngine.UI.ScrollRect#onValueChanged#get","UnityEngine.UI.ScrollRect#onValueChanged#set","UnityEngine.UI.ScrollRect#viewRect#get","UnityEngine.UI.ScrollRect#velocity#get","UnityEngine.UI.ScrollRect#velocity#set","UnityEngine.UI.ScrollRect#rectTransform#get","UnityEngine.UI.ScrollRect#normalizedPosition#get","UnityEngine.UI.ScrollRect#normalizedPosition#set","UnityEngine.UI.ScrollRect#horizontalNormalizedPosition#get","UnityEngine.UI.ScrollRect#horizontalNormalizedPosition#set","UnityEngine.UI.ScrollRect#verticalNormalizedPosition#get","UnityEngine.UI.ScrollRect#verticalNormalizedPosition#set","UnityEngine.UI.ScrollRect#hScrollingNeeded#get","UnityEngine.UI.ScrollRect#vScrollingNeeded#get","UnityEngine.UI.ScrollRect#minWidth#get","UnityEngine.UI.ScrollRect#preferredWidth#get","UnityEngine.UI.ScrollRect#flexibleWidth#get","UnityEngine.UI.ScrollRect#minHeight#get","UnityEngine.UI.ScrollRect#preferredHeight#get","UnityEngine.UI.ScrollRect#flexibleHeight#get","UnityEngine.UI.ScrollRect#layoutPriority#get","UnityEngine.UI.ScrollRect#init","UnityEngine.UI.ScrollRect#ctor","UnityEngine.UI.ScrollRect#Rebuild","UnityEngine.UI.ScrollRect#LayoutComplete","UnityEngine.UI.ScrollRect#GraphicUpdateComplete","UnityEngine.UI.ScrollRect#UpdateCachedData","UnityEngine.UI.ScrollRect#OnEnable","UnityEngine.UI.ScrollRect#OnDisable","UnityEngine.UI.ScrollRect#IsActive","UnityEngine.UI.ScrollRect#EnsureLayoutHasRebuilt","UnityEngine.UI.ScrollRect#StopMovement","UnityEngine.UI.ScrollRect#OnScroll","UnityEngine.UI.ScrollRect#OnInitializePotentialDrag","UnityEngine.UI.ScrollRect#OnBeginDrag","UnityEngine.UI.ScrollRect#OnEndDrag","UnityEngine.UI.ScrollRect#OnDrag","UnityEngine.UI.ScrollRect#SetContentAnchoredPosition","UnityEngine.UI.ScrollRect#LateUpdate","UnityEngine.UI.ScrollRect#UpdatePrevData","UnityEngine.UI.ScrollRect#UpdateScrollbars","UnityEngine.UI.ScrollRect#SetHorizontalNormalizedPosition","UnityEngine.UI.ScrollRect#SetVerticalNormalizedPosition","UnityEngine.UI.ScrollRect#SetNormalizedPosition","UnityEngine.UI.ScrollRect#OnRectTransformDimensionsChange","UnityEngine.UI.ScrollRect#CalculateLayoutInputHorizontal","UnityEngine.UI.ScrollRect#CalculateLayoutInputVertical","UnityEngine.UI.ScrollRect#SetLayoutHorizontal","UnityEngine.UI.ScrollRect#SetLayoutVertical","UnityEngine.UI.ScrollRect#UpdateScrollbarVisibility","UnityEngine.UI.ScrollRect#UpdateScrollbarLayout","UnityEngine.UI.ScrollRect#UpdateBounds","UnityEngine.UI.ScrollRect#GetBounds","UnityEngine.UI.ScrollRect#CalculateOffset","UnityEngine.UI.ScrollRect#SetDirty","UnityEngine.UI.ScrollRect#SetDirtyCaching","UnityEngine.EventSystems.Physics2DRaycaster#ctor","UnityEngine.EventSystems.Physics2DRaycaster#Raycast","UnityEngine.EventSystems.StandaloneInputModule#inputMode#get","UnityEngine.EventSystems.StandaloneInputModule#allowActivationOnMobileDevice#get","UnityEngine.EventSystems.StandaloneInputModule#allowActivationOnMobileDevice#set","UnityEngine.EventSystems.StandaloneInputModule#forceModuleActive#get","UnityEngine.EventSystems.StandaloneInputModule#forceModuleActive#set","UnityEngine.EventSystems.StandaloneInputModule#inputActionsPerSecond#get","UnityEngine.EventSystems.StandaloneInputModule#inputActionsPerSecond#set","UnityEngine.EventSystems.StandaloneInputModule#repeatDelay#get","UnityEngine.EventSystems.StandaloneInputModule#repeatDelay#set","UnityEngine.EventSystems.StandaloneInputModule#horizontalAxis#get","UnityEngine.EventSystems.StandaloneInputModule#horizontalAxis#set","UnityEngine.EventSystems.StandaloneInputModule#verticalAxis#get","UnityEngine.EventSystems.StandaloneInputModule#verticalAxis#set","UnityEngine.EventSystems.StandaloneInputModule#submitButton#get","UnityEngine.EventSystems.StandaloneInputModule#submitButton#set","UnityEngine.EventSystems.StandaloneInputModule#cancelButton#get","UnityEngine.EventSystems.StandaloneInputModule#cancelButton#set","UnityEngine.EventSystems.StandaloneInputModule#init","UnityEngine.EventSystems.StandaloneInputModule#ctor","UnityEngine.EventSystems.StandaloneInputModule#ShouldIgnoreEventsOnNoFocus","UnityEngine.EventSystems.StandaloneInputModule#UpdateModule","UnityEngine.EventSystems.StandaloneInputModule#ReleaseMouse","UnityEngine.EventSystems.StandaloneInputModule#IsModuleSupported","UnityEngine.EventSystems.StandaloneInputModule#ShouldActivateModule","UnityEngine.EventSystems.StandaloneInputModule#ActivateModule","UnityEngine.EventSystems.StandaloneInputModule#DeactivateModule","UnityEngine.EventSystems.StandaloneInputModule#Process","UnityEngine.EventSystems.StandaloneInputModule#ProcessTouchEvents","UnityEngine.EventSystems.StandaloneInputModule#ProcessTouchPress","UnityEngine.EventSystems.StandaloneInputModule#SendSubmitEventToSelectedObject","UnityEngine.EventSystems.StandaloneInputModule#GetRawMoveVector","UnityEngine.EventSystems.StandaloneInputModule#SendMoveEventToSelectedObject","UnityEngine.EventSystems.StandaloneInputModule#ProcessMouseEvent","UnityEngine.EventSystems.StandaloneInputModule#ProcessMouseEvent$1","UnityEngine.EventSystems.StandaloneInputModule#ForceAutoSelect","UnityEngine.EventSystems.StandaloneInputModule#SendUpdateEventToSelectedObject","UnityEngine.EventSystems.StandaloneInputModule#ProcessMousePress","UnityEngine.EventSystems.StandaloneInputModule#GetCurrentFocusedGameObject","UnityEngine.UI.Button#onClick#get","UnityEngine.UI.Button#onClick#set","UnityEngine.UI.Button#init","UnityEngine.UI.Button#$ctor1","UnityEngine.UI.Button#ctor","UnityEngine.UI.Button#OnPointerClick","UnityEngine.UI.Button#OnSubmit","UnityEngine.UI.Button#Press","UnityEngine.UI.Button#OnFinishSubmit","UnityEngine.UI.Button#ConfigureForEntity","UnityEngine.UI.Dropdown#init","UnityEngine.UI.Dropdown#GetOrAddComponent","UnityEngine.UI.Dropdown#template#get","UnityEngine.UI.Dropdown#template#set","UnityEngine.UI.Dropdown#captionText#get","UnityEngine.UI.Dropdown#captionText#set","UnityEngine.UI.Dropdown#captionImage#get","UnityEngine.UI.Dropdown#captionImage#set","UnityEngine.UI.Dropdown#itemText#get","UnityEngine.UI.Dropdown#itemText#set","UnityEngine.UI.Dropdown#itemImage#get","UnityEngine.UI.Dropdown#itemImage#set","UnityEngine.UI.Dropdown#options#get","UnityEngine.UI.Dropdown#options#set","UnityEngine.UI.Dropdown#onValueChanged#get","UnityEngine.UI.Dropdown#onValueChanged#set","UnityEngine.UI.Dropdown#alphaFadeSpeed#get","UnityEngine.UI.Dropdown#alphaFadeSpeed#set","UnityEngine.UI.Dropdown#value#get","UnityEngine.UI.Dropdown#value#set","UnityEngine.UI.Dropdown#init","UnityEngine.UI.Dropdown#$ctor1","UnityEngine.UI.Dropdown#ctor","UnityEngine.UI.Dropdown#SetValueWithoutNotify","UnityEngine.UI.Dropdown#Set","UnityEngine.UI.Dropdown#Awake","UnityEngine.UI.Dropdown#Start","UnityEngine.UI.Dropdown#OnDisable","UnityEngine.UI.Dropdown#RefreshShownValue","UnityEngine.UI.Dropdown#AddOptions$2","UnityEngine.UI.Dropdown#AddOptions","UnityEngine.UI.Dropdown#AddOptions$1","UnityEngine.UI.Dropdown#ClearOptions","UnityEngine.UI.Dropdown#SetupTemplate","UnityEngine.UI.Dropdown#OnPointerClick","UnityEngine.UI.Dropdown#OnSubmit","UnityEngine.UI.Dropdown#OnCancel","UnityEngine.UI.Dropdown#Show","UnityEngine.UI.Dropdown#CreateBlocker","UnityEngine.UI.Dropdown#DestroyBlocker","UnityEngine.UI.Dropdown#CreateDropdownList","UnityEngine.UI.Dropdown#DestroyDropdownList","UnityEngine.UI.Dropdown#CreateItem","UnityEngine.UI.Dropdown#DestroyItem","UnityEngine.UI.Dropdown#AddItem","UnityEngine.UI.Dropdown#AlphaFadeList","UnityEngine.UI.Dropdown#AlphaFadeList$1","UnityEngine.UI.Dropdown#SetAlpha","UnityEngine.UI.Dropdown#Hide","UnityEngine.UI.Dropdown#DelayedDestroyDropdownList","UnityEngine.UI.Dropdown#ImmediateDestroyDropdownList","UnityEngine.UI.Dropdown#OnSelectItem","UnityEngine.UI.GridLayoutGroup#startCorner#get","UnityEngine.UI.GridLayoutGroup#startCorner#set","UnityEngine.UI.GridLayoutGroup#startAxis#get","UnityEngine.UI.GridLayoutGroup#startAxis#set","UnityEngine.UI.GridLayoutGroup#cellSize#get","UnityEngine.UI.GridLayoutGroup#cellSize#set","UnityEngine.UI.GridLayoutGroup#spacing#get","UnityEngine.UI.GridLayoutGroup#spacing#set","UnityEngine.UI.GridLayoutGroup#constraint#get","UnityEngine.UI.GridLayoutGroup#constraint#set","UnityEngine.UI.GridLayoutGroup#constraintCount#get","UnityEngine.UI.GridLayoutGroup#constraintCount#set","UnityEngine.UI.GridLayoutGroup#init","UnityEngine.UI.GridLayoutGroup#CalculateLayoutInputHorizontal","UnityEngine.UI.GridLayoutGroup#CalculateLayoutInputVertical","UnityEngine.UI.GridLayoutGroup#SetLayoutHorizontal","UnityEngine.UI.GridLayoutGroup#SetLayoutVertical","UnityEngine.UI.GridLayoutGroup#SetCellsAlongAxis","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#spacing#get","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#spacing#set","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandWidth#get","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandWidth#set","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandHeight#get","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandHeight#set","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlWidth#get","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlWidth#set","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlHeight#get","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlHeight#set","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#init","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#CalcAlongAxis","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#SetChildrenAlongAxis","UnityEngine.UI.HorizontalOrVerticalLayoutGroup#GetChildSizes","UnityEngine.UI.Image#sprite#get","UnityEngine.UI.Image#sprite#set","UnityEngine.UI.Image#overrideSprite#get","UnityEngine.UI.Image#overrideSprite#set","UnityEngine.UI.Image#activeSprite#get","UnityEngine.UI.Image#type#get","UnityEngine.UI.Image#type#set","UnityEngine.UI.Image#fillMethod#get","UnityEngine.UI.Image#fillMethod#set","UnityEngine.UI.Image#fillCenter#get","UnityEngine.UI.Image#fillCenter#set","UnityEngine.UI.Image#fillOrigin#get","UnityEngine.UI.Image#fillOrigin#set","UnityEngine.UI.Image#fillClockwise#get","UnityEngine.UI.Image#fillClockwise#set","UnityEngine.UI.Image#fillAmount#get","UnityEngine.UI.Image#fillAmount#set","UnityEngine.UI.Image#preserveAspect#get","UnityEngine.UI.Image#preserveAspect#set","UnityEngine.UI.Image#material#get","UnityEngine.UI.Image#material#set","UnityEngine.UI.Image#enabled#get","UnityEngine.UI.Image#enabled#set","UnityEngine.UI.Image#pixelsPerUnitMultiplier#get","UnityEngine.UI.Image#pixelsPerUnitMultiplier#set","UnityEngine.UI.Image#pixelsPerUnit#get","UnityEngine.UI.Image#multipliedPixelsPerUnit#get","UnityEngine.UI.Image#mainTexture#get","UnityEngine.UI.Image#hasBorder#get","UnityEngine.UI.Image#minWidth#get","UnityEngine.UI.Image#preferredWidth#get","UnityEngine.UI.Image#flexibleWidth#get","UnityEngine.UI.Image#minHeight#get","UnityEngine.UI.Image#preferredHeight#get","UnityEngine.UI.Image#flexibleHeight#get","UnityEngine.UI.Image#layoutPriority#get","UnityEngine.UI.Image#alphaHitTestMinimumThreshold#get","UnityEngine.UI.Image#alphaHitTestMinimumThreshold#set","UnityEngine.UI.Image#init","UnityEngine.UI.Image#$ctor1","UnityEngine.UI.Image#ctor","UnityEngine.UI.Image#DisableSpriteOptimizations","UnityEngine.UI.Image#Awake","UnityEngine.UI.Image#OnEnable","UnityEngine.UI.Image#OnDisable","UnityEngine.UI.Image#ConfigureForEntity","UnityEngine.UI.Image#OnDidApplyAnimationProperties","UnityEngine.UI.Image#CalculateLayoutInputHorizontal","UnityEngine.UI.Image#CalculateLayoutInputVertical","UnityEngine.UI.Image#SetNativeSize","UnityEngine.UI.Image#IsRaycastLocationValid","UnityEngine.UI.Image#MapCoordinate","UnityEngine.UI.Image#GetAdjustedBorders","UnityEngine.UI.InputField#clipboard#get","UnityEngine.UI.InputField#clipboard#set","UnityEngine.UI.InputField#init","UnityEngine.UI.InputField#GetLineStartPosition","UnityEngine.UI.InputField#GetLineEndPosition","UnityEngine.UI.InputField#input#get","UnityEngine.UI.InputField#compositionString#get","UnityEngine.UI.InputField#mesh#get","UnityEngine.UI.InputField#cachedInputTextGenerator#get","UnityEngine.UI.InputField#shouldHideMobileInput#get","UnityEngine.UI.InputField#shouldHideMobileInput#set","UnityEngine.UI.InputField#shouldActivateOnSelect#get","UnityEngine.UI.InputField#text#get","UnityEngine.UI.InputField#text#set","UnityEngine.UI.InputField#isFocused#get","UnityEngine.UI.InputField#caretBlinkRate#get","UnityEngine.UI.InputField#caretBlinkRate#set","UnityEngine.UI.InputField#caretWidth#get","UnityEngine.UI.InputField#caretWidth#set","UnityEngine.UI.InputField#textComponent#get","UnityEngine.UI.InputField#textComponent#set","UnityEngine.UI.InputField#placeholder#get","UnityEngine.UI.InputField#placeholder#set","UnityEngine.UI.InputField#caretColor#get","UnityEngine.UI.InputField#caretColor#set","UnityEngine.UI.InputField#customCaretColor#get","UnityEngine.UI.InputField#customCaretColor#set","UnityEngine.UI.InputField#selectionColor#get","UnityEngine.UI.InputField#selectionColor#set","UnityEngine.UI.InputField#onEndEdit#get","UnityEngine.UI.InputField#onEndEdit#set","UnityEngine.UI.InputField#onValueChange#get","UnityEngine.UI.InputField#onValueChange#set","UnityEngine.UI.InputField#onValueChanged#get","UnityEngine.UI.InputField#onValueChanged#set","UnityEngine.UI.InputField#onValidateInput#get","UnityEngine.UI.InputField#onValidateInput#set","UnityEngine.UI.InputField#characterLimit#get","UnityEngine.UI.InputField#characterLimit#set","UnityEngine.UI.InputField#contentType#get","UnityEngine.UI.InputField#contentType#set","UnityEngine.UI.InputField#lineType#get","UnityEngine.UI.InputField#lineType#set","UnityEngine.UI.InputField#inputType#get","UnityEngine.UI.InputField#inputType#set","UnityEngine.UI.InputField#touchScreenKeyboard#get","UnityEngine.UI.InputField#keyboardType#get","UnityEngine.UI.InputField#keyboardType#set","UnityEngine.UI.InputField#characterValidation#get","UnityEngine.UI.InputField#characterValidation#set","UnityEngine.UI.InputField#readOnly#get","UnityEngine.UI.InputField#readOnly#set","UnityEngine.UI.InputField#multiLine#get","UnityEngine.UI.InputField#asteriskChar#get","UnityEngine.UI.InputField#asteriskChar#set","UnityEngine.UI.InputField#wasCanceled#get","UnityEngine.UI.InputField#caretPositionInternal#get","UnityEngine.UI.InputField#caretPositionInternal#set","UnityEngine.UI.InputField#caretSelectPositionInternal#get","UnityEngine.UI.InputField#caretSelectPositionInternal#set","UnityEngine.UI.InputField#hasSelection$1#get","UnityEngine.UI.InputField#caretPosition#get","UnityEngine.UI.InputField#caretPosition#set","UnityEngine.UI.InputField#selectionAnchorPosition#get","UnityEngine.UI.InputField#selectionAnchorPosition#set","UnityEngine.UI.InputField#selectionFocusPosition#get","UnityEngine.UI.InputField#selectionFocusPosition#set","UnityEngine.UI.InputField#minWidth#get","UnityEngine.UI.InputField#preferredWidth#get","UnityEngine.UI.InputField#flexibleWidth#get","UnityEngine.UI.InputField#minHeight#get","UnityEngine.UI.InputField#preferredHeight#get","UnityEngine.UI.InputField#flexibleHeight#get","UnityEngine.UI.InputField#layoutPriority#get","UnityEngine.UI.InputField#init","UnityEngine.UI.InputField#ctor","UnityEngine.UI.InputField#ClampPos","UnityEngine.UI.InputField#OnEnable","UnityEngine.UI.InputField#OnDisable","UnityEngine.UI.InputField#CaretBlink","UnityEngine.UI.InputField#SetCaretVisible","UnityEngine.UI.InputField#SetCaretActive","UnityEngine.UI.InputField#UpdateCaretMaterial","UnityEngine.UI.InputField#OnFocus","UnityEngine.UI.InputField#SelectAll","UnityEngine.UI.InputField#MoveTextEnd","UnityEngine.UI.InputField#MoveTextStart","UnityEngine.UI.InputField#InPlaceEditing","UnityEngine.UI.InputField#UpdateCaretFromKeyboard","UnityEngine.UI.InputField#LateUpdate","UnityEngine.UI.InputField#GetUnclampedCharacterLineFromPosition","UnityEngine.UI.InputField#GetCharacterIndexFromPosition","UnityEngine.UI.InputField#MayDrag","UnityEngine.UI.InputField#OnBeginDrag","UnityEngine.UI.InputField#OnDrag","UnityEngine.UI.InputField#MouseDragOutsideRect","UnityEngine.UI.InputField#OnEndDrag","UnityEngine.UI.InputField#OnPointerDown","UnityEngine.UI.InputField#KeyPressed","UnityEngine.UI.InputField#IsValidChar","UnityEngine.UI.InputField#ProcessEvent","UnityEngine.UI.InputField#OnUpdateSelected","UnityEngine.UI.InputField#GetSelectedString","UnityEngine.UI.InputField#FindtNextWordBegin","UnityEngine.UI.InputField#MoveRight","UnityEngine.UI.InputField#FindtPrevWordBegin","UnityEngine.UI.InputField#MoveLeft","UnityEngine.UI.InputField#DetermineCharacterLine","UnityEngine.UI.InputField#LineUpCharacterPosition","UnityEngine.UI.InputField#LineDownCharacterPosition","UnityEngine.UI.InputField#MoveDown","UnityEngine.UI.InputField#MoveDown$1","UnityEngine.UI.InputField#MoveUp","UnityEngine.UI.InputField#MoveUp$1","UnityEngine.UI.InputField#Delete","UnityEngine.UI.InputField#ForwardSpace","UnityEngine.UI.InputField#Backspace","UnityEngine.UI.InputField#Insert","UnityEngine.UI.InputField#SendOnValueChangedAndUpdateLabel","UnityEngine.UI.InputField#SendOnValueChanged","UnityEngine.UI.InputField#SendOnSubmit","UnityEngine.UI.InputField#Append$1","UnityEngine.UI.InputField#Append","UnityEngine.UI.InputField#UpdateLabel","UnityEngine.UI.InputField#IsSelectionVisible","UnityEngine.UI.InputField#SetDrawRangeToContainCaretPosition","UnityEngine.UI.InputField#ForceLabelUpdate","UnityEngine.UI.InputField#MarkGeometryAsDirty","UnityEngine.UI.InputField#Rebuild","UnityEngine.UI.InputField#LayoutComplete","UnityEngine.UI.InputField#GraphicUpdateComplete","UnityEngine.UI.InputField#UpdateGeometry","UnityEngine.UI.InputField#AssignPositioningIfNeeded","UnityEngine.UI.InputField#OnFillVBO","UnityEngine.UI.InputField#GenerateCaret","UnityEngine.UI.InputField#CreateCursorVerts","UnityEngine.UI.InputField#GenerateHightlight","UnityEngine.UI.InputField#Validate","UnityEngine.UI.InputField#ActivateInputField","UnityEngine.UI.InputField#ActivateInputFieldInternal","UnityEngine.UI.InputField#OnSelect","UnityEngine.UI.InputField#OnPointerClick","UnityEngine.UI.InputField#DeactivateInputField","UnityEngine.UI.InputField#OnDeselect","UnityEngine.UI.InputField#OnSubmit","UnityEngine.UI.InputField#EnforceContentType","UnityEngine.UI.InputField#EnforceTextHOverflow","UnityEngine.UI.InputField#SetToCustomIfContentTypeIsNot","UnityEngine.UI.InputField#SetToCustom","UnityEngine.UI.InputField#DoStateTransition","UnityEngine.UI.InputField#CalculateLayoutInputHorizontal","UnityEngine.UI.InputField#CalculateLayoutInputVertical","UnityEngine.UI.InputField#Awake","UnityEngine.UI.InputField#OnCanvasHierarchyChanged","UnityEngine.UI.InputField#OnEnableWebInput","UnityEngine.UI.InputField#OnRectTransformDimensionsChange","UnityEngine.UI.InputField#AllCanvasedEnabled","UnityEngine.UI.InputField#Update","UnityEngine.UI.InputField#OnDisableWebInput","UnityEngine.UI.InputField#ResizeWebInput","UnityEngine.UI.Outline#ctor","UnityEngine.UI.Outline#ModifyMesh$1","UnityEngine.UI.RawImage#texture#get","UnityEngine.UI.RawImage#texture#set","UnityEngine.UI.RawImage#mainTexture#get","UnityEngine.UI.RawImage#uvRect#get","UnityEngine.UI.RawImage#uvRect#set","UnityEngine.UI.RawImage#enabled#get","UnityEngine.UI.RawImage#enabled#set","UnityEngine.UI.RawImage#init","UnityEngine.UI.RawImage#$ctor1","UnityEngine.UI.RawImage#ctor","UnityEngine.UI.RawImage#Awake","UnityEngine.UI.RawImage#OnDidApplyAnimationProperties","UnityEngine.UI.RawImage#ConfigureForEntity","UnityEngine.UI.Scrollbar#handleRect#get","UnityEngine.UI.Scrollbar#handleRect#set","UnityEngine.UI.Scrollbar#direction#get","UnityEngine.UI.Scrollbar#direction#set","UnityEngine.UI.Scrollbar#value#get","UnityEngine.UI.Scrollbar#value#set","UnityEngine.UI.Scrollbar#size#get","UnityEngine.UI.Scrollbar#size#set","UnityEngine.UI.Scrollbar#numberOfSteps#get","UnityEngine.UI.Scrollbar#numberOfSteps#set","UnityEngine.UI.Scrollbar#stepSize#get","UnityEngine.UI.Scrollbar#axis#get","UnityEngine.UI.Scrollbar#reverseValue#get","UnityEngine.UI.Scrollbar#init","UnityEngine.UI.Scrollbar#ctor","UnityEngine.UI.Scrollbar#Update","UnityEngine.UI.Scrollbar#OnEnable","UnityEngine.UI.Scrollbar#OnDisable","UnityEngine.UI.Scrollbar#OnRectTransformDimensionsChange","UnityEngine.UI.Scrollbar#OnBeginDrag","UnityEngine.UI.Scrollbar#Rebuild","UnityEngine.UI.Scrollbar#LayoutComplete","UnityEngine.UI.Scrollbar#GraphicUpdateComplete","UnityEngine.UI.Scrollbar#OnDrag","UnityEngine.UI.Scrollbar#OnInitializePotentialDrag","UnityEngine.UI.Scrollbar#SetValueWithoutNotify","UnityEngine.UI.Scrollbar#UpdateCachedReferences","UnityEngine.UI.Scrollbar#Set","UnityEngine.UI.Scrollbar#UpdateVisuals","UnityEngine.UI.Scrollbar#UpdateDrag","UnityEngine.UI.Scrollbar#DoUpdateDrag","UnityEngine.UI.Scrollbar#MayDrag","UnityEngine.UI.Scrollbar#OnPointerDown","UnityEngine.UI.Scrollbar#ClickRepeat","UnityEngine.UI.Scrollbar#OnPointerUp","UnityEngine.UI.Scrollbar#OnMove","UnityEngine.UI.Scrollbar#FindSelectableOnLeft","UnityEngine.UI.Scrollbar#FindSelectableOnRight","UnityEngine.UI.Scrollbar#FindSelectableOnUp","UnityEngine.UI.Scrollbar#FindSelectableOnDown","UnityEngine.UI.Scrollbar#SetDirection","UnityEngine.UI.Slider#fillRect#get","UnityEngine.UI.Slider#fillRect#set","UnityEngine.UI.Slider#handleRect#get","UnityEngine.UI.Slider#handleRect#set","UnityEngine.UI.Slider#direction#get","UnityEngine.UI.Slider#direction#set","UnityEngine.UI.Slider#minValue#get","UnityEngine.UI.Slider#minValue#set","UnityEngine.UI.Slider#maxValue#get","UnityEngine.UI.Slider#maxValue#set","UnityEngine.UI.Slider#wholeNumbers#get","UnityEngine.UI.Slider#wholeNumbers#set","UnityEngine.UI.Slider#value#get","UnityEngine.UI.Slider#value#set","UnityEngine.UI.Slider#normalizedValue#get","UnityEngine.UI.Slider#normalizedValue#set","UnityEngine.UI.Slider#onValueChanged#get","UnityEngine.UI.Slider#onValueChanged#set","UnityEngine.UI.Slider#stepSize#get","UnityEngine.UI.Slider#axis#get","UnityEngine.UI.Slider#reverseValue#get","UnityEngine.UI.Slider#init","UnityEngine.UI.Slider#ctor","UnityEngine.UI.Slider#$ctor1","UnityEngine.UI.Slider#SetValueWithoutNotify","UnityEngine.UI.Slider#Rebuild","UnityEngine.UI.Slider#LayoutComplete","UnityEngine.UI.Slider#GraphicUpdateComplete","UnityEngine.UI.Slider#OnEnable","UnityEngine.UI.Slider#OnDisable","UnityEngine.UI.Slider#Update","UnityEngine.UI.Slider#OnDidApplyAnimationProperties","UnityEngine.UI.Slider#UpdateCachedReferences","UnityEngine.UI.Slider#ClampValue","UnityEngine.UI.Slider#Set","UnityEngine.UI.Slider#OnRectTransformDimensionsChange","UnityEngine.UI.Slider#UpdateVisuals","UnityEngine.UI.Slider#UpdateDrag","UnityEngine.UI.Slider#MayDrag","UnityEngine.UI.Slider#OnPointerDown","UnityEngine.UI.Slider#OnDrag","UnityEngine.UI.Slider#OnMove","UnityEngine.UI.Slider#FindSelectableOnLeft","UnityEngine.UI.Slider#FindSelectableOnRight","UnityEngine.UI.Slider#FindSelectableOnUp","UnityEngine.UI.Slider#FindSelectableOnDown","UnityEngine.UI.Slider#OnInitializePotentialDrag","UnityEngine.UI.Slider#SetDirection","UnityEngine.UI.Slider#ConfigureForEntity","UnityEngine.UI.Text#material#get","UnityEngine.UI.Text#material#set","UnityEngine.UI.Text#fontData#get","UnityEngine.UI.Text#fontData#set","UnityEngine.UI.Text#mainTexture#get","UnityEngine.UI.Text#alignment#get","UnityEngine.UI.Text#alignment#set","UnityEngine.UI.Text#text#get","UnityEngine.UI.Text#text#set","UnityEngine.UI.Text#font#get","UnityEngine.UI.Text#font#set","UnityEngine.UI.Text#fontSize#get","UnityEngine.UI.Text#fontSize#set","UnityEngine.UI.Text#fontStyle#get","UnityEngine.UI.Text#fontStyle#set","UnityEngine.UI.Text#resizeTextMaxSize#get","UnityEngine.UI.Text#resizeTextMaxSize#set","UnityEngine.UI.Text#resizeTextMinSize#get","UnityEngine.UI.Text#resizeTextMinSize#set","UnityEngine.UI.Text#textGenerator#get","UnityEngine.UI.Text#cachedTextGenerator#get","UnityEngine.UI.Text#resizeTextForBestFit#get","UnityEngine.UI.Text#resizeTextForBestFit#set","UnityEngine.UI.Text#flexibleHeight#get","UnityEngine.UI.Text#flexibleWidth#get","UnityEngine.UI.Text#layoutPriority#get","UnityEngine.UI.Text#minHeight#get","UnityEngine.UI.Text#minWidth#get","UnityEngine.UI.Text#preferredWidth#get","UnityEngine.UI.Text#preferredHeight#get","UnityEngine.UI.Text#horizontalOverflow#get","UnityEngine.UI.Text#horizontalOverflow#set","UnityEngine.UI.Text#verticalOverflow#get","UnityEngine.UI.Text#verticalOverflow#set","UnityEngine.UI.Text#supportRichText#get","UnityEngine.UI.Text#supportRichText#set","UnityEngine.UI.Text#pixelsPerUnit#get","UnityEngine.UI.Text#init","UnityEngine.UI.Text#$ctor1","UnityEngine.UI.Text#ctor","UnityEngine.UI.Text#ConfigureForEntity","UnityEngine.UI.Text#Awake","UnityEngine.UI.Text#OnEnable","UnityEngine.UI.Text#OnDisable","UnityEngine.UI.Text#ApplyFontDataChanges","UnityEngine.UI.Text#CalculateLayoutInputHorizontal","UnityEngine.UI.Text#CalculateLayoutInputVertical","UnityEngine.UI.Text#OnDidApplyAnimationProperties","UnityEngine.UI.Text#OnRectTransformDimensionsChange","UnityEngine.UI.Text#GetGenerationSettings","UnityEngine.UI.Toggle#group#get","UnityEngine.UI.Toggle#group#set","UnityEngine.UI.Toggle#isOn#get","UnityEngine.UI.Toggle#isOn#set","UnityEngine.UI.Toggle#init","UnityEngine.UI.Toggle#ctor","UnityEngine.UI.Toggle#Start","UnityEngine.UI.Toggle#OnEnable","UnityEngine.UI.Toggle#OnDisable","UnityEngine.UI.Toggle#OnDidApplyAnimationProperties","UnityEngine.UI.Toggle#Rebuild","UnityEngine.UI.Toggle#LayoutComplete","UnityEngine.UI.Toggle#GraphicUpdateComplete","UnityEngine.UI.Toggle#OnPointerClick","UnityEngine.UI.Toggle#OnSubmit","UnityEngine.UI.Toggle#SetToggleGroup","UnityEngine.UI.Toggle#SetIsOnWithoutNotify","UnityEngine.UI.Toggle#Set","UnityEngine.UI.Toggle#PlayEffect","UnityEngine.UI.Toggle#InternalToggle","UnityEngine.UI.HorizontalLayoutGroup#ctor","UnityEngine.UI.HorizontalLayoutGroup#CalculateLayoutInputHorizontal","UnityEngine.UI.HorizontalLayoutGroup#CalculateLayoutInputVertical","UnityEngine.UI.HorizontalLayoutGroup#SetLayoutHorizontal","UnityEngine.UI.HorizontalLayoutGroup#SetLayoutVertical","UnityEngine.UI.VerticalLayoutGroup#ctor","UnityEngine.UI.VerticalLayoutGroup#CalculateLayoutInputHorizontal","UnityEngine.UI.VerticalLayoutGroup#CalculateLayoutInputVertical","UnityEngine.UI.VerticalLayoutGroup#SetLayoutHorizontal","UnityEngine.UI.VerticalLayoutGroup#SetLayoutVertical"]' ) ); }
 /**
  * @compiler Bridge.NET 17.9.41-luna
  */
@@ -13,8 +12,6 @@ Bridge.assembly("UnityEngine.UI", function ($asm, globals) {
         props: {
             used: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AbstractEventData#used#get", this ); }
-
                     return this.m_Used;
                 }
             }
@@ -22,16 +19,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AbstractEventData#used#get", thi
         methods: {
             /*UnityEngine.EventSystems.AbstractEventData.Reset start.*/
             Reset: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AbstractEventData#Reset", this ); }
-
                 this.m_Used = false;
             },
             /*UnityEngine.EventSystems.AbstractEventData.Reset end.*/
 
             /*UnityEngine.EventSystems.AbstractEventData.Use start.*/
             Use: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AbstractEventData#Use", this ); }
-
                 this.m_Used = true;
             },
             /*UnityEngine.EventSystems.AbstractEventData.Use end.*/
@@ -46,8 +39,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AbstractEventData#Use", this ); 
         inherits: [UnityEngine.MonoBehaviour],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.MonoBehaviour.ctor.call(this);
             },
@@ -62,8 +53,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#ctor", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.MonoBehaviour.ctor.call(this, handle);
             }
@@ -80,8 +69,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#$ctor1", this ); }
              * @return  {boolean}        <pre><code>true</code></pre>, if active was ised, <pre><code>false</code></pre> otherwise.
              */
             IsActive: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#IsActive", this ); }
-
                 return this.handle.enabled;
             },
             /*UnityEngine.EventSystems.UIBehaviour.IsActive end.*/
@@ -96,9 +83,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#IsActive", this ); }
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#Awake", this ); }
- },
+            Awake: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.Awake end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnEnable start.*/
@@ -111,9 +96,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#Awake", this ); }
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnEnable", this ); }
- },
+            OnEnable: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnEnable end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnDisable start.*/
@@ -126,9 +109,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnEnable", this ); }
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnDisable", this ); }
- },
+            OnDisable: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnDisable end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnRectTransformDimensionsChange start.*/
@@ -141,9 +122,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnDisable", this ); 
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnRectTransformDimensionsChange", this ); }
- },
+            OnRectTransformDimensionsChange: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnRectTransformDimensionsChange end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnTransformParentChanged start.*/
@@ -156,9 +135,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnRectTransformDimen
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnTransformParentChanged", this ); }
- },
+            OnTransformParentChanged: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnTransformParentChanged end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnDestroy start.*/
@@ -171,9 +148,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnTransformParentCha
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnDestroy: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnDestroy", this ); }
- },
+            OnDestroy: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnDestroy end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.Start start.*/
@@ -186,9 +161,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnDestroy", this ); 
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            Start: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#Start", this ); }
- },
+            Start: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.Start end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnDidApplyAnimationProperties start.*/
@@ -201,9 +174,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#Start", this ); }
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnDidApplyAnimationProperties", this ); }
- },
+            OnDidApplyAnimationProperties: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnDidApplyAnimationProperties end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.ConfigureForEntity start.*/
@@ -219,8 +190,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnDidApplyAnimationP
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#ConfigureForEntity", this ); }
-
                 UnityEngine.MonoBehaviour.prototype.ConfigureForEntity.call(this, entity);
 
                 if (entity.element == null) {
@@ -268,15 +237,11 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#ConfigureForEntity",
              * @memberof UnityEngine.EventSystems.UIBehaviour
              * @return  {void}
              */
-            OnCanvasHierarchyChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnCanvasHierarchyChanged", this ); }
- },
+            OnCanvasHierarchyChanged: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnCanvasHierarchyChanged end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.OnCanvasGroupChanged start.*/
-            OnCanvasGroupChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnCanvasGroupChanged", this ); }
- },
+            OnCanvasGroupChanged: function () { },
             /*UnityEngine.EventSystems.UIBehaviour.OnCanvasGroupChanged end.*/
 
             /*UnityEngine.EventSystems.UIBehaviour.IsDestroyed start.*/
@@ -290,8 +255,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#OnCanvasGroupChanged
              * @return  {boolean}        <p>True if Destroyed.</p>
              */
             IsDestroyed: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#IsDestroyed", this ); }
-
                 return Bridge.referenceEquals(Bridge.cast(this, UnityEngine.Object), null);
             },
             /*UnityEngine.EventSystems.UIBehaviour.IsDestroyed end.*/
@@ -324,13 +287,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.UIBehaviour#IsDestroyed", this )
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger.Entry#init", this ); }
-
                 this.callback = new UnityEngine.EventSystems.EventTrigger.TriggerEvent();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger.Entry#ctor", this ); }
-
                 this.$initialize();
             }
         }
@@ -400,128 +359,92 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger.Entry#ctor", this )
             props: {
                 pointerEnterHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#pointerEnterHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._pointerEnterHandler;
                     }
                 },
                 pointerExitHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#pointerExitHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._pointerExitHandler;
                     }
                 },
                 pointerDownHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#pointerDownHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._pointerDownHandler;
                     }
                 },
                 pointerUpHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#pointerUpHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._pointerUpHandler;
                     }
                 },
                 pointerClickHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#pointerClickHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._pointerClickHandler;
                     }
                 },
                 initializePotentialDrag: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#initializePotentialDrag#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._initializePotentialDragHandler;
                     }
                 },
                 beginDragHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#beginDragHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._beginDragHandler;
                     }
                 },
                 dragHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#dragHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._dragHandler;
                     }
                 },
                 endDragHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#endDragHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._endDragHandler;
                     }
                 },
                 dropHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#dropHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._dropHandler;
                     }
                 },
                 scrollHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#scrollHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._scrollHandler;
                     }
                 },
                 updateSelectedHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#updateSelectedHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._updateSelectedHandler;
                     }
                 },
                 selectHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#selectHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._selectHandler;
                     }
                 },
                 deselectHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#deselectHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._deselectHandler;
                     }
                 },
                 moveHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#moveHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._moveHandler;
                     }
                 },
                 submitHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#submitHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._submitHandler;
                     }
                 },
                 cancelHandler: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#cancelHandler#get", this ); }
-
                         return UnityEngine.EventSystems.ExecuteEvents._cancelHandler;
                     }
                 }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#init", this ); }
-
                     this._pointerEnterHandler = UnityEngine.EventSystems.ExecuteEvents.Execute$11;
                     this._pointerExitHandler = UnityEngine.EventSystems.ExecuteEvents.Execute$12;
                     this._pointerDownHandler = UnityEngine.EventSystems.ExecuteEvents.Execute$10;
@@ -548,8 +471,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#init", this ); }
             methods: {
                 /*UnityEngine.EventSystems.ExecuteEvents.ValidateEventData:static start.*/
                 ValidateEventData: function (T, data) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#ValidateEventData", this ); }
-
                     if (Bridge.as(data, T) == null) {
                         throw new System.ArgumentException.$ctor1(System.String.format("Invalid type: {0} passed to event expecting {1}", Bridge.getType(data), T));
                     }
@@ -560,144 +481,108 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#ValidateEventData"
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$11:static start.*/
                 Execute$11: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$11", this ); }
-
                     handler.UnityEngine$EventSystems$IPointerEnterHandler$OnPointerEnter(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$11:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$12:static start.*/
                 Execute$12: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$12", this ); }
-
                     handler.UnityEngine$EventSystems$IPointerExitHandler$OnPointerExit(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$12:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$10:static start.*/
                 Execute$10: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$10", this ); }
-
                     handler.UnityEngine$EventSystems$IPointerDownHandler$OnPointerDown(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$10:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$13:static start.*/
                 Execute$13: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$13", this ); }
-
                     handler.UnityEngine$EventSystems$IPointerUpHandler$OnPointerUp(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$13:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$9:static start.*/
                 Execute$9: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$9", this ); }
-
                     handler.UnityEngine$EventSystems$IPointerClickHandler$OnPointerClick(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$9:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$7:static start.*/
                 Execute$7: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$7", this ); }
-
                     handler.UnityEngine$EventSystems$IInitializePotentialDragHandler$OnInitializePotentialDrag(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$7:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$1:static start.*/
                 Execute$1: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$1", this ); }
-
                     handler.UnityEngine$EventSystems$IBeginDragHandler$OnBeginDrag(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$1:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$4:static start.*/
                 Execute$4: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$4", this ); }
-
                     handler.UnityEngine$EventSystems$IDragHandler$OnDrag(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$4:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$6:static start.*/
                 Execute$6: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$6", this ); }
-
                     handler.UnityEngine$EventSystems$IEndDragHandler$OnEndDrag(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$6:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$5:static start.*/
                 Execute$5: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$5", this ); }
-
                     handler.UnityEngine$EventSystems$IDropHandler$OnDrop(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$5:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$14:static start.*/
                 Execute$14: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$14", this ); }
-
                     handler.UnityEngine$EventSystems$IScrollHandler$OnScroll(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.PointerEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$14:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$17:static start.*/
                 Execute$17: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$17", this ); }
-
                     handler.UnityEngine$EventSystems$IUpdateSelectedHandler$OnUpdateSelected(eventData);
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$17:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$15:static start.*/
                 Execute$15: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$15", this ); }
-
                     handler.UnityEngine$EventSystems$ISelectHandler$OnSelect(eventData);
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$15:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$3:static start.*/
                 Execute$3: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$3", this ); }
-
                     handler.UnityEngine$EventSystems$IDeselectHandler$OnDeselect(eventData);
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$3:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$8:static start.*/
                 Execute$8: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$8", this ); }
-
                     handler.UnityEngine$EventSystems$IMoveHandler$OnMove(UnityEngine.EventSystems.ExecuteEvents.ValidateEventData(UnityEngine.EventSystems.AxisEventData, eventData));
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$8:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$16:static start.*/
                 Execute$16: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$16", this ); }
-
                     handler.UnityEngine$EventSystems$ISubmitHandler$OnSubmit(eventData);
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$16:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$2:static start.*/
                 Execute$2: function (handler, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute$2", this ); }
-
                     handler.UnityEngine$EventSystems$ICancelHandler$OnCancel(eventData);
                 },
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute$2:static end.*/
 
                 /*UnityEngine.EventSystems.ExecuteEvents.Execute:static start.*/
                 Execute: function (T, target, eventData, functor) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute", this ); }
-
                     var internalHandlers = UnityEngine.EventSystems.ExecuteEvents._handlerListPool.Get();
                     UnityEngine.EventSystems.ExecuteEvents.GetEventList(T, target, internalHandlers);
                     //  if (s_InternalHandlers.Count > 0)
@@ -730,8 +615,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#Execute", this ); 
 
                 /*UnityEngine.EventSystems.ExecuteEvents.GetEventChain:static start.*/
                 GetEventChain: function (root, eventChain) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#GetEventChain", this ); }
-
                     System.Array.clear(eventChain, UnityEngine.Transform);
                     if (UnityEngine.GameObject.op_Equality(root, null)) {
                         return;
@@ -747,8 +630,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#GetEventChain", th
 
                 /*UnityEngine.EventSystems.ExecuteEvents.ExecuteHierarchy:static start.*/
                 ExecuteHierarchy: function (T, root, eventData, callbackFunction) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#ExecuteHierarchy", this ); }
-
                     UnityEngine.EventSystems.ExecuteEvents.GetEventChain(root, UnityEngine.EventSystems.ExecuteEvents._internalTransformList);
 
                     for (var i = 0; i < UnityEngine.EventSystems.ExecuteEvents._internalTransformList.Count; i++) {
@@ -764,8 +645,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#ExecuteHierarchy",
 
                 /*UnityEngine.EventSystems.ExecuteEvents.ShouldSendToComponent:static start.*/
                 ShouldSendToComponent: function (T, component) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#ShouldSendToComponent", this ); }
-
                     var valid = Bridge.is(component, T);
                     if (!valid) {
                         return false;
@@ -794,8 +673,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#ShouldSendToCompon
                  * @return  {void}
                  */
                 GetEventList: function (T, go, results) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#GetEventList", this ); }
-
                     
                 if ( results == null ) {
                     throw new System.ArgumentException.$ctor3('Results array is null', 'results');
@@ -834,8 +711,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#GetEventList", thi
                  * @return  {boolean}
                  */
                 CanHandleEvent: function (T, go) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#CanHandleEvent", this ); }
-
                     var internalHandlers = UnityEngine.EventSystems.ExecuteEvents._handlerListPool.Get();
                     UnityEngine.EventSystems.ExecuteEvents.GetEventList(T, go, internalHandlers);
                     var handlerCount = internalHandlers.Count;
@@ -857,8 +732,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#CanHandleEvent", t
                  * @return  {UnityEngine.GameObject}
                  */
                 GetEventHandler: function (T, root) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#GetEventHandler", this ); }
-
                     if (UnityEngine.GameObject.op_Equality(root, null)) {
                         return null;
                     }
@@ -1016,33 +889,23 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.ExecuteEvents#GetEventHandler", 
         props: {
             eventData: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.ButtonState#eventData#get", this ); }
-
                     return this.m_EventData;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.ButtonState#eventData#set", this ); }
-
                     this.m_EventData = value;
                 }
             },
             button: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.ButtonState#button#get", this ); }
-
                     return this.m_Button;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.ButtonState#button#set", this ); }
-
                     this.m_Button = value;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.ButtonState#init", this ); }
-
                 this.m_Button = UnityEngine.EventSystems.PointerEventData.InputButton.Left;
             }
         }
@@ -1090,8 +953,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.ButtonState#i
              * @return  {boolean}
              */
             PressedThisFrame: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseButtonEventData#PressedThisFrame", this ); }
-
                 return this.buttonState === UnityEngine.EventSystems.PointerEventData.FramePressState.Pressed || this.buttonState === UnityEngine.EventSystems.PointerEventData.FramePressState.PressedAndReleased;
             },
             /*UnityEngine.EventSystems.PointerInputModule+MouseButtonEventData.PressedThisFrame end.*/
@@ -1107,8 +968,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseButtonEv
              * @return  {boolean}
              */
             ReleasedThisFrame: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseButtonEventData#ReleasedThisFrame", this ); }
-
                 return this.buttonState === UnityEngine.EventSystems.PointerEventData.FramePressState.Released || this.buttonState === UnityEngine.EventSystems.PointerEventData.FramePressState.PressedAndReleased;
             },
             /*UnityEngine.EventSystems.PointerInputModule+MouseButtonEventData.ReleasedThisFrame end.*/
@@ -1126,16 +985,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseButtonEv
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#init", this ); }
-
                 this.m_TrackedButtons = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.PointerInputModule.ButtonState)).ctor();
             }
         },
         methods: {
             /*UnityEngine.EventSystems.PointerInputModule+MouseState.AnyPressesThisFrame start.*/
             AnyPressesThisFrame: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#AnyPressesThisFrame", this ); }
-
                 for (var i = 0; i < this.m_TrackedButtons.Count; i++) {
                     if (this.m_TrackedButtons.getItem(i).eventData.PressedThisFrame()) {
                         return true;
@@ -1148,8 +1003,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#An
 
             /*UnityEngine.EventSystems.PointerInputModule+MouseState.AnyReleasesThisFrame start.*/
             AnyReleasesThisFrame: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#AnyReleasesThisFrame", this ); }
-
                 for (var i = 0; i < this.m_TrackedButtons.Count; i++) {
                     if (this.m_TrackedButtons.getItem(i).eventData.ReleasedThisFrame()) {
                         return true;
@@ -1162,8 +1015,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#An
 
             /*UnityEngine.EventSystems.PointerInputModule+MouseState.GetButtonState start.*/
             GetButtonState: function (button) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#GetButtonState", this ); }
-
                 var $t;
                 var tracked = null;
                 for (var i = 0; i < this.m_TrackedButtons.Count; i++) {
@@ -1184,8 +1035,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#Ge
 
             /*UnityEngine.EventSystems.PointerInputModule+MouseState.SetButtonState start.*/
             SetButtonState: function (button, stateForMouseButton, data) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#SetButtonState", this ); }
-
                 var toModify = this.GetButtonState(button);
                 toModify.eventData.buttonState = stateForMouseButton;
                 toModify.eventData.buttonData = data;
@@ -1205,16 +1054,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule.MouseState#Se
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycasterManager#init", this ); }
-
                     this.s_Raycasters = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.BaseRaycaster)).ctor();
                 }
             },
             methods: {
                 /*UnityEngine.EventSystems.RaycasterManager.AddRaycaster:static start.*/
                 AddRaycaster: function (baseRaycaster) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycasterManager#AddRaycaster", this ); }
-
                     if (UnityEngine.EventSystems.RaycasterManager.s_Raycasters.contains(baseRaycaster)) {
                         return;
                     }
@@ -1225,16 +1070,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycasterManager#AddRaycaster", 
 
                 /*UnityEngine.EventSystems.RaycasterManager.GetRaycasters:static start.*/
                 GetRaycasters: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycasterManager#GetRaycasters", this ); }
-
                     return UnityEngine.EventSystems.RaycasterManager.s_Raycasters;
                 },
                 /*UnityEngine.EventSystems.RaycasterManager.GetRaycasters:static end.*/
 
                 /*UnityEngine.EventSystems.RaycasterManager.RemoveRaycasters:static start.*/
                 RemoveRaycasters: function (baseRaycaster) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycasterManager#RemoveRaycasters", this ); }
-
                     if (!UnityEngine.EventSystems.RaycasterManager.s_Raycasters.contains(baseRaycaster)) {
                         return;
                     }
@@ -1254,9 +1095,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycasterManager#RemoveRaycaster
         $kind: 4,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#getDefaultValue", this ); }
- return new UnityEngine.EventSystems.RaycastResult(); }
+                getDefaultValue: function () { return new UnityEngine.EventSystems.RaycastResult(); }
             }
         },
         fields: {
@@ -1365,23 +1204,17 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#getDefaultValue", 
              */
             isValid: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#isValid#get", this ); }
-
                     return !Bridge.referenceEquals(Bridge.cast(this.module, UnityEngine.Object), null) && !Bridge.referenceEquals(Bridge.cast(this.gameObject, UnityEngine.Object), null);
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#init", this ); }
-
                 this.screenPosition = new UnityEngine.Vector2();
                 this.worldNormal = new UnityEngine.Vector3();
                 this.worldPosition = new UnityEngine.Vector3();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#ctor", this ); }
-
                 this.$initialize();
             }
         },
@@ -1397,8 +1230,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#ctor", this ); }
              * @return  {void}
              */
             Clear: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#Clear", this ); }
-
                 this.gameObject = null;
                 this.module = null;
                 this.distance = 0.0;
@@ -1414,8 +1245,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#Clear", this ); }
 
             /*UnityEngine.EventSystems.RaycastResult.SetFrom start.*/
             SetFrom: function (other) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#SetFrom", this ); }
-
                 this.gameObject = other.gameObject;
                 this.module = other.module;
                 this.distance = other.distance;
@@ -1431,22 +1260,16 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#SetFrom", this ); 
             /*UnityEngine.EventSystems.RaycastResult.SetFrom end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#getHashCode", this ); }
-
                 var h = Bridge.addHash([4871899276, this.screenPosition, this.worldNormal, this.worldPosition, this.sortingOrder, this.distance, this.index, this.depth, this.sortingLayer, this.module, this.gameObject]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#equals", this ); }
-
                 if (!Bridge.is(o, UnityEngine.EventSystems.RaycastResult)) {
                     return false;
                 }
                 return Bridge.equals(this.screenPosition, o.screenPosition) && Bridge.equals(this.worldNormal, o.worldNormal) && Bridge.equals(this.worldPosition, o.worldPosition) && Bridge.equals(this.sortingOrder, o.sortingOrder) && Bridge.equals(this.distance, o.distance) && Bridge.equals(this.index, o.index) && Bridge.equals(this.depth, o.depth) && Bridge.equals(this.sortingLayer, o.sortingLayer) && Bridge.equals(this.module, o.module) && Bridge.equals(this.gameObject, o.gameObject);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#$clone", this ); }
-
                 var s = to || new UnityEngine.EventSystems.RaycastResult();
                 s.screenPosition = this.screenPosition.$clone();
                 s.worldNormal = this.worldNormal.$clone();
@@ -1494,8 +1317,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.RaycastResult#$clone", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#init", this ); }
-
                     this.DefaultNormalAnimName = "Normal";
                     this.DefaultHighlightedAnimName = "Highlighted";
                     this.DefaultPressedAnimName = "Pressed";
@@ -1523,13 +1344,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#init", this ); }
              */
             normalTrigger: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#normalTrigger#get", this ); }
-
                     return this.m_NormalTrigger;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#normalTrigger#set", this ); }
-
                     this.m_NormalTrigger = value;
                 }
             },
@@ -1544,13 +1361,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#normalTrigger#set", this
              */
             highlightedTrigger: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#highlightedTrigger#get", this ); }
-
                     return this.m_HighlightedTrigger;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#highlightedTrigger#set", this ); }
-
                     this.m_HighlightedTrigger = value;
                 }
             },
@@ -1565,13 +1378,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#highlightedTrigger#set",
              */
             pressedTrigger: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#pressedTrigger#get", this ); }
-
                     return this.m_PressedTrigger;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#pressedTrigger#set", this ); }
-
                     this.m_PressedTrigger = value;
                 }
             },
@@ -1586,13 +1395,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#pressedTrigger#set", thi
              */
             selectedTrigger: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#selectedTrigger#get", this ); }
-
                     return this.m_SelectedTrigger;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#selectedTrigger#set", this ); }
-
                     this.m_SelectedTrigger = value;
                 }
             },
@@ -1607,21 +1412,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#selectedTrigger#set", th
              */
             disabledTrigger: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#disabledTrigger#get", this ); }
-
                     return this.m_DisabledTrigger;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#disabledTrigger#set", this ); }
-
                     this.m_DisabledTrigger = value;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#init", this ); }
-
                 this.m_NormalTrigger = "Normal";
                 this.m_HighlightedTrigger = "Highlighted";
                 this.m_PressedTrigger = "Pressed";
@@ -1734,8 +1533,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AnimationTriggers#init", this ); }
                  */
                 instance: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#instance#get", this ); }
-
                         UnityEngine.UI.CanvasUpdateRegistry.s_Instance = UnityEngine.UI.CanvasUpdateRegistry.s_Instance || new UnityEngine.UI.CanvasUpdateRegistry();
                         return UnityEngine.UI.CanvasUpdateRegistry.s_Instance;
                     }
@@ -1754,8 +1551,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#instance#get", this )
                  * @return  {void}
                  */
                 RegisterCanvasElementForLayoutRebuild: function (element) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#RegisterCanvasElementForLayoutRebuild", this ); }
-
                     if (element.entity && element.entity.isPrefab) {
                         return;
                     }
@@ -1782,8 +1577,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#RegisterCanvasElement
                  * @return  {void}
                  */
                 RegisterCanvasElementForGraphicRebuild: function (element) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#RegisterCanvasElementForGraphicRebuild", this ); }
-
                     if (element.entity && element.entity.isPrefab) {
                         return;
                     }
@@ -1810,8 +1603,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#RegisterCanvasElement
                  * @return  {void}
                  */
                 UnRegisterCanvasElementForRebuild: function (element) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#UnRegisterCanvasElementForRebuild", this ); }
-
                     // IMPORTANT: we don't touch the array - we will validate the items later during out update pass,
                     // so let's save some cycles by only marking elements within the set
                     var key = UnityEngine.UI.CanvasUpdateRegistry.GetKey(element);
@@ -1831,8 +1622,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#UnRegisterCanvasEleme
                  * @return  {boolean}
                  */
                 IsRebuildingLayout: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#IsRebuildingLayout", this ); }
-
                     return UnityEngine.UI.CanvasUpdateRegistry.instance.m_PerformingLayoutUpdate;
                 },
                 /*UnityEngine.UI.CanvasUpdateRegistry.IsRebuildingLayout:static end.*/
@@ -1848,16 +1637,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#IsRebuildingLayout", 
                  * @return  {boolean}
                  */
                 IsRebuildingGraphics: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#IsRebuildingGraphics", this ); }
-
                     return UnityEngine.UI.CanvasUpdateRegistry.instance.m_PerformingGraphicUpdate;
                 },
                 /*UnityEngine.UI.CanvasUpdateRegistry.IsRebuildingGraphics:static end.*/
 
                 /*UnityEngine.UI.CanvasUpdateRegistry.GetKey:static start.*/
                 GetKey: function (element) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#GetKey", this ); }
-
                     // ICanvasElement could be LayoutRebuilder, RectTransform or for example ScrollRect
                     // But when we compare LayoutRebuilder == RectTransform, Layout rebuilder has override for getHashCode
                     // But ScrollRect doesn't have such override, and could be pushed to queue, even if transform are already there
@@ -1932,8 +1717,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#GetKey", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#init", this ); }
-
                 this.m_PerformingLayoutUpdate = false;
                 this.m_PerformingGraphicUpdate = false;
                 this.layoutRebuildQueue = System.Array.init(0, null, UnityEngine.UI.ICanvasElement);
@@ -1949,8 +1732,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#init", this ); }
              * @return  {void}
              */
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.Canvas.addwillRenderCanvases(Bridge.fn.cacheBind(this, this.PerformUpdate));
 
@@ -1970,8 +1751,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#ctor", this ); }
              * @return  {void}
              */
             PerformUpdate: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#PerformUpdate", this ); }
-
                 // mark the start of rebuild
                 this.m_PerformingLayoutUpdate = true;
 
@@ -2003,8 +1782,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#PerformUpdate", this 
              * @return  {void}
              */
             PerformLayoutRebuildPhases: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#PerformLayoutRebuildPhases", this ); }
-
                 
                 // gather items
                 var items = this.layoutRebuildQueue;
@@ -2042,8 +1819,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#PerformLayoutRebuildP
              * @return  {void}
              */
             PerformGraphicsRebuildPhases: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#PerformGraphicsRebuildPhases", this ); }
-
                 
                 // gather items
                 var items = this.graphicsRebuildQueue;
@@ -2096,8 +1871,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasUpdateRegistry#PerformGraphicsRebuil
                  */
                 instance: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#instance#get", this ); }
-
                         if (UnityEngine.UI.ClipperRegistry.s_Instance == null) {
                             UnityEngine.UI.ClipperRegistry.s_Instance = new UnityEngine.UI.ClipperRegistry();
                         }
@@ -2119,8 +1892,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#instance#get", this ); }
                  * @return  {void}
                  */
                 Register: function (c) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#Register", this ); }
-
                     if (c == null) {
                         return;
                     }
@@ -2141,8 +1912,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#Register", this ); }
                  * @return  {void}
                  */
                 Unregister: function (c) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#Unregister", this ); }
-
                     UnityEngine.UI.ClipperRegistry.instance.m_Clippers.remove(c);
                 },
                 /*UnityEngine.UI.ClipperRegistry.Unregister:static end.*/
@@ -2155,13 +1924,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#Unregister", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#init", this ); }
-
                 this.m_Clippers = new (UnityEngine.UI.Collections.IndexedSet$1(UnityEngine.UI.IClipper))();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#ctor", this ); }
-
                 this.$initialize();
                 // This is needed for AOT platforms. Without it the compile doesn't get the definition of the Dictionarys
                 var emptyIClipperDic;
@@ -2179,8 +1944,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#ctor", this ); }
              * @return  {void}
              */
             Cull: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#Cull", this ); }
-
                 for (var i = 0; i < this.m_Clippers.Count; ++i) {
                     this.m_Clippers.getItem(i).UnityEngine$UI$IClipper$PerformClipping();
                 }
@@ -2218,8 +1981,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ClipperRegistry#Cull", this ); }
                  * @return  {UnityEngine.Rect}                                        The final compounded overlapping rect
                  */
                 FindCullAndClipWorldRect: function (rectMaskParents, validRect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Clipping#FindCullAndClipWorldRect", this ); }
-
                     if (rectMaskParents.Count === 0) {
                         validRect.v = false;
                         return new UnityEngine.Rect.ctor();
@@ -2274,15 +2035,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Clipping#FindCullAndClipWorldRect", this )
         props: {
             Count: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#Count#get", this ); }
-
                     return this.m_List.Count;
                 }
             },
             IsReadOnly: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#IsReadOnly#get", this ); }
-
                     return false;
                 }
             }
@@ -2304,21 +2061,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#IsReadOnly#get", 
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#init", this ); }
-
                 this.m_List = new (System.Collections.Generic.List$1(T)).ctor();
                 this.m_Dictionary = new (System.Collections.Generic.Dictionary$2(T,System.Int32)).ctor();
             }
         },
         methods: {
             getItem: function (index) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#getItem", this ); }
-
                 return Bridge.rValue(this.m_List.getItem(index));
             },
             setItem: function (index, value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#setItem", this ); }
-
                 var item = Bridge.rValue(this.m_List.getItem(index));
                 this.m_Dictionary.remove(Bridge.rValue(item));
                 this.m_List.setItem(index, Bridge.rValue(value));
@@ -2326,8 +2077,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#setItem", this );
             },
             /*UnityEngine.UI.Collections.IndexedSet$1.add start.*/
             add: function (item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#add", this ); }
-
                 this.m_List.add(Bridge.rValue(item));
                 this.m_Dictionary.add(Bridge.rValue(item), this.m_List.Count - 1);
             },
@@ -2335,8 +2084,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#add", this ); }
 
             /*UnityEngine.UI.Collections.IndexedSet$1.AddUnique start.*/
             AddUnique: function (item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#AddUnique", this ); }
-
                 if (this.m_Dictionary.containsKey(Bridge.rValue(item))) {
                     return false;
                 }
@@ -2350,8 +2097,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#AddUnique", this 
 
             /*UnityEngine.UI.Collections.IndexedSet$1.remove start.*/
             remove: function (item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#remove", this ); }
-
                 var index = { v : -1 };
                 if (!this.m_Dictionary.tryGetValue(Bridge.rValue(item), index)) {
                     return false;
@@ -2364,24 +2109,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#remove", this ); 
 
             /*UnityEngine.UI.Collections.IndexedSet$1.GetEnumerator start.*/
             GetEnumerator: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#GetEnumerator", this ); }
-
                 throw new System.NotImplementedException.ctor();
             },
             /*UnityEngine.UI.Collections.IndexedSet$1.GetEnumerator end.*/
 
             /*UnityEngine.UI.Collections.IndexedSet$1.System$Collections$IEnumerable$GetEnumerator start.*/
             System$Collections$IEnumerable$GetEnumerator: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#System$Collections$IEnumerable$GetEnumerator", this ); }
-
                 return this.GetEnumerator();
             },
             /*UnityEngine.UI.Collections.IndexedSet$1.System$Collections$IEnumerable$GetEnumerator end.*/
 
             /*UnityEngine.UI.Collections.IndexedSet$1.clear start.*/
             clear: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#clear", this ); }
-
                 this.m_List.clear();
                 this.m_Dictionary.clear();
             },
@@ -2389,24 +2128,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#clear", this ); }
 
             /*UnityEngine.UI.Collections.IndexedSet$1.contains start.*/
             contains: function (item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#contains", this ); }
-
                 return this.m_Dictionary.containsKey(Bridge.rValue(item));
             },
             /*UnityEngine.UI.Collections.IndexedSet$1.contains end.*/
 
             /*UnityEngine.UI.Collections.IndexedSet$1.copyTo start.*/
             copyTo: function (array, arrayIndex) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#copyTo", this ); }
-
                 this.m_List.copyTo(array, arrayIndex);
             },
             /*UnityEngine.UI.Collections.IndexedSet$1.copyTo end.*/
 
             /*UnityEngine.UI.Collections.IndexedSet$1.indexOf start.*/
             indexOf: function (item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#indexOf", this ); }
-
                 var index = { v : -1 };
                 if (this.m_Dictionary.tryGetValue(Bridge.rValue(item), index)) {
                     return index.v;
@@ -2418,8 +2151,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#indexOf", this );
 
             /*UnityEngine.UI.Collections.IndexedSet$1.insert start.*/
             insert: function (index, item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#insert", this ); }
-
                 //We could support this, but the semantics would be weird. Order is not guaranteed..
                 throw new System.NotSupportedException.$ctor1("Random Insertion is semantically invalid, since this structure does not guarantee ordering.");
             },
@@ -2427,8 +2158,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#insert", this ); 
 
             /*UnityEngine.UI.Collections.IndexedSet$1.removeAt start.*/
             removeAt: function (index) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#removeAt", this ); }
-
                 var item = Bridge.rValue(this.m_List.getItem(index));
                 this.m_Dictionary.remove(Bridge.rValue(item));
                 if (index === this.m_List.Count - 1) {
@@ -2445,8 +2174,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#removeAt", this )
 
             /*UnityEngine.UI.Collections.IndexedSet$1.RemoveAll start.*/
             RemoveAll: function (match) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#RemoveAll", this ); }
-
                 //I guess this could be optmized by instead of removing the items from the list immediatly,
                 //We move them to the end, and then remove all in one go.
                 //But I don't think this is going to be the bottleneck, so leaving as is for now.
@@ -2464,8 +2191,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#RemoveAll", this 
 
             /*UnityEngine.UI.Collections.IndexedSet$1.Sort start.*/
             Sort: function (sortLayoutFunction) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#Sort", this ); }
-
                 //There might be better ways to sort and keep the dictionary index up to date.
                 this.m_List.Sort$2(sortLayoutFunction);
                 //Rebuild the dictionary index.
@@ -2493,9 +2218,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Collections.IndexedSet$1#Sort", this ); }
 
     /*UnityEngine.UI.ColorBlock start.*/
     Bridge.define("UnityEngine.UI.ColorBlock", {
-        inherits: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#inherits", this ); }
- return [System.IEquatable$1(UnityEngine.UI.ColorBlock)]; },
+        inherits: function () { return [System.IEquatable$1(UnityEngine.UI.ColorBlock)]; },
         $kind: 4,
         statics: {
             props: {
@@ -2511,8 +2234,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#inherits", this ); }
                  */
                 defaultColorBlock: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#defaultColorBlock#get", this ); }
-
                         var $t;
                         var c = ($t = new UnityEngine.UI.ColorBlock(), $t.m_NormalColor = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(255, 255, 255, 255)), $t.m_HighlightedColor = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(245, 245, 245, 255)), $t.m_PressedColor = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(200, 200, 200, 255)), $t.m_SelectedColor = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(245, 245, 245, 255)), $t.m_DisabledColor = UnityEngine.Color32.op_Implicit(new UnityEngine.Color32.$ctor1(200, 200, 200, 128)), $t.colorMultiplier = 1.0, $t.fadeDuration = 0.1, $t);
                         return c.$clone();
@@ -2521,18 +2242,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#defaultColorBlock#get", this );
             },
             methods: {
                 op_Equality: function (point1, point2) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#op_Equality", this ); }
-
                     return point1.equalsT(point2);
                 },
                 op_Inequality: function (point1, point2) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#op_Inequality", this ); }
-
                     return !point1.equalsT(point2);
                 },
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#getDefaultValue", this ); }
- return new UnityEngine.UI.ColorBlock(); }
+                getDefaultValue: function () { return new UnityEngine.UI.ColorBlock(); }
             }
         },
         fields: {
@@ -2556,13 +2271,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#getDefaultValue", this ); }
              */
             normalColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#normalColor#get", this ); }
-
                     return this.m_NormalColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#normalColor#set", this ); }
-
                     this.m_NormalColor = value.$clone();
                 }
             },
@@ -2577,13 +2288,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#normalColor#set", this ); }
              */
             highlightedColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#highlightedColor#get", this ); }
-
                     return this.m_HighlightedColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#highlightedColor#set", this ); }
-
                     this.m_HighlightedColor = value.$clone();
                 }
             },
@@ -2598,13 +2305,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#highlightedColor#set", this ); 
              */
             pressedColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#pressedColor#get", this ); }
-
                     return this.m_PressedColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#pressedColor#set", this ); }
-
                     this.m_PressedColor = value.$clone();
                 }
             },
@@ -2619,13 +2322,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#pressedColor#set", this ); }
              */
             selectedColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#selectedColor#get", this ); }
-
                     return this.m_SelectedColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#selectedColor#set", this ); }
-
                     this.m_SelectedColor = value.$clone();
                 }
             },
@@ -2640,13 +2339,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#selectedColor#set", this ); }
              */
             disabledColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#disabledColor#get", this ); }
-
                     return this.m_DisabledColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#disabledColor#set", this ); }
-
                     this.m_DisabledColor = value.$clone();
                 }
             },
@@ -2661,13 +2356,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#disabledColor#set", this ); }
              */
             colorMultiplier: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#colorMultiplier#get", this ); }
-
                     return this.m_ColorMultiplier;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#colorMultiplier#set", this ); }
-
                     this.m_ColorMultiplier = value;
                 }
             },
@@ -2682,13 +2373,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#colorMultiplier#set", this ); }
              */
             fadeDuration: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#fadeDuration#get", this ); }
-
                     return this.m_FadeDuration;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#fadeDuration#set", this ); }
-
                     this.m_FadeDuration = value;
                 }
             }
@@ -2696,8 +2383,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#fadeDuration#set", this ); }
         alias: ["equalsT", "System$IEquatable$1$UnityEngine$UI$ColorBlock$equalsT"],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#init", this ); }
-
                 this.m_DisabledColor = new UnityEngine.Color();
                 this.m_HighlightedColor = new UnityEngine.Color();
                 this.m_NormalColor = new UnityEngine.Color();
@@ -2705,24 +2390,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#init", this ); }
                 this.m_SelectedColor = new UnityEngine.Color();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*UnityEngine.UI.ColorBlock.equalsT start.*/
             equalsT: function (other) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#equalsT", this ); }
-
                 return pc.Color.equals( this.normalColor, other.normalColor ) && pc.Color.equals( this.highlightedColor, other.highlightedColor ) && pc.Color.equals( this.pressedColor, other.pressedColor ) && pc.Color.equals( this.selectedColor, other.selectedColor ) && pc.Color.equals( this.disabledColor, other.disabledColor ) && this.colorMultiplier === other.colorMultiplier && this.fadeDuration === other.fadeDuration;
             },
             /*UnityEngine.UI.ColorBlock.equalsT end.*/
 
             /*UnityEngine.UI.ColorBlock.equals start.*/
             equals: function (obj) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#equals", this ); }
-
                 if (!(Bridge.is(obj, UnityEngine.UI.ColorBlock))) {
                     return false;
                 }
@@ -2733,15 +2412,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#equals", this ); }
 
             /*UnityEngine.UI.ColorBlock.getHashCode start.*/
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#getHashCode", this ); }
-
                 return Bridge.getHashCode(this);
             },
             /*UnityEngine.UI.ColorBlock.getHashCode end.*/
 
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#$clone", this ); }
-
                 var s = to || new UnityEngine.UI.ColorBlock();
                 s.m_ColorMultiplier = this.m_ColorMultiplier;
                 s.m_DisabledColor = this.m_DisabledColor.$clone();
@@ -2836,8 +2511,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ColorBlock#$clone", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#init", this ); }
-
                     this.s_ThickElementSize = new UnityEngine.Vector2();
                     this.s_ThinElementSize = new UnityEngine.Vector2();
                     this.s_ImageElementSize = new UnityEngine.Vector2();
@@ -2858,8 +2531,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#init", this ); }
             methods: {
                 /*UnityEngine.UI.DefaultControls.CreateUIElementRoot:static start.*/
                 CreateUIElementRoot: function (name, size) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateUIElementRoot", this ); }
-
                     var gameObject = new UnityEngine.GameObject.$ctor2(name);
                     gameObject.AddComponent(UnityEngine.RectTransform).sizeDelta = size.$clone();
                     return gameObject;
@@ -2868,8 +2539,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateUIElementRoot", this
 
                 /*UnityEngine.UI.DefaultControls.CreateUIObject:static start.*/
                 CreateUIObject: function (name, parent) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateUIObject", this ); }
-
                     var child = new UnityEngine.GameObject.$ctor2(name);
                     child.AddComponent(UnityEngine.RectTransform);
                     UnityEngine.UI.DefaultControls.SetParentAndAlign(child, parent);
@@ -2879,8 +2548,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateUIObject", this ); }
 
                 /*UnityEngine.UI.DefaultControls.SetDefaultTextValues:static start.*/
                 SetDefaultTextValues: function (lbl) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetDefaultTextValues", this ); }
-
                     lbl.color = UnityEngine.UI.DefaultControls.s_TextColor.$clone();
                     lbl.AssignDefaultFont();
                 },
@@ -2888,8 +2555,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetDefaultTextValues", thi
 
                 /*UnityEngine.UI.DefaultControls.SetDefaultColorTransitionValues:static start.*/
                 SetDefaultColorTransitionValues: function (slider) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetDefaultColorTransitionValues", this ); }
-
                     var colors = slider.colors.$clone();
                     colors.highlightedColor = new pc.Color( 0.882, 0.882, 0.882, 1 );
                     colors.pressedColor = new pc.Color( 0.698, 0.698, 0.698, 1 );
@@ -2899,8 +2564,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetDefaultColorTransitionV
 
                 /*UnityEngine.UI.DefaultControls.SetParentAndAlign:static start.*/
                 SetParentAndAlign: function (child, parent) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetParentAndAlign", this ); }
-
                     if (Bridge.referenceEquals(Bridge.cast(parent, UnityEngine.Object), null)) {
                         return;
                     }
@@ -2912,8 +2575,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetParentAndAlign", this )
 
                 /*UnityEngine.UI.DefaultControls.SetLayerRecursively:static start.*/
                 SetLayerRecursively: function (go, layer) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetLayerRecursively", this ); }
-
                     go.layer = layer;
                     var transform = go.transform;
                     for (var index = 0; index < transform.childCount; ++index) {
@@ -2924,8 +2585,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#SetLayerRecursively", this
 
                 /*UnityEngine.UI.DefaultControls.CreatePanel:static start.*/
                 CreatePanel: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreatePanel", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Panel", UnityEngine.UI.DefaultControls.s_ThickElementSize);
                     var component = uiElementRoot.GetComponent(UnityEngine.RectTransform);
                     component.anchorMin = pc.Vec2.ZERO.clone();
@@ -2942,8 +2601,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreatePanel", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateButton:static start.*/
                 CreateButton: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateButton", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Button", UnityEngine.UI.DefaultControls.s_ThickElementSize);
                     var child = new UnityEngine.GameObject.$ctor2("Text");
                     child.AddComponent(UnityEngine.RectTransform);
@@ -2967,8 +2624,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateButton", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateText:static start.*/
                 CreateText: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateText", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Text", UnityEngine.UI.DefaultControls.s_ThickElementSize);
                     var lbl = uiElementRoot.AddComponent(UnityEngine.UI.Text);
                     lbl.text = "New Text";
@@ -2979,8 +2634,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateText", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateImage:static start.*/
                 CreateImage: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateImage", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Image", UnityEngine.UI.DefaultControls.s_ImageElementSize);
                     uiElementRoot.AddComponent(UnityEngine.UI.Image);
                     return uiElementRoot;
@@ -2989,8 +2642,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateImage", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateRawImage:static start.*/
                 CreateRawImage: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateRawImage", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("RawImage", UnityEngine.UI.DefaultControls.s_ImageElementSize);
                     uiElementRoot.AddComponent(UnityEngine.UI.RawImage);
                     return uiElementRoot;
@@ -2999,8 +2650,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateRawImage", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateSlider:static start.*/
                 CreateSlider: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateSlider", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Slider", UnityEngine.UI.DefaultControls.s_ThinElementSize);
                     var uiObject1 = UnityEngine.UI.DefaultControls.CreateUIObject("Background", uiElementRoot);
                     var uiObject2 = UnityEngine.UI.DefaultControls.CreateUIObject("Fill Area", uiElementRoot);
@@ -3045,8 +2694,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateSlider", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateScrollbar:static start.*/
                 CreateScrollbar: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateScrollbar", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Scrollbar", UnityEngine.UI.DefaultControls.s_ThinElementSize);
                     var uiObject1 = UnityEngine.UI.DefaultControls.CreateUIObject("Sliding Area", uiElementRoot);
                     var uiObject2 = UnityEngine.UI.DefaultControls.CreateUIObject("Handle", uiObject1);
@@ -3074,8 +2721,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateScrollbar", this ); 
 
                 /*UnityEngine.UI.DefaultControls.CreateToggle:static start.*/
                 CreateToggle: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateToggle", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Toggle", UnityEngine.UI.DefaultControls.s_ThinElementSize);
                     var uiObject1 = UnityEngine.UI.DefaultControls.CreateUIObject("Background", uiElementRoot);
                     var uiObject2 = UnityEngine.UI.DefaultControls.CreateUIObject("Checkmark", uiObject1);
@@ -3115,8 +2760,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateToggle", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateInputField:static start.*/
                 CreateInputField: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateInputField", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("InputField", UnityEngine.UI.DefaultControls.s_ThickElementSize);
                     var uiObject1 = UnityEngine.UI.DefaultControls.CreateUIObject("Placeholder", uiElementRoot);
                     var uiObject2 = UnityEngine.UI.DefaultControls.CreateUIObject("Text", uiElementRoot);
@@ -3156,8 +2799,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateInputField", this );
 
                 /*UnityEngine.UI.DefaultControls.CreateDropdown:static start.*/
                 CreateDropdown: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateDropdown", this ); }
-
                     var $t;
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Dropdown", UnityEngine.UI.DefaultControls.s_ThickElementSize);
                     var uiObject1 = UnityEngine.UI.DefaultControls.CreateUIObject("Label", uiElementRoot);
@@ -3276,8 +2917,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateDropdown", this ); }
 
                 /*UnityEngine.UI.DefaultControls.CreateScrollView:static start.*/
                 CreateScrollView: function (resources) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateScrollView", this ); }
-
                     var uiElementRoot = UnityEngine.UI.DefaultControls.CreateUIElementRoot("Scroll View", new pc.Vec2( 200.0, 200.0 ));
                     var uiObject1 = UnityEngine.UI.DefaultControls.CreateUIObject("Viewport", uiElementRoot);
                     var uiObject2 = UnityEngine.UI.DefaultControls.CreateUIObject("Content", uiObject1);
@@ -3340,9 +2979,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls#CreateScrollView", this );
         $kind: 1004,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#getDefaultValue", this ); }
- return new UnityEngine.UI.DefaultControls.Resources(); }
+                getDefaultValue: function () { return new UnityEngine.UI.DefaultControls.Resources(); }
             }
         },
         fields: {
@@ -3356,29 +2993,21 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#getDefaultValue"
         },
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#getHashCode", this ); }
-
                 var h = Bridge.addHash([3570849850, this.standard, this.background, this.inputField, this.knob, this.checkmark, this.dropdown, this.mask]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#equals", this ); }
-
                 if (!Bridge.is(o, UnityEngine.UI.DefaultControls.Resources)) {
                     return false;
                 }
                 return Bridge.equals(this.standard, o.standard) && Bridge.equals(this.background, o.background) && Bridge.equals(this.inputField, o.inputField) && Bridge.equals(this.knob, o.knob) && Bridge.equals(this.checkmark, o.checkmark) && Bridge.equals(this.dropdown, o.dropdown) && Bridge.equals(this.mask, o.mask);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#$clone", this ); }
-
                 var s = to || new UnityEngine.UI.DefaultControls.Resources();
                 s.standard = this.standard;
                 s.background = this.background;
@@ -3432,13 +3061,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.DefaultControls.Resources#$clone", this );
              */
             text: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#text#get", this ); }
-
                     return this.m_Text;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#text#set", this ); }
-
                     this.m_Text = value;
                 }
             },
@@ -3453,32 +3078,22 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#text#set", this ); }
              */
             image: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#image#get", this ); }
-
                     return this.m_Image;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#image#set", this ); }
-
                     this.m_Image = value;
                 }
             }
         },
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#ctor", this ); }
-
                 this.$initialize();
             },
             $ctor1: function (text) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#$ctor1", this ); }
-
                 this.$initialize();
                 this.text = text;
             },
             $ctor3: function (image) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#$ctor3", this ); }
-
                 this.$initialize();
                 this.image = image;
             },
@@ -3494,8 +3109,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#$ctor3", this ); }
              * @return  {void}
              */
             $ctor2: function (text, image) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#$ctor2", this ); }
-
                 this.$initialize();
                 this.text = text;
                 this.image = image;
@@ -3528,21 +3141,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionData#$ctor2", this ); }
              */
             options: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionDataList#options#get", this ); }
-
                     return this.m_Options;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionDataList#options#set", this ); }
-
                     this.m_Options = value;
                 }
             }
         },
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionDataList#ctor", this ); }
-
                 this.$initialize();
                 this.options = new (System.Collections.Generic.List$1(UnityEngine.UI.Dropdown.OptionData)).ctor();
             }
@@ -3572,8 +3179,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.OptionDataList#ctor", this ); }
                  */
                 defaultFontData: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#defaultFontData#get", this ); }
-
                         var $t;
                         return ($t = new UnityEngine.UI.FontData(), $t.m_FontSize = 14, $t.m_LineSpacing = 1.0, $t.m_FontStyle = UnityEngine.FontStyle.Normal, $t.m_BestFit = false, $t.m_MinSize = 10, $t.m_MaxSize = 40, $t.m_Alignment = UnityEngine.TextAnchor.UpperLeft, $t.m_HorizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap, $t.m_VerticalOverflow = UnityEngine.VerticalWrapMode.Truncate, $t.m_RichText = true, $t.m_AlignByGeometry = false, $t);
                     }
@@ -3606,13 +3211,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#defaultFontData#get", this ); }
              */
             font: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#font#get", this ); }
-
                     return this.m_Font;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#font#set", this ); }
-
                     this.m_Font = value;
                 }
             },
@@ -3627,13 +3228,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#font#set", this ); }
              */
             fontSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#fontSize#get", this ); }
-
                     return this.m_FontSize;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#fontSize#set", this ); }
-
                     this.m_FontSize = value;
                 }
             },
@@ -3648,13 +3245,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#fontSize#set", this ); }
              */
             fontStyle: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#fontStyle#get", this ); }
-
                     return this.m_FontStyle;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#fontStyle#set", this ); }
-
                     this.m_FontStyle = value;
                 }
             },
@@ -3669,13 +3262,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#fontStyle#set", this ); }
              */
             bestFit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#bestFit#get", this ); }
-
                     return this.m_BestFit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#bestFit#set", this ); }
-
                     this.m_BestFit = value;
                 }
             },
@@ -3690,13 +3279,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#bestFit#set", this ); }
              */
             minSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#minSize#get", this ); }
-
                     return this.m_MinSize;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#minSize#set", this ); }
-
                     this.m_MinSize = value;
                 }
             },
@@ -3711,13 +3296,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#minSize#set", this ); }
              */
             maxSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#maxSize#get", this ); }
-
                     return this.m_MaxSize;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#maxSize#set", this ); }
-
                     this.m_MaxSize = value;
                 }
             },
@@ -3732,13 +3313,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#maxSize#set", this ); }
              */
             alignment: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#alignment#get", this ); }
-
                     return this.m_Alignment;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#alignment#set", this ); }
-
                     this.m_Alignment = value;
                 }
             },
@@ -3754,13 +3331,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#alignment#set", this ); }
              */
             alignByGeometry: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#alignByGeometry#get", this ); }
-
                     return this.m_AlignByGeometry;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#alignByGeometry#set", this ); }
-
                     this.m_AlignByGeometry = value;
                 }
             },
@@ -3775,13 +3348,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#alignByGeometry#set", this ); }
              */
             richText: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#richText#get", this ); }
-
                     return this.m_RichText;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#richText#set", this ); }
-
                     this.m_RichText = value;
                 }
             },
@@ -3796,13 +3365,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#richText#set", this ); }
              */
             horizontalOverflow: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#horizontalOverflow#get", this ); }
-
                     return this.m_HorizontalOverflow;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#horizontalOverflow#set", this ); }
-
                     this.m_HorizontalOverflow = value;
                 }
             },
@@ -3817,13 +3382,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#horizontalOverflow#set", this ); 
              */
             verticalOverflow: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#verticalOverflow#get", this ); }
-
                     return this.m_VerticalOverflow;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#verticalOverflow#set", this ); }
-
                     this.m_VerticalOverflow = value;
                 }
             },
@@ -3838,13 +3399,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#verticalOverflow#set", this ); }
              */
             lineSpacing: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#lineSpacing#get", this ); }
-
                     return this.m_LineSpacing;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#lineSpacing#set", this ); }
-
                     this.m_LineSpacing = value;
                 }
             }
@@ -3952,8 +3509,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.FontData#lineSpacing#set", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#init", this ); }
-
                     this.s_EmptyList = new (System.Collections.Generic.List$1(UnityEngine.UI.Graphic)).ctor();
                     this.instance = new UnityEngine.UI.GraphicRegistry();
                 }
@@ -3972,8 +3527,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#init", this ); }
                  * @return  {void}
                  */
                 RegisterGraphicForCanvas: function (canvas, graphic) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#RegisterGraphicForCanvas", this ); }
-
                     if (UnityEngine.Component.op_Inequality(canvas, null)) {
                         var set = { v : null };
                         UnityEngine.UI.GraphicRegistry.instance.m_Graphics.tryGetValue(canvas, set);
@@ -4003,8 +3556,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#RegisterGraphicForCanvas",
                  * @return  {void}
                  */
                 UnregisterGraphicForCanvas: function (canvas, graphic) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#UnregisterGraphicForCanvas", this ); }
-
                     var set = { v : null };
 
                     if (UnityEngine.Component.op_Inequality(canvas, null) && UnityEngine.UI.GraphicRegistry.instance.m_Graphics.tryGetValue(canvas, set)) {
@@ -4030,8 +3581,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#UnregisterGraphicForCanvas
                  * @return  {System.Collections.Generic.IList$1}
                  */
                 GetGraphicsForCanvas: function (canvas) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#GetGraphicsForCanvas", this ); }
-
                     var $t;
                     var result = { v : null };
 
@@ -4054,8 +3603,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#GetGraphicsForCanvas", thi
                  * @return  {Set}
                  */
                 GetGraphicsForCanvasInternal: function (canvas) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#GetGraphicsForCanvasInternal", this ); }
-
                     var result = { v : null };
 
                     if (canvas.enabled && UnityEngine.UI.GraphicRegistry.instance.m_Graphics.tryGetValue(canvas, result)) {
@@ -4078,8 +3625,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#GetGraphicsForCanvasIntern
                  * @return  {void}
                  */
                 UnregisterGraphicsEverywhere: function (graphic) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#UnregisterGraphicsEverywhere", this ); }
-
                     var $t;
                     if (UnityEngine.MonoBehaviour.op_Equality(graphic, null)) {
                         return;
@@ -4116,8 +3661,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#UnregisterGraphicsEverywhe
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#init", this ); }
-
                 this.m_Graphics = new (System.Collections.Generic.Dictionary$2(UnityEngine.Canvas,Set)).ctor();
             },
             /**
@@ -4130,8 +3673,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#init", this ); }
              * @return  {void}
              */
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#ctor", this ); }
-
                 this.$initialize();
             }
         }
@@ -4641,8 +4182,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRegistry#ctor", this ); }
                  * @return  {number}                               The minimum size.
                  */
                 GetMinSize: function (rect, axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetMinSize", this ); }
-
                     if (rect.handle._layoutElements.length === 0) {
                         return 0;
                     }
@@ -4674,8 +4213,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetMinSize", this ); }
                  * @return  {number}                               The preferred size.
                  */
                 GetPreferredSize: function (rect, axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetPreferredSize", this ); }
-
                     var $t;
                     if (rect.handle._layoutElements.length === 0) {
                         return 0;
@@ -4708,8 +4245,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetPreferredSize", this ); }
                  * @return  {number}                               The flexible size.
                  */
                 GetFlexibleSize: function (rect, axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetFlexibleSize", this ); }
-
                     if (rect.handle._layoutElements.length === 0) {
                         return 0;
                     }
@@ -4740,8 +4275,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetFlexibleSize", this ); }
                  * @return  {number}                               The minimum width.
                  */
                 GetMinWidth: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetMinWidth", this ); }
-
                     return UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
                         return e.UnityEngine$UI$ILayoutElement$minWidth;
                     }, 0);
@@ -4760,8 +4293,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetMinWidth", this ); }
                  * @return  {number}                               The preferred width.
                  */
                 GetPreferredWidth: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetPreferredWidth", this ); }
-
                     return UnityEngine.Mathf.Max(UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
                         return e.UnityEngine$UI$ILayoutElement$minWidth;
                     }, 0), UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
@@ -4782,8 +4313,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetPreferredWidth", this ); 
                  * @return  {number}                               The flexible width.
                  */
                 GetFlexibleWidth: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetFlexibleWidth", this ); }
-
                     return UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
                         return e.UnityEngine$UI$ILayoutElement$flexibleWidth;
                     }, 0);
@@ -4802,8 +4331,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetFlexibleWidth", this ); }
                  * @return  {number}                               The minimum height.
                  */
                 GetMinHeight: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetMinHeight", this ); }
-
                     return UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
                         return e.UnityEngine$UI$ILayoutElement$minHeight;
                     }, 0);
@@ -4822,8 +4349,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetMinHeight", this ); }
                  * @return  {number}                               The preferred height.
                  */
                 GetPreferredHeight: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetPreferredHeight", this ); }
-
                     return UnityEngine.Mathf.Max(UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
                         return e.UnityEngine$UI$ILayoutElement$minHeight;
                     }, 0), UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
@@ -4844,8 +4369,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetPreferredHeight", this );
                  * @return  {number}                               The flexible height.
                  */
                 GetFlexibleHeight: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetFlexibleHeight", this ); }
-
                     return UnityEngine.UI.LayoutUtility.GetLayoutProperty(rect, function (e) {
                         return e.UnityEngine$UI$ILayoutElement$flexibleHeight;
                     }, 0);
@@ -4866,8 +4389,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetFlexibleHeight", this ); 
                  * @return  {number}                                       The layout property.
                  */
                 GetLayoutProperty: function (rect, property, defaultValue) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetLayoutProperty", this ); }
-
                     var dummy = { };
                     return UnityEngine.UI.LayoutUtility.GetLayoutProperty$1(rect, property, defaultValue, dummy);
                 },
@@ -4888,8 +4409,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetLayoutProperty", this ); 
                  * @return  {number}                                           The layout property.
                  */
                 GetLayoutProperty$1: function (rect, property, defaultValue, source) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetLayoutProperty$1", this ); }
-
                     source.v = null;
 
                     if (UnityEngine.Component.op_Equality(rect, null)) {
@@ -4951,32 +4470,24 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutUtility#GetLayoutProperty$1", this )
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ListPool$1#init", this ); }
-
                     this.s_ListPool = new (UnityEngine.UI.ObjectPool$1(System.Collections.Generic.List$1(T)))(null, UnityEngine.UI.ListPool$1(T).Clear);
                 }
             },
             methods: {
                 /*UnityEngine.UI.ListPool$1.Clear:static start.*/
                 Clear: function (l) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ListPool$1#Clear", this ); }
-
                     l.clear();
                 },
                 /*UnityEngine.UI.ListPool$1.Clear:static end.*/
 
                 /*UnityEngine.UI.ListPool$1.Get:static start.*/
                 Get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ListPool$1#Get", this ); }
-
                     return UnityEngine.UI.ListPool$1(T).s_ListPool.Get();
                 },
                 /*UnityEngine.UI.ListPool$1.Get:static end.*/
 
                 /*UnityEngine.UI.ListPool$1.Release:static start.*/
                 Release: function (toRelease) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ListPool$1#Release", this ); }
-
                     UnityEngine.UI.ListPool$1(T).s_ListPool.Release(toRelease);
                 },
                 /*UnityEngine.UI.ListPool$1.Release:static end.*/
@@ -5016,8 +4527,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ListPool$1#Release", this ); }
                  * @return  {void}
                  */
                 Notify2DMaskStateChanged: function (mask) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#Notify2DMaskStateChanged", this ); }
-
                     var components = UnityEngine.UI.ListPool$1(UnityEngine.Component).Get();
                     mask.GetComponentsInChildren$3(UnityEngine.Component, components);
                     for (var i = 0; i < components.Count; i++) {
@@ -5047,8 +4556,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#Notify2DMaskStateChanged", t
                  * @return  {void}
                  */
                 NotifyStencilStateChanged: function (mask) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#NotifyStencilStateChanged", this ); }
-
                     var components = UnityEngine.UI.ListPool$1(UnityEngine.Component).Get();
                     mask.GetComponentsInChildren$3(UnityEngine.Component, components);
                     for (var i = 0; i < components.Count; i++) {
@@ -5078,8 +4585,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#NotifyStencilStateChanged", 
                  * @return  {UnityEngine.Transform}             Finds either the most root canvas, or the first canvas that overrides sorting.
                  */
                 FindRootSortOverrideCanvas: function (start) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#FindRootSortOverrideCanvas", this ); }
-
                     var canvasList = UnityEngine.UI.ListPool$1(UnityEngine.Canvas).Get();
                     start.GetComponentsInParent$2(UnityEngine.Canvas, false, canvasList);
                     var canvas = null;
@@ -5112,8 +4617,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#FindRootSortOverrideCanvas",
                  * @return  {number}                                What the proper stencil buffer index should be.
                  */
                 GetStencilDepth: function (transform, stopAfter) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#GetStencilDepth", this ); }
-
                     var depth = 0;
                     if (UnityEngine.Component.op_Equality(transform, stopAfter)) {
                         return depth;
@@ -5155,8 +4658,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#GetStencilDepth", this ); }
                  * @return  {boolean}                            Is child equal to father or is a descendant.
                  */
                 IsDescendantOrSelf: function (father, child) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#IsDescendantOrSelf", this ); }
-
                     if (UnityEngine.Component.op_Equality(father, null) || UnityEngine.Component.op_Equality(child, null)) {
                         return false;
                     }
@@ -5189,8 +4690,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#IsDescendantOrSelf", this );
                  * @return  {UnityEngine.UI.RectMask2D}                 The Correct RectMask2D
                  */
                 GetRectMaskForClippable: function (clippable) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#GetRectMaskForClippable", this ); }
-
                     var rectMaskComponents = UnityEngine.UI.ListPool$1(UnityEngine.UI.RectMask2D).Get();
                     var canvasComponents = UnityEngine.UI.ListPool$1(UnityEngine.Canvas).Get();
                     var componentToReturn = null;
@@ -5242,8 +4741,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#GetRectMaskForClippable", th
                  * @return  {void}
                  */
                 GetRectMasksForClip: function (clipper, masks) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#GetRectMasksForClip", this ); }
-
                     masks.clear();
 
                     var canvasComponents = UnityEngine.UI.ListPool$1(UnityEngine.Canvas).Get();
@@ -5288,8 +4785,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskUtilities#GetRectMasksForClip", this )
             methods: {
                 /*UnityEngine.UI.Misc.Destroy:static start.*/
                 Destroy: function (obj) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Misc#Destroy", this ); }
-
                     if (!(!Bridge.referenceEquals(obj, null))) {
                         return;
                     }
@@ -5308,8 +4803,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Misc#Destroy", this ); }
 
                 /*UnityEngine.UI.Misc.DestroyImmediate:static start.*/
                 DestroyImmediate: function (obj) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Misc#DestroyImmediate", this ); }
-
                     if (!(!Bridge.referenceEquals(obj, null))) {
                         return;
                     }
@@ -5330,16 +4823,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Misc#DestroyImmediate", this ); }
 
     /*UnityEngine.UI.Navigation start.*/
     Bridge.define("UnityEngine.UI.Navigation", {
-        inherits: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#inherits", this ); }
- return [System.IEquatable$1(UnityEngine.UI.Navigation)]; },
+        inherits: function () { return [System.IEquatable$1(UnityEngine.UI.Navigation)]; },
         $kind: 4,
         statics: {
             props: {
                 defaultNavigation: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#defaultNavigation#get", this ); }
-
                         var result = Bridge.getDefaultValue(UnityEngine.UI.Navigation);
                         result.m_Mode = UnityEngine.UI.Navigation.Mode.Automatic;
                         return result.$clone();
@@ -5347,9 +4836,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#defaultNavigation#get", this );
                 }
             },
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#getDefaultValue", this ); }
- return new UnityEngine.UI.Navigation(); }
+                getDefaultValue: function () { return new UnityEngine.UI.Navigation(); }
             }
         },
         fields: {
@@ -5362,61 +4849,41 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#getDefaultValue", this ); }
         props: {
             mode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#mode#get", this ); }
-
                     return this.m_Mode;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#mode#set", this ); }
-
                     this.m_Mode = value;
                 }
             },
             selectOnUp: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnUp#get", this ); }
-
                     return this.m_SelectOnUp;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnUp#set", this ); }
-
                     this.m_SelectOnUp = value;
                 }
             },
             selectOnDown: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnDown#get", this ); }
-
                     return this.m_SelectOnDown;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnDown#set", this ); }
-
                     this.m_SelectOnDown = value;
                 }
             },
             selectOnLeft: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnLeft#get", this ); }
-
                     return this.m_SelectOnLeft;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnLeft#set", this ); }
-
                     this.m_SelectOnLeft = value;
                 }
             },
             selectOnRight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnRight#get", this ); }
-
                     return this.m_SelectOnRight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnRight#set", this ); }
-
                     this.m_SelectOnRight = value;
                 }
             }
@@ -5424,29 +4891,21 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#selectOnRight#set", this ); }
         alias: ["equalsT", "System$IEquatable$1$UnityEngine$UI$Navigation$equalsT"],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*UnityEngine.UI.Navigation.equalsT start.*/
             equalsT: function (other) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#equalsT", this ); }
-
                 return this.mode === other.mode && Bridge.referenceEquals(Bridge.cast(this.selectOnUp, UnityEngine.Object), Bridge.cast(other.selectOnUp, UnityEngine.Object)) && Bridge.referenceEquals(Bridge.cast(this.selectOnDown, UnityEngine.Object), Bridge.cast(other.selectOnDown, UnityEngine.Object)) && Bridge.referenceEquals(Bridge.cast(this.selectOnLeft, UnityEngine.Object), Bridge.cast(other.selectOnLeft, UnityEngine.Object)) && Bridge.referenceEquals(Bridge.cast(this.selectOnRight, UnityEngine.Object), Bridge.cast(other.selectOnRight, UnityEngine.Object));
             },
             /*UnityEngine.UI.Navigation.equalsT end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#getHashCode", this ); }
-
                 var h = Bridge.addHash([3538628900, this.m_Mode, this.m_SelectOnUp, this.m_SelectOnDown, this.m_SelectOnLeft, this.m_SelectOnRight]);
                 return h;
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#$clone", this ); }
-
                 var s = to || new UnityEngine.UI.Navigation();
                 s.m_Mode = this.m_Mode;
                 s.m_SelectOnUp = this.m_SelectOnUp;
@@ -5489,28 +4948,20 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Navigation#$clone", this ); }
         props: {
             countActive: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#countActive#get", this ); }
-
                     return this.countAll - this.countInactive;
                 }
             },
             countInactive: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#countInactive#get", this ); }
-
                     return this.m_Stack.Count;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#init", this ); }
-
                 this.m_Stack = new (System.Collections.Generic.Stack$1(T)).ctor();
             },
             ctor: function (actionOnGet, actionOnRelease) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#ctor", this ); }
-
                 this.$initialize();
                 this.m_ActionOnGet = actionOnGet;
                 this.m_ActionOnRelease = actionOnRelease;
@@ -5519,8 +4970,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#ctor", this ); }
         methods: {
             /*UnityEngine.UI.ObjectPool$1.Get start.*/
             Get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#Get", this ); }
-
                 var element;
                 if (this.m_Stack.Count === 0) {
                     element = Bridge.createInstance(T);
@@ -5539,8 +4988,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#Get", this ); }
 
             /*UnityEngine.UI.ObjectPool$1.Release start.*/
             Release: function (element) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#Release", this ); }
-
                 if (this.m_Stack.Count > 0 && Bridge.referenceEquals(Bridge.rValue(this.m_Stack.Peek()), Bridge.rValue(element))) {
                     UnityEngine.Debug.LogError$2("Internal error. Trying to destroy object that is already released to pool.");
                 }
@@ -5566,8 +5013,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ObjectPool$1#Release", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectangularVertexClipper#init", this ); }
-
                 this.m_WorldCorners = System.Array.init(4, function (){
                     return new UnityEngine.Vector3();
                 }, UnityEngine.Vector3);
@@ -5579,8 +5024,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectangularVertexClipper#init", this ); }
         methods: {
             /*UnityEngine.UI.RectangularVertexClipper.GetCanvasRect start.*/
             GetCanvasRect: function (t, c) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectangularVertexClipper#GetCanvasRect", this ); }
-
                 if (UnityEngine.Component.op_Equality(c, null)) {
                     return new UnityEngine.Rect.ctor();
                 }
@@ -5609,8 +5052,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectangularVertexClipper#GetCanvasRect", t
             props: {
                 Singleton: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ReflectionMethodsCache#Singleton#get", this ); }
-
                         if (UnityEngine.UI.ReflectionMethodsCache.s_ReflectionMethodsCache == null) {
                             UnityEngine.UI.ReflectionMethodsCache.s_ReflectionMethodsCache = new UnityEngine.UI.ReflectionMethodsCache();
                         }
@@ -5630,8 +5071,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ReflectionMethodsCache#Singleton#get", thi
         },
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ReflectionMethodsCache#ctor", this ); }
-
                 this.$initialize();
                 // See task EN-750
                 /* var raycast3DMethodInfo = typeof( Physics ).GetMethod( "Raycast",
@@ -6004,8 +5443,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ReflectionMethodsCache#ctor", this ); }
             methods: {
                 /*UnityEngine.UI.SetPropertyUtility.SetColor:static start.*/
                 SetColor: function (currentValue, newValue) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SetPropertyUtility#SetColor", this ); }
-
                     if (currentValue.v.r === newValue.r && currentValue.v.g === newValue.g && currentValue.v.b === newValue.b && currentValue.v.a === newValue.a) {
                         return false;
                     }
@@ -6017,8 +5454,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SetPropertyUtility#SetColor", this ); }
 
                 /*UnityEngine.UI.SetPropertyUtility.SetStruct:static start.*/
                 SetStruct: function (T, currentValue, newValue) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SetPropertyUtility#SetStruct", this ); }
-
                     if (System.Collections.Generic.EqualityComparer$1(T).def.equals2(Bridge.rValue(currentValue.v), Bridge.rValue(newValue))) {
                         return false;
                     }
@@ -6030,8 +5465,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SetPropertyUtility#SetStruct", this ); }
 
                 /*UnityEngine.UI.SetPropertyUtility.SetClass:static start.*/
                 SetClass: function (T, currentValue, newValue) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SetPropertyUtility#SetClass", this ); }
-
                     if ((Bridge.rValue(currentValue.v) == null && Bridge.rValue(newValue) == null) || (Bridge.rValue(currentValue.v) != null && Bridge.equals(Bridge.rValue(currentValue.v), Bridge.rValue(newValue)))) {
                         return false;
                     }
@@ -6142,15 +5575,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SetPropertyUtility#SetClass", this ); }
      * @implements  System.IEquatable$1
      */
     Bridge.define("UnityEngine.UI.SpriteState", {
-        inherits: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#inherits", this ); }
- return [System.IEquatable$1(UnityEngine.UI.SpriteState)]; },
+        inherits: function () { return [System.IEquatable$1(UnityEngine.UI.SpriteState)]; },
         $kind: 4,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#getDefaultValue", this ); }
- return new UnityEngine.UI.SpriteState(); }
+                getDefaultValue: function () { return new UnityEngine.UI.SpriteState(); }
             }
         },
         fields: {
@@ -6171,13 +5600,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#getDefaultValue", this ); }
              */
             highlightedSprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#highlightedSprite#get", this ); }
-
                     return this.m_HighlightedSprite;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#highlightedSprite#set", this ); }
-
                     this.m_HighlightedSprite = value;
                 }
             },
@@ -6192,13 +5617,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#highlightedSprite#set", this )
              */
             pressedSprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#pressedSprite#get", this ); }
-
                     return this.m_PressedSprite;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#pressedSprite#set", this ); }
-
                     this.m_PressedSprite = value;
                 }
             },
@@ -6213,13 +5634,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#pressedSprite#set", this ); }
              */
             selectedSprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#selectedSprite#get", this ); }
-
                     return this.m_SelectedSprite;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#selectedSprite#set", this ); }
-
                     this.m_SelectedSprite = value;
                 }
             },
@@ -6234,13 +5651,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#selectedSprite#set", this ); }
              */
             disabledSprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#disabledSprite#get", this ); }
-
                     return this.m_DisabledSprite;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#disabledSprite#set", this ); }
-
                     this.m_DisabledSprite = value;
                 }
             }
@@ -6248,29 +5661,21 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#disabledSprite#set", this ); }
         alias: ["equalsT", "System$IEquatable$1$UnityEngine$UI$SpriteState$equalsT"],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*UnityEngine.UI.SpriteState.equalsT start.*/
             equalsT: function (other) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#equalsT", this ); }
-
                 return Bridge.referenceEquals(this.highlightedSprite, other.highlightedSprite) && Bridge.referenceEquals(this.pressedSprite, other.pressedSprite) && Bridge.referenceEquals(this.selectedSprite, other.selectedSprite) && Bridge.referenceEquals(this.disabledSprite, other.disabledSprite);
             },
             /*UnityEngine.UI.SpriteState.equalsT end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#getHashCode", this ); }
-
                 var h = Bridge.addHash([3727378984, this.m_HighlightedSprite, this.m_PressedSprite, this.m_SelectedSprite, this.m_DisabledSprite]);
                 return h;
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#$clone", this ); }
-
                 var s = to || new UnityEngine.UI.SpriteState();
                 s.m_HighlightedSprite = this.m_HighlightedSprite;
                 s.m_PressedSprite = this.m_PressedSprite;
@@ -6302,16 +5707,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.SpriteState#$clone", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#init", this ); }
-
                     this.m_List = new (System.Collections.Generic.List$1(UnityEngine.UI.StencilMaterial.MatEntry)).ctor();
                 }
             },
             methods: {
                 /*UnityEngine.UI.StencilMaterial.Add:static start.*/
                 Add: function (baseMat, stencilID) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Add", this ); }
-
                     return null;
                 },
                 /*UnityEngine.UI.StencilMaterial.Add:static end.*/
@@ -6332,8 +5733,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Add", this ); }
                  * @return  {UnityEngine.Material}
                  */
                 Add$1: function (baseMat, stencilID, operation, compareFunction, colorWriteMask) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Add$1", this ); }
-
                     return UnityEngine.UI.StencilMaterial.Add$2(baseMat, stencilID, operation, compareFunction, colorWriteMask, 255, 255);
                 },
                 /*UnityEngine.UI.StencilMaterial.Add$1:static end.*/
@@ -6356,8 +5755,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Add$1", this ); }
                  * @return  {UnityEngine.Material}
                  */
                 Add$2: function (baseMat, stencilID, operation, compareFunction, colorWriteMask, readMask, writeMask) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Add$2", this ); }
-
                     if ((stencilID <= 0 && colorWriteMask === UnityEngine.Rendering.ColorWriteMask.All) || baseMat == null) {
                         return baseMat;
                     }
@@ -6447,8 +5844,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Add$2", this ); }
                  * @return  {void}
                  */
                 Remove: function (customMat) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Remove", this ); }
-
                     if (customMat == null) {
                         return;
                     }
@@ -6473,8 +5868,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#Remove", this ); }
 
                 /*UnityEngine.UI.StencilMaterial.ClearAll:static start.*/
                 ClearAll: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#ClearAll", this ); }
-
                     for (var i = 0; i < UnityEngine.UI.StencilMaterial.m_List.Count; ++i) {
                         var ent = UnityEngine.UI.StencilMaterial.m_List.getItem(i);
 
@@ -6509,8 +5902,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial#ClearAll", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial.MatEntry#init", this ); }
-
                 this.operation = UnityEngine.Rendering.StencilOp.Keep;
                 this.compareFunction = UnityEngine.Rendering.CompareFunction.Always;
             }
@@ -6596,8 +5987,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.StencilMaterial.MatEntry#init", this ); }
         props: {
             currentVertCount: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#currentVertCount#get", this ); }
-
                     return this.vertices.Count;
                 }
             }
@@ -6605,8 +5994,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#currentVertCount#get", this )
         alias: ["Dispose", "System$IDisposable$Dispose"],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#init", this ); }
-
                 this.vertices = new (System.Collections.Generic.List$1(UnityEngine.UIVertex)).ctor();
                 this.triangles = new (System.Collections.Generic.List$1(System.Int32)).ctor();
             },
@@ -6620,8 +6007,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#init", this ); }
              * @return  {void}
              */
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#ctor", this ); }
-
                 this.$initialize();
             },
             /**
@@ -6635,8 +6020,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#ctor", this ); }
              * @return  {void}
              */
             $ctor1: function (mesh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#$ctor1", this ); }
-
                 this.$initialize();
             }
         },
@@ -6655,8 +6038,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#$ctor1", this ); }
              * @return  {void}
              */
             AddTriangle: function (idx0, idx1, idx2) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddTriangle", this ); }
-
                 this.triangles.add(idx0);
                 this.triangles.add(idx1);
                 this.triangles.add(idx2);
@@ -6675,8 +6056,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddTriangle", this ); }
              * @return  {void}
              */
             AddVert: function (v) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddVert", this ); }
-
                 // the vertex is already cloned here - so, let's take a shortcut :)
                 this.vertices.add( v );
             },
@@ -6696,8 +6075,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddVert", this ); }
              * @return  {void}
              */
             AddVert$1: function (position, color, uv0) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddVert$1", this ); }
-
                 var $t;
                 this.AddVert(($t = new UnityEngine.UIVertex(), $t.position = position.$clone(), $t.color = color.$clone(), $t.uv0 = uv0.$clone(), $t));
             },
@@ -6720,8 +6097,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddVert$1", this ); }
              * @return  {void}
              */
             AddVert$2: function (position, color, uv0, uv1, normal, tangent) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddVert$2", this ); }
-
                 var $t;
                 this.AddVert(($t = new UnityEngine.UIVertex(), $t.position = position.$clone(), $t.color = color.$clone(), $t.uv0 = uv0.$clone(), $t.uv1 = uv1.$clone(), $t.normal = normal.$clone(), $t.tangent = tangent.$clone(), $t));
             },
@@ -6739,8 +6114,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddVert$2", this ); }
              * @return  {void}
              */
             GetUIVertexStream: function (vertexList) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#GetUIVertexStream", this ); }
-
                 vertexList.clear();
                 vertexList.AddRange(this.vertices);
             },
@@ -6757,8 +6130,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#GetUIVertexStream", this ); }
              * @return  {void}
              */
             Clear: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#Clear", this ); }
-
                 this.vertices.clear();
                 this.triangles.clear();
             },
@@ -6776,8 +6147,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#Clear", this ); }
              * @return  {void}
              */
             AddUIVertexQuad: function (verts) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddUIVertexQuad", this ); }
-
                 // memoize index of the first vertex we are about to add
                 var firstVertex = this.vertices.Count;
 
@@ -6802,9 +6171,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddUIVertexQuad", this ); }
              * @memberof UnityEngine.UI.VertexHelper
              * @return  {void}
              */
-            Dispose: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#Dispose", this ); }
- },
+            Dispose: function () { },
             /*UnityEngine.UI.VertexHelper.Dispose end.*/
 
             /*UnityEngine.UI.VertexHelper.PopulateUIVertex start.*/
@@ -6820,8 +6187,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#Dispose", this ); }
              * @return  {void}
              */
             PopulateUIVertex: function (vertex, i) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#PopulateUIVertex", this ); }
-
                 // As we use pure C# Color32 struct we should use its 'Copy' method instead of 'copy'
                 
                 var original = this.vertices.getItem( i );
@@ -6848,8 +6213,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#PopulateUIVertex", this ); }
              * @return  {void}
              */
             SetUIVertex: function (vertex, i) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#SetUIVertex", this ); }
-
                 // we are cloned here already, so, let's simply put it
                 this.vertices.setItem( i, vertex );
             },
@@ -6867,8 +6230,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#SetUIVertex", this ); }
              * @return  {void}
              */
             AddUIVertexTriangleStream: function (vertexList) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddUIVertexTriangleStream", this ); }
-
                 var lastVertex = this.vertices.Count;
                 this.vertices.AddRange(vertexList);
 
@@ -6890,16 +6251,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#AddUIVertexTriangleStream", t
              * @return  {void}
              */
             FillMesh: function (mesh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#FillMesh", this ); }
-
                 mesh.handle.setUIVertexStream(this.vertices, this.triangles);
             },
             /*UnityEngine.UI.VertexHelper.FillMesh end.*/
 
             /*UnityEngine.UI.VertexHelper.FromMesh start.*/
             FromMesh: function (mesh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#FromMesh", this ); }
-
                 this.vertices.clear();
                 this.triangles.clear();
 
@@ -6938,8 +6295,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VertexHelper#FromMesh", this ); }
         },
         ctors: {
             ctor: function (eventSystem) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseEventData#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.AbstractEventData.ctor.call(this);
             }
@@ -6963,8 +6318,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseEventData#ctor", this ); }
              */
             compositionString: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#compositionString#get", this ); }
-
                     return UnityEngine.Input.compositionString;
                 }
             },
@@ -6979,13 +6332,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#compositionString#get"
              */
             imeCompositionMode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#imeCompositionMode#get", this ); }
-
                     return UnityEngine.Input.imeCompositionMode;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#imeCompositionMode#set", this ); }
-
                     UnityEngine.Input.imeCompositionMode = value;
                 }
             },
@@ -7000,13 +6349,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#imeCompositionMode#set
              */
             compositionCursorPos: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#compositionCursorPos#get", this ); }
-
                     return UnityEngine.Input.compositionCursorPos.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#compositionCursorPos#set", this ); }
-
                     UnityEngine.Input.compositionCursorPos = value.$clone();
                 }
             },
@@ -7022,8 +6367,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#compositionCursorPos#s
              */
             mousePresent: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#mousePresent#get", this ); }
-
                     return UnityEngine.Input.mousePresent;
                 }
             },
@@ -7039,8 +6382,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#mousePresent#get", thi
              */
             mousePosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#mousePosition#get", this ); }
-
                     return UnityEngine.Input.mousePosition.$clone();
                 }
             },
@@ -7056,8 +6397,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#mousePosition#get", th
              */
             mouseScrollDelta: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#mouseScrollDelta#get", this ); }
-
                     return UnityEngine.Input.mouseScrollDelta.$clone();
                 }
             },
@@ -7073,8 +6412,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#mouseScrollDelta#get",
              */
             touchSupported: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#touchSupported#get", this ); }
-
                     return UnityEngine.Input.touchSupported;
                 }
             },
@@ -7090,8 +6427,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#touchSupported#get", t
              */
             touchCount: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#touchCount#get", this ); }
-
                     return UnityEngine.Input.touchCount;
                 }
             }
@@ -7109,8 +6444,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#touchCount#get", this 
              * @return  {boolean}
              */
             GetMouseButtonDown: function (button) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetMouseButtonDown", this ); }
-
                 return UnityEngine.Input.GetMouseButtonDown(button);
             },
             /*UnityEngine.EventSystems.BaseInput.GetMouseButtonDown end.*/
@@ -7127,8 +6460,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetMouseButtonDown", t
              * @return  {boolean}
              */
             GetMouseButtonUp: function (button) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetMouseButtonUp", this ); }
-
                 return UnityEngine.Input.GetMouseButtonUp(button);
             },
             /*UnityEngine.EventSystems.BaseInput.GetMouseButtonUp end.*/
@@ -7145,8 +6476,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetMouseButtonUp", thi
              * @return  {boolean}
              */
             GetMouseButton: function (button) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetMouseButton", this ); }
-
                 return UnityEngine.Input.GetMouseButton(button);
             },
             /*UnityEngine.EventSystems.BaseInput.GetMouseButton end.*/
@@ -7163,8 +6492,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetMouseButton", this 
              * @return  {UnityEngine.Touch}
              */
             GetTouch: function (index) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetTouch", this ); }
-
                 return UnityEngine.Input.GetTouch(index);
             },
             /*UnityEngine.EventSystems.BaseInput.GetTouch end.*/
@@ -7181,8 +6508,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetTouch", this ); }
              * @return  {number}
              */
             GetAxisRaw: function (axisName) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetAxisRaw", this ); }
-
                 return UnityEngine.Input.GetAxisRaw(axisName);
             },
             /*UnityEngine.EventSystems.BaseInput.GetAxisRaw end.*/
@@ -7199,8 +6524,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetAxisRaw", this ); }
              * @return  {boolean}
              */
             GetButtonDown: function (buttonName) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetButtonDown", this ); }
-
                 return UnityEngine.Input.GetButtonDown(buttonName);
             },
             /*UnityEngine.EventSystems.BaseInput.GetButtonDown end.*/
@@ -7227,8 +6550,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInput#GetButtonDown", this )
                  * @return  {UnityEngine.EventSystems.RaycastResult}
                  */
                 FindFirstRaycast: function (candidates) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#FindFirstRaycast", this ); }
-
                     for (var i = 0; i < candidates.Count; ++i) {
                         if (UnityEngine.GameObject.op_Equality(candidates.getItem(i).$clone().gameObject, null)) {
                             continue;
@@ -7254,8 +6575,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#FindFirstRaycast
                  * @return  {UnityEngine.EventSystems.MoveDirection}
                  */
                 DetermineMoveDirection: function (x, y) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#DetermineMoveDirection", this ); }
-
                     return UnityEngine.EventSystems.BaseInputModule.DetermineMoveDirection$1(x, y, 0.6);
                 },
                 /*UnityEngine.EventSystems.BaseInputModule.DetermineMoveDirection:static end.*/
@@ -7274,8 +6593,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#DetermineMoveDir
                  * @return  {UnityEngine.EventSystems.MoveDirection}
                  */
                 DetermineMoveDirection$1: function (x, y, deadZone) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#DetermineMoveDirection$1", this ); }
-
                     // if vector is too small... just return
                     if (new pc.Vec2( x, y ).lengthSq() < deadZone * deadZone) {
                         return UnityEngine.EventSystems.MoveDirection.None;
@@ -7310,8 +6627,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#DetermineMoveDir
                  * @return  {UnityEngine.GameObject}
                  */
                 FindCommonRoot: function (g1, g2) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#FindCommonRoot", this ); }
-
                     if (UnityEngine.GameObject.op_Equality(g1, null) || UnityEngine.GameObject.op_Equality(g2, null)) {
                         return null;
                     }
@@ -7358,8 +6673,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#FindCommonRoot",
              */
             input: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#input#get", this ); }
-
                     var $t;
                     if (UnityEngine.MonoBehaviour.op_Inequality(this.m_InputOverride, null)) {
                         return this.m_InputOverride;
@@ -7402,36 +6715,26 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#input#get", this
              */
             inputOverride: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#inputOverride#get", this ); }
-
                     return this.m_InputOverride;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#inputOverride#set", this ); }
-
                     this.m_InputOverride = value;
                 }
             },
             eventSystem: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#eventSystem#get", this ); }
-
                     return this.m_EventSystem;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#init", this ); }
-
                 this.m_RaycastResultCache = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.RaycastResult)).ctor();
             }
         },
         methods: {
             /*UnityEngine.EventSystems.BaseInputModule.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 this.m_EventSystem = this.GetComponent(UnityEngine.EventSystems.EventSystem);
                 this.m_EventSystem.UpdateModules();
@@ -7440,8 +6743,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#OnEnable", this 
 
             /*UnityEngine.EventSystems.BaseInputModule.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#OnDisable", this ); }
-
                 this.m_EventSystem.UpdateModules();
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnDisable.call(this);
             },
@@ -7449,8 +6750,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#OnDisable", this
 
             /*UnityEngine.EventSystems.BaseInputModule.HandlePointerExitAndEnter start.*/
             HandlePointerExitAndEnter: function (currentPointerData, newEnterTarget) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#HandlePointerExitAndEnter", this ); }
-
                 // if we have no target / pointerEnter has been deleted
                 // just send exit events to anything we are tracking
                 // then exit
@@ -7520,8 +6819,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#HandlePointerExi
              * @return  {UnityEngine.EventSystems.AxisEventData}
              */
             GetAxisEventData: function (x, y, moveDeadZone) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#GetAxisEventData", this ); }
-
                 if (this.m_AxisEventData == null) {
                     this.m_AxisEventData = new UnityEngine.EventSystems.AxisEventData(this.eventSystem);
                 }
@@ -7544,8 +6841,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#GetAxisEventData
              * @return  {UnityEngine.EventSystems.BaseEventData}
              */
             GetBaseEventData: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#GetBaseEventData", this ); }
-
                 if (this.m_BaseEventData == null) {
                     this.m_BaseEventData = new UnityEngine.EventSystems.BaseEventData(this.eventSystem);
                 }
@@ -7567,8 +6862,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#GetBaseEventData
              * @return  {boolean}                 Is the given pointer over an event system object?
              */
             IsPointerOverGameObject: function (pointerId) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#IsPointerOverGameObject", this ); }
-
                 return false;
             },
             /*UnityEngine.EventSystems.BaseInputModule.IsPointerOverGameObject end.*/
@@ -7584,8 +6877,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#IsPointerOverGam
              * @return  {boolean}
              */
             ShouldActivateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#ShouldActivateModule", this ); }
-
                 return this.enabled && this.gameObject.activeInHierarchy;
             },
             /*UnityEngine.EventSystems.BaseInputModule.ShouldActivateModule end.*/
@@ -7600,9 +6891,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#ShouldActivateMo
              * @memberof UnityEngine.EventSystems.BaseInputModule
              * @return  {void}
              */
-            DeactivateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#DeactivateModule", this ); }
- },
+            DeactivateModule: function () { },
             /*UnityEngine.EventSystems.BaseInputModule.DeactivateModule end.*/
 
             /*UnityEngine.EventSystems.BaseInputModule.ActivateModule start.*/
@@ -7615,9 +6904,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#DeactivateModule
              * @memberof UnityEngine.EventSystems.BaseInputModule
              * @return  {void}
              */
-            ActivateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#ActivateModule", this ); }
- },
+            ActivateModule: function () { },
             /*UnityEngine.EventSystems.BaseInputModule.ActivateModule end.*/
 
             /*UnityEngine.EventSystems.BaseInputModule.UpdateModule start.*/
@@ -7630,9 +6917,7 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#ActivateModule",
              * @memberof UnityEngine.EventSystems.BaseInputModule
              * @return  {void}
              */
-            UpdateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#UpdateModule", this ); }
- },
+            UpdateModule: function () { },
             /*UnityEngine.EventSystems.BaseInputModule.UpdateModule end.*/
 
             /*UnityEngine.EventSystems.BaseInputModule.IsModuleSupported start.*/
@@ -7646,8 +6931,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#UpdateModule", t
              * @return  {boolean}        Is the module supported.
              */
             IsModuleSupported: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#IsModuleSupported", this ); }
-
                 return true;
             },
             /*UnityEngine.EventSystems.BaseInputModule.IsModuleSupported end.*/
@@ -7684,8 +6967,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseInputModule#IsModuleSupporte
              */
             renderOrderPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#renderOrderPriority#get", this ); }
-
                     var $t;
                     if ((($t = this.handle.entity) != null ? $t.screen : null) == null) {
                         return -1;
@@ -7706,8 +6987,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#renderOrderPriorit
              */
             sortOrderPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#sortOrderPriority#get", this ); }
-
                     var $t;
                     if ((($t = this.handle.entity) != null ? $t.screen : null) == null) {
                         return -1;
@@ -7728,8 +7007,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#sortOrderPriority#
              */
             rootRaycaster: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#rootRaycaster#get", this ); }
-
                     if (UnityEngine.MonoBehaviour.op_Equality(this._rootRaycaster, null)) {
                         var baseRaycasters = this.GetComponentsInParent(UnityEngine.EventSystems.BaseRaycaster);
                         if (baseRaycasters.length !== 0) {
@@ -7755,16 +7032,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#rootRaycaster#get"
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#ConfigureForEntity", this ); }
-
                 this.entity = entity;
             },
             /*UnityEngine.EventSystems.BaseRaycaster.ConfigureForEntity end.*/
 
             /*UnityEngine.EventSystems.BaseRaycaster.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 UnityEngine.EventSystems.RaycasterManager.AddRaycaster(this);
             },
@@ -7772,8 +7045,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnEnable", this );
 
             /*UnityEngine.EventSystems.BaseRaycaster.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnDisable", this ); }
-
                 UnityEngine.EventSystems.RaycasterManager.RemoveRaycasters(this);
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnDisable.call(this);
             },
@@ -7781,8 +7052,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnDisable", this )
 
             /*UnityEngine.EventSystems.BaseRaycaster.OnCanvasHierarchyChanged start.*/
             OnCanvasHierarchyChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnCanvasHierarchyChanged", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnCanvasHierarchyChanged.call(this);
                 this._rootRaycaster = null;
             },
@@ -7790,8 +7059,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnCanvasHierarchyC
 
             /*UnityEngine.EventSystems.BaseRaycaster.OnTransformParentChanged start.*/
             OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnTransformParentChanged", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnTransformParentChanged.call(this);
                 this._rootRaycaster = null;
             },
@@ -7822,13 +7089,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.BaseRaycaster#OnTransformParentC
                  */
                 current: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#current#get", this ); }
-
                         return UnityEngine.EventSystems.EventSystem.eventSystems.Count > 0 ? UnityEngine.EventSystems.EventSystem.eventSystems.getItem(0) : null;
                     },
                     set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#current#set", this ); }
-
                         var index = UnityEngine.EventSystems.EventSystem.eventSystems.indexOf(value);
                         if (index >= 0) {
                             UnityEngine.EventSystems.EventSystem.eventSystems.removeAt(index);
@@ -7839,8 +7102,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#current#set", this )
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#init", this ); }
-
                     this.eventSystems = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.EventSystem)).ctor();
                     this.raycastComparer = UnityEngine.EventSystems.EventSystem.RaycastComparer;
                 }
@@ -7848,8 +7109,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#init", this ); }
             methods: {
                 /*UnityEngine.EventSystems.EventSystem.RaycastComparer:static start.*/
                 RaycastComparer: function (lhs, rhs) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#RaycastComparer", this ); }
-
                     if (UnityEngine.MonoBehaviour.op_Inequality(lhs.module, rhs.module)) {
                         var lhsEventCamera = lhs.module.eventCamera;
                         var rhsEventCamera = rhs.module.eventCamera;
@@ -7925,13 +7184,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#RaycastComparer", th
              */
             sendNavigationEvents: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#sendNavigationEvents#get", this ); }
-
                     return this._sendNavigationEvents;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#sendNavigationEvents#set", this ); }
-
                     this._sendNavigationEvents = value;
                 }
             },
@@ -7946,13 +7201,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#sendNavigationEvents
              */
             pixelDragThreshold: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#pixelDragThreshold#get", this ); }
-
                     return this.dragThreshold;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#pixelDragThreshold#set", this ); }
-
                     this.dragThreshold = value;
                 }
             },
@@ -7968,8 +7219,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#pixelDragThreshold#s
              */
             currentInputModule: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#currentInputModule#get", this ); }
-
                     return this._currentInputModule;
                 }
             },
@@ -7984,13 +7233,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#currentInputModule#g
              */
             firstSelectedGameObject: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#firstSelectedGameObject#get", this ); }
-
                     return this.firstSelected;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#firstSelectedGameObject#set", this ); }
-
                     this.firstSelected = value;
                 }
             },
@@ -8006,15 +7251,11 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#firstSelectedGameObj
              */
             currentSelectedGameObject: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#currentSelectedGameObject#get", this ); }
-
                     return this.currentSelected;
                 }
             },
             lastSelectedGameObject: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#lastSelectedGameObject#get", this ); }
-
                     return null;
                 }
             },
@@ -8030,8 +7271,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#lastSelectedGameObje
              */
             isFocused: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#isFocused#get", this ); }
-
                     return this.hasFocus;
                 }
             },
@@ -8047,15 +7286,11 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#isFocused#get", this
              */
             alreadySelecting: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#alreadySelecting#get", this ); }
-
                     return this.selectionGuard;
                 }
             },
             baseEventDataCache: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#baseEventDataCache#get", this ); }
-
                     if (this.dummyData == null) {
                         this.dummyData = new UnityEngine.EventSystems.BaseEventData(this);
                     }
@@ -8066,16 +7301,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#baseEventDataCache#g
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#init", this ); }
-
                 this.systemInputModules = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.BaseInputModule)).ctor();
                 this._sendNavigationEvents = true;
                 this.dragThreshold = 10;
                 this.hasFocus = true;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.ctor.call(this);
             }
@@ -8092,8 +7323,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#ctor", this ); }
              * @return  {void}
              */
             UpdateModules: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#UpdateModules", this ); }
-
                 this.GetComponents$2(UnityEngine.EventSystems.BaseInputModule, this.systemInputModules);
                 for (var i = this.systemInputModules.Count - 1; i >= 0; i--) {
                     if (UnityEngine.Object.op_Implicit(this.systemInputModules.getItem(i)) && this.systemInputModules.getItem(i).IsActive()) {
@@ -8118,8 +7347,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#UpdateModules", this
              * @return  {void}
              */
             SetSelectedGameObject$1: function (selected, pointer) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#SetSelectedGameObject$1", this ); }
-
                 if (this.selectionGuard) {
                     UnityEngine.Debug.LogError$2(System.String.concat("Attempting to select ", selected) + "while already selecting an object.");
                     return;
@@ -8151,8 +7378,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#SetSelectedGameObjec
              * @return  {void}
              */
             SetSelectedGameObject: function (selected) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#SetSelectedGameObject", this ); }
-
                 this.SetSelectedGameObject$1(selected, this.baseEventDataCache);
             },
             /*UnityEngine.EventSystems.EventSystem.SetSelectedGameObject end.*/
@@ -8170,8 +7395,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#SetSelectedGameObjec
              * @return  {void}
              */
             RaycastAll: function (eventData, raycastResults) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#RaycastAll", this ); }
-
                 raycastResults.clear();
                 var modules = UnityEngine.EventSystems.RaycasterManager.GetRaycasters();
                 for (var i = 0; i < modules.Count; ++i) {
@@ -8198,8 +7421,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#RaycastAll", this );
              * @return  {boolean}
              */
             IsPointerOverGameObject: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#IsPointerOverGameObject", this ); }
-
                 return this.IsPointerOverGameObject$1(UnityEngine.EventSystems.PointerInputModule.kMouseLeftId);
             },
             /*UnityEngine.EventSystems.EventSystem.IsPointerOverGameObject end.*/
@@ -8239,8 +7460,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#IsPointerOverGameObj
              * @return  {boolean}
              */
             IsPointerOverGameObject$1: function (pointerId) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#IsPointerOverGameObject$1", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this._currentInputModule, null)) {
                     return false;
                 }
@@ -8251,8 +7470,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#IsPointerOverGameObj
 
             /*UnityEngine.EventSystems.EventSystem.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 UnityEngine.EventSystems.EventSystem.eventSystems.add(this);
             },
@@ -8260,8 +7477,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#OnEnable", this ); }
 
             /*UnityEngine.EventSystems.EventSystem.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#OnDisable", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(this._currentInputModule, null)) {
                     this._currentInputModule.DeactivateModule();
                     this._currentInputModule = null;
@@ -8275,8 +7490,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#OnDisable", this ); 
 
             /*UnityEngine.EventSystems.EventSystem.TickModules start.*/
             TickModules: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#TickModules", this ); }
-
                 for (var i = 0; i < this.systemInputModules.Count; i++) {
                     if (UnityEngine.MonoBehaviour.op_Inequality(this.systemInputModules.getItem(i), null)) {
                         this.systemInputModules.getItem(i).UpdateModule();
@@ -8287,16 +7500,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#TickModules", this )
 
             /*UnityEngine.EventSystems.EventSystem.OnApplicationFocus start.*/
             OnApplicationFocus: function (hasFocus) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#OnApplicationFocus", this ); }
-
                 this.hasFocus = hasFocus;
             },
             /*UnityEngine.EventSystems.EventSystem.OnApplicationFocus end.*/
 
             /*UnityEngine.EventSystems.EventSystem.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#Update", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(UnityEngine.EventSystems.EventSystem.current, this)) {
                     return;
                 }
@@ -8336,8 +7545,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#Update", this ); }
 
             /*UnityEngine.EventSystems.EventSystem.ChangeEventModule start.*/
             ChangeEventModule: function (module) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#ChangeEventModule", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this._currentInputModule, module)) {
                     return;
                 }
@@ -8356,8 +7563,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#ChangeEventModule", 
 
             /*UnityEngine.EventSystems.EventSystem.toString start.*/
             toString: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#toString", this ); }
-
                 var sb = new System.Text.StringBuilder();
                 sb.appendLine(System.String.concat("<b>Selected:</b>", this.currentSelectedGameObject));
                 sb.appendLine();
@@ -8557,13 +7762,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventSystem#toString", this ); }
              */
             aspectMode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#aspectMode#get", this ); }
-
                     return this.m_AspectMode;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#aspectMode#set", this ); }
-
                     this.m_AspectMode = value;
                 }
             },
@@ -8578,13 +7779,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#aspectMode#set", this );
              */
             aspectRatio: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#aspectRatio#get", this ); }
-
                     return this.m_AspectRatio;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#aspectRatio#set", this ); }
-
                     this.m_AspectRatio = value;
                 }
             },
@@ -8600,8 +7797,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#aspectRatio#set", this )
              */
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#rectTransform#get", this ); }
-
                     if (UnityEngine.Component.op_Equality(this.m_Rect, null)) {
                         this.m_Rect = this.GetComponent(UnityEngine.RectTransform);
                     }
@@ -8612,8 +7807,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#rectTransform#get", this
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#init", this ); }
-
                 this.m_AspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.None;
                 this.m_AspectRatio = 1.0;
             }
@@ -8630,8 +7823,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#init", this ); }
              * @return  {void}
              */
             UpdateRect: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#UpdateRect", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -8683,8 +7874,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#UpdateRect", this ); }
              * @return  {number}            The size delta to produce size.
              */
             GetSizeDeltaToProduceSize: function (size, axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#GetSizeDeltaToProduceSize", this ); }
-
                 return size - this.GetParentSize().getitem(axis) * (this.rectTransform.anchorMax.getitem(axis) - this.rectTransform.anchorMin.getitem(axis));
             },
             /*UnityEngine.UI.AspectRatioFitter.GetSizeDeltaToProduceSize end.*/
@@ -8700,8 +7889,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#GetSizeDeltaToProduceSiz
              * @return  {UnityEngine.Vector2}        The parent size.
              */
             GetParentSize: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#GetParentSize", this ); }
-
                 var parent = Bridge.as(this.rectTransform.parent, UnityEngine.RectTransform);
 
                 if (!UnityEngine.Object.op_Implicit(parent)) {
@@ -8724,8 +7911,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#GetParentSize", this ); 
              * @return  {void}
              */
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 this.SetDirty();
             },
@@ -8742,8 +7927,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#OnEnable", this ); }
              * @return  {void}
              */
             SetDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#SetDirty", this ); }
-
                 this.UpdateRect();
             },
             /*UnityEngine.UI.AspectRatioFitter.SetDirty end.*/
@@ -8760,8 +7943,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#SetDirty", this ); }
              * @return  {void}
              */
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#OnRectTransformDimensionsChange", this ); }
-
                 this.UpdateRect();
             },
             /*UnityEngine.UI.AspectRatioFitter.OnRectTransformDimensionsChange end.*/
@@ -8790,8 +7971,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.AspectRatioFitter#OnRectTransformDimension
              */
             graphic: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#graphic#get", this ); }
-
                     if (UnityEngine.MonoBehaviour.op_Equality(this.m_Graphic, null)) {
                         this.m_Graphic = this.GetComponent(UnityEngine.UI.Graphic);
                     }
@@ -8804,8 +7983,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#graphic#get", this ); }
         methods: {
             /*UnityEngine.UI.BaseMeshEffect.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
                     this.graphic.SetVerticesDirty();
@@ -8815,8 +7992,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#OnEnable", this ); }
 
             /*UnityEngine.UI.BaseMeshEffect.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#OnDisable", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
                     this.graphic.SetVerticesDirty();
                 }
@@ -8837,8 +8012,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#OnDisable", this ); }
              * @return  {void}
              */
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#OnDidApplyAnimationProperties", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
                     this.graphic.SetVerticesDirty();
                 }
@@ -8859,8 +8032,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#OnDidApplyAnimationProperti
              * @return  {void}
              */
             ModifyMesh: function (mesh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#ModifyMesh", this ); }
-
                 var vh = new UnityEngine.UI.VertexHelper.$ctor1(mesh);
                 try {
                     this.ModifyMesh$1(vh);
@@ -8943,13 +8114,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.BaseMeshEffect#ModifyMesh", this ); }
              */
             uiScaleMode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#uiScaleMode#get", this ); }
-
                     return this.m_UiScaleMode;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#uiScaleMode#set", this ); }
-
                     this.m_UiScaleMode = value;
                     this.UpdateScreenMatchMode();
                 }
@@ -8965,13 +8132,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#uiScaleMode#set", this ); }
              */
             screenMatchMode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#screenMatchMode#get", this ); }
-
                     return this.m_ScreenMatchMode;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#screenMatchMode#set", this ); }
-
                     this.m_ScreenMatchMode = value;
                     this.UpdateScreenMatchMode();
                 }
@@ -8987,13 +8150,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#screenMatchMode#set", this );
              */
             referenceResolution: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#referenceResolution#get", this ); }
-
                     return this.m_ReferenceResolution.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#referenceResolution#set", this ); }
-
                     this.m_ReferenceResolution = value.$clone();
                     this.handle.entity.screen.referenceResolution = value.$clone();
                 }
@@ -9009,13 +8168,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#referenceResolution#set", thi
              */
             scaleFactor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#scaleFactor#get", this ); }
-
                     return this.handle.entity.screen.scale;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#scaleFactor#set", this ); }
-
                     this.m_ScaleFactor = value;
                     this.handle.entity.screen.scaleFactor = value;
                 }
@@ -9031,13 +8186,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#scaleFactor#set", this ); }
              */
             matchWidthOrHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#matchWidthOrHeight#get", this ); }
-
                     return this.m_MatchWidthOrHeight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#matchWidthOrHeight#set", this ); }
-
                     this.m_MatchWidthOrHeight = value;
                     this.handle.entity.screen.scaleBlend = this.m_ScreenMatchMode === UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight ? value : 0;
                 }
@@ -9053,13 +8204,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#matchWidthOrHeight#set", this
              */
             referencePixelsPerUnit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#referencePixelsPerUnit#get", this ); }
-
                     return this.m_ReferencePixelsPerUnit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#referencePixelsPerUnit#set", this ); }
-
                     this.m_ReferencePixelsPerUnit = value;
                     this.handle.entity.screen.referencePixelsPerUnit = value;
                 }
@@ -9067,8 +8214,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#referencePixelsPerUnit#set", 
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#init", this ); }
-
                 this.m_ReferenceResolution = new UnityEngine.Vector2();
                 this.m_ReferenceResolution = pc.Vec2.ZERO.clone();
                 this.m_ScaleFactor = 1;
@@ -9089,8 +8234,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#init", this ); }
              * @return  {void}
              */
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#Awake", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.Awake.call(this);
 
                 this.handle.entity.screen.referenceResolution = this.m_ReferenceResolution.$clone();
@@ -9115,8 +8258,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#Awake", this ); }
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#ConfigureForEntity", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.ConfigureForEntity.call(this, entity);
                 this.entity.element["__UnityEngine.UI.CanvasScaler"] = this;
             },
@@ -9133,8 +8274,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#ConfigureForEntity", this ); 
              * @return  {void}
              */
             HandleScaleWithScreenSize: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#HandleScaleWithScreenSize", this ); }
-
                 throw new System.NotImplementedException.ctor();
             },
             /*UnityEngine.UI.CanvasScaler.HandleScaleWithScreenSize end.*/
@@ -9150,8 +8289,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#HandleScaleWithScreenSize", t
              * @return  {void}
              */
             UpdateScreenMatchMode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#UpdateScreenMatchMode", this ); }
-
                 if (this.m_UiScaleMode !== UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize) {
                     this.handle.entity.screen.scaleMode = pc.ScreenComponent.SCALEMODE_NONE;
                     return;
@@ -9203,9 +8340,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CanvasScaler#UpdateScreenMatchMode", this 
         $kind: 4,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#getDefaultValue", this ); }
- return new UnityEngine.UI.CoroutineTween.ColorTween(); }
+                getDefaultValue: function () { return new UnityEngine.UI.CoroutineTween.ColorTween(); }
             }
         },
         fields: {
@@ -9219,61 +8354,41 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#getDefaultValue"
         props: {
             startColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#startColor#get", this ); }
-
                     return this.m_StartColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#startColor#set", this ); }
-
                     this.m_StartColor = value.$clone();
                 }
             },
             targetColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#targetColor#get", this ); }
-
                     return this.m_TargetColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#targetColor#set", this ); }
-
                     this.m_TargetColor = value.$clone();
                 }
             },
             tweenMode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#tweenMode#get", this ); }
-
                     return this.m_TweenMode;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#tweenMode#set", this ); }
-
                     this.m_TweenMode = value;
                 }
             },
             duration: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#duration#get", this ); }
-
                     return this.m_Duration;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#duration#set", this ); }
-
                     this.m_Duration = value;
                 }
             },
             ignoreTimeScale: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#ignoreTimeScale#get", this ); }
-
                     return this.m_IgnoreTimeScale;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#ignoreTimeScale#set", this ); }
-
                     this.m_IgnoreTimeScale = value;
                 }
             }
@@ -9286,22 +8401,16 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#ignoreTimeScale#
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#init", this ); }
-
                 this.m_StartColor = new UnityEngine.Color();
                 this.m_TargetColor = new UnityEngine.Color();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*UnityEngine.UI.CoroutineTween.ColorTween.TweenValue start.*/
             TweenValue: function (floatPercentage) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#TweenValue", this ); }
-
                 if (!this.ValidTarget()) {
                     return;
                 }
@@ -9321,8 +8430,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#TweenValue", thi
 
             /*UnityEngine.UI.CoroutineTween.ColorTween.AddOnChangedCallback start.*/
             AddOnChangedCallback: function (callback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#AddOnChangedCallback", this ); }
-
                 if (this.m_Target == null) {
                     this.m_Target = new UnityEngine.UI.CoroutineTween.ColorTween.ColorTweenCallback();
                 }
@@ -9333,45 +8440,33 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#AddOnChangedCall
 
             /*UnityEngine.UI.CoroutineTween.ColorTween.GetIgnoreTimescale start.*/
             GetIgnoreTimescale: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#GetIgnoreTimescale", this ); }
-
                 return this.m_IgnoreTimeScale;
             },
             /*UnityEngine.UI.CoroutineTween.ColorTween.GetIgnoreTimescale end.*/
 
             /*UnityEngine.UI.CoroutineTween.ColorTween.GetDuration start.*/
             GetDuration: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#GetDuration", this ); }
-
                 return this.m_Duration;
             },
             /*UnityEngine.UI.CoroutineTween.ColorTween.GetDuration end.*/
 
             /*UnityEngine.UI.CoroutineTween.ColorTween.ValidTarget start.*/
             ValidTarget: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#ValidTarget", this ); }
-
                 return this.m_Target != null;
             },
             /*UnityEngine.UI.CoroutineTween.ColorTween.ValidTarget end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#getHashCode", this ); }
-
                 var h = Bridge.addHash([3571724826, this.m_Target, this.m_StartColor, this.m_TargetColor, this.m_TweenMode, this.m_Duration, this.m_IgnoreTimeScale]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#equals", this ); }
-
                 if (!Bridge.is(o, UnityEngine.UI.CoroutineTween.ColorTween)) {
                     return false;
                 }
                 return Bridge.equals(this.m_Target, o.m_Target) && Bridge.equals(this.m_StartColor, o.m_StartColor) && Bridge.equals(this.m_TargetColor, o.m_TargetColor) && Bridge.equals(this.m_TweenMode, o.m_TweenMode) && Bridge.equals(this.m_Duration, o.m_Duration) && Bridge.equals(this.m_IgnoreTimeScale, o.m_IgnoreTimeScale);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#$clone", this ); }
-
                 var s = to || new UnityEngine.UI.CoroutineTween.ColorTween();
                 s.m_Target = this.m_Target;
                 s.m_StartColor = this.m_StartColor.$clone();
@@ -9391,9 +8486,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.ColorTween#$clone", this );
         $kind: 4,
         statics: {
             methods: {
-                getDefaultValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#getDefaultValue", this ); }
- return new UnityEngine.UI.CoroutineTween.FloatTween(); }
+                getDefaultValue: function () { return new UnityEngine.UI.CoroutineTween.FloatTween(); }
             }
         },
         fields: {
@@ -9406,49 +8499,33 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#getDefaultValue"
         props: {
             startValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#startValue#get", this ); }
-
                     return this.m_StartValue;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#startValue#set", this ); }
-
                     this.m_StartValue = value;
                 }
             },
             targetValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#targetValue#get", this ); }
-
                     return this.m_TargetValue;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#targetValue#set", this ); }
-
                     this.m_TargetValue = value;
                 }
             },
             duration: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#duration#get", this ); }
-
                     return this.m_Duration;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#duration#set", this ); }
-
                     this.m_Duration = value;
                 }
             },
             ignoreTimeScale: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#ignoreTimeScale#get", this ); }
-
                     return this.m_IgnoreTimeScale;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#ignoreTimeScale#set", this ); }
-
                     this.m_IgnoreTimeScale = value;
                 }
             }
@@ -9461,16 +8538,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#ignoreTimeScale#
         ],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#ctor", this ); }
-
                 this.$initialize();
             }
         },
         methods: {
             /*UnityEngine.UI.CoroutineTween.FloatTween.TweenValue start.*/
             TweenValue: function (floatPercentage) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#TweenValue", this ); }
-
                 if (!this.ValidTarget()) {
                     return;
                 }
@@ -9481,8 +8554,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#TweenValue", thi
 
             /*UnityEngine.UI.CoroutineTween.FloatTween.AddOnChangedCallback start.*/
             AddOnChangedCallback: function (callback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#AddOnChangedCallback", this ); }
-
                 if (this.m_Target == null) {
                     this.m_Target = new UnityEngine.UI.CoroutineTween.FloatTween.FloatTweenCallback();
                 }
@@ -9493,45 +8564,33 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#AddOnChangedCall
 
             /*UnityEngine.UI.CoroutineTween.FloatTween.GetIgnoreTimescale start.*/
             GetIgnoreTimescale: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#GetIgnoreTimescale", this ); }
-
                 return this.m_IgnoreTimeScale;
             },
             /*UnityEngine.UI.CoroutineTween.FloatTween.GetIgnoreTimescale end.*/
 
             /*UnityEngine.UI.CoroutineTween.FloatTween.GetDuration start.*/
             GetDuration: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#GetDuration", this ); }
-
                 return this.m_Duration;
             },
             /*UnityEngine.UI.CoroutineTween.FloatTween.GetDuration end.*/
 
             /*UnityEngine.UI.CoroutineTween.FloatTween.ValidTarget start.*/
             ValidTarget: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#ValidTarget", this ); }
-
                 return this.m_Target != null;
             },
             /*UnityEngine.UI.CoroutineTween.FloatTween.ValidTarget end.*/
 
             getHashCode: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#getHashCode", this ); }
-
                 var h = Bridge.addHash([3337039647, this.m_Target, this.m_StartValue, this.m_TargetValue, this.m_Duration, this.m_IgnoreTimeScale]);
                 return h;
             },
             equals: function (o) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#equals", this ); }
-
                 if (!Bridge.is(o, UnityEngine.UI.CoroutineTween.FloatTween)) {
                     return false;
                 }
                 return Bridge.equals(this.m_Target, o.m_Target) && Bridge.equals(this.m_StartValue, o.m_StartValue) && Bridge.equals(this.m_TargetValue, o.m_TargetValue) && Bridge.equals(this.m_Duration, o.m_Duration) && Bridge.equals(this.m_IgnoreTimeScale, o.m_IgnoreTimeScale);
             },
             $clone: function (to) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#$clone", this ); }
-
                 var s = to || new UnityEngine.UI.CoroutineTween.FloatTween();
                 s.m_Target = this.m_Target;
                 s.m_StartValue = this.m_StartValue;
@@ -9550,8 +8609,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.FloatTween#$clone", this );
             methods: {
                 /*UnityEngine.UI.CoroutineTween.TweenRunner$1.Start:static start.*/
                 Start: function (tweenInfo) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.TweenRunner$1#Start", this ); }
-
                     var $step = 0,
                         $jumpFromFinally,
                         $returnValue,
@@ -9628,16 +8685,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.TweenRunner$1#Start", this 
         methods: {
             /*UnityEngine.UI.CoroutineTween.TweenRunner$1.Init start.*/
             Init: function (coroutineContainer) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.TweenRunner$1#Init", this ); }
-
                 this.m_CoroutineContainer = coroutineContainer;
             },
             /*UnityEngine.UI.CoroutineTween.TweenRunner$1.Init end.*/
 
             /*UnityEngine.UI.CoroutineTween.TweenRunner$1.StartTween start.*/
             StartTween: function (info) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.TweenRunner$1#StartTween", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.m_CoroutineContainer, null)) {
                     UnityEngine.Debug.LogWarning$1("Coroutine container not configured... did you forget to call Init?");
                     return;
@@ -9657,8 +8710,6 @@ Bridge.rValue(                    info).UnityEngine$UI$CoroutineTween$ITweenValu
 
             /*UnityEngine.UI.CoroutineTween.TweenRunner$1.StopTween start.*/
             StopTween: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.TweenRunner$1#StopTween", this ); }
-
                 if (this.m_Tween != null) {
                     this.m_CoroutineContainer.StopCoroutine(this.m_Tween);
                     this.m_Tween = null;
@@ -9701,8 +8752,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.CoroutineTween.TweenRunner$1#StopTween", t
                  */
                 defaultGraphicMaterial: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#defaultGraphicMaterial#get", this ); }
-
                         if (this.s_DefaultUI === null) {
                             UnityEngine.UI.Graphic.s_DefaultUI = UnityEngine.Canvas.GetDefaultCanvasMaterial();
                         }
@@ -9713,8 +8762,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#defaultGraphicMaterial#get", this 
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#init", this ); }
-
                     this.s_DefaultUI = null;
                     this.s_WhiteTexture = null;
                     this.s_VertexHelper = new UnityEngine.UI.VertexHelper.ctor();
@@ -9723,8 +8770,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#init", this ); }
             methods: {
                 /*UnityEngine.UI.Graphic.CreateColorFromAlpha:static start.*/
                 CreateColorFromAlpha: function (alpha) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CreateColorFromAlpha", this ); }
-
                     var black = new pc.Color( 0, 0, 0, 1 );
                     black.a = alpha;
                     return black.$clone();
@@ -9781,8 +8826,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CreateColorFromAlpha", this ); }
              */
             canvas: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#canvas#get", this ); }
-
                     return UnityEngine.Object.FromHandle(UnityEngine.Canvas, this.handle.entity.element._nearestScreen);
                 }
             },
@@ -9798,8 +8841,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#canvas#get", this ); }
              */
             materialForRendering: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#materialForRendering#get", this ); }
-
                     var modifiedMaterial = this.material;
 
                     
@@ -9828,8 +8869,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#materialForRendering#get", this );
              */
             defaultMaterial: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#defaultMaterial#get", this ); }
-
                     return UnityEngine.UI.Graphic.defaultGraphicMaterial;
                 }
             },
@@ -9845,8 +8884,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#defaultMaterial#get", this ); }
              */
             canvasRenderer: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#canvasRenderer#get", this ); }
-
                     if (this.m_CanvasRenderer === null) {
                         this.m_CanvasRenderer = this.GetComponent(UnityEngine.CanvasRenderer);
                     }
@@ -9865,13 +8902,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#canvasRenderer#get", this ); }
              */
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#rectTransform#get", this ); }
-
                     return UnityEngine.Object.FromHandle(UnityEngine.RectTransform, this.handle.entity);
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#rectTransform#set", this ); }
-
                     throw new System.NotImplementedException.ctor();
                 }
             },
@@ -9887,8 +8920,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#rectTransform#set", this ); }
              */
             mainTexture: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#mainTexture#get", this ); }
-
                     return this.defaultMaterial.mainTexture;
                 }
             },
@@ -9915,8 +8946,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#mainTexture#get", this ); }
              */
             depth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#depth#get", this ); }
-
                     return this.canvasRenderer.absoluteDepth;
                 }
             },
@@ -9931,13 +8960,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#depth#get", this ); }
              */
             material: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#material#get", this ); }
-
                     return this.m_Material != null ? this.m_Material : this.defaultMaterial;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#material#set", this ); }
-
                     if (Bridge.referenceEquals(this.m_Material, value)) {
                         return;
                     }
@@ -9958,13 +8983,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#material#set", this ); }
              */
             raycastTarget: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#raycastTarget#get", this ); }
-
                     return this.m_RaycastTarget && this.groupBlocksRaycasts;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#raycastTarget#set", this ); }
-
                     this.m_RaycastTarget = value;
                 }
             },
@@ -9979,13 +9000,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#raycastTarget#set", this ); }
              */
             color: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#color#get", this ); }
-
                     return pc.QualitySettings.instance.activeColorSpace === UnityEngine.ColorSpace.Linear ? this.m_Color.gamma().$clone() : this.m_Color.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#color#set", this ); }
-
                     if (pc.QualitySettings.instance.activeColorSpace === UnityEngine.ColorSpace.Linear) {
                         value = value.linear().$clone();
                     }
@@ -10008,8 +9025,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#color#set", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#init", this ); }
-
                 this.m_Color = new UnityEngine.Color();
                 this.lastSetColor = new UnityEngine.Color();
                 this.m_VertsDirty = false;
@@ -10029,8 +9044,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#init", this ); }
              * @return  {void}
              */
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.$ctor1.call(this, null);
                 if (this.m_ColorTweenRunner == null) {
@@ -10051,8 +9064,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#ctor", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.$ctor1.call(this, handle);
                 if (this.m_ColorTweenRunner == null) {
@@ -10066,16 +9077,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#$ctor1", this ); }
         methods: {
             /*UnityEngine.UI.Graphic.AssignDefaultFont start.*/
             AssignDefaultFont: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#AssignDefaultFont", this ); }
-
                 UnityEngine.Debug.LogWarning$1("Not Implement In Luna");
             },
             /*UnityEngine.UI.Graphic.AssignDefaultFont end.*/
 
             /*UnityEngine.UI.Graphic.Awake start.*/
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#Awake", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.Awake.call(this);
                 var isImageOrText = !!( this.entity.element._image || this.entity.element._text );
                 if (isImageOrText) {
@@ -10091,8 +9098,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#Awake", this ); }
 
             /*UnityEngine.UI.Graphic.OnAfterDeserialize start.*/
             OnAfterDeserialize: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnAfterDeserialize", this ); }
-
                 if (pc.QualitySettings.instance.activeColorSpace === UnityEngine.ColorSpace.Linear) {
                     this.m_Color = this.m_Color.linear().$clone();
                 }
@@ -10100,9 +9105,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnAfterDeserialize", this ); }
             /*UnityEngine.UI.Graphic.OnAfterDeserialize end.*/
 
             /*UnityEngine.UI.Graphic.OnBeforeSerialize start.*/
-            OnBeforeSerialize: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnBeforeSerialize", this ); }
- },
+            OnBeforeSerialize: function () { },
             /*UnityEngine.UI.Graphic.OnBeforeSerialize end.*/
 
             /*UnityEngine.UI.Graphic.SetNativeSize start.*/
@@ -10116,8 +9119,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnBeforeSerialize", this ); }
              * @return  {void}
              */
             SetNativeSize: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetNativeSize", this ); }
-
                 UnityEngine.Debug.LogWarning$1("Not Implemented In Luna");
                 //throw new NotImplementedException();
             },
@@ -10135,8 +9136,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetNativeSize", this ); }
              * @return  {void}
              */
             OnPopulateMesh: function (vh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnPopulateMesh", this ); }
-
                 // we skip this method in UpdateGeometry - but use that as default method for derived types
                 var pixelAdjustedRect = this.GetPixelAdjustedRect();
                 var vector4 = new pc.Vec4( pixelAdjustedRect.x, pixelAdjustedRect.y, pixelAdjustedRect.x + pixelAdjustedRect.width, pixelAdjustedRect.y + pixelAdjustedRect.height );
@@ -10162,8 +9161,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnPopulateMesh", this ); }
              * @return  {void}
              */
             SetMaterialDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetMaterialDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -10188,8 +9185,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetMaterialDirty", this ); }
              * @return  {void}
              */
             SetAllDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetAllDirty", this ); }
-
                 // Optimization: Graphic layout doesn't need recalculation if
                 // the underlying Sprite is the same size with the same texture.
                 // (e.g. Sprite sheet texture animation)
@@ -10212,8 +9207,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetAllDirty", this ); }
 
             /*UnityEngine.UI.Graphic.Rebuild start.*/
             Rebuild: function (update) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#Rebuild", this ); }
-
                 if (UnityEngine.Component.op_Equality(this.canvasRenderer, null) || this.canvasRenderer.cull) {
                     return;
                 }
@@ -10248,8 +9241,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#Rebuild", this ); }
              * @return  {UnityEngine.Rect}        The pixel adjusted rect.
              */
             GetPixelAdjustedRect: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#GetPixelAdjustedRect", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.canvas) || this.canvas.renderMode === UnityEngine.RenderMode.WorldSpace || this.canvas.scaleFactor === 0.0 || !this.canvas.pixelPerfect) {
                     return this.rectTransform.rect.$clone();
                 } else {
@@ -10269,9 +9260,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#GetPixelAdjustedRect", this ); }
              * @param   {UnityEngine.EventSystems.BaseEventData}    eventData    Event data.
              * @return  {void}
              */
-            OnSelect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnSelect", this ); }
- },
+            OnSelect: function (eventData) { },
             /*UnityEngine.UI.Graphic.OnSelect end.*/
 
             /*UnityEngine.UI.Graphic.OnDeselect start.*/
@@ -10285,9 +9274,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnSelect", this ); }
              * @param   {UnityEngine.EventSystems.BaseEventData}    eventData    Event data.
              * @return  {void}
              */
-            OnDeselect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnDeselect", this ); }
- },
+            OnDeselect: function (eventData) { },
             /*UnityEngine.UI.Graphic.OnDeselect end.*/
 
             /*UnityEngine.UI.Graphic.OnSubmit start.*/
@@ -10301,9 +9288,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnDeselect", this ); }
              * @param   {UnityEngine.EventSystems.BaseEventData}    eventData    Event data.
              * @return  {void}
              */
-            OnSubmit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnSubmit", this ); }
- },
+            OnSubmit: function (eventData) { },
             /*UnityEngine.UI.Graphic.OnSubmit end.*/
 
             /*UnityEngine.UI.Graphic.OnMove start.*/
@@ -10317,9 +9302,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnSubmit", this ); }
              * @param   {UnityEngine.EventSystems.AxisEventData}    eventData    Event data.
              * @return  {void}
              */
-            OnMove: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnMove", this ); }
- },
+            OnMove: function (eventData) { },
             /*UnityEngine.UI.Graphic.OnMove end.*/
 
             /*UnityEngine.UI.Graphic.RegisterDirtyVerticesCallback start.*/
@@ -10334,8 +9317,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnMove", this ); }
              * @return  {void}
              */
             RegisterDirtyVerticesCallback: function (action) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#RegisterDirtyVerticesCallback", this ); }
-
                 this.m_OnDirtyVertsCallback = Bridge.fn.combine(this.m_OnDirtyVertsCallback, action);
             },
             /*UnityEngine.UI.Graphic.RegisterDirtyVerticesCallback end.*/
@@ -10352,8 +9333,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#RegisterDirtyVerticesCallback", th
              * @return  {void}
              */
             UnregisterDirtyVerticesCallback: function (action) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UnregisterDirtyVerticesCallback", this ); }
-
                 this.m_OnDirtyVertsCallback = Bridge.fn.remove(this.m_OnDirtyVertsCallback, action);
             },
             /*UnityEngine.UI.Graphic.UnregisterDirtyVerticesCallback end.*/
@@ -10370,8 +9349,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UnregisterDirtyVerticesCallback", 
              * @return  {void}
              */
             RegisterDirtyMaterialCallback: function (action) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#RegisterDirtyMaterialCallback", this ); }
-
                 this.m_OnDirtyMaterialCallback = Bridge.fn.combine(this.m_OnDirtyMaterialCallback, action);
             },
             /*UnityEngine.UI.Graphic.RegisterDirtyMaterialCallback end.*/
@@ -10388,8 +9365,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#RegisterDirtyMaterialCallback", th
              * @return  {void}
              */
             UnregisterDirtyMaterialCallback: function (action) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UnregisterDirtyMaterialCallback", this ); }
-
                 this.m_OnDirtyMaterialCallback = Bridge.fn.remove(this.m_OnDirtyMaterialCallback, action);
             },
             /*UnityEngine.UI.Graphic.UnregisterDirtyMaterialCallback end.*/
@@ -10407,8 +9382,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UnregisterDirtyMaterialCallback", 
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#ConfigureForEntity", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.ConfigureForEntity.call(this, entity);
                 entity.element["UnityEngine.UI.Graphic"] = this;
             },
@@ -10428,8 +9401,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#ConfigureForEntity", this ); }
              * @return  {void}
              */
             CrossFadeAlpha: function (alpha, duration, ignoreTimeScale) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CrossFadeAlpha", this ); }
-
                 this.CrossFadeColor$1(UnityEngine.UI.Graphic.CreateColorFromAlpha(alpha), duration, ignoreTimeScale, true, false);
             },
             /*UnityEngine.UI.Graphic.CrossFadeAlpha end.*/
@@ -10449,16 +9420,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CrossFadeAlpha", this ); }
              * @return  {void}
              */
             CrossFadeColor: function (targetColor, duration, ignoreTimeScale, useAlpha) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CrossFadeColor", this ); }
-
                 this.CrossFadeColor$1(targetColor.$clone(), duration, ignoreTimeScale, useAlpha, true);
             },
             /*UnityEngine.UI.Graphic.CrossFadeColor end.*/
 
             /*UnityEngine.UI.Graphic.CrossFadeColor$1 start.*/
             CrossFadeColor$1: function (targetColor, duration, ignoreTimeScale, useAlpha, useRGB) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CrossFadeColor$1", this ); }
-
                 var $t;
                 if (UnityEngine.Component.op_Equality(this.canvasRenderer, null) || (!useRGB && !useAlpha)) {
                     return;
@@ -10489,8 +9456,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#CrossFadeColor$1", this ); }
              * @return  {void}
              */
             SetLayoutDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetLayoutDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -10514,8 +9479,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetLayoutDirty", this ); }
              * @return  {void}
              */
             SetVerticesDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetVerticesDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -10540,8 +9503,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#SetVerticesDirty", this ); }
              * @return  {void}
              */
             UpdateGeometry: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UpdateGeometry", this ); }
-
                 this.handle.entity.element.setVerticesDirty();
                 
                 var modifyMeshMethods = this.gameObject.handle._magicMethods ? this.gameObject.handle._magicMethods[ 'UnityEngine$UI$IMeshModifier$ModifyMesh$1' ] : null;
@@ -10592,8 +9553,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UpdateGeometry", this ); }
              * @return  {void}
              */
             UpdateMaterial: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UpdateMaterial", this ); }
-
                 this.canvasRenderer.materialCount = 1;
                 this.canvasRenderer.SetMaterial(this.materialForRendering, 0);
                 this.canvasRenderer.SetTexture(this.mainTexture);
@@ -10612,8 +9571,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#UpdateMaterial", this ); }
              * @return  {void}
              */
             OnCanvasGroupChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnCanvasGroupChanged", this ); }
-
                 this.groupBlocksRaycasts = UnityEngine.CanvasGroup.ExtractBlocksRaycast(this.handle.entity.element._canvasGroups);
                 this.SetVerticesDirty();
             },
@@ -10632,8 +9589,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnCanvasGroupChanged", this ); }
              * @return  {boolean}                               True if the provided point is a valid location for GraphicRaycaster raycasts.
              */
             Raycast: function (screenPoint, eventCamera) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#Raycast", this ); }
-
                 
                 if (!this.isActiveAndEnabled) {
                     return false;
@@ -10688,15 +9643,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#Raycast", this ); }
             /*UnityEngine.UI.Graphic.Raycast end.*/
 
             /*UnityEngine.UI.Graphic.LayoutComplete start.*/
-            LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#LayoutComplete", this ); }
- },
+            LayoutComplete: function () { },
             /*UnityEngine.UI.Graphic.LayoutComplete end.*/
 
             /*UnityEngine.UI.Graphic.GraphicUpdateComplete start.*/
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.Graphic.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.Graphic.OnRectTransformDimensionsChange start.*/
@@ -10711,8 +9662,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#GraphicUpdateComplete", this ); }
              * @return  {void}
              */
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnRectTransformDimensionsChange", this ); }
-
                 if (this.gameObject.activeInHierarchy) {
                     // prevent double dirtying...
                     if (UnityEngine.UI.CanvasUpdateRegistry.IsRebuildingLayout()) {
@@ -10727,8 +9676,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnRectTransformDimensionsChange", 
 
             /*UnityEngine.UI.Graphic.OnDidApplyAnimationProperties start.*/
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnDidApplyAnimationProperties", this ); }
-
                 // [EN-1288] Graphic.OnDidApplyAnimationProperty check all fields update. Check called every frame by animator, even if rect is not changed
                 // SetAllDirty();
                 if (!this.lastSetColor.strictEquals( this.m_Color )) {
@@ -10751,8 +9698,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnDidApplyAnimationProperties", th
              * @return  {void}
              */
             OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnTransformParentChanged", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnTransformParentChanged.call(this);
 
                 if (!this.IsActive()) {
@@ -10766,8 +9711,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnTransformParentChanged", this );
 
             /*UnityEngine.UI.Graphic.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 UnityEngine.UI.GraphicRegistry.RegisterGraphicForCanvas(this.canvas, this);
                 this.SetAllDirty();
@@ -10776,8 +9719,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnEnable", this ); }
 
             /*UnityEngine.UI.Graphic.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnDisable", this ); }
-
                 UnityEngine.UI.GraphicRegistry.UnregisterGraphicForCanvas(this.canvas, this);
                 UnityEngine.UI.CanvasUpdateRegistry.UnRegisterCanvasElementForRebuild(this);
 
@@ -10800,8 +9741,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnDisable", this ); }
              * @return  {void}
              */
             OnCanvasChanged: function (previousCanvas, newCanvas) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnCanvasChanged", this ); }
-
                 UnityEngine.UI.GraphicRegistry.UnregisterGraphicForCanvas(previousCanvas, this);
                 UnityEngine.UI.GraphicRegistry.RegisterGraphicForCanvas(newCanvas, this);
 
@@ -10821,8 +9760,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#OnCanvasChanged", this ); }
              * @return  {UnityEngine.Vector2}             Pixel perfect adjusted point.
              */
             PixelAdjustPoint: function (point) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#PixelAdjustPoint", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.canvas) || this.canvas.renderMode === UnityEngine.RenderMode.WorldSpace || this.canvas.scaleFactor === 0.0 || !this.canvas.pixelPerfect) {
                     return point.$clone();
                 } else {
@@ -10869,13 +9806,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Graphic#PixelAdjustPoint", this ); }
         props: {
             minWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#minWidth#get", this ); }
-
                     return this.m_MinWidth;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#minWidth#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_MinWidth"), value)) {
                         this.SetDirty();
                     }
@@ -10883,13 +9816,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#minWidth#set", this ); }
             },
             minHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#minHeight#get", this ); }
-
                     return this.m_MinHeight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#minHeight#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_MinHeight"), value)) {
                         this.SetDirty();
                     }
@@ -10897,13 +9826,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#minHeight#set", this ); }
             },
             preferredWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#preferredWidth#get", this ); }
-
                     return this.m_PreferredWidth;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#preferredWidth#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_PreferredWidth"), value)) {
                         this.SetDirty();
                     }
@@ -10911,13 +9836,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#preferredWidth#set", this );
             },
             preferredHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#preferredHeight#get", this ); }
-
                     return this.m_PreferredHeight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#preferredHeight#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_PreferredHeight"), value)) {
                         this.SetDirty();
                     }
@@ -10925,13 +9846,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#preferredHeight#set", this )
             },
             flexibleWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#flexibleWidth#get", this ); }
-
                     return this.m_FlexibleWidth;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#flexibleWidth#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_FlexibleWidth"), value)) {
                         this.SetDirty();
                     }
@@ -10939,13 +9856,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#flexibleWidth#set", this ); 
             },
             flexibleHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#flexibleHeight#get", this ); }
-
                     return this.m_FlexibleHeight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#flexibleHeight#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_FlexibleHeight"), value)) {
                         this.SetDirty();
                     }
@@ -10953,20 +9866,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#flexibleHeight#set", this );
             },
             layoutPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#layoutPriority#get", this ); }
-
                     return 1;
                 }
             },
             ignoreLayout: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#ignoreLayout#get", this ); }
-
                     return this.m_IgnoreLayout;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#ignoreLayout#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Boolean, Bridge.ref(this, "m_IgnoreLayout"), value)) {
                         this.SetDirty();
                     }
@@ -10987,8 +9894,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#ignoreLayout#set", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#init", this ); }
-
                 this.m_FlexibleHeight = -1;
                 this.m_FlexibleWidth = -1;
                 this.m_MinHeight = -1;
@@ -11000,8 +9905,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#init", this ); }
         methods: {
             /*UnityEngine.UI.LayoutElement.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 this.SetDirty();
             },
@@ -11009,8 +9912,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#OnEnable", this ); }
 
             /*UnityEngine.UI.LayoutElement.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#OnDisable", this ); }
-
                 this.SetDirty();
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnDisable.call(this);
             },
@@ -11018,36 +9919,26 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#OnDisable", this ); }
 
             /*UnityEngine.UI.LayoutElement.OnDidApplyAnimationProperties start.*/
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#OnDidApplyAnimationProperties", this ); }
-
                 this.SetDirty();
             },
             /*UnityEngine.UI.LayoutElement.OnDidApplyAnimationProperties end.*/
 
             /*UnityEngine.UI.LayoutElement.OnTransformParentChanged start.*/
             OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#OnTransformParentChanged", this ); }
-
                 this.SetDirty();
             },
             /*UnityEngine.UI.LayoutElement.OnTransformParentChanged end.*/
 
             /*UnityEngine.UI.LayoutElement.CalculateLayoutInputHorizontal start.*/
-            CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#CalculateLayoutInputHorizontal", this ); }
- },
+            CalculateLayoutInputHorizontal: function () { },
             /*UnityEngine.UI.LayoutElement.CalculateLayoutInputHorizontal end.*/
 
             /*UnityEngine.UI.LayoutElement.CalculateLayoutInputVertical start.*/
-            CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#CalculateLayoutInputVertical", this ); }
- },
+            CalculateLayoutInputVertical: function () { },
             /*UnityEngine.UI.LayoutElement.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.LayoutElement.SetDirty start.*/
             SetDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#SetDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -11078,8 +9969,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutElement#SetDirty", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#init", this ); }
-
                     this.rebuilderPool = System.Array.init(0, null, UnityEngine.UI.LayoutRebuilder);
                 }
             },
@@ -11096,8 +9985,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#init", this ); }
                  * @return  {void}
                  */
                 MarkLayoutForRebuild: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#MarkLayoutForRebuild", this ); }
-
                     // check that the recttransform is a valid one.
                     if (UnityEngine.Component.op_Equality(rect, null)) {
                         return;
@@ -11155,8 +10042,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#MarkLayoutForRebuild", thi
                  * @return  {void}
                  */
                 ForceRebuildLayoutImmediate: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#ForceRebuildLayoutImmediate", this ); }
-
                     // gather rebuilder instance
                     var rebuilder = UnityEngine.UI.LayoutRebuilder.Allocate(rect);
 
@@ -11180,8 +10065,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#ForceRebuildLayoutImmediat
                  * @return  {UnityEngine.UI.LayoutRebuilder}
                  */
                 Allocate: function (root) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#Allocate", this ); }
-
                     var rebuilder = UnityEngine.UI.LayoutRebuilder.rebuilderPool.length > 0 ? UnityEngine.UI.LayoutRebuilder.rebuilderPool[UnityEngine.UI.LayoutRebuilder.rebuilderPool.length - 1] : new UnityEngine.UI.LayoutRebuilder();
                     UnityEngine.UI.LayoutRebuilder.rebuilderPool.length = Math.max( 0, UnityEngine.UI.LayoutRebuilder.rebuilderPool.length - 1 );
 
@@ -11203,8 +10086,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#Allocate", this ); }
                  * @return  {void}
                  */
                 MarkLayoutRootForRebuild: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#MarkLayoutRootForRebuild", this ); }
-
                     // gather rebuilder instance
                     var rebuilder = UnityEngine.UI.LayoutRebuilder.Allocate(rect);
                     UnityEngine.UI.CanvasUpdateRegistry.RegisterCanvasElementForLayoutRebuild(rebuilder);
@@ -11223,8 +10104,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#MarkLayoutRootForRebuild",
                  * @return  {boolean}
                  */
                 HasValidLayoutController: function (rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#HasValidLayoutController", this ); }
-
                     // unpack arrays
                     var layoutSelfControllers = rect.handle._layoutSelfControllers;
                     var layoutControllers = rect.handle._layoutControllers;
@@ -11267,8 +10146,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#HasValidLayoutController",
                  * @return  {UnityEngine.RectTransform}
                  */
                 GetRectTransform: function (maybeRectTransform) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#GetRectTransform", this ); }
-
                     return ( maybeRectTransform && maybeRectTransform.handle.element ) ? maybeRectTransform : null;
                 },
                 /*UnityEngine.UI.LayoutRebuilder.GetRectTransform:static end.*/
@@ -11307,8 +10184,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#GetRectTransform", this );
              * @return  {void}
              */
             LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#LayoutComplete", this ); }
-
                 this.transform = null;
                 UnityEngine.UI.LayoutRebuilder.rebuilderPool.push(this);
             },
@@ -11324,15 +10199,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#LayoutComplete", this ); }
              * @memberof UnityEngine.UI.LayoutRebuilder
              * @return  {void}
              */
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.LayoutRebuilder.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.LayoutRebuilder.IsDestroyed start.*/
             IsDestroyed: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#IsDestroyed", this ); }
-
                 return false;
             },
             /*UnityEngine.UI.LayoutRebuilder.IsDestroyed end.*/
@@ -11349,8 +10220,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#IsDestroyed", this ); }
              * @return  {void}
              */
             Rebuild: function (phase) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#Rebuild", this ); }
-
                 
                 if ( phase !== UnityEngine.UI.CanvasUpdate.Layout ) {
                     return;
@@ -11366,8 +10235,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#Rebuild", this ); }
 
             /*UnityEngine.UI.LayoutRebuilder.PerformCalculateLayoutInputHorizontal start.*/
             PerformCalculateLayoutInputHorizontal: function (root) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformCalculateLayoutInputHorizontal", this ); }
-
                 
                 // leave if no elements attached or the root is disabled
                 if ( !root.enabled || root._layoutElements.length === 0 ) {
@@ -11391,8 +10258,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformCalculateLayoutInpu
 
             /*UnityEngine.UI.LayoutRebuilder.PerformCalculateLayoutInputVertical start.*/
             PerformCalculateLayoutInputVertical: function (root) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformCalculateLayoutInputVertical", this ); }
-
                 
                 // leave if no elements attached or the root is disabled
                 if ( !root.enabled || root._layoutElements.length === 0 ) {
@@ -11416,8 +10281,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformCalculateLayoutInpu
 
             /*UnityEngine.UI.LayoutRebuilder.PerformSetLayoutHorizontal start.*/
             PerformSetLayoutHorizontal: function (root) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformSetLayoutHorizontal", this ); }
-
                 
                 if ( !root.enabled || ( root._layoutSelfControllers.length + root._layoutControllers.length ) === 0 ) {
                     return;
@@ -11445,8 +10308,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformSetLayoutHorizontal
 
             /*UnityEngine.UI.LayoutRebuilder.PerformSetLayoutVertical start.*/
             PerformSetLayoutVertical: function (root) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformSetLayoutVertical", this ); }
-
                 
                 if ( !root.enabled || ( root._layoutSelfControllers.length + root._layoutControllers.length ) === 0 ) {
                     return;
@@ -11499,15 +10360,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutRebuilder#PerformSetLayoutVertical",
         props: {
             graphic: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#graphic#get", this ); }
-
                     return this.m_Graphic || ((this.m_Graphic = this.GetComponent(UnityEngine.UI.Graphic)));
                 }
             },
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#rectTransform#get", this ); }
-
                     return this.m_RectTransform || ((this.m_RectTransform = this.GetComponent(UnityEngine.RectTransform)));
                 }
             },
@@ -11522,13 +10379,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#rectTransform#get", this ); }
              */
             showMaskGraphic: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#showMaskGraphic#get", this ); }
-
                     return this.m_ShowMaskGraphic;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#showMaskGraphic#set", this ); }
-
                     this.m_ShowMaskGraphic = value;
                     this.UpdateMaskGraphicSettings();
                 }
@@ -11540,8 +10393,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#showMaskGraphic#set", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#init", this ); }
-
                 this.m_ShowMaskGraphic = false;
             },
             /**
@@ -11555,14 +10406,10 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#init", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.$ctor1.call(this, handle);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.$ctor1.call(this, null);
             }
@@ -11579,8 +10426,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#ctor", this ); }
              * @return  {boolean}        <pre><code>true</code></pre>, if enabled, <pre><code>false</code></pre> otherwise.
              */
             MaskEnabled: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#MaskEnabled", this ); }
-
                 return this.IsActive() && UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null);
             },
             /*UnityEngine.UI.Mask.MaskEnabled end.*/
@@ -11597,8 +10442,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#MaskEnabled", this ); }
              * @return  {void}
              */
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#Awake", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.Awake.call(this);
 
                 if (this.handle._activeSelf) {
@@ -11614,8 +10457,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#Awake", this ); }
 
             /*UnityEngine.UI.Mask.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
 
                 // if mask is detroyed - reset image state to be able to render plain graphics
@@ -11634,8 +10475,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#OnEnable", this ); }
 
             /*UnityEngine.UI.Mask.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#OnDisable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnDisable.call(this);
 
                 // if mask is detroyed - reset image state to be able to render plain graphics
@@ -11663,8 +10502,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#OnDisable", this ); }
              * @return  {void}
              */
             UpdateMaskGraphicSettings: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#UpdateMaskGraphicSettings", this ); }
-
                 this.handle.entity.element.showMaskGraphics = this.m_ShowMaskGraphic;
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
                     this.graphic.SetMaterialDirty();
@@ -11682,8 +10519,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#UpdateMaskGraphicSettings", this ); }
              * @return  {UnityEngine.Material}
              */
             GetModifiedMaterial: function (baseMaterial) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#GetModifiedMaterial", this ); }
-
                 if (!this.MaskEnabled()) {
                     return baseMaterial;
                 }
@@ -11731,8 +10566,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#GetModifiedMaterial", this ); }
 
             /*UnityEngine.UI.Mask.IsRaycastLocationValid start.*/
             IsRaycastLocationValid: function (sp, eventCamera) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#IsRaycastLocationValid", this ); }
-
                 if (!this.isActiveAndEnabled) {
                     return true;
                 }
@@ -11770,8 +10603,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Mask#IsRaycastLocationValid", this ); }
         props: {
             Canvas: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#Canvas#get", this ); }
-
                     if (UnityEngine.Component.op_Equality(this.m_Canvas, null)) {
                         var list = UnityEngine.UI.ListPool$1(UnityEngine.Canvas).Get();
                         this.gameObject.GetComponentsInParent$1(UnityEngine.Canvas, false, list);
@@ -11799,8 +10630,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#Canvas#get", this ); }
              */
             canvasRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#canvasRect#get", this ); }
-
                     return this.m_VertexClipper.GetCanvasRect(this.rectTransform, this.Canvas);
                 }
             },
@@ -11816,15 +10645,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#canvasRect#get", this ); }
              */
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#rectTransform#get", this ); }
-
                     return this.m_RectTransform || ((this.m_RectTransform = this.GetComponent(UnityEngine.RectTransform)));
                 }
             },
             rootCanvasRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#rootCanvasRect#get", this ); }
-
                     this.rectTransform.GetWorldCorners(this.m_Corners);
 
                     if (!Bridge.referenceEquals(this.Canvas, null)) {
@@ -11844,8 +10669,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#rootCanvasRect#get", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#init", this ); }
-
                 this.m_LastClipRectCanvasSpace = new UnityEngine.Rect();
                 this.m_VertexClipper = new UnityEngine.UI.RectangularVertexClipper();
                 this.m_MaskableTargets = new (System.Collections.Generic.HashSet$1(UnityEngine.UI.MaskableGraphic)).ctor();
@@ -11856,8 +10679,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#init", this ); }
                 }, UnityEngine.Vector3);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.ctor.call(this);
             }
@@ -11865,8 +10686,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#ctor", this ); }
         methods: {
             /*UnityEngine.UI.RectMask2D.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 this.m_ShouldRecalculateClipRects = true;
                 UnityEngine.UI.ClipperRegistry.Register(this);
@@ -11876,8 +10695,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnEnable", this ); }
 
             /*UnityEngine.UI.RectMask2D.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnDisable", this ); }
-
                 // we call base OnDisable first here
                 // as we need to have the IsActive return the
                 // correct value when we notify the children
@@ -11893,8 +10710,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnDisable", this ); }
 
             /*UnityEngine.UI.RectMask2D.IsRaycastLocationValid start.*/
             IsRaycastLocationValid: function (sp, eventCamera) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#IsRaycastLocationValid", this ); }
-
                 if (!this.isActiveAndEnabled) {
                     return true;
                 }
@@ -11905,8 +10720,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#IsRaycastLocationValid", this )
 
             /*UnityEngine.UI.RectMask2D.PerformClipping start.*/
             PerformClipping: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#PerformClipping", this ); }
-
                 var $t, $t1, $t2, $t3, $t4;
                 if (Bridge.referenceEquals(this.Canvas, null)) {
                     return;
@@ -12026,8 +10839,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#PerformClipping", this ); }
              * @return  {void}
              */
             AddClippable: function (clippable) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#AddClippable", this ); }
-
                 if (clippable == null) {
                     return;
                 }
@@ -12057,8 +10868,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#AddClippable", this ); }
              * @return  {void}
              */
             RemoveClippable: function (clippable) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#RemoveClippable", this ); }
-
                 if (clippable == null) {
                     return;
                 }
@@ -12080,8 +10889,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#RemoveClippable", this ); }
 
             /*UnityEngine.UI.RectMask2D.OnTransformParentChanged start.*/
             OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnTransformParentChanged", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnTransformParentChanged.call(this);
                 this.m_ShouldRecalculateClipRects = true;
             },
@@ -12089,8 +10896,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnTransformParentChanged", this
 
             /*UnityEngine.UI.RectMask2D.OnCanvasHierarchyChanged start.*/
             OnCanvasHierarchyChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnCanvasHierarchyChanged", this ); }
-
                 this.m_Canvas = null;
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnCanvasHierarchyChanged.call(this);
                 this.m_ShouldRecalculateClipRects = true;
@@ -12128,27 +10933,19 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RectMask2D#OnCanvasHierarchyChanged", this
              */
             allowSwitchOff: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#allowSwitchOff#get", this ); }
-
                     return this.m_AllowSwitchOff;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#allowSwitchOff#set", this ); }
-
                     this.m_AllowSwitchOff = value;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#init", this ); }
-
                 this.m_AllowSwitchOff = false;
                 this._toggles = new (System.Collections.Generic.List$1(UnityEngine.UI.Toggle)).ctor();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.ctor.call(this);
             }
@@ -12156,8 +10953,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#ctor", this ); }
         methods: {
             /*UnityEngine.UI.ToggleGroup.ValidateToggleIsInGroup start.*/
             ValidateToggleIsInGroup: function (toggle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#ValidateToggleIsInGroup", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(toggle, null) || !this._toggles.contains(toggle)) {
                     throw new System.ArgumentException.$ctor1(System.String.format.apply(System.String, ["Toggle {0} is not part of ToggleGroup {1}"].concat(System.Array.init([toggle, this], System.Object))));
                 }
@@ -12177,8 +10972,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#ValidateToggleIsInGroup", this
              * @return  {void}
              */
             NotifyToggleOn: function (toggle, sendCallback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#NotifyToggleOn", this ); }
-
                 if (sendCallback === void 0) { sendCallback = true; }
                 this.ValidateToggleIsInGroup(toggle);
                 // disable all toggles in the group
@@ -12208,8 +11001,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#NotifyToggleOn", this ); }
              * @return  {void}
              */
             UnregisterToggle: function (toggle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#UnregisterToggle", this ); }
-
                 if (this._toggles.contains(toggle)) {
                     this._toggles.remove(toggle);
                 }
@@ -12233,8 +11024,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#UnregisterToggle", this ); }
              * @return  {void}
              */
             RegisterToggle: function (toggle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#RegisterToggle", this ); }
-
                 if (!this._toggles.contains(toggle)) {
                     this._toggles.add(toggle);
                 }
@@ -12257,8 +11046,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#RegisterToggle", this ); }
              * @return  {boolean}        Are and of the toggles on?
              */
             AnyTogglesOn: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#AnyTogglesOn", this ); }
-
                 return UnityEngine.MonoBehaviour.op_Inequality(this._toggles.Find(function (x) {
                     return x.isOn;
                 }), null);
@@ -12276,8 +11063,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#AnyTogglesOn", this ); }
              * @return  {System.Collections.Generic.IEnumerable$1}        The active toggles in the group.
              */
             ActiveToggles: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#ActiveToggles", this ); }
-
                 return System.Linq.Enumerable.from(this._toggles, UnityEngine.UI.Toggle).where(function (x) {
                         return x.isOn;
                     });
@@ -12296,8 +11081,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#ActiveToggles", this ); }
              * @return  {void}
              */
             SetAllTogglesOff: function (sendCallback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#SetAllTogglesOff", this ); }
-
                 if (sendCallback === void 0) { sendCallback = true; }
                 var oldAllowSwitchOff = this.m_AllowSwitchOff;
                 this.m_AllowSwitchOff = true;
@@ -12348,8 +11131,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ToggleGroup#SetAllTogglesOff", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AxisEventData#init", this ); }
-
                 this.moveVector = new UnityEngine.Vector2();
             },
             /**
@@ -12363,8 +11144,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AxisEventData#init", this ); }
              * @return  {void}
              */
             ctor: function (eventSystem) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AxisEventData#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.BaseEventData.ctor.call(this, eventSystem);
             }
@@ -12406,13 +11185,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.AxisEventData#ctor", this ); }
         props: {
             triggers: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#triggers#get", this ); }
-
                     return this.m_Delegates || ((this.m_Delegates = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.EventTrigger.Entry)).ctor()));
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#triggers#set", this ); }
-
                     this.m_Delegates = value || new (System.Collections.Generic.List$1(UnityEngine.EventSystems.EventTrigger.Entry)).ctor();
                 }
             }
@@ -12438,152 +11213,114 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#triggers#set", this
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#init", this ); }
-
                 this.m_Delegates = new (System.Collections.Generic.List$1(UnityEngine.EventSystems.EventTrigger.Entry)).ctor();
             }
         },
         methods: {
             /*UnityEngine.EventSystems.EventTrigger.OnPointerEnter start.*/
             OnPointerEnter: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnPointerEnter", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.PointerEnter, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnPointerEnter end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnPointerExit start.*/
             OnPointerExit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnPointerExit", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.PointerExit, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnPointerExit end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnDrag start.*/
             OnDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnDrag", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Drag, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnDrag end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnDrop start.*/
             OnDrop: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnDrop", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Drop, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnDrop end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnPointerDown start.*/
             OnPointerDown: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnPointerDown", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.PointerDown, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnPointerDown end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnPointerUp start.*/
             OnPointerUp: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnPointerUp", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.PointerUp, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnPointerUp end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnPointerClick start.*/
             OnPointerClick: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnPointerClick", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.PointerClick, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnPointerClick end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnSelect start.*/
             OnSelect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnSelect", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Select, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnSelect end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnDeselect start.*/
             OnDeselect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnDeselect", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Deselect, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnDeselect end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnScroll start.*/
             OnScroll: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnScroll", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Scroll, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnScroll end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnMove start.*/
             OnMove: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnMove", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Move, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnMove end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnUpdateSelected start.*/
             OnUpdateSelected: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnUpdateSelected", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.UpdateSelected, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnUpdateSelected end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnInitializePotentialDrag start.*/
             OnInitializePotentialDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnInitializePotentialDrag", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.InitializePotentialDrag, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnInitializePotentialDrag end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnBeginDrag start.*/
             OnBeginDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnBeginDrag", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.BeginDrag, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnBeginDrag end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnEndDrag start.*/
             OnEndDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnEndDrag", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.EndDrag, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnEndDrag end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnSubmit start.*/
             OnSubmit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnSubmit", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Submit, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnSubmit end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.OnCancel start.*/
             OnCancel: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#OnCancel", this ); }
-
                 this.Execute(UnityEngine.EventSystems.EventTriggerType.Cancel, eventData);
             },
             /*UnityEngine.EventSystems.EventTrigger.OnCancel end.*/
 
             /*UnityEngine.EventSystems.EventTrigger.Execute start.*/
             Execute: function (id, eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#Execute", this ); }
-
                 for (var i = 0, imax = this.triggers.Count; i < imax; ++i) {
                     var ent = { v : this.triggers.getItem(i) };
                     if (ent.v.eventID === id) {
@@ -12624,8 +11361,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.EventTrigger#Execute", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#init", this ); }
-
                     this.kNoEventMaskSet = -1;
                 }
             }
@@ -12657,8 +11392,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#init", this ); 
         props: {
             eventCamera: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#eventCamera#get", this ); }
-
                     if (UnityEngine.Component.op_Equality(this.m_EventCamera, null)) {
                         this.m_EventCamera = this.GetComponent(UnityEngine.Camera);
                     }
@@ -12678,8 +11411,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#eventCamera#get
              */
             depth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#depth#get", this ); }
-
                     return UnityEngine.Component.op_Inequality(this.eventCamera, null) ? this.eventCamera.depth : 16777215;
                 }
             },
@@ -12695,8 +11426,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#depth#get", thi
              */
             finalEventMask: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#finalEventMask#get", this ); }
-
                     return UnityEngine.Component.op_Inequality(this.eventCamera, null) ? UnityEngine.LayerMask.op_Implicit((UnityEngine.LayerMask.op_BitwiseAnd(UnityEngine.LayerMask.op_Implicit$1(this.eventCamera.cullingMask), this.m_EventMask.$clone()))) : UnityEngine.EventSystems.PhysicsRaycaster.kNoEventMaskSet;
                 }
             },
@@ -12711,13 +11440,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#finalEventMask#
              */
             eventMask: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#eventMask#get", this ); }
-
                     return this.m_EventMask.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#eventMask#set", this ); }
-
                     this.m_EventMask = value.$clone();
                 }
             },
@@ -12732,29 +11457,21 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#eventMask#set",
              */
             maxRayIntersections: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#maxRayIntersections#get", this ); }
-
                     return this.m_MaxRayIntersections;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#maxRayIntersections#set", this ); }
-
                     this.m_MaxRayIntersections = value;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#init", this ); }
-
                 this.m_EventMask = new UnityEngine.LayerMask();
                 this.m_EventMask = UnityEngine.LayerMask.op_Implicit$1(-1);
                 this.m_MaxRayIntersections = 0;
                 this.m_LastMaxRayIntersections = 0;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.BaseRaycaster.ctor.call(this);
             }
@@ -12774,8 +11491,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#ctor", this ); 
              * @return  {boolean}                                                             True if the operation was successful. false if it was not possible to compute, such as the eventPosition being outside of the view.
              */
             ComputeRayAndDistance: function (eventData, ray, distanceToClipPlane) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#ComputeRayAndDistance", this ); }
-
                 if (UnityEngine.Component.op_Equality(this.eventCamera, null)) {
                     return false;
                 }
@@ -12810,8 +11525,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#ComputeRayAndDi
 
             /*UnityEngine.EventSystems.PhysicsRaycaster.Raycast start.*/
             Raycast: function (eventData, resultAppendList) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#Raycast", this ); }
-
                 var $t;
                 var ray = { v : new UnityEngine.Ray.ctor() };
                 var distanceToClipPlane = { v : 0 };
@@ -13085,8 +11798,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PhysicsRaycaster#Raycast", this 
              */
             enterEventCamera: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#enterEventCamera#get", this ); }
-
                     return UnityEngine.MonoBehaviour.op_Equality(this.pointerCurrentRaycast.module, null) ? null : this.pointerCurrentRaycast.module.eventCamera;
                 }
             },
@@ -13102,8 +11813,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#enterEventCamer
              */
             pressEventCamera: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#pressEventCamera#get", this ); }
-
                     return UnityEngine.MonoBehaviour.op_Equality(this.pointerPressRaycast.module, null) ? null : this.pointerPressRaycast.module.eventCamera;
                 }
             },
@@ -13118,13 +11827,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#pressEventCamer
              */
             pointerPress: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#pointerPress#get", this ); }
-
                     return this._pointerPress;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#pointerPress#set", this ); }
-
                     if (UnityEngine.GameObject.op_Equality(this._pointerPress, value)) {
                         return;
                     }
@@ -13136,8 +11841,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#pointerPress#se
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#init", this ); }
-
                 this.pointerCurrentRaycast = new UnityEngine.EventSystems.RaycastResult();
                 this.pointerPressRaycast = new UnityEngine.EventSystems.RaycastResult();
                 this.position = new UnityEngine.Vector2();
@@ -13149,8 +11852,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#init", this ); 
                 this.hovered = new (System.Collections.Generic.List$1(UnityEngine.GameObject)).ctor();
             },
             ctor: function (eventSystem) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.BaseEventData.ctor.call(this, eventSystem);
                 this.eligibleForClick = false;
@@ -13180,8 +11881,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#ctor", this ); 
              * @return  {boolean}
              */
             IsPointerMoving: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#IsPointerMoving", this ); }
-
                 return this.delta.lengthSq() > 0.0;
             },
             /*UnityEngine.EventSystems.PointerEventData.IsPointerMoving end.*/
@@ -13197,16 +11896,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#IsPointerMoving
              * @return  {boolean}
              */
             IsScrolling: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#IsScrolling", this ); }
-
                 return this.scrollDelta.lengthSq() > 0.0;
             },
             /*UnityEngine.EventSystems.PointerEventData.IsScrolling end.*/
 
             /*UnityEngine.EventSystems.PointerEventData.toString start.*/
             toString: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#toString", this ); }
-
                 var sb = new System.Text.StringBuilder();
                 sb.appendLine("<b>Position</b>: " + this.position);
                 sb.appendLine("<b>delta</b>: " + this.delta);
@@ -13284,8 +11979,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerEventData#toString", this
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#init", this ); }
-
                     this.kMouseLeftId = -1;
                     this.kMouseRightId = -2;
                     this.kMouseMiddleId = -3;
@@ -13295,8 +11988,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#init", this )
             methods: {
                 /*UnityEngine.EventSystems.PointerInputModule.ShouldStartDrag:static start.*/
                 ShouldStartDrag: function (pressPos, currentPos, threshold, useDragThreshold) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ShouldStartDrag", this ); }
-
                     if (!useDragThreshold) {
                         return true;
                     }
@@ -13314,8 +12005,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ShouldStartDr
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#init", this ); }
-
                 this.m_PointerData = new (System.Collections.Generic.Dictionary$2(System.Int32,UnityEngine.EventSystems.PointerEventData)).ctor();
                 this.m_MouseState = new UnityEngine.EventSystems.PointerInputModule.MouseState();
             }
@@ -13335,8 +12024,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#init", this )
              * @return  {boolean}                                                True if pointer is found.
              */
             GetPointerData: function (id, data, create) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetPointerData", this ); }
-
                 var $t;
                 if (!this.m_PointerData.tryGetValue(id, data) && create) {
                     data.v = ($t = new UnityEngine.EventSystems.PointerEventData(this.eventSystem), $t.pointerId = id, $t);
@@ -13360,8 +12047,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetPointerDat
              * @return  {void}
              */
             RemovePointerData: function (data) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#RemovePointerData", this ); }
-
                 this.m_PointerData.remove(data.pointerId);
             },
             /*UnityEngine.EventSystems.PointerInputModule.RemovePointerData end.*/
@@ -13380,8 +12065,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#RemovePointer
              * @return  {UnityEngine.EventSystems.PointerEventData}
              */
             GetTouchPointerEventData: function (input, pressed, released) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetTouchPointerEventData", this ); }
-
                 var pointerData = { };
                 var created = this.GetPointerData(input.fingerId, pointerData, true);
 
@@ -13431,8 +12114,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetTouchPoint
              * @return  {void}
              */
             CopyFromTo: function (from, to) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#CopyFromTo", this ); }
-
                 to.position.copy( from.position );
                 to.delta.copy( from.delta );
                 to.scrollDelta.copy( from.scrollDelta );
@@ -13453,8 +12134,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#CopyFromTo", 
              * @return  {number}
              */
             StateForMouseButton: function (buttonId) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#StateForMouseButton", this ); }
-
                 var pressed = this.input.GetMouseButtonDown(buttonId);
                 var released = this.input.GetMouseButtonUp(buttonId);
                 if (pressed && released) {
@@ -13484,8 +12163,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#StateForMouse
              * @return  {UnityEngine.EventSystems.PointerInputModule.MouseState}
              */
             GetMousePointerEventData: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetMousePointerEventData", this ); }
-
                 return this.GetMousePointerEventData$1(0);
             },
             /*UnityEngine.EventSystems.PointerInputModule.GetMousePointerEventData end.*/
@@ -13502,8 +12179,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetMousePoint
              * @return  {UnityEngine.EventSystems.PointerInputModule.MouseState}
              */
             GetMousePointerEventData$1: function (id) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetMousePointerEventData$1", this ); }
-
                 var $t;
                 // Populate the left button...
                 var leftData = { };
@@ -13563,8 +12238,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetMousePoint
              * @return  {UnityEngine.EventSystems.PointerEventData}
              */
             GetLastPointerEventData: function (id) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetLastPointerEventData", this ); }
-
                 var data = { };
                 this.GetPointerData(id, data, false);
                 return data.v;
@@ -13583,8 +12256,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#GetLastPointe
              * @return  {void}
              */
             ProcessMove: function (pointerEvent) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ProcessMove", this ); }
-
                 var targetGO = UnityEngine.Cursor.lockState === UnityEngine.CursorLockMode.Locked ? null : pointerEvent.pointerCurrentRaycast.gameObject;
                 this.HandlePointerExitAndEnter(pointerEvent, targetGO);
             },
@@ -13602,8 +12273,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ProcessMove",
              * @return  {void}
              */
             ProcessDrag: function (pointerEvent) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ProcessDrag", this ); }
-
                 if (!pointerEvent.IsPointerMoving() || UnityEngine.Cursor.lockState === UnityEngine.CursorLockMode.Locked || UnityEngine.GameObject.op_Equality(pointerEvent.pointerDrag, null)) {
                     return;
                 }
@@ -13632,8 +12301,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ProcessDrag",
 
             /*UnityEngine.EventSystems.PointerInputModule.IsPointerOverGameObject start.*/
             IsPointerOverGameObject: function (pointerId) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#IsPointerOverGameObject", this ); }
-
                 var lastPointer = this.GetLastPointerEventData(pointerId);
                 if (lastPointer != null) {
                     return UnityEngine.GameObject.op_Inequality(lastPointer.pointerEnter, null);
@@ -13654,8 +12321,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#IsPointerOver
              * @return  {void}
              */
             ClearSelection: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ClearSelection", this ); }
-
                 var $t;
                 var baseEventData = this.GetBaseEventData();
 
@@ -13679,8 +12344,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#ClearSelectio
 
             /*UnityEngine.EventSystems.PointerInputModule.toString start.*/
             toString: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#toString", this ); }
-
                 var $t;
                 var sb = new System.Text.StringBuilder(System.String.concat("<b>Pointer Input Module of type: </b>", Bridge.getTypeName(Bridge.getType(this))));
                 sb.appendLine();
@@ -13718,8 +12381,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#toString", th
              * @return  {void}
              */
             DeselectIfSelectionChanged: function (currentOverGo, pointerEvent) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#DeselectIfSelectionChanged", this ); }
-
                 // Selection tracking
                 var selectHandlerGO = UnityEngine.EventSystems.ExecuteEvents.GetEventHandler(UnityEngine.EventSystems.ISelectHandler, currentOverGo);
                 // If we have clicked something new, deselect the old thing
@@ -13775,8 +12436,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.PointerInputModule#DeselectIfSel
                  */
                 allSelectablesArray: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#allSelectablesArray#get", this ); }
-
                         if (UnityEngine.UI.Selectable.isDirty) {
                             UnityEngine.UI.Selectable.RemoveInvalidSelectables();
                         }
@@ -13798,8 +12457,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#allSelectablesArray#get", this 
                  */
                 allSelectableCount: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#allSelectableCount#get", this ); }
-
                         return UnityEngine.UI.Selectable.selectableCount;
                     }
                 },
@@ -13815,16 +12472,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#allSelectableCount#get", this )
                  */
                 allSelectables: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#allSelectables#get", this ); }
-
                         return new (System.Collections.Generic.List$1(UnityEngine.UI.Selectable)).$ctor1(UnityEngine.UI.Selectable.allSelectablesArray);
                     }
                 }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#init", this ); }
-
                     this.selectables = System.Array.init(10, null, UnityEngine.UI.Selectable);
                     this.selectableCount = 0;
                     this.isDirty = false;
@@ -13845,8 +12498,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#init", this ); }
                  * @return  {number}                                              The number of element copied.
                  */
                 AllSelectablesNoAlloc: function (selectables) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#AllSelectablesNoAlloc", this ); }
-
                     if (UnityEngine.UI.Selectable.isDirty) {
                         UnityEngine.UI.Selectable.RemoveInvalidSelectables();
                     }
@@ -13860,8 +12511,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#AllSelectablesNoAlloc", this );
 
                 /*UnityEngine.UI.Selectable.RemoveInvalidSelectables:static start.*/
                 RemoveInvalidSelectables: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#RemoveInvalidSelectables", this ); }
-
                     for (var i = UnityEngine.UI.Selectable.selectableCount - 1; i >= 0; --i) {
                         // Swap last element in array with element to be removed
                         if (UnityEngine.MonoBehaviour.op_Equality(UnityEngine.UI.Selectable.selectables[i], null) || UnityEngine.UI.Selectable.selectables[i]._willRemove) {
@@ -13875,8 +12524,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#RemoveInvalidSelectables", this
 
                 /*UnityEngine.UI.Selectable.GetPointOnRectEdge:static start.*/
                 GetPointOnRectEdge: function (rect, dir) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#GetPointOnRectEdge", this ); }
-
                     var $t, $t1;
                     if (UnityEngine.Component.op_Equality(rect, null)) {
                         return pc.Vec3.ZERO.clone();
@@ -13920,13 +12567,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#GetPointOnRectEdge", this ); }
              */
             navigation: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#navigation#get", this ); }
-
                     return this.m_Navigation.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#navigation#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.Navigation, Bridge.ref(this, "m_Navigation"), value.$clone())) {
                         this.OnSetProperty();
                     }
@@ -13943,13 +12586,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#navigation#set", this ); }
              */
             transition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#transition#get", this ); }
-
                     return this.m_Transition;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#transition#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.Selectable.Transition, Bridge.ref(this, "m_Transition"), value)) {
                         this.OnSetProperty();
                     }
@@ -13966,13 +12605,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#transition#set", this ); }
              */
             colors: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#colors#get", this ); }
-
                     return this.m_Colors.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#colors#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.ColorBlock, Bridge.ref(this, "m_Colors"), value.$clone())) {
                         this.OnSetProperty();
                     }
@@ -13989,13 +12624,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#colors#set", this ); }
              */
             spriteState: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#spriteState#get", this ); }
-
                     return this.m_SpriteState.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#spriteState#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.SpriteState, Bridge.ref(this, "m_SpriteState"), value.$clone())) {
                         this.OnSetProperty();
                     }
@@ -14012,13 +12643,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#spriteState#set", this ); }
              */
             animationTriggers: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#animationTriggers#get", this ); }
-
                     return this.m_AnimationTriggers;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#animationTriggers#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.UI.AnimationTriggers, Bridge.ref(this, "m_AnimationTriggers"), value)) {
                         this.OnSetProperty();
                     }
@@ -14035,13 +12662,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#animationTriggers#set", this );
              */
             targetGraphic: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#targetGraphic#get", this ); }
-
                     return this.m_TargetGraphic;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#targetGraphic#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.UI.Graphic, Bridge.ref(this, "m_TargetGraphic"), value)) {
                         this.OnSetProperty();
                     }
@@ -14058,13 +12681,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#targetGraphic#set", this ); }
              */
             interactable: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#interactable#get", this ); }
-
                     return this.IsInteractable();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#interactable#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Boolean, Bridge.ref(this, "m_Interactable"), value)) {
                         if (!this.m_Interactable && UnityEngine.MonoBehaviour.op_Inequality(UnityEngine.EventSystems.EventSystem.current, null) && UnityEngine.GameObject.op_Equality(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject, this.gameObject)) {
                             UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(null);
@@ -14085,13 +12704,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#interactable#set", this ); }
              */
             image: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#image#get", this ); }
-
                     return Bridge.as(this.m_TargetGraphic, UnityEngine.UI.Image);
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#image#set", this ); }
-
                     this.m_TargetGraphic = value;
                 }
             },
@@ -14107,15 +12722,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#image#set", this ); }
              */
             animator: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#animator#get", this ); }
-
                     return this.GetComponent(UnityEngine.Animator);
                 }
             },
             currentSelectionState: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#currentSelectionState#get", this ); }
-
                     if (!this.IsInteractable()) {
                         return UnityEngine.UI.Selectable.SelectionState.Disabled;
                     }
@@ -14147,8 +12758,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#currentSelectionState#get", thi
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#init", this ); }
-
                 this.m_Navigation = new UnityEngine.UI.Navigation();
                 this.m_Colors = new UnityEngine.UI.ColorBlock();
                 this.m_SpriteState = new UnityEngine.UI.SpriteState();
@@ -14161,8 +12770,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#init", this ); }
                 this._willRemove = false;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.ctor.call(this);
             },
@@ -14177,8 +12784,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#ctor", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.$ctor1.call(this, handle);
             }
@@ -14186,8 +12791,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#$ctor1", this ); }
         methods: {
             /*UnityEngine.UI.Selectable.Awake start.*/
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#Awake", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.m_TargetGraphic, null)) {
                     this.m_TargetGraphic = this.GetComponent(UnityEngine.UI.Graphic);
                 }
@@ -14200,8 +12803,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#Awake", this ); }
 
             /*UnityEngine.UI.Selectable.OnCanvasGroupChanged start.*/
             OnCanvasGroupChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnCanvasGroupChanged", this ); }
-
                 // Figure out if parent groups allow interaction
                 // If no interaction is allowed... then we need
                 // to not do that :)
@@ -14225,24 +12826,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnCanvasGroupChanged", this ); 
              * @return  {boolean}
              */
             IsInteractable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#IsInteractable", this ); }
-
                 return this._groupsAllowInteraction && this.m_Interactable;
             },
             /*UnityEngine.UI.Selectable.IsInteractable end.*/
 
             /*UnityEngine.UI.Selectable.OnDidApplyAnimationProperties start.*/
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnDidApplyAnimationProperties", this ); }
-
                 this.OnSetProperty();
             },
             /*UnityEngine.UI.Selectable.OnDidApplyAnimationProperties end.*/
 
             /*UnityEngine.UI.Selectable.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
 
                 if (UnityEngine.UI.Selectable.isDirty) {
@@ -14265,8 +12860,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnEnable", this ); }
 
             /*UnityEngine.UI.Selectable.OnTransformParentChanged start.*/
             OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnTransformParentChanged", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnTransformParentChanged.call(this);
 
                 // If our parenting changes figure out if we are under a new CanvasGroup.
@@ -14276,16 +12869,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnTransformParentChanged", this
 
             /*UnityEngine.UI.Selectable.OnSetProperty start.*/
             OnSetProperty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnSetProperty", this ); }
-
                 this.DoStateTransition(this.currentSelectionState, false);
             },
             /*UnityEngine.UI.Selectable.OnSetProperty end.*/
 
             /*UnityEngine.UI.Selectable.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnDisable", this ); }
-
                 this._willRemove = true;
                 UnityEngine.UI.Selectable.isDirty = true;
 
@@ -14296,8 +12885,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnDisable", this ); }
 
             /*UnityEngine.UI.Selectable.InstantClearState start.*/
             InstantClearState: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#InstantClearState", this ); }
-
                 var triggerName = this.m_AnimationTriggers.normalTrigger;
 
                 this.isPointerInside = false;
@@ -14331,8 +12918,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#InstantClearState", this ); }
              * @return  {void}
              */
             DoStateTransition: function (state, instant) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#DoStateTransition", this ); }
-
                 var $t;
                 if (!this.gameObject.activeInHierarchy) {
                     return;
@@ -14409,8 +12994,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#DoStateTransition", this ); }
              * @return  {UnityEngine.UI.Selectable}           The neighbouring Selectable object. Null if none found.
              */
             FindSelectable: function (dir) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectable", this ); }
-
                 dir = dir.clone().normalize().$clone();
                 var localDir = this.transform.rotation.clone().invert().transformVector( dir );
                 var pos = this.transform.TransformPoint$1(UnityEngine.UI.Selectable.GetPointOnRectEdge(Bridge.as(this.transform, UnityEngine.RectTransform), UnityEngine.Vector2.FromVector3(localDir)));
@@ -14473,8 +13056,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectable", this ); }
 
             /*UnityEngine.UI.Selectable.Navigate start.*/
             Navigate: function (eventData, sel) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#Navigate", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(sel, null) && sel.IsActive()) {
                     eventData.selectedObject = sel.gameObject;
                 }
@@ -14492,8 +13073,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#Navigate", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnLeft: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnLeft", this ); }
-
                 if (this.m_Navigation.mode === UnityEngine.UI.Navigation.Mode.Explicit) {
                     return this.m_Navigation.selectOnLeft;
                 }
@@ -14517,8 +13096,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnLeft", this ); 
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnRight: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnRight", this ); }
-
                 if (this.m_Navigation.mode === UnityEngine.UI.Navigation.Mode.Explicit) {
                     return this.m_Navigation.selectOnRight;
                 }
@@ -14542,8 +13119,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnRight", this );
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnUp: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnUp", this ); }
-
                 if (this.m_Navigation.mode === UnityEngine.UI.Navigation.Mode.Explicit) {
                     return this.m_Navigation.selectOnUp;
                 }
@@ -14567,8 +13142,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnUp", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnDown: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnDown", this ); }
-
                 if (this.m_Navigation.mode === UnityEngine.UI.Navigation.Mode.Explicit) {
                     return this.m_Navigation.selectOnDown;
                 }
@@ -14593,8 +13166,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#FindSelectableOnDown", this ); 
              * @return  {void}
              */
             OnMove: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnMove", this ); }
-
                 switch (eventData.moveDir) {
                     case UnityEngine.EventSystems.MoveDirection.Right: 
                         this.Navigate(eventData, this.FindSelectableOnRight());
@@ -14614,8 +13185,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnMove", this ); }
 
             /*UnityEngine.UI.Selectable.StartColorTween start.*/
             StartColorTween: function (targetColor, instant) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#StartColorTween", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.m_TargetGraphic, null)) {
                     return;
                 }
@@ -14626,8 +13195,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#StartColorTween", this ); }
 
             /*UnityEngine.UI.Selectable.DoSpriteSwap start.*/
             DoSpriteSwap: function (newSprite) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#DoSpriteSwap", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.image, null)) {
                     return;
                 }
@@ -14638,8 +13205,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#DoSpriteSwap", this ); }
 
             /*UnityEngine.UI.Selectable.TriggerAnimation start.*/
             TriggerAnimation: function (triggername) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#TriggerAnimation", this ); }
-
                 if (this.transition !== UnityEngine.UI.Selectable.Transition.Animation || UnityEngine.Component.op_Equality(this.animator, null) || !this.animator.isActiveAndEnabled || !this.animator.hasBoundPlayables || System.String.isNullOrEmpty(triggername)) {
                     return;
                 }
@@ -14665,8 +13230,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#TriggerAnimation", this ); }
              * @return  {boolean}
              */
             IsHighlighted: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#IsHighlighted", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     return false;
                 }
@@ -14686,8 +13249,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#IsHighlighted", this ); }
              * @return  {boolean}
              */
             IsPressed: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#IsPressed", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     return false;
                 }
@@ -14698,8 +13259,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#IsPressed", this ); }
 
             /*UnityEngine.UI.Selectable.EvaluateAndTransitionToSelectionState start.*/
             EvaluateAndTransitionToSelectionState: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#EvaluateAndTransitionToSelectionState", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     return;
                 }
@@ -14720,8 +13279,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#EvaluateAndTransitionToSelectio
              * @return  {void}
              */
             OnPointerDown: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerDown", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -14748,8 +13305,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerDown", this ); }
              * @return  {void}
              */
             OnPointerUp: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerUp", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -14772,8 +13327,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerUp", this ); }
              * @return  {void}
              */
             OnPointerEnter: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerEnter", this ); }
-
                 this.isPointerInside = true;
                 this.EvaluateAndTransitionToSelectionState();
             },
@@ -14791,8 +13344,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerEnter", this ); }
              * @return  {void}
              */
             OnPointerExit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerExit", this ); }
-
                 this.isPointerInside = false;
                 this.EvaluateAndTransitionToSelectionState();
             },
@@ -14810,8 +13361,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnPointerExit", this ); }
              * @return  {void}
              */
             OnSelect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnSelect", this ); }
-
                 this.hasSelection = true;
                 this.EvaluateAndTransitionToSelectionState();
             },
@@ -14829,8 +13378,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnSelect", this ); }
              * @return  {void}
              */
             OnDeselect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnDeselect", this ); }
-
                 this.hasSelection = false;
                 this.EvaluateAndTransitionToSelectionState();
             },
@@ -14847,8 +13394,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#OnDeselect", this ); }
              * @return  {void}
              */
             Select: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#Select", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(UnityEngine.EventSystems.EventSystem.current, null) || UnityEngine.EventSystems.EventSystem.current.alreadySelecting) {
                     return;
                 }
@@ -14874,13 +13419,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Selectable#Select", this ); }
         props: {
             horizontalFit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#horizontalFit#get", this ); }
-
                     return this.m_HorizontalFit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#horizontalFit#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.ContentSizeFitter.FitMode, Bridge.ref(this, "m_HorizontalFit"), value)) {
                         this.SetDirty();
                     }
@@ -14888,13 +13429,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#horizontalFit#set", this
             },
             verticalFit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#verticalFit#get", this ); }
-
                     return this.m_VerticalFit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#verticalFit#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.ContentSizeFitter.FitMode, Bridge.ref(this, "m_VerticalFit"), value)) {
                         this.SetDirty();
                     }
@@ -14902,8 +13439,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#verticalFit#set", this )
             },
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#rectTransform#get", this ); }
-
                     if (UnityEngine.Component.op_Equality(this.m_Rect, null)) {
                         this.m_Rect = this.GetComponent(UnityEngine.RectTransform);
                     }
@@ -14918,15 +13453,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#rectTransform#get", this
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#init", this ); }
-
                 this.m_Tracker = new ( pc.stubProxy.generateConstructorFor( 'UnityEngine.DrivenRectTransformTracker' ) )();
                 this.m_HorizontalFit = UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;
                 this.m_VerticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.ctor.call(this);
             }
@@ -14934,8 +13465,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#ctor", this ); }
         methods: {
             /*UnityEngine.UI.ContentSizeFitter.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 this.SetDirty();
             },
@@ -14943,8 +13472,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#OnEnable", this ); }
 
             /*UnityEngine.UI.ContentSizeFitter.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#OnDisable", this ); }
-
                 UnityEngine.UI.LayoutRebuilder.MarkLayoutForRebuild(this.rectTransform);
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnDisable.call(this);
             },
@@ -14952,16 +13479,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#OnDisable", this ); }
 
             /*UnityEngine.UI.ContentSizeFitter.OnRectTransformDimensionsChange start.*/
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#OnRectTransformDimensionsChange", this ); }
-
                 this.SetDirty();
             },
             /*UnityEngine.UI.ContentSizeFitter.OnRectTransformDimensionsChange end.*/
 
             /*UnityEngine.UI.ContentSizeFitter.HandleSelfFittingAlongAxis start.*/
             HandleSelfFittingAlongAxis: function (axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#HandleSelfFittingAlongAxis", this ); }
-
                 var fitting = axis === 0 ? this.horizontalFit : this.verticalFit;
 
                 if (fitting === UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained) {
@@ -14979,24 +13502,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#HandleSelfFittingAlongAx
 
             /*UnityEngine.UI.ContentSizeFitter.SetLayoutHorizontal start.*/
             SetLayoutHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#SetLayoutHorizontal", this ); }
-
                 this.HandleSelfFittingAlongAxis(0);
             },
             /*UnityEngine.UI.ContentSizeFitter.SetLayoutHorizontal end.*/
 
             /*UnityEngine.UI.ContentSizeFitter.SetLayoutVertical start.*/
             SetLayoutVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#SetLayoutVertical", this ); }
-
                 this.HandleSelfFittingAlongAxis(1);
             },
             /*UnityEngine.UI.ContentSizeFitter.SetLayoutVertical end.*/
 
             /*UnityEngine.UI.ContentSizeFitter.SetDirty start.*/
             SetDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#SetDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -15023,49 +13540,33 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ContentSizeFitter#SetDirty", this ); }
         props: {
             text: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#text#get", this ); }
-
                     return this.m_Text;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#text#set", this ); }
-
                     this.m_Text = value;
                 }
             },
             image: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#image#get", this ); }
-
                     return this.m_Image;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#image#set", this ); }
-
                     this.m_Image = value;
                 }
             },
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#rectTransform#get", this ); }
-
                     return this.m_RectTransform;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#rectTransform#set", this ); }
-
                     this.m_RectTransform = value;
                 }
             },
             toggle: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#toggle#get", this ); }
-
                     return this.m_Toggle;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#toggle#set", this ); }
-
                     this.m_Toggle = value;
                 }
             }
@@ -15077,16 +13578,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#toggle#set", this );
         methods: {
             /*UnityEngine.UI.Dropdown+DropdownItem.OnPointerEnter start.*/
             OnPointerEnter: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#OnPointerEnter", this ); }
-
                 UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(this.gameObject);
             },
             /*UnityEngine.UI.Dropdown+DropdownItem.OnPointerEnter end.*/
 
             /*UnityEngine.UI.Dropdown+DropdownItem.OnCancel start.*/
             OnCancel: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#OnCancel", this ); }
-
                 var dropdown = this.GetComponentInParent(UnityEngine.UI.Dropdown);
                 if (UnityEngine.Object.op_Implicit(dropdown)) {
                     dropdown.Hide();
@@ -15118,8 +13615,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown.DropdownItem#OnCancel", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#init", this ); }
-
                     this.kNoEventMaskSet = -1;
                     this.sortedGraphics = new (System.Collections.Generic.List$1(UnityEngine.UI.Graphic)).ctor();
                 }
@@ -15143,8 +13638,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#init", this ); }
                  * @return  {void}
                  */
                 Raycast: function (canvas, eventCamera, pointerPosition, foundGraphics, results) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#Raycast", this ); }
-
                     
             var hasCamera = eventCamera !== null;
             var sortedGraphics = UnityEngine.UI.GraphicRaycaster.sortedGraphics;
@@ -15194,8 +13687,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#Raycast", this ); }
         props: {
             canvas: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#canvas#get", this ); }
-
                     if (UnityEngine.Component.op_Inequality(this._canvas, null)) {
                         return this._canvas;
                     }
@@ -15206,13 +13697,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#canvas#get", this ); }
             },
             m_IgnoreReversedGraphics: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#m_IgnoreReversedGraphics#get", this ); }
-
                     return this.ignoreReversedGraphics;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#m_IgnoreReversedGraphics#set", this ); }
-
                     this.ignoreReversedGraphics = value;
                 }
             },
@@ -15227,20 +13714,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#m_IgnoreReversedGraphics#
              */
             blockingObjects: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#blockingObjects#get", this ); }
-
                     return this._blockingObjects;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#blockingObjects#set", this ); }
-
                     this._blockingObjects = value;
                 }
             },
             eventCamera: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#eventCamera#get", this ); }
-
                     // red
                     if (this.canvas.renderMode === 0 || (this.canvas.renderMode === 1 && UnityEngine.Component.op_Equality(this.canvas.worldCamera, null))) {
                         return null;
@@ -15252,16 +13733,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#eventCamera#get", this );
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#init", this ); }
-
                 this.m_BlockingMask = new UnityEngine.LayerMask();
                 this._blockingObjects = UnityEngine.UI.GraphicRaycaster.BlockingObjects.None;
                 this.m_BlockingMask = UnityEngine.LayerMask.op_Implicit$1(-1);
                 this._raycastResults = new (System.Collections.Generic.List$1(UnityEngine.UI.Graphic)).ctor();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.BaseRaycaster.ctor.call(this);
             }
@@ -15281,8 +13758,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#ctor", this ); }
              * @return  {void}
              */
             Raycast: function (eventData, resultAppendList) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#Raycast", this ); }
-
                 var $t;
                 var canvas = this.canvas;
                 if (UnityEngine.Component.op_Equality(canvas, null)) {
@@ -15431,8 +13906,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#Raycast", this ); }
 
             /*UnityEngine.UI.GraphicRaycaster.GetMainCamera start.*/
             GetMainCamera: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#GetMainCamera", this ); }
-
                 if (UnityEngine.Component.op_Equality(this.cachedMainCamera, null) || !this.cachedMainCamera.enabled) {
                     this.cachedMainCamera = UnityEngine.Camera.main;
                 }
@@ -15462,89 +13935,63 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GraphicRaycaster#GetMainCamera", this ); }
         props: {
             childAlignment: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#childAlignment#get", this ); }
-
                     return this.m_ChildAlignment;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#childAlignment#set", this ); }
-
                     this.m_ChildAlignment = value;
                 }
             },
             padding: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#padding#get", this ); }
-
                     return this.m_Padding;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#padding#set", this ); }
-
                     this.m_Padding = value;
                 }
             },
             minWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#minWidth#get", this ); }
-
                     return this.GetTotalMinSize(0);
                 }
             },
             preferredWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#preferredWidth#get", this ); }
-
                     return this.GetTotalPreferredSize(0);
                 }
             },
             flexibleWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#flexibleWidth#get", this ); }
-
                     return this.GetTotalFlexibleSize(0);
                 }
             },
             minHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#minHeight#get", this ); }
-
                     return this.GetTotalMinSize(1);
                 }
             },
             preferredHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#preferredHeight#get", this ); }
-
                     return this.GetTotalPreferredSize(1);
                 }
             },
             flexibleHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#flexibleHeight#get", this ); }
-
                     return this.GetTotalFlexibleSize(1);
                 }
             },
             layoutPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#layoutPriority#get", this ); }
-
                     return 0;
                 }
             },
             rectChildren: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#rectChildren#get", this ); }
-
                     var $t;
                     return ($t = UnityEngine.RectTransform, System.Linq.Enumerable.from(this.m_RectChildren, $t).toList($t));
                 }
             },
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#rectTransform#get", this ); }
-
                     if (Bridge.referenceEquals(Bridge.cast(this.m_Rect, UnityEngine.Object), null)) {
                         this.m_Rect = this.GetComponent(UnityEngine.RectTransform);
                     }
@@ -15564,8 +14011,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#rectTransform#get", this ); }
              */
             isRootLayoutGroup: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#isRootLayoutGroup#get", this ); }
-
                     var parent = this.transform.parent;
 
                     if (UnityEngine.Component.op_Equality(parent, null)) {
@@ -15591,8 +14036,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#isRootLayoutGroup#get", this )
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#init", this ); }
-
                 this.m_Tracker = new ( pc.stubProxy.generateConstructorFor( 'UnityEngine.DrivenRectTransformTracker' ) )();
                 this.m_TotalMinSize = new UnityEngine.Vector2();
                 this.m_TotalPreferredSize = new UnityEngine.Vector2();
@@ -15608,8 +14051,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#init", this ); }
         methods: {
             /*UnityEngine.UI.LayoutGroup.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
                 this.SetDirty();
             },
@@ -15617,8 +14058,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnEnable", this ); }
 
             /*UnityEngine.UI.LayoutGroup.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnDisable", this ); }
-
                 this.m_RectChildren.length = 0;
                 UnityEngine.UI.LayoutRebuilder.MarkLayoutForRebuild(this.rectTransform);
 
@@ -15637,8 +14076,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnDisable", this ); }
              * @return  {void}
              */
             CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#CalculateLayoutInputHorizontal", this ); }
-
                 this.m_RectChildren.length = 0;
 
                 var children = this.handle.entity.children;
@@ -15687,8 +14124,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#CalculateLayoutInputHorizontal
              * @return  {void}
              */
             SetChildAlongAxis: function (rect, axis, pos) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetChildAlongAxis", this ); }
-
                 if (UnityEngine.Component.op_Equality(rect, null)) {
                     return;
                 }
@@ -15712,8 +14147,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetChildAlongAxis", this ); }
              * @return  {void}
              */
             SetChildAlongAxis$1: function (rect, axis, pos, size) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetChildAlongAxis$1", this ); }
-
                 if (UnityEngine.Component.op_Equality(rect, null)) {
                     return;
                 }
@@ -15737,8 +14170,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetChildAlongAxis$1", this ); 
              * @return  {void}
              */
             SetLayoutInputForAxis: function (totalMin, totalPreferred, totalFlexible, axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetLayoutInputForAxis", this ); }
-
                 this.m_TotalMinSize.setitem(axis, totalMin);
                 this.m_TotalPreferredSize.setitem(axis, totalPreferred);
                 this.m_TotalFlexibleSize.setitem(axis, totalFlexible);
@@ -15747,8 +14178,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetLayoutInputForAxis", this )
 
             /*UnityEngine.UI.LayoutGroup.GetStartOffset start.*/
             GetStartOffset: function (axis, requiredSpaceWithoutPadding) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetStartOffset", this ); }
-
                 var requiredSpace = requiredSpaceWithoutPadding + (axis === 0 ? this.padding.horizontal : this.padding.vertical);
                 var availableSpace = this.rectTransform.rect.size.getitem(axis);
                 var surplusSpace = availableSpace - requiredSpace;
@@ -15760,8 +14189,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetStartOffset", this ); }
 
             /*UnityEngine.UI.LayoutGroup.GetAlignmentOnAxis start.*/
             GetAlignmentOnAxis: function (axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetAlignmentOnAxis", this ); }
-
                 if (axis === 0) {
                     return this.m_ChildAlignment % 3 * 0.5;
                 } else {
@@ -15772,32 +14199,24 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetAlignmentOnAxis", this ); }
 
             /*UnityEngine.UI.LayoutGroup.GetTotalMinSize start.*/
             GetTotalMinSize: function (axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetTotalMinSize", this ); }
-
                 return this.m_TotalMinSize.getitem(axis);
             },
             /*UnityEngine.UI.LayoutGroup.GetTotalMinSize end.*/
 
             /*UnityEngine.UI.LayoutGroup.GetTotalPreferredSize start.*/
             GetTotalPreferredSize: function (axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetTotalPreferredSize", this ); }
-
                 return this.m_TotalPreferredSize.getitem(axis);
             },
             /*UnityEngine.UI.LayoutGroup.GetTotalPreferredSize end.*/
 
             /*UnityEngine.UI.LayoutGroup.GetTotalFlexibleSize start.*/
             GetTotalFlexibleSize: function (axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#GetTotalFlexibleSize", this ); }
-
                 return this.m_TotalFlexibleSize.getitem(axis);
             },
             /*UnityEngine.UI.LayoutGroup.GetTotalFlexibleSize end.*/
 
             /*UnityEngine.UI.LayoutGroup.SetProperty start.*/
             SetProperty: function (T, currentValue, newValue) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetProperty", this ); }
-
                 if ((Bridge.rValue(currentValue.v) == null && Bridge.rValue(newValue) == null) || (Bridge.rValue(currentValue.v) != null && Bridge.equals(Bridge.rValue(currentValue.v), Bridge.rValue(newValue)))) {
                     return;
                 }
@@ -15810,16 +14229,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetProperty", this ); }
 
             /*UnityEngine.UI.LayoutGroup.OnTransformChildrenChanged start.*/
             OnTransformChildrenChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnTransformChildrenChanged", this ); }
-
                 this.SetDirty();
             },
             /*UnityEngine.UI.LayoutGroup.OnTransformChildrenChanged end.*/
 
             /*UnityEngine.UI.LayoutGroup.OnRectTransformDimensionsChange start.*/
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnRectTransformDimensionsChange", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnRectTransformDimensionsChange.call(this);
 
                 if (this.isRootLayoutGroup) {
@@ -15840,8 +14255,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnRectTransformDimensionsChang
              * @return  {void}
              */
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnDidApplyAnimationProperties", this ); }
-
                 this.SetDirty();
             },
             /*UnityEngine.UI.LayoutGroup.OnDidApplyAnimationProperties end.*/
@@ -15857,8 +14270,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#OnDidApplyAnimationProperties"
              * @return  {void}
              */
             SetDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -15885,8 +14296,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#SetDirty", this ); }
              * @return  {System.Collections.IEnumerator}
              */
             DelayedSetDirty: function (rectTransform) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#DelayedSetDirty", this ); }
-
                 var $step = 0,
                     $jumpFromFinally,
                     $returnValue,
@@ -15964,13 +14373,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.LayoutGroup#DelayedSetDirty", this ); }
              */
             onCullStateChanged: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#onCullStateChanged#get", this ); }
-
                     return this.m_OnCullStateChanged;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#onCullStateChanged#set", this ); }
-
                     this.m_OnCullStateChanged = value;
                 }
             },
@@ -15985,13 +14390,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#onCullStateChanged#set", t
              */
             maskable: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#maskable#get", this ); }
-
                     return this.m_Maskable;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#maskable#set", this ); }
-
                     if (value === this.m_Maskable) {
                         return;
                     }
@@ -16003,8 +14404,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#maskable#set", this ); }
             },
             rootCanvasRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#rootCanvasRect#get", this ); }
-
                     this.rectTransform.GetWorldCorners(this.m_Corners);
 
                     if (UnityEngine.Object.op_Implicit(this.canvas)) {
@@ -16040,8 +14439,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#rootCanvasRect#get", this 
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#init", this ); }
-
                 this.m_ShouldRecalculateStencil = true;
                 this.m_Maskable = true;
                 this.m_IncludeForMasking = false;
@@ -16052,14 +14449,10 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#init", this ); }
                 }, UnityEngine.Vector3);
             },
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Graphic.$ctor1.call(this, handle);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Graphic.$ctor1.call(this, null);
             }
@@ -16077,8 +14470,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#ctor", this ); }
              * @return  {UnityEngine.Material}
              */
             GetModifiedMaterial: function (baseMaterial) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#GetModifiedMaterial", this ); }
-
                 var toUse = baseMaterial;
 
                 if (this.m_ShouldRecalculateStencil) {
@@ -16115,8 +14506,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#GetModifiedMaterial", this
              * @return  {void}
              */
             Cull: function (clipRect, validRect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#Cull", this ); }
-
                 var cull = !validRect || !clipRect.Overlaps$1(this.rootCanvasRect.$clone(), true);
                 this.UpdateCull(cull);
             },
@@ -16124,8 +14513,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#Cull", this ); }
 
             /*UnityEngine.UI.MaskableGraphic.UpdateCull start.*/
             UpdateCull: function (cull) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#UpdateCull", this ); }
-
                 if (this.canvasRenderer.cull !== cull) {
                     this.canvasRenderer.cull = cull;
                     this.m_OnCullStateChanged.Invoke(cull);
@@ -16147,8 +14534,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#UpdateCull", this ); }
              * @return  {void}
              */
             SetClipRect: function (clipRect, validRect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#SetClipRect", this ); }
-
                 if (validRect) {
                     // canvasRenderer.EnableRectClipping(clipRect); // TODO
                 } else {
@@ -16159,8 +14544,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#SetClipRect", this ); }
 
             /*UnityEngine.UI.MaskableGraphic.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnEnable", this ); }
-
                 UnityEngine.UI.Graphic.prototype.OnEnable.call(this);
                 this.m_ShouldRecalculateStencil = true;
                 this.UpdateClipParent();
@@ -16174,8 +14557,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnEnable", this ); }
 
             /*UnityEngine.UI.MaskableGraphic.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnDisable", this ); }
-
                 UnityEngine.UI.Graphic.prototype.OnDisable.call(this);
                 this.m_ShouldRecalculateStencil = true;
                 this.SetMaterialDirty();
@@ -16191,8 +14572,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnDisable", this ); }
 
             /*UnityEngine.UI.MaskableGraphic.OnTransformParentChanged start.*/
             OnTransformParentChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnTransformParentChanged", this ); }
-
                 UnityEngine.UI.Graphic.prototype.OnTransformParentChanged.call(this);
 
                 if (!this.isActiveAndEnabled) {
@@ -16206,15 +14585,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnTransformParentChanged",
             /*UnityEngine.UI.MaskableGraphic.OnTransformParentChanged end.*/
 
             /*UnityEngine.UI.MaskableGraphic.ParentMaskStateChanged start.*/
-            ParentMaskStateChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#ParentMaskStateChanged", this ); }
- },
+            ParentMaskStateChanged: function () { },
             /*UnityEngine.UI.MaskableGraphic.ParentMaskStateChanged end.*/
 
             /*UnityEngine.UI.MaskableGraphic.OnCanvasHierarchyChanged start.*/
             OnCanvasHierarchyChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnCanvasHierarchyChanged", this ); }
-
                 UnityEngine.UI.Graphic.prototype.OnCanvasHierarchyChanged.call(this);
 
                 if (!this.isActiveAndEnabled) {
@@ -16229,8 +14604,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#OnCanvasHierarchyChanged",
 
             /*UnityEngine.UI.MaskableGraphic.UpdateClipParent start.*/
             UpdateClipParent: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#UpdateClipParent", this ); }
-
                 var newParent = this.maskable && this.IsActive() ? UnityEngine.UI.MaskUtilities.GetRectMaskForClippable(this) : null;
 
                 // if the new parent is different OR is now inactive
@@ -16259,8 +14632,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#UpdateClipParent", this );
              * @return  {void}
              */
             RecalculateClipping: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#RecalculateClipping", this ); }
-
                 this.UpdateClipParent();
             },
             /*UnityEngine.UI.MaskableGraphic.RecalculateClipping end.*/
@@ -16276,8 +14647,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#RecalculateClipping", this
              * @return  {void}
              */
             RecalculateMasking: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#RecalculateMasking", this ); }
-
                 // Remove the material reference as either the graphic of the mask has been enable/ disabled.
                 // This will cause the material to be repopulated from the original if need be. (case 994413)
                 UnityEngine.UI.StencilMaterial.Remove(this.m_MaskMaterial);
@@ -16301,8 +14670,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.MaskableGraphic#RecalculateMasking", this 
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#init", this ); }
-
                     this.kMaxEffectDistance = 600.0;
                 }
             }
@@ -16324,13 +14691,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#init", this ); }
              */
             effectColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#effectColor#get", this ); }
-
                     return this.m_EffectColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#effectColor#set", this ); }
-
                     this.m_EffectColor = value.$clone();
                     if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
                         this.graphic.SetVerticesDirty();
@@ -16348,13 +14711,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#effectColor#set", this ); }
              */
             effectDistance: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#effectDistance#get", this ); }
-
                     return this.m_EffectDistance.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#effectDistance#set", this ); }
-
                     if (value.x > UnityEngine.UI.Shadow.kMaxEffectDistance) {
                         value.x = UnityEngine.UI.Shadow.kMaxEffectDistance;
                     }
@@ -16392,13 +14751,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#effectDistance#set", this ); }
              */
             useGraphicAlpha: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#useGraphicAlpha#get", this ); }
-
                     return this.m_UseGraphicAlpha;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#useGraphicAlpha#set", this ); }
-
                     this.m_UseGraphicAlpha = value;
                     if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
                         this.graphic.SetVerticesDirty();
@@ -16409,8 +14764,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#useGraphicAlpha#set", this ); }
         alias: ["ModifyMesh$1", "UnityEngine$UI$IMeshModifier$ModifyMesh$1"],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#init", this ); }
-
                 this.m_EffectColor = new UnityEngine.Color();
                 this.m_EffectDistance = new UnityEngine.Vector2();
                 this.m_EffectColor = new pc.Color( 0.0, 0.0, 0.0, 0.5 );
@@ -16418,8 +14771,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#init", this ); }
                 this.m_UseGraphicAlpha = true;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.BaseMeshEffect.ctor.call(this);
             }
@@ -16427,8 +14778,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ctor", this ); }
         methods: {
             /*UnityEngine.UI.Shadow.ApplyShadowZeroAlloc start.*/
             ApplyShadowZeroAlloc: function (verts, color, start, end, x, y) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ApplyShadowZeroAlloc", this ); }
-
                 var vt = new UnityEngine.UIVertex();
 
                 var neededCapacity = verts.Count + end - start;
@@ -16472,16 +14821,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ApplyShadowZeroAlloc", this ); }
              * @return  {void}
              */
             ApplyShadow: function (verts, color, start, end, x, y) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ApplyShadow", this ); }
-
                 this.ApplyShadowZeroAlloc(verts, color.$clone(), start, end, x, y);
             },
             /*UnityEngine.UI.Shadow.ApplyShadow end.*/
 
             /*UnityEngine.UI.Shadow.ModifyMesh$1 start.*/
             ModifyMesh$1: function (vh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ModifyMesh$1", this ); }
-
                 return;
                 // if (!IsActive())
                 //     return;
@@ -16526,16 +14871,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Shadow#ModifyMesh$1", this ); }
             methods: {
                 /*UnityEngine.UI.ScrollRect.RubberDelta:static start.*/
                 RubberDelta: function (overStretching, viewSize) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#RubberDelta", this ); }
-
                     return (1 - 1 / (Math.abs(overStretching) * 0.55 / viewSize + 1)) * viewSize * (overStretching === 0 ? 1 : Math.sign(overStretching));
                 },
                 /*UnityEngine.UI.ScrollRect.RubberDelta:static end.*/
 
                 /*UnityEngine.UI.ScrollRect.UpdateOneScrollbarVisibility:static start.*/
                 UpdateOneScrollbarVisibility: function (xScrollingNeeded, xAxisEnabled, scrollbarVisibility, scrollbar) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateOneScrollbarVisibility", this ); }
-
                     if (UnityEngine.Object.op_Implicit(scrollbar)) {
                         if (scrollbarVisibility === UnityEngine.UI.ScrollRect.ScrollbarVisibility.Permanent) {
                             if (scrollbar.gameObject.activeSelf !== xAxisEnabled) {
@@ -16552,8 +14893,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateOneScrollbarVisibility", 
 
                 /*UnityEngine.UI.ScrollRect.AdjustBounds:static start.*/
                 AdjustBounds: function (viewBounds, contentPivot, contentSize, contentPos) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#AdjustBounds", this ); }
-
                     // Make sure content bounds are at least as large as view by adding padding if not.
                     // One might think at first that if the content is smaller than the view, scrolling should be allowed.
                     // However, that's not how scroll views normally work.
@@ -16576,8 +14915,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#AdjustBounds", this ); }
 
                 /*UnityEngine.UI.ScrollRect.InternalGetBounds:static start.*/
                 InternalGetBounds: function (corners, viewWorldToLocalMatrix, bounds) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#InternalGetBounds", this ); }
-
                     var vMin = new pc.Vec3( 3.40282347E+38, 3.40282347E+38, 3.40282347E+38 );
                     var vMax = new pc.Vec3( -3.40282347E+38, -3.40282347E+38, -3.40282347E+38 );
 
@@ -16596,8 +14933,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#InternalGetBounds", this ); }
 
                 /*UnityEngine.UI.ScrollRect.InternalCalculateOffset:static start.*/
                 InternalCalculateOffset: function (viewBounds, contentBounds, horizontal, vertical, movementType, delta) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#InternalCalculateOffset", this ); }
-
                     var offset = pc.Vec2.ZERO.clone();
                     if (movementType === UnityEngine.UI.ScrollRect.MovementType.Unrestricted) {
                         return offset;
@@ -16693,13 +15028,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#InternalCalculateOffset", this 
              */
             content: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#content#get", this ); }
-
                     return this.m_Content;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#content#set", this ); }
-
                     this.m_Content = value;
                 }
             },
@@ -16714,13 +15045,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#content#set", this ); }
              */
             horizontal: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontal#get", this ); }
-
                     return this.m_Horizontal;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontal#set", this ); }
-
                     this.m_Horizontal = value;
                 }
             },
@@ -16735,13 +15062,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontal#set", this ); }
              */
             vertical: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#vertical#get", this ); }
-
                     return this.m_Vertical;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#vertical#set", this ); }
-
                     this.m_Vertical = value;
                 }
             },
@@ -16756,13 +15079,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#vertical#set", this ); }
              */
             movementType: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#movementType#get", this ); }
-
                     return this.m_MovementType;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#movementType#set", this ); }
-
                     this.m_MovementType = value;
                 }
             },
@@ -16777,13 +15096,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#movementType#set", this ); }
              */
             elasticity: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#elasticity#get", this ); }
-
                     return this.m_Elasticity;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#elasticity#set", this ); }
-
                     this.m_Elasticity = value;
                 }
             },
@@ -16798,13 +15113,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#elasticity#set", this ); }
              */
             inertia: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#inertia#get", this ); }
-
                     return this.m_Inertia;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#inertia#set", this ); }
-
                     this.m_Inertia = value;
                 }
             },
@@ -16819,13 +15130,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#inertia#set", this ); }
              */
             decelerationRate: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#decelerationRate#get", this ); }
-
                     return this.m_DecelerationRate;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#decelerationRate#set", this ); }
-
                     this.m_DecelerationRate = value;
                 }
             },
@@ -16840,13 +15147,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#decelerationRate#set", this ); 
              */
             scrollSensitivity: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#scrollSensitivity#get", this ); }
-
                     return this.m_ScrollSensitivity;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#scrollSensitivity#set", this ); }
-
                     this.m_ScrollSensitivity = value;
                 }
             },
@@ -16861,13 +15164,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#scrollSensitivity#set", this );
              */
             viewport: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#viewport#get", this ); }
-
                     return this.m_Viewport;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#viewport#set", this ); }
-
                     this.m_Viewport = value;
                     this.SetDirtyCaching();
                 }
@@ -16883,13 +15182,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#viewport#set", this ); }
              */
             horizontalScrollbar: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbar#get", this ); }
-
                     return this.m_HorizontalScrollbar;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbar#set", this ); }
-
                     if (UnityEngine.Object.op_Implicit(this.m_HorizontalScrollbar)) {
                         this.m_HorizontalScrollbar.onValueChanged.RemoveListener(Bridge.fn.cacheBind(this, this.SetHorizontalNormalizedPosition));
                     }
@@ -16913,13 +15208,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbar#set", this 
              */
             verticalScrollbar: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbar#get", this ); }
-
                     return this.m_VerticalScrollbar;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbar#set", this ); }
-
                     if (UnityEngine.Object.op_Implicit(this.m_VerticalScrollbar)) {
                         this.m_VerticalScrollbar.onValueChanged.RemoveListener(Bridge.fn.cacheBind(this, this.SetVerticalNormalizedPosition));
                     }
@@ -16943,13 +15234,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbar#set", this );
              */
             horizontalScrollbarVisibility: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbarVisibility#get", this ); }
-
                     return this.m_HorizontalScrollbarVisibility;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbarVisibility#set", this ); }
-
                     this.m_HorizontalScrollbarVisibility = value;
                     this.SetDirtyCaching();
                 }
@@ -16965,13 +15252,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbarVisibility#s
              */
             verticalScrollbarVisibility: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbarVisibility#get", this ); }
-
                     return this.m_VerticalScrollbarVisibility;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbarVisibility#set", this ); }
-
                     this.m_VerticalScrollbarVisibility = value;
                     this.SetDirtyCaching();
                 }
@@ -16987,13 +15270,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbarVisibility#set
              */
             horizontalScrollbarSpacing: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbarSpacing#get", this ); }
-
                     return this.m_HorizontalScrollbarSpacing;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbarSpacing#set", this ); }
-
                     this.m_HorizontalScrollbarSpacing = value;
                     this.SetDirty();
                 }
@@ -17009,13 +15288,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalScrollbarSpacing#set"
              */
             verticalScrollbarSpacing: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbarSpacing#get", this ); }
-
                     return this.m_VerticalScrollbarSpacing;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbarSpacing#set", this ); }
-
                     this.m_VerticalScrollbarSpacing = value;
                     this.SetDirty();
                 }
@@ -17031,20 +15306,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalScrollbarSpacing#set", 
              */
             onValueChanged: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#onValueChanged#get", this ); }
-
                     return this.m_OnValueChanged;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#onValueChanged#set", this ); }
-
                     this.m_OnValueChanged = value;
                 }
             },
             viewRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#viewRect#get", this ); }
-
                     if (UnityEngine.Component.op_Equality(this._viewRect, null)) {
                         this._viewRect = this.m_Viewport;
                     }
@@ -17067,20 +15336,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#viewRect#get", this ); }
              */
             velocity: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#velocity#get", this ); }
-
                     return this._velocity.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#velocity#set", this ); }
-
                     this._velocity = value.$clone();
                 }
             },
             rectTransform: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#rectTransform#get", this ); }
-
                     if (UnityEngine.Component.op_Equality(this._rect, null)) {
                         this._rect = this.GetComponent(UnityEngine.RectTransform);
                     }
@@ -17099,13 +15362,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#rectTransform#get", this ); }
              */
             normalizedPosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#normalizedPosition#get", this ); }
-
                     return new pc.Vec2( this.horizontalNormalizedPosition, this.verticalNormalizedPosition );
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#normalizedPosition#set", this ); }
-
                     this.SetNormalizedPosition(value.x, 0);
                     this.SetNormalizedPosition(value.y, 1);
                 }
@@ -17121,8 +15380,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#normalizedPosition#set", this )
              */
             horizontalNormalizedPosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalNormalizedPosition#get", this ); }
-
                     this.UpdateBounds();
                     if (this.m_ContentBounds.halfExtents.$clone().scale( 2 ).x <= this._viewBounds.halfExtents.$clone().scale( 2 ).x || UnityEngine.Mathf.Approximately(this.m_ContentBounds.halfExtents.$clone().scale( 2 ).x, this._viewBounds.halfExtents.$clone().scale( 2 ).x)) {
                         return this._viewBounds.min.x > this.m_ContentBounds.min.x ? 1 : 0;
@@ -17131,8 +15388,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalNormalizedPosition#ge
                     return (this._viewBounds.min.x - this.m_ContentBounds.min.x) / (this.m_ContentBounds.halfExtents.$clone().scale( 2 ).x - this._viewBounds.halfExtents.$clone().scale( 2 ).x);
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalNormalizedPosition#set", this ); }
-
                     this.SetNormalizedPosition(value, 0);
                 }
             },
@@ -17147,8 +15402,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#horizontalNormalizedPosition#se
              */
             verticalNormalizedPosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalNormalizedPosition#get", this ); }
-
                     this.UpdateBounds();
                     if (this.m_ContentBounds.halfExtents.$clone().scale( 2 ).y <= this._viewBounds.halfExtents.$clone().scale( 2 ).y || UnityEngine.Mathf.Approximately(this.m_ContentBounds.halfExtents.$clone().scale( 2 ).y, this._viewBounds.halfExtents.$clone().scale( 2 ).y)) {
                         return this._viewBounds.min.y > this.m_ContentBounds.min.y ? 1 : 0;
@@ -17157,15 +15410,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalNormalizedPosition#get"
                     return (this._viewBounds.min.y - this.m_ContentBounds.min.y) / (this.m_ContentBounds.halfExtents.$clone().scale( 2 ).y - this._viewBounds.halfExtents.$clone().scale( 2 ).y);
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#verticalNormalizedPosition#set", this ); }
-
                     this.SetNormalizedPosition(value, 1);
                 }
             },
             hScrollingNeeded: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#hScrollingNeeded#get", this ); }
-
                     if (UnityEngine.Application.isPlaying) {
                         return this.m_ContentBounds.halfExtents.$clone().scale( 2 ).x > this._viewBounds.halfExtents.$clone().scale( 2 ).x + 0.01;
                     }
@@ -17175,8 +15424,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#hScrollingNeeded#get", this ); 
             },
             vScrollingNeeded: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#vScrollingNeeded#get", this ); }
-
                     if (UnityEngine.Application.isPlaying) {
                         return this.m_ContentBounds.halfExtents.$clone().scale( 2 ).y > this._viewBounds.halfExtents.$clone().scale( 2 ).y + 0.01;
                     }
@@ -17196,8 +15443,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#vScrollingNeeded#get", this ); 
              */
             minWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#minWidth#get", this ); }
-
                     return -1;
                 }
             },
@@ -17213,8 +15458,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#minWidth#get", this ); }
              */
             preferredWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#preferredWidth#get", this ); }
-
                     return -1;
                 }
             },
@@ -17230,8 +15473,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#preferredWidth#get", this ); }
              */
             flexibleWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#flexibleWidth#get", this ); }
-
                     return -1;
                 }
             },
@@ -17247,8 +15488,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#flexibleWidth#get", this ); }
              */
             minHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#minHeight#get", this ); }
-
                     return -1;
                 }
             },
@@ -17264,8 +15503,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#minHeight#get", this ); }
              */
             preferredHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#preferredHeight#get", this ); }
-
                     return -1;
                 }
             },
@@ -17281,8 +15518,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#preferredHeight#get", this ); }
              */
             flexibleHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#flexibleHeight#get", this ); }
-
                     return -1;
                 }
             },
@@ -17298,8 +15533,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#flexibleHeight#get", this ); }
              */
             layoutPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#layoutPriority#get", this ); }
-
                     return -1;
                 }
             }
@@ -17329,8 +15562,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#layoutPriority#get", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#init", this ); }
-
                 this._pointerStartLocalCursor = new UnityEngine.Vector2();
                 this.m_ContentStartPosition = new UnityEngine.Vector2();
                 this.m_ContentBounds = new UnityEngine.Bounds();
@@ -17357,8 +15588,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#init", this ); }
                 }, UnityEngine.Vector3);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.UIBehaviour.ctor.call(this);
             }
@@ -17366,8 +15595,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#ctor", this ); }
         methods: {
             /*UnityEngine.UI.ScrollRect.Rebuild start.*/
             Rebuild: function (executing) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#Rebuild", this ); }
-
                 if (executing === UnityEngine.UI.CanvasUpdate.Prelayout) {
                     this.UpdateCachedData();
                 }
@@ -17383,21 +15610,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#Rebuild", this ); }
             /*UnityEngine.UI.ScrollRect.Rebuild end.*/
 
             /*UnityEngine.UI.ScrollRect.LayoutComplete start.*/
-            LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#LayoutComplete", this ); }
- },
+            LayoutComplete: function () { },
             /*UnityEngine.UI.ScrollRect.LayoutComplete end.*/
 
             /*UnityEngine.UI.ScrollRect.GraphicUpdateComplete start.*/
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.ScrollRect.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.ScrollRect.UpdateCachedData start.*/
             UpdateCachedData: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateCachedData", this ); }
-
                 var transform = this.transform;
                 this._horizontalScrollbarRect = UnityEngine.MonoBehaviour.op_Equality(this.m_HorizontalScrollbar, null) ? null : Bridge.as(this.m_HorizontalScrollbar.transform, UnityEngine.RectTransform);
                 this._verticalScrollbarRect = UnityEngine.MonoBehaviour.op_Equality(this.m_VerticalScrollbar, null) ? null : Bridge.as(this.m_VerticalScrollbar.transform, UnityEngine.RectTransform);
@@ -17417,8 +15638,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateCachedData", this ); }
 
             /*UnityEngine.UI.ScrollRect.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnEnable", this ); }
-
                 UnityEngine.EventSystems.UIBehaviour.prototype.OnEnable.call(this);
 
                 if (UnityEngine.Object.op_Implicit(this.m_HorizontalScrollbar)) {
@@ -17436,8 +15655,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnEnable", this ); }
 
             /*UnityEngine.UI.ScrollRect.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnDisable", this ); }
-
                 UnityEngine.UI.CanvasUpdateRegistry.UnRegisterCanvasElementForRebuild(this);
 
                 if (UnityEngine.Object.op_Implicit(this.m_HorizontalScrollbar)) {
@@ -17470,16 +15687,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnDisable", this ); }
              * @return  {boolean}
              */
             IsActive: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#IsActive", this ); }
-
                 return UnityEngine.EventSystems.UIBehaviour.prototype.IsActive.call(this) && UnityEngine.Component.op_Inequality(this.m_Content, null);
             },
             /*UnityEngine.UI.ScrollRect.IsActive end.*/
 
             /*UnityEngine.UI.ScrollRect.EnsureLayoutHasRebuilt start.*/
             EnsureLayoutHasRebuilt: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#EnsureLayoutHasRebuilt", this ); }
-
                 if (!this._hasRebuiltLayout && !UnityEngine.UI.CanvasUpdateRegistry.IsRebuildingLayout()) {
                     UnityEngine.Canvas.ForceUpdateCanvases();
                 }
@@ -17497,16 +15710,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#EnsureLayoutHasRebuilt", this )
              * @return  {void}
              */
             StopMovement: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#StopMovement", this ); }
-
                 this._velocity = pc.Vec2.ZERO.clone();
             },
             /*UnityEngine.UI.ScrollRect.StopMovement end.*/
 
             /*UnityEngine.UI.ScrollRect.OnScroll start.*/
             OnScroll: function (data) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnScroll", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -17550,8 +15759,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnScroll", this ); }
 
             /*UnityEngine.UI.ScrollRect.OnInitializePotentialDrag start.*/
             OnInitializePotentialDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnInitializePotentialDrag", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -17572,8 +15779,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnInitializePotentialDrag", thi
              * @return  {void}
              */
             OnBeginDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnBeginDrag", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -17603,8 +15808,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnBeginDrag", this ); }
              * @return  {void}
              */
             OnEndDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnEndDrag", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -17625,8 +15828,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnEndDrag", this ); }
              * @return  {void}
              */
             OnDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnDrag", this ); }
-
                 if (!this._dragging) {
                     return;
                 }
@@ -17678,8 +15879,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnDrag", this ); }
              * @return  {void}
              */
             SetContentAnchoredPosition: function (position) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetContentAnchoredPosition", this ); }
-
                 if (!this.m_Horizontal) {
                     position.x = this.m_Content.anchoredPosition.x;
                 }
@@ -17697,8 +15896,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetContentAnchoredPosition", th
 
             /*UnityEngine.UI.ScrollRect.LateUpdate start.*/
             LateUpdate: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#LateUpdate", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.m_Content)) {
                     return;
                 }
@@ -17771,8 +15968,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#LateUpdate", this ); }
              * @return  {void}
              */
             UpdatePrevData: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdatePrevData", this ); }
-
                 if (UnityEngine.Component.op_Equality(this.m_Content, null)) {
                     this._prevPosition = pc.Vec2.ZERO.clone();
                 } else {
@@ -17786,8 +15981,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdatePrevData", this ); }
 
             /*UnityEngine.UI.ScrollRect.UpdateScrollbars start.*/
             UpdateScrollbars: function (offset) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateScrollbars", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.m_HorizontalScrollbar)) {
                     if (this.m_ContentBounds.halfExtents.$clone().scale( 2 ).x > 0) {
                         this.m_HorizontalScrollbar.size = Math.max(0, Math.min(1, (this._viewBounds.halfExtents.$clone().scale( 2 ).x - Math.abs(offset.x)) / this.m_ContentBounds.halfExtents.$clone().scale( 2 ).x));
@@ -17812,16 +16005,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateScrollbars", this ); }
 
             /*UnityEngine.UI.ScrollRect.SetHorizontalNormalizedPosition start.*/
             SetHorizontalNormalizedPosition: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetHorizontalNormalizedPosition", this ); }
-
                 this.SetNormalizedPosition(value, 0);
             },
             /*UnityEngine.UI.ScrollRect.SetHorizontalNormalizedPosition end.*/
 
             /*UnityEngine.UI.ScrollRect.SetVerticalNormalizedPosition start.*/
             SetVerticalNormalizedPosition: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetVerticalNormalizedPosition", this ); }
-
                 this.SetNormalizedPosition(value, 1);
             },
             /*UnityEngine.UI.ScrollRect.SetVerticalNormalizedPosition end.*/
@@ -17839,8 +16028,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetVerticalNormalizedPosition",
              * @return  {void}
              */
             SetNormalizedPosition: function (value, axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetNormalizedPosition", this ); }
-
                 this.EnsureLayoutHasRebuilt();
                 this.UpdateBounds();
                 // How much the content is larger than the view.
@@ -17862,8 +16049,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetNormalizedPosition", this );
 
             /*UnityEngine.UI.ScrollRect.OnRectTransformDimensionsChange start.*/
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnRectTransformDimensionsChange", this ); }
-
                 this.SetDirty();
             },
             /*UnityEngine.UI.ScrollRect.OnRectTransformDimensionsChange end.*/
@@ -17878,9 +16063,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#OnRectTransformDimensionsChange
              * @memberof UnityEngine.UI.ScrollRect
              * @return  {void}
              */
-            CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#CalculateLayoutInputHorizontal", this ); }
- },
+            CalculateLayoutInputHorizontal: function () { },
             /*UnityEngine.UI.ScrollRect.CalculateLayoutInputHorizontal end.*/
 
             /*UnityEngine.UI.ScrollRect.CalculateLayoutInputVertical start.*/
@@ -17893,15 +16076,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#CalculateLayoutInputHorizontal"
              * @memberof UnityEngine.UI.ScrollRect
              * @return  {void}
              */
-            CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#CalculateLayoutInputVertical", this ); }
- },
+            CalculateLayoutInputVertical: function () { },
             /*UnityEngine.UI.ScrollRect.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.ScrollRect.SetLayoutHorizontal start.*/
             SetLayoutHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetLayoutHorizontal", this ); }
-
                 this._tracker.reportMethod( 'UnityEngine.DrivenRectTransformTracker.Clear', null );
 
                 if (pc.BoundingBox.equals( this.m_ContentBounds, null )) {
@@ -17956,8 +16135,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetLayoutHorizontal", this ); }
 
             /*UnityEngine.UI.ScrollRect.SetLayoutVertical start.*/
             SetLayoutVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetLayoutVertical", this ); }
-
                 this.UpdateScrollbarLayout();
                 this._viewBounds = new pc.BoundingBox( UnityEngine.Vector3.FromVector2(this.viewRect.rect.center.$clone()), UnityEngine.Vector3.FromVector2(this.viewRect.rect.size.$clone()).scale( 0.5 ) );
                 if (pc.BoundingBox.equals( this.m_ContentBounds, null )) {
@@ -17970,8 +16147,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetLayoutVertical", this ); }
 
             /*UnityEngine.UI.ScrollRect.UpdateScrollbarVisibility start.*/
             UpdateScrollbarVisibility: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateScrollbarVisibility", this ); }
-
                 UnityEngine.UI.ScrollRect.UpdateOneScrollbarVisibility(this.vScrollingNeeded, this.m_Vertical, this.m_VerticalScrollbarVisibility, this.m_VerticalScrollbar);
                 UnityEngine.UI.ScrollRect.UpdateOneScrollbarVisibility(this.hScrollingNeeded, this.m_Horizontal, this.m_HorizontalScrollbarVisibility, this.m_HorizontalScrollbar);
             },
@@ -17979,8 +16154,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateScrollbarVisibility", thi
 
             /*UnityEngine.UI.ScrollRect.UpdateScrollbarLayout start.*/
             UpdateScrollbarLayout: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateScrollbarLayout", this ); }
-
                 if (this._vSliderExpand && UnityEngine.Object.op_Implicit(this.m_HorizontalScrollbar)) {
                     this._tracker.reportMethod( 'UnityEngine.DrivenRectTransformTracker.Add', null );
                     this._horizontalScrollbarRect.anchorMin = new pc.Vec2( 0, this._horizontalScrollbarRect.anchorMin.y );
@@ -18018,8 +16191,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateScrollbarLayout", this );
              * @return  {void}
              */
             UpdateBounds: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateBounds", this ); }
-
                 if (pc.BoundingBox.equals( this._viewBounds, null )) {
                     this._viewBounds = new pc.BoundingBox.ctor();
                 }
@@ -18082,8 +16253,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#UpdateBounds", this ); }
 
             /*UnityEngine.UI.ScrollRect.GetBounds start.*/
             GetBounds: function (bounds) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#GetBounds", this ); }
-
                 if (UnityEngine.Component.op_Equality(this.m_Content, null)) {
                     return new pc.BoundingBox.ctor();
                 }
@@ -18096,8 +16265,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#GetBounds", this ); }
 
             /*UnityEngine.UI.ScrollRect.CalculateOffset start.*/
             CalculateOffset: function (delta) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#CalculateOffset", this ); }
-
                 delta = {v:delta};
                 return UnityEngine.UI.ScrollRect.InternalCalculateOffset(Bridge.ref(this, "_viewBounds"), Bridge.ref(this, "m_ContentBounds"), this.m_Horizontal, this.m_Vertical, this.m_MovementType, delta);
             },
@@ -18114,8 +16281,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#CalculateOffset", this ); }
              * @return  {void}
              */
             SetDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetDirty", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -18135,8 +16300,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetDirty", this ); }
              * @return  {void}
              */
             SetDirtyCaching: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetDirtyCaching", this ); }
-
                 if (!this.IsActive()) {
                     return;
                 }
@@ -18159,8 +16322,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.ScrollRect#SetDirtyCaching", this ); }
         },
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.Physics2DRaycaster#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.PhysicsRaycaster.ctor.call(this);
             }
@@ -18168,8 +16329,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.Physics2DRaycaster#ctor", this )
         methods: {
             /*UnityEngine.EventSystems.Physics2DRaycaster.Raycast start.*/
             Raycast: function (eventData, resultAppendList) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.Physics2DRaycaster#Raycast", this ); }
-
                 var $t;
                 if (UnityEngine.Component.op_Equality(this.eventCamera, null)) {
                     return;
@@ -18268,20 +16427,14 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.Physics2DRaycaster#Raycast", thi
         props: {
             inputMode: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#inputMode#get", this ); }
-
                     return UnityEngine.EventSystems.StandaloneInputModule.InputMode.Mouse;
                 }
             },
             allowActivationOnMobileDevice: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#allowActivationOnMobileDevice#get", this ); }
-
                     return this._forceModuleActive;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#allowActivationOnMobileDevice#set", this ); }
-
                     this._forceModuleActive = value;
                 }
             },
@@ -18296,13 +16449,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#allowActiv
              */
             forceModuleActive: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#forceModuleActive#get", this ); }
-
                     return this._forceModuleActive;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#forceModuleActive#set", this ); }
-
                     this._forceModuleActive = value;
                 }
             },
@@ -18317,13 +16466,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#forceModul
              */
             inputActionsPerSecond: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#inputActionsPerSecond#get", this ); }
-
                     return this._inputActionsPerSecond;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#inputActionsPerSecond#set", this ); }
-
                     this._inputActionsPerSecond = value;
                 }
             },
@@ -18338,13 +16483,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#inputActio
              */
             repeatDelay: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#repeatDelay#get", this ); }
-
                     return this._repeatDelay;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#repeatDelay#set", this ); }
-
                     this._repeatDelay = value;
                 }
             },
@@ -18359,13 +16500,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#repeatDela
              */
             horizontalAxis: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#horizontalAxis#get", this ); }
-
                     return this._horizontalAxis;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#horizontalAxis#set", this ); }
-
                     this._horizontalAxis = value;
                 }
             },
@@ -18380,13 +16517,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#horizontal
              */
             verticalAxis: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#verticalAxis#get", this ); }
-
                     return this._verticalAxis;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#verticalAxis#set", this ); }
-
                     this._verticalAxis = value;
                 }
             },
@@ -18401,13 +16534,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#verticalAx
              */
             submitButton: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#submitButton#get", this ); }
-
                     return this._submitButton;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#submitButton#set", this ); }
-
                     this._submitButton = value;
                 }
             },
@@ -18422,21 +16551,15 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#submitButt
              */
             cancelButton: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#cancelButton#get", this ); }
-
                     return this._cancelButton;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#cancelButton#set", this ); }
-
                     this._cancelButton = value;
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#init", this ); }
-
                 this.lastMoveVector = new UnityEngine.Vector3();
                 this.lastMousePosition = new UnityEngine.Vector3();
                 this.mousePosition = new UnityEngine.Vector3();
@@ -18449,8 +16572,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#init", thi
                 this._repeatDelay = 0.5;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.EventSystems.PointerInputModule.ctor.call(this);
             }
@@ -18458,8 +16579,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ctor", thi
         methods: {
             /*UnityEngine.EventSystems.StandaloneInputModule.ShouldIgnoreEventsOnNoFocus start.*/
             ShouldIgnoreEventsOnNoFocus: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ShouldIgnoreEventsOnNoFocus", this ); }
-
                 // Unity set this property based on OS type.
                 // Because we always want to ignore event on no focus - we just set it to true;
                 return true;
@@ -18468,8 +16587,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ShouldIgno
 
             /*UnityEngine.EventSystems.StandaloneInputModule.UpdateModule start.*/
             UpdateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#UpdateModule", this ); }
-
                 if (!this.eventSystem.isFocused && this.ShouldIgnoreEventsOnNoFocus()) {
                     if (this.inputPointerEvent != null && UnityEngine.GameObject.op_Inequality(this.inputPointerEvent.pointerDrag, null) && this.inputPointerEvent.dragging) {
                         this.ReleaseMouse(this.inputPointerEvent, this.inputPointerEvent.pointerCurrentRaycast.gameObject);
@@ -18487,8 +16604,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#UpdateModu
 
             /*UnityEngine.EventSystems.StandaloneInputModule.ReleaseMouse start.*/
             ReleaseMouse: function (pointerEvent, currentOverGo) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ReleaseMouse", this ); }
-
                 UnityEngine.EventSystems.ExecuteEvents.Execute(UnityEngine.EventSystems.IPointerUpHandler, pointerEvent.pointerPress, pointerEvent, UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
 
                 var pointerUpHandler = UnityEngine.EventSystems.ExecuteEvents.GetEventHandler(UnityEngine.EventSystems.IPointerClickHandler, currentOverGo);
@@ -18526,16 +16641,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ReleaseMou
 
             /*UnityEngine.EventSystems.StandaloneInputModule.IsModuleSupported start.*/
             IsModuleSupported: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#IsModuleSupported", this ); }
-
                 return this._forceModuleActive || this.input.mousePresent || this.input.touchSupported;
             },
             /*UnityEngine.EventSystems.StandaloneInputModule.IsModuleSupported end.*/
 
             /*UnityEngine.EventSystems.StandaloneInputModule.ShouldActivateModule start.*/
             ShouldActivateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ShouldActivateModule", this ); }
-
                 if (!UnityEngine.EventSystems.PointerInputModule.prototype.ShouldActivateModule.call(this)) {
                     return false;
                 }
@@ -18568,8 +16679,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ShouldActi
              * @return  {void}
              */
             ActivateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ActivateModule", this ); }
-
                 if (!this.eventSystem.isFocused && this.ShouldIgnoreEventsOnNoFocus()) {
                     return;
                 }
@@ -18599,8 +16708,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ActivateMo
              * @return  {void}
              */
             DeactivateModule: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#DeactivateModule", this ); }
-
                 UnityEngine.EventSystems.PointerInputModule.prototype.DeactivateModule.call(this);
                 this.ClearSelection();
             },
@@ -18608,8 +16715,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#Deactivate
 
             /*UnityEngine.EventSystems.StandaloneInputModule.Process start.*/
             Process: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#Process", this ); }
-
                 if (!this.eventSystem.isFocused && this.ShouldIgnoreEventsOnNoFocus()) {
                     return;
                 }
@@ -18638,8 +16743,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#Process", 
 
             /*UnityEngine.EventSystems.StandaloneInputModule.ProcessTouchEvents start.*/
             ProcessTouchEvents: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessTouchEvents", this ); }
-
                 for (var i = 0; i < this.input.touchCount; ++i) {
                     var touch = this.input.GetTouch(i);
 
@@ -18679,8 +16782,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessTou
              * @return  {void}
              */
             ProcessTouchPress: function (pointerEvent, pressed, released) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessTouchPress", this ); }
-
                 var currentOverGo = pointerEvent.pointerCurrentRaycast.gameObject;
 
                 // PointerDown notification
@@ -18790,8 +16891,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessTou
              * @return  {boolean}        If the submit event was used by the selected object.
              */
             SendSubmitEventToSelectedObject: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#SendSubmitEventToSelectedObject", this ); }
-
                 if (UnityEngine.GameObject.op_Equality(this.eventSystem.currentSelectedGameObject, null)) {
                     return false;
                 }
@@ -18811,8 +16910,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#SendSubmit
 
             /*UnityEngine.EventSystems.StandaloneInputModule.GetRawMoveVector start.*/
             GetRawMoveVector: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#GetRawMoveVector", this ); }
-
                 var move = pc.Vec2.ZERO.clone();
                 move.x = this.input.GetAxisRaw(this._horizontalAxis);
                 move.y = this.input.GetAxisRaw(this._verticalAxis);
@@ -18852,8 +16949,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#GetRawMove
              * @return  {boolean}        If the move event was used by the selected object.
              */
             SendMoveEventToSelectedObject: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#SendMoveEventToSelectedObject", this ); }
-
                 var time = UnityEngine.Time.unscaledTime;
 
                 var movement = this.GetRawMoveVector();
@@ -18896,8 +16991,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#SendMoveEv
 
             /*UnityEngine.EventSystems.StandaloneInputModule.ProcessMouseEvent start.*/
             ProcessMouseEvent: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessMouseEvent", this ); }
-
                 this.ProcessMouseEvent$1(0);
             },
             /*UnityEngine.EventSystems.StandaloneInputModule.ProcessMouseEvent end.*/
@@ -18914,8 +17007,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessMou
              * @return  {void}
              */
             ProcessMouseEvent$1: function (id) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessMouseEvent$1", this ); }
-
                 var mouseData = this.GetMousePointerEventData$1(id);
                 var leftButtonData = mouseData.GetButtonState(UnityEngine.EventSystems.PointerEventData.InputButton.Left).eventData;
 
@@ -18941,16 +17032,12 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessMou
 
             /*UnityEngine.EventSystems.StandaloneInputModule.ForceAutoSelect start.*/
             ForceAutoSelect: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ForceAutoSelect", this ); }
-
                 return false;
             },
             /*UnityEngine.EventSystems.StandaloneInputModule.ForceAutoSelect end.*/
 
             /*UnityEngine.EventSystems.StandaloneInputModule.SendUpdateEventToSelectedObject start.*/
             SendUpdateEventToSelectedObject: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#SendUpdateEventToSelectedObject", this ); }
-
                 if (UnityEngine.GameObject.op_Equality(this.eventSystem.currentSelectedGameObject, null)) {
                     return false;
                 }
@@ -18973,8 +17060,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#SendUpdate
              * @return  {void}
              */
             ProcessMousePress: function (data) {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessMousePress", this ); }
-
                 var pointerEvent = data.buttonData;
                 var currentOverGo = pointerEvent.pointerCurrentRaycast.gameObject;
 
@@ -19040,8 +17125,6 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#ProcessMou
 
             /*UnityEngine.EventSystems.StandaloneInputModule.GetCurrentFocusedGameObject start.*/
             GetCurrentFocusedGameObject: function () {
-if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#GetCurrentFocusedGameObject", this ); }
-
                 return this.currentFocusedGameObject;
             },
             /*UnityEngine.EventSystems.StandaloneInputModule.GetCurrentFocusedGameObject end.*/
@@ -19080,13 +17163,9 @@ if ( TRACE ) { TRACE( "UnityEngine.EventSystems.StandaloneInputModule#GetCurrent
              */
             onClick: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#onClick#get", this ); }
-
                     return this.m_OnClick;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#onClick#set", this ); }
-
                     this.m_OnClick = value;
                 }
             }
@@ -19097,8 +17176,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#onClick#set", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#init", this ); }
-
                 this.m_OnClick = new UnityEngine.UI.Button.ButtonClickedEvent();
             },
             /**
@@ -19112,8 +17189,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#init", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.$ctor1.call(this, handle);
             },
@@ -19127,8 +17202,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#$ctor1", this ); }
              * @return  {void}
              */
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.ctor.call(this);
             }
@@ -19146,8 +17219,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#ctor", this ); }
              * @return  {void}
              */
             OnPointerClick: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#OnPointerClick", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -19158,8 +17229,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#OnPointerClick", this ); }
 
             /*UnityEngine.UI.Button.OnSubmit start.*/
             OnSubmit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#OnSubmit", this ); }
-
                 this.Press();
 
                 // if we get set disabled during the press
@@ -19175,8 +17244,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#OnSubmit", this ); }
 
             /*UnityEngine.UI.Button.Press start.*/
             Press: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#Press", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     return;
                 }
@@ -19187,8 +17254,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#Press", this ); }
 
             /*UnityEngine.UI.Button.OnFinishSubmit start.*/
             OnFinishSubmit: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#OnFinishSubmit", this ); }
-
                 var $step = 0,
                     $jumpFromFinally,
                     $returnValue,
@@ -19256,8 +17321,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#OnFinishSubmit", this ); }
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Button#ConfigureForEntity", this ); }
-
                 UnityEngine.UI.Selectable.prototype.ConfigureForEntity.call(this, entity);
                 entity.element["UnityEngine.UI.Button"] = this;
             },
@@ -19287,16 +17350,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Button#ConfigureForEntity", this ); }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#init", this ); }
-
                     this.s_NoOptionData = new UnityEngine.UI.Dropdown.OptionData.ctor();
                 }
             },
             methods: {
                 /*UnityEngine.UI.Dropdown.GetOrAddComponent:static start.*/
                 GetOrAddComponent: function (T, go) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#GetOrAddComponent", this ); }
-
                     var comp = Bridge.rValue(go.GetComponent(T));
                     if (!Bridge.rValue(comp)) {
                         comp = Bridge.rValue(go.AddComponent(T));
@@ -19337,13 +17396,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#GetOrAddComponent", this ); }
              */
             template: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#template#get", this ); }
-
                     return this.m_Template;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#template#set", this ); }
-
                     this.m_Template = value;
                     this.RefreshShownValue();
                 }
@@ -19359,13 +17414,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#template#set", this ); }
              */
             captionText: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#captionText#get", this ); }
-
                     return this.m_CaptionText;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#captionText#set", this ); }
-
                     this.m_CaptionText = value;
                     this.RefreshShownValue();
                 }
@@ -19381,13 +17432,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#captionText#set", this ); }
              */
             captionImage: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#captionImage#get", this ); }
-
                     return this.m_CaptionImage;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#captionImage#set", this ); }
-
                     this.m_CaptionImage = value;
                     this.RefreshShownValue();
                 }
@@ -19403,13 +17450,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#captionImage#set", this ); }
              */
             itemText: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#itemText#get", this ); }
-
                     return this.m_ItemText;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#itemText#set", this ); }
-
                     this.m_ItemText = value;
                     this.RefreshShownValue();
                 }
@@ -19425,13 +17468,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#itemText#set", this ); }
              */
             itemImage: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#itemImage#get", this ); }
-
                     return this.m_ItemImage;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#itemImage#set", this ); }
-
                     this.m_ItemImage = value;
                     this.RefreshShownValue();
                 }
@@ -19439,13 +17478,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#itemImage#set", this ); }
             
             options: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#options#get", this ); }
-
                     return this.m_Options.options;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#options#set", this ); }
-
                     this.m_Options.options = value;
                     this.RefreshShownValue();
                 }
@@ -19453,13 +17488,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#options#set", this ); }
             
             onValueChanged: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#onValueChanged#get", this ); }
-
                     return this.m_OnValueChanged;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#onValueChanged#set", this ); }
-
                     this.m_OnValueChanged = value;
                 }
             },
@@ -19474,26 +17505,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#onValueChanged#set", this ); }
              */
             alphaFadeSpeed: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#alphaFadeSpeed#get", this ); }
-
                     return this.m_AlphaFadeSpeed;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#alphaFadeSpeed#set", this ); }
-
                     this.m_AlphaFadeSpeed = value;
                 }
             },
             
             value: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#value#get", this ); }
-
                     return this.m_Value;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#value#set", this ); }
-
                     this.Set(value);
                 }
             }
@@ -19505,8 +17528,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#value#set", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#init", this ); }
-
                 this.m_Options = new UnityEngine.UI.Dropdown.OptionDataList();
                 this.m_OnValueChanged = new UnityEngine.UI.Dropdown.DropdownEvent();
                 this.m_AlphaFadeSpeed = 0.15;
@@ -19514,14 +17535,10 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#init", this ); }
                 this.validTemplate = false;
             },
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.$ctor1.call(this, handle);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.$ctor1.call(this, null);
             }
@@ -19539,16 +17556,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#ctor", this ); }
              * @return  {void}
              */
             SetValueWithoutNotify: function (input) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#SetValueWithoutNotify", this ); }
-
                 this.Set(input, false);
             },
             /*UnityEngine.UI.Dropdown.SetValueWithoutNotify end.*/
 
             /*UnityEngine.UI.Dropdown.Set start.*/
             Set: function (value, sendCallback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Set", this ); }
-
                 if (sendCallback === void 0) { sendCallback = true; }
                 if (UnityEngine.Application.isPlaying && (value === this.m_Value || this.options.Count === 0)) {
                     return;
@@ -19566,8 +17579,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Set", this ); }
 
             /*UnityEngine.UI.Dropdown.Awake start.*/
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Awake", this ); }
-
 
                 this.m_AlphaTweenRunner = new (UnityEngine.UI.CoroutineTween.TweenRunner$1(UnityEngine.UI.CoroutineTween.FloatTween))();
                 this.m_AlphaTweenRunner.Init(this);
@@ -19584,8 +17595,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Awake", this ); }
 
             /*UnityEngine.UI.Dropdown.Start start.*/
             Start: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Start", this ); }
-
                 UnityEngine.UI.Selectable.prototype.Start.call(this);
 
                 this.RefreshShownValue();
@@ -19594,8 +17603,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Start", this ); }
 
             /*UnityEngine.UI.Dropdown.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnDisable", this ); }
-
                 //Destroy dropdown and blocker in case user deactivates the dropdown when they click an option (case 935649)
                 this.ImmediateDestroyDropdownList();
 
@@ -19620,8 +17627,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnDisable", this ); }
              * @return  {void}
              */
             RefreshShownValue: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#RefreshShownValue", this ); }
-
                 var data = UnityEngine.UI.Dropdown.s_NoOptionData;
 
                 if (this.options.Count > 0) {
@@ -19651,8 +17656,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#RefreshShownValue", this ); }
             /*UnityEngine.UI.Dropdown.AddOptions$2 start.*/
             
             AddOptions$2: function (options) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddOptions$2", this ); }
-
                 this.options.AddRange(options);
                 this.RefreshShownValue();
             },
@@ -19661,8 +17664,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddOptions$2", this ); }
             /*UnityEngine.UI.Dropdown.AddOptions start.*/
             
             AddOptions: function (options) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddOptions", this ); }
-
                 for (var i = 0; i < options.Count; i++) {
                     this.options.add(new UnityEngine.UI.Dropdown.OptionData.$ctor1(options.getItem(i)));
                 }
@@ -19674,8 +17675,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddOptions", this ); }
             /*UnityEngine.UI.Dropdown.AddOptions$1 start.*/
             
             AddOptions$1: function (options) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddOptions$1", this ); }
-
                 for (var i = 0; i < options.Count; i++) {
                     this.options.add(new UnityEngine.UI.Dropdown.OptionData.$ctor3(options.getItem(i)));
                 }
@@ -19695,8 +17694,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddOptions$1", this ); }
              * @return  {void}
              */
             ClearOptions: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#ClearOptions", this ); }
-
                 this.options.clear();
                 this.m_Value = 0;
                 this.RefreshShownValue();
@@ -19705,8 +17702,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#ClearOptions", this ); }
 
             /*UnityEngine.UI.Dropdown.SetupTemplate start.*/
             SetupTemplate: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#SetupTemplate", this ); }
-
                 this.validTemplate = false;
 
                 if (!UnityEngine.Object.op_Implicit(this.m_Template)) {
@@ -19792,8 +17787,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#SetupTemplate", this ); }
              * @return  {void}
              */
             OnPointerClick: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnPointerClick", this ); }
-
                 this.Show();
             },
             /*UnityEngine.UI.Dropdown.OnPointerClick end.*/
@@ -19810,8 +17803,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnPointerClick", this ); }
              * @return  {void}
              */
             OnSubmit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnSubmit", this ); }
-
                 this.Show();
             },
             /*UnityEngine.UI.Dropdown.OnSubmit end.*/
@@ -19828,8 +17819,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnSubmit", this ); }
              * @return  {void}
              */
             OnCancel: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnCancel", this ); }
-
                 this.Hide();
             },
             /*UnityEngine.UI.Dropdown.OnCancel end.*/
@@ -19850,8 +17839,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnCancel", this ); }
              * @return  {void}
              */
             Show: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Show", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable() || UnityEngine.GameObject.op_Inequality(this.m_Dropdown, null)) {
                     return;
                 }
@@ -20021,8 +18008,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Show", this ); }
              * @return  {UnityEngine.GameObject}                  The created blocker object
              */
             CreateBlocker: function (rootCanvas) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#CreateBlocker", this ); }
-
                 // Create blocker GameObject.
                 var blocker = new UnityEngine.GameObject.$ctor2("Blocker");
 
@@ -20091,8 +18076,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#CreateBlocker", this ); }
              * @return  {void}
              */
             DestroyBlocker: function (blocker) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DestroyBlocker", this ); }
-
                 UnityEngine.MonoBehaviour.Destroy(blocker);
             },
             /*UnityEngine.UI.Dropdown.DestroyBlocker end.*/
@@ -20109,8 +18092,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DestroyBlocker", this ); }
              * @return  {UnityEngine.GameObject}                The created drop down list gameobject.
              */
             CreateDropdownList: function (template) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#CreateDropdownList", this ); }
-
                 return UnityEngine.Object.Instantiate(UnityEngine.GameObject, template);
             },
             /*UnityEngine.UI.Dropdown.CreateDropdownList end.*/
@@ -20127,8 +18108,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#CreateDropdownList", this ); }
              * @return  {void}
              */
             DestroyDropdownList: function (dropdownList) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DestroyDropdownList", this ); }
-
                 UnityEngine.MonoBehaviour.Destroy(dropdownList);
             },
             /*UnityEngine.UI.Dropdown.DestroyDropdownList end.*/
@@ -20145,8 +18124,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DestroyDropdownList", this ); }
              * @return  {UnityEngine.UI.Dropdown.DropdownItem}                    The created dropdown item component
              */
             CreateItem: function (itemTemplate) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#CreateItem", this ); }
-
                 return UnityEngine.Object.Instantiate(UnityEngine.UI.Dropdown.DropdownItem, itemTemplate);
             },
             /*UnityEngine.UI.Dropdown.CreateItem end.*/
@@ -20162,15 +18139,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#CreateItem", this ); }
              * @param   {UnityEngine.UI.Dropdown.DropdownItem}    item    The Item to destroy.
              * @return  {void}
              */
-            DestroyItem: function (item) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DestroyItem", this ); }
- },
+            DestroyItem: function (item) { },
             /*UnityEngine.UI.Dropdown.DestroyItem end.*/
 
             /*UnityEngine.UI.Dropdown.AddItem start.*/
             AddItem: function (data, selected, itemTemplate, items) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddItem", this ); }
-
                 // Add a new item to the dropdown.
                 var item = this.CreateItem(itemTemplate);
                 item.rectTransform.SetParent(itemTemplate.rectTransform.parent, false);
@@ -20199,8 +18172,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AddItem", this ); }
 
             /*UnityEngine.UI.Dropdown.AlphaFadeList start.*/
             AlphaFadeList: function (duration, alpha) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AlphaFadeList", this ); }
-
                 var group = this.m_Dropdown.GetComponent(UnityEngine.CanvasGroup);
                 this.AlphaFadeList$1(duration, group.alpha, alpha);
             },
@@ -20208,8 +18179,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AlphaFadeList", this ); }
 
             /*UnityEngine.UI.Dropdown.AlphaFadeList$1 start.*/
             AlphaFadeList$1: function (duration, start, end) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AlphaFadeList$1", this ); }
-
                 var $t;
                 if (end === start) {
                     return;
@@ -20224,8 +18193,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#AlphaFadeList$1", this ); }
 
             /*UnityEngine.UI.Dropdown.SetAlpha start.*/
             SetAlpha: function (alpha) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#SetAlpha", this ); }
-
                 if (!UnityEngine.Object.op_Implicit(this.m_Dropdown)) {
                     return;
                 }
@@ -20246,8 +18213,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#SetAlpha", this ); }
              * @return  {void}
              */
             Hide: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Hide", this ); }
-
                 if (UnityEngine.GameObject.op_Inequality(this.m_Dropdown, null)) {
                     this.AlphaFadeList(this.m_AlphaFadeSpeed, 0.0);
 
@@ -20268,8 +18233,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#Hide", this ); }
 
             /*UnityEngine.UI.Dropdown.DelayedDestroyDropdownList start.*/
             DelayedDestroyDropdownList: function (delay) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DelayedDestroyDropdownList", this ); }
-
                 var $step = 0,
                     $jumpFromFinally,
                     $returnValue,
@@ -20304,8 +18267,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#DelayedDestroyDropdownList", this
 
             /*UnityEngine.UI.Dropdown.ImmediateDestroyDropdownList start.*/
             ImmediateDestroyDropdownList: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#ImmediateDestroyDropdownList", this ); }
-
                 for (var i = 0; i < this.m_Items.Count; i++) {
                     if (UnityEngine.MonoBehaviour.op_Inequality(this.m_Items.getItem(i), null)) {
                         this.DestroyItem(this.m_Items.getItem(i));
@@ -20323,8 +18284,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#ImmediateDestroyDropdownList", th
 
             /*UnityEngine.UI.Dropdown.OnSelectItem start.*/
             OnSelectItem: function (toggle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnSelectItem", this ); }
-
                 if (!toggle.isOn) {
                     toggle.isOn = true;
                 }
@@ -20373,73 +18332,49 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Dropdown#OnSelectItem", this ); }
         props: {
             startCorner: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#startCorner#get", this ); }
-
                     return this.m_StartCorner;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#startCorner#set", this ); }
-
                     this.m_StartCorner = value;
                 }
             },
             startAxis: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#startAxis#get", this ); }
-
                     return this.m_StartAxis;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#startAxis#set", this ); }
-
                     this.m_StartAxis = value;
                 }
             },
             cellSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#cellSize#get", this ); }
-
                     return this.m_CellSize.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#cellSize#set", this ); }
-
                     this.m_CellSize = value.$clone();
                 }
             },
             spacing: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#spacing#get", this ); }
-
                     return this.m_Spacing.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#spacing#set", this ); }
-
                     this.m_Spacing = value.$clone();
                 }
             },
             constraint: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#constraint#get", this ); }
-
                     return this.m_Constraint;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#constraint#set", this ); }
-
                     this.m_Constraint = value;
                 }
             },
             constraintCount: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#constraintCount#get", this ); }
-
                     return this.m_ConstraintCount;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#constraintCount#set", this ); }
-
                     this.m_ConstraintCount = UnityEngine.Mathf.Max(1, value);
                 }
             }
@@ -20452,8 +18387,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#constraintCount#set", this
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#init", this ); }
-
                 this.m_CellSize = new UnityEngine.Vector2();
                 this.m_Spacing = new UnityEngine.Vector2();
                 this.m_StartCorner = UnityEngine.UI.GridLayoutGroup.Corner.UpperLeft;
@@ -20467,8 +18400,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#init", this ); }
         methods: {
             /*UnityEngine.UI.GridLayoutGroup.CalculateLayoutInputHorizontal start.*/
             CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#CalculateLayoutInputHorizontal", this ); }
-
                 UnityEngine.UI.LayoutGroup.prototype.CalculateLayoutInputHorizontal.call(this);
 
                 var minColumns = 0;
@@ -20489,8 +18420,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#CalculateLayoutInputHorizo
 
             /*UnityEngine.UI.GridLayoutGroup.CalculateLayoutInputVertical start.*/
             CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#CalculateLayoutInputVertical", this ); }
-
                 var minRows = 0;
 
                 if (this.m_Constraint === UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount) {
@@ -20511,24 +18440,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#CalculateLayoutInputVertic
 
             /*UnityEngine.UI.GridLayoutGroup.SetLayoutHorizontal start.*/
             SetLayoutHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#SetLayoutHorizontal", this ); }
-
                 this.SetCellsAlongAxis(0);
             },
             /*UnityEngine.UI.GridLayoutGroup.SetLayoutHorizontal end.*/
 
             /*UnityEngine.UI.GridLayoutGroup.SetLayoutVertical start.*/
             SetLayoutVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#SetLayoutVertical", this ); }
-
                 this.SetCellsAlongAxis(1);
             },
             /*UnityEngine.UI.GridLayoutGroup.SetLayoutVertical end.*/
 
             /*UnityEngine.UI.GridLayoutGroup.SetCellsAlongAxis start.*/
             SetCellsAlongAxis: function (axis) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#SetCellsAlongAxis", this ); }
-
                 if (axis === 0) {
                     // Only set the sizes when invoked for horizontal axis, not the positions.
                     for (var i = 0; i < this.m_RectChildren.length; i++) {
@@ -20651,69 +18574,47 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.GridLayoutGroup#SetCellsAlongAxis", this )
         props: {
             spacing: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#spacing#get", this ); }
-
                     return this.m_Spacing;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#spacing#set", this ); }
-
                     this.SetProperty(System.Single, Bridge.ref(this, "m_Spacing"), value);
                 }
             },
             childForceExpandWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandWidth#get", this ); }
-
                     return this.m_ChildForceExpandWidth;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandWidth#set", this ); }
-
                     this.SetProperty(System.Boolean, Bridge.ref(this, "m_ChildForceExpandWidth"), value);
                 }
             },
             childForceExpandHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandHeight#get", this ); }
-
                     return this.m_ChildForceExpandHeight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childForceExpandHeight#set", this ); }
-
                     this.SetProperty(System.Boolean, Bridge.ref(this, "m_ChildForceExpandHeight"), value);
                 }
             },
             childControlWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlWidth#get", this ); }
-
                     return this.m_ChildControlWidth;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlWidth#set", this ); }
-
                     this.SetProperty(System.Boolean, Bridge.ref(this, "m_ChildControlWidth"), value);
                 }
             },
             childControlHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlHeight#get", this ); }
-
                     return this.m_ChildControlHeight;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#childControlHeight#set", this ); }
-
                     this.SetProperty(System.Boolean, Bridge.ref(this, "m_ChildControlHeight"), value);
                 }
             }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#init", this ); }
-
                 this.m_ChildControlHeight = true;
                 this.m_ChildControlWidth = true;
                 this.m_ChildForceExpandHeight = true;
@@ -20734,8 +18635,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#init", thi
              * @return  {void}
              */
             CalcAlongAxis: function (axis, isVertical) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#CalcAlongAxis", this ); }
-
                 var combinedPadding = axis === 0 ? this.padding.horizontal : this.padding.vertical;
                 var controlSize = axis === 0 ? this.m_ChildControlWidth : this.m_ChildControlHeight;
                 var childForceExpandSize = axis === 0 ? this.childForceExpandWidth : this.childForceExpandHeight;
@@ -20791,8 +18690,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#CalcAlongA
              * @return  {void}
              */
             SetChildrenAlongAxis: function (axis, isVertical) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#SetChildrenAlongAxis", this ); }
-
                 var size = this.rectTransform.rect.size.getitem(axis);
                 var controlSize = axis === 0 ? this.m_ChildControlWidth : this.m_ChildControlHeight;
                 var childForceExpandSize = axis === 0 ? this.childForceExpandWidth : this.childForceExpandHeight;
@@ -20884,8 +18781,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#SetChildre
              * @return  {void}
              */
             GetChildSizes: function (child, axis, controlSize, childForceExpand, min, preferred, flexible) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#GetChildSizes", this ); }
-
                 if (!controlSize) {
                     min.v = child.sizeDelta.getitem(axis);
                     preferred.v = min.v;
@@ -21014,13 +18909,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalOrVerticalLayoutGroup#GetChildSi
              */
             sprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#sprite#get", this ); }
-
                     return this.m_Sprite;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#sprite#set", this ); }
-
                     if (Bridge.referenceEquals(this.m_Sprite, value)) {
                         return;
                     }
@@ -21057,13 +18948,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#sprite#set", this ); }
              */
             overrideSprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#overrideSprite#get", this ); }
-
                     return this.m_OverrideSprite;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#overrideSprite#set", this ); }
-
                     if (Bridge.referenceEquals(this.m_OverrideSprite, value)) {
                         return;
                     }
@@ -21087,8 +18974,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#overrideSprite#set", this ); }
              */
             activeSprite: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#activeSprite#get", this ); }
-
                     return !(!Bridge.referenceEquals(Bridge.cast(this.m_OverrideSprite, UnityEngine.Object), null)) ? this.sprite : this.m_OverrideSprite;
                 }
             },
@@ -21103,13 +18988,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#activeSprite#get", this ); }
              */
             type: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#type#get", this ); }
-
                     return this.m_Type;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#type#set", this ); }
-
                     this.m_Type = value;
                     this.handle.entity.element._image.spriteType = value;
                 }
@@ -21125,13 +19006,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#type#set", this ); }
              */
             fillMethod: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillMethod#get", this ); }
-
                     return this.m_FillMethod;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillMethod#set", this ); }
-
                     this.m_FillMethod = value;
                     this.handle.entity.element._image.fillMethod = value;
                 }
@@ -21147,13 +19024,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillMethod#set", this ); }
              */
             fillCenter: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillCenter#get", this ); }
-
                     return this.m_FillCenter;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillCenter#set", this ); }
-
                     this.m_FillCenter = value;
                     this.handle.entity.element._image.fillCenter = value;
                 }
@@ -21169,13 +19042,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillCenter#set", this ); }
              */
             fillOrigin: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillOrigin#get", this ); }
-
                     return this.m_FillOrigin;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillOrigin#set", this ); }
-
                     this.m_FillOrigin = value;
                     this.handle.entity.element._image.fillOrigin = value;
                 }
@@ -21191,13 +19060,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillOrigin#set", this ); }
              */
             fillClockwise: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillClockwise#get", this ); }
-
                     return this.m_FillClockwise;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillClockwise#set", this ); }
-
                     this.m_FillClockwise = value;
                     this.handle.entity.element._image.fillClockwise = value;
                 }
@@ -21213,13 +19078,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillClockwise#set", this ); }
              */
             fillAmount: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillAmount#get", this ); }
-
                     return this.m_FillAmount;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillAmount#set", this ); }
-
                     value = Math.max(0, Math.min(1, value));
                     this.m_FillAmount = value;
                     this.handle.entity.element._image.fillAmount = value;
@@ -21236,13 +19097,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#fillAmount#set", this ); }
              */
             preserveAspect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preserveAspect#get", this ); }
-
                     return this.m_PreserveAspect;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preserveAspect#set", this ); }
-
                     this.m_PreserveAspect = value;
                     this.handle.entity.element._image.preserveAspect = value;
                 }
@@ -21259,8 +19116,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preserveAspect#set", this ); }
              */
             material: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#material#get", this ); }
-
                     if (this.m_Material != null) {
                         return this.m_Material;
                     }
@@ -21270,8 +19125,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#material#get", this ); }
                     return this.defaultMaterial;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#material#set", this ); }
-
                     Bridge.ensureBaseProperty(this, "material").$UnityEngine$UI$Graphic$material = value;
                 }
             },
@@ -21287,13 +19140,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#material#set", this ); }
              */
             enabled: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#enabled#get", this ); }
-
                     return this.handle.entity.element._image.enabled && this.handle.enabled;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#enabled#set", this ); }
-
                     this.handle.entity.element._image.enabled = value;
                     this.handle.enabled = value;
                 }
@@ -21309,13 +19158,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#enabled#set", this ); }
              */
             pixelsPerUnitMultiplier: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#pixelsPerUnitMultiplier#get", this ); }
-
                     return this.m_PixelsPerUnitMultiplier;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#pixelsPerUnitMultiplier#set", this ); }
-
                     this.m_PixelsPerUnitMultiplier = UnityEngine.Mathf.Max(0.01, value);
                     this.handle.entity.element._image.pixelsPerUnitMultiplier = value;
                 }
@@ -21332,8 +19177,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#pixelsPerUnitMultiplier#set", this )
              */
             pixelsPerUnit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#pixelsPerUnit#get", this ); }
-
                     var spritePixelsPerUnit = 100;
                     if (UnityEngine.Object.op_Implicit(this.activeSprite)) {
                         spritePixelsPerUnit = this.activeSprite.pixelsPerUnit;
@@ -21348,15 +19191,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#pixelsPerUnit#get", this ); }
             },
             multipliedPixelsPerUnit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#multipliedPixelsPerUnit#get", this ); }
-
                     return this.pixelsPerUnit * this.m_PixelsPerUnitMultiplier;
                 }
             },
             mainTexture: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#mainTexture#get", this ); }
-
                     if (this.activeSprite == null) {
                         if (this.material != null && this.material.mainTexture != null) {
                             return this.material.mainTexture;
@@ -21370,8 +19209,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#mainTexture#get", this ); }
             },
             hasBorder: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#hasBorder#get", this ); }
-
                     if (this.activeSprite != null) {
                         var v = this.activeSprite.border.$clone();
                         return v.lengthSq() > 0.0;
@@ -21392,8 +19229,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#hasBorder#get", this ); }
              */
             minWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#minWidth#get", this ); }
-
                     return 0.0;
                 }
             },
@@ -21409,8 +19244,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#minWidth#get", this ); }
              */
             preferredWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preferredWidth#get", this ); }
-
                     if (Bridge.referenceEquals(Bridge.cast(this.activeSprite, UnityEngine.Object), null)) {
                         return 0.0;
                     }
@@ -21430,16 +19263,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preferredWidth#get", this ); }
              */
             flexibleWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#flexibleWidth#get", this ); }
-
                     return -1.0;
                 }
             },
             
             minHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#minHeight#get", this ); }
-
                     return 0.0;
                 }
             },
@@ -21455,8 +19284,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#minHeight#get", this ); }
              */
             preferredHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preferredHeight#get", this ); }
-
                     if (Bridge.referenceEquals(Bridge.cast(this.activeSprite, UnityEngine.Object), null)) {
                         return 0.0;
                     }
@@ -21476,8 +19303,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#preferredHeight#get", this ); }
              */
             flexibleHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#flexibleHeight#get", this ); }
-
                     return -1.0;
                 }
             },
@@ -21493,20 +19318,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#flexibleHeight#get", this ); }
              */
             layoutPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#layoutPriority#get", this ); }
-
                     return 0;
                 }
             },
             alphaHitTestMinimumThreshold: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#alphaHitTestMinimumThreshold#get", this ); }
-
                     return this.m_AlphaHitTestMinimumThreshold;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#alphaHitTestMinimumThreshold#set", this ); }
-
                     this.m_AlphaHitTestMinimumThreshold = value;
                 }
             }
@@ -21525,8 +19344,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#alphaHitTestMinimumThreshold#set", t
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#init", this ); }
-
                 this.m_Type = UnityEngine.UI.Image.Type.Sliced;
                 this.m_FillMethod = 0;
                 this.m_FillCenter = true;
@@ -21549,16 +19366,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#init", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#$ctor1", this ); }
-
                 if (handle === void 0) { handle = null; }
 
                 this.$initialize();
                 UnityEngine.UI.MaskableGraphic.$ctor1.call(this, handle);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.MaskableGraphic.$ctor1.call(this, null);
             }
@@ -21575,8 +19388,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#ctor", this ); }
              * @return  {void}
              */
             DisableSpriteOptimizations: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#DisableSpriteOptimizations", this ); }
-
                 this.m_SkipLayoutUpdate = false;
                 this.m_SkipMaterialUpdate = false;
             },
@@ -21594,8 +19405,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#DisableSpriteOptimizations", this );
              * @return  {void}
              */
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#Awake", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.Awake.call(this);
 
                 this.handle.entity.element.setupParametersFromImage(this, this.m_Sprite != null ? this.m_Sprite.handle : null, this.m_Type, this.m_FillMethod, this.m_FillOrigin, this.m_FillAmount, this.m_FillCenter, this.m_PixelsPerUnitMultiplier, this.m_PreserveAspect, this._dontMask, this.handle.enabled, this.m_Material != null ? this.m_Material.handle : null);
@@ -21604,8 +19413,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#Awake", this ); }
 
             /*UnityEngine.UI.Image.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#OnEnable", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnEnable.call(this);
                 if (this.handle.entity.element != null) {
                     this.handle.entity.element._image.enabled = true;
@@ -21615,8 +19422,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#OnEnable", this ); }
 
             /*UnityEngine.UI.Image.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#OnDisable", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnDisable.call(this);
                 if (this.handle.entity.element != null) {
                     this.handle.entity.element._image.enabled = false;
@@ -21637,8 +19442,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#OnDisable", this ); }
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#ConfigureForEntity", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.ConfigureForEntity.call(this, entity);
                 entity.element.type = "image";
             },
@@ -21656,8 +19459,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#ConfigureForEntity", this ); }
              * @return  {void}
              */
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#OnDidApplyAnimationProperties", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnDidApplyAnimationProperties.call(this);
                 this.handle.entity.element._image.synchornizeProperties( this, false );
             },
@@ -21673,9 +19474,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#OnDidApplyAnimationProperties", this
              * @memberof UnityEngine.UI.Image
              * @return  {void}
              */
-            CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#CalculateLayoutInputHorizontal", this ); }
- },
+            CalculateLayoutInputHorizontal: function () { },
             /*UnityEngine.UI.Image.CalculateLayoutInputHorizontal end.*/
 
             /*UnityEngine.UI.Image.CalculateLayoutInputVertical start.*/
@@ -21688,9 +19487,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#CalculateLayoutInputHorizontal", thi
              * @memberof UnityEngine.UI.Image
              * @return  {void}
              */
-            CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#CalculateLayoutInputVertical", this ); }
- },
+            CalculateLayoutInputVertical: function () { },
             /*UnityEngine.UI.Image.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.Image.SetNativeSize start.*/
@@ -21705,8 +19502,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#CalculateLayoutInputVertical", this 
              * @return  {void}
              */
             SetNativeSize: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#SetNativeSize", this ); }
-
                 if (this.sprite == null) {
                     UnityEngine.Debug.LogWarning$1("Missing sprite, can't set size to native.");
                     return;
@@ -21725,8 +19520,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#SetNativeSize", this ); }
 
             /*UnityEngine.UI.Image.IsRaycastLocationValid start.*/
             IsRaycastLocationValid: function (screenPoint, eventCamera) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#IsRaycastLocationValid", this ); }
-
                 if (this.alphaHitTestMinimumThreshold <= 0) {
                     return true;
                 }
@@ -21774,8 +19567,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#IsRaycastLocationValid", this ); }
 
             /*UnityEngine.UI.Image.MapCoordinate start.*/
             MapCoordinate: function (local, rect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#MapCoordinate", this ); }
-
                 var $t, $t1;
                 var spriteRect = this.activeSprite.rect.$clone();
                 if (this.type === UnityEngine.UI.Image.Type.Simple || this.type === UnityEngine.UI.Image.Type.Filled) {
@@ -21813,8 +19604,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#MapCoordinate", this ); }
 
             /*UnityEngine.UI.Image.GetAdjustedBorders start.*/
             GetAdjustedBorders: function (border, adjustedRect) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Image#GetAdjustedBorders", this ); }
-
                 var originalRect = this.rectTransform.rect.$clone();
 
                 for (var axis = 0; axis <= 1; axis++) {
@@ -21890,21 +19679,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Image#GetAdjustedBorders", this ); }
             props: {
                 clipboard: {
                     get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#clipboard#get", this ); }
-
                         return pc.generateStubProxy( 'UnityEngine.GUIUtility', true ).reportProperty( 'UnityEngine.GUIUtility.systemCopyBuffer', '' );
                     },
                     set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#clipboard#set", this ); }
-
                         pc.generateStubProxy( 'UnityEngine.GUIUtility', true ).systemCopyBuffer = value;
                     }
                 }
             },
             ctors: {
                 init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#init", this ); }
-
                     this.StyleDisplayBlock = "block";
                     this.StyleDisplayNone = "none";
                     this.kHScrollSpeed = 0.05;
@@ -21924,8 +19707,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#init", this ); }
             methods: {
                 /*UnityEngine.UI.InputField.GetLineStartPosition:static start.*/
                 GetLineStartPosition: function (gen, line) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetLineStartPosition", this ); }
-
                     line = Math.max(0, Math.min(line, gen.lines.Count - 1));
                     return gen.lines.getItem(line).startCharIdx;
                 },
@@ -21933,8 +19714,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetLineStartPosition", this ); 
 
                 /*UnityEngine.UI.InputField.GetLineEndPosition:static start.*/
                 GetLineEndPosition: function (gen, line) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetLineEndPosition", this ); }
-
                     line = UnityEngine.Mathf.Max(line, 0);
                     if (line + 1 < gen.lines.Count) {
                         return gen.lines.getItem(line + 1).startCharIdx - 1;
@@ -22018,8 +19797,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetLineEndPosition", this ); }
         props: {
             input: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#input#get", this ); }
-
                     if (UnityEngine.Object.op_Implicit(UnityEngine.EventSystems.EventSystem.current) && UnityEngine.Object.op_Implicit(UnityEngine.EventSystems.EventSystem.current.currentInputModule)) {
                         return UnityEngine.EventSystems.EventSystem.current.currentInputModule.input;
                     }
@@ -22029,15 +19806,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#input#get", this ); }
             },
             compositionString: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#compositionString#get", this ); }
-
                     return UnityEngine.MonoBehaviour.op_Inequality(this.input, null) ? this.input.compositionString : UnityEngine.Input.compositionString;
                 }
             },
             mesh: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#mesh#get", this ); }
-
                     if (this.m_Mesh == null) {
                         this.m_Mesh = new UnityEngine.Mesh.ctor();
                     }
@@ -22047,8 +19820,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#mesh#get", this ); }
             },
             cachedInputTextGenerator: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#cachedInputTextGenerator#get", this ); }
-
                     if (this.m_InputTextCache == null) {
                         this.m_InputTextCache = new UnityEngine.TextGenerator.ctor();
                     }
@@ -22067,20 +19838,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#cachedInputTextGenerator#get", 
              */
             shouldHideMobileInput: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#shouldHideMobileInput#get", this ); }
-
                     return true;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#shouldHideMobileInput#set", this ); }
-
                     UnityEngine.UI.SetPropertyUtility.SetStruct(System.Boolean, Bridge.ref(this, "m_HideMobileInput"), value);
                 }
             },
             shouldActivateOnSelect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#shouldActivateOnSelect#get", this ); }
-
                     return UnityEngine.Application.platform !== UnityEngine.RuntimePlatform.tvOS;
                 }
             },
@@ -22095,13 +19860,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#shouldActivateOnSelect#get", th
              */
             text: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#text#get", this ); }
-
                     return this.m_Text;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#text#set", this ); }
-
                     if (Bridge.referenceEquals(this.text, value)) {
                         return;
                     }
@@ -22156,8 +19917,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#text#set", this ); }
              */
             isFocused: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#isFocused#get", this ); }
-
                     return this.m_AllowInput;
                 }
             },
@@ -22172,13 +19931,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#isFocused#get", this ); }
              */
             caretBlinkRate: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretBlinkRate#get", this ); }
-
                     return this.m_CaretBlinkRate;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretBlinkRate#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_CaretBlinkRate"), value)) {
                         if (this.m_AllowInput) {
                             this.SetCaretActive();
@@ -22197,13 +19952,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretBlinkRate#set", this ); }
              */
             caretWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretWidth#get", this ); }
-
                     return this.m_CaretWidth;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretWidth#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Int32, Bridge.ref(this, "m_CaretWidth"), value)) {
                         this.MarkGeometryAsDirty();
                     }
@@ -22220,13 +19971,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretWidth#set", this ); }
              */
             textComponent: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#textComponent#get", this ); }
-
                     return this.m_TextComponent;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#textComponent#set", this ); }
-
                     if (UnityEngine.MonoBehaviour.op_Inequality(this.m_TextComponent, null)) {
                         this.m_TextComponent.UnregisterDirtyVerticesCallback(Bridge.fn.cacheBind(this, this.MarkGeometryAsDirty));
                         this.m_TextComponent.UnregisterDirtyVerticesCallback(Bridge.fn.cacheBind(this, this.UpdateLabel));
@@ -22255,13 +20002,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#textComponent#set", this ); }
              */
             placeholder: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#placeholder#get", this ); }
-
                     return this.m_Placeholder;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#placeholder#set", this ); }
-
                     UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.UI.Graphic, Bridge.ref(this, "m_Placeholder"), value);
                 }
             },
@@ -22276,13 +20019,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#placeholder#set", this ); }
              */
             caretColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretColor#get", this ); }
-
                     return this.customCaretColor ? this.m_CaretColor.$clone() : this.textComponent.color.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretColor#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetColor(Bridge.ref(this, "m_CaretColor"), value)) {
                         this.MarkGeometryAsDirty();
                     }
@@ -22299,13 +20038,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretColor#set", this ); }
              */
             customCaretColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#customCaretColor#get", this ); }
-
                     return this.m_CustomCaretColor;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#customCaretColor#set", this ); }
-
                     if (this.m_CustomCaretColor !== value) {
                         this.m_CustomCaretColor = value;
                         this.MarkGeometryAsDirty();
@@ -22323,13 +20058,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#customCaretColor#set", this ); 
              */
             selectionColor: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionColor#get", this ); }
-
                     return this.m_SelectionColor.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionColor#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetColor(Bridge.ref(this, "m_SelectionColor"), value)) {
                         this.MarkGeometryAsDirty();
                     }
@@ -22346,25 +20077,17 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionColor#set", this ); }
              */
             onEndEdit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onEndEdit#get", this ); }
-
                     return this.m_OnEndEdit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onEndEdit#set", this ); }
-
                     UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.UI.InputField.SubmitEvent, Bridge.ref(this, "m_OnEndEdit"), value);
                 }
             },
             onValueChange: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValueChange#get", this ); }
-
                     return this.onValueChanged;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValueChange#set", this ); }
-
                     this.onValueChanged = value;
                 }
             },
@@ -22379,13 +20102,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValueChange#set", this ); }
              */
             onValueChanged: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValueChanged#get", this ); }
-
                     return this.m_OnValueChanged;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValueChanged#set", this ); }
-
                     UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.UI.InputField.OnChangeEvent, Bridge.ref(this, "m_OnValueChanged"), value);
                 }
             },
@@ -22400,13 +20119,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValueChanged#set", this ); }
              */
             onValidateInput: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValidateInput#get", this ); }
-
                     return this.m_OnValidateInput;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValidateInput#set", this ); }
-
                     UnityEngine.UI.SetPropertyUtility.SetClass(Function, Bridge.ref(this, "m_OnValidateInput"), value);
                 }
             },
@@ -22421,13 +20136,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#onValidateInput#set", this ); }
              */
             characterLimit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#characterLimit#get", this ); }
-
                     return this.m_CharacterLimit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#characterLimit#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Int32, Bridge.ref(this, "m_CharacterLimit"), Math.max(0, value))) {
                         this.UpdateLabel();
                         if (this.m_Keyboard != null) {
@@ -22447,13 +20158,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#characterLimit#set", this ); }
              */
             contentType: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#contentType#get", this ); }
-
                     return this.m_ContentType;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#contentType#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.InputField.ContentType, Bridge.ref(this, "m_ContentType"), value)) {
                         this.EnforceContentType();
                     }
@@ -22470,13 +20177,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#contentType#set", this ); }
              */
             lineType: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#lineType#get", this ); }
-
                     return this.m_LineType;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#lineType#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.InputField.LineType, Bridge.ref(this, "m_LineType"), value)) {
                         this.SetToCustomIfContentTypeIsNot([UnityEngine.UI.InputField.ContentType.Standard, UnityEngine.UI.InputField.ContentType.Autocorrected]);
                         this.EnforceTextHOverflow();
@@ -22494,13 +20197,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#lineType#set", this ); }
              */
             inputType: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#inputType#get", this ); }
-
                     return this.m_InputType;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#inputType#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.InputField.InputType, Bridge.ref(this, "m_InputType"), value)) {
                         this.SetToCustom();
                     }
@@ -22518,8 +20217,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#inputType#set", this ); }
              */
             touchScreenKeyboard: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#touchScreenKeyboard#get", this ); }
-
                     return this.m_Keyboard;
                 }
             },
@@ -22534,13 +20231,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#touchScreenKeyboard#get", this 
              */
             keyboardType: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#keyboardType#get", this ); }
-
                     return this.m_KeyboardType;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#keyboardType#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.TouchScreenKeyboardType, Bridge.ref(this, "m_KeyboardType"), value)) {
                         this.SetToCustom();
                     }
@@ -22557,13 +20250,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#keyboardType#set", this ); }
              */
             characterValidation: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#characterValidation#get", this ); }
-
                     return this.m_CharacterValidation;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#characterValidation#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.InputField.CharacterValidation, Bridge.ref(this, "m_CharacterValidation"), value)) {
                         this.SetToCustom();
                     }
@@ -22580,13 +20269,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#characterValidation#set", this 
              */
             readOnly: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#readOnly#get", this ); }
-
                     return this.m_ReadOnly;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#readOnly#set", this ); }
-
                     this.m_ReadOnly = value;
                 }
             },
@@ -22602,8 +20287,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#readOnly#set", this ); }
              */
             multiLine: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#multiLine#get", this ); }
-
                     return this.m_LineType === UnityEngine.UI.InputField.LineType.MultiLineNewline || this.lineType === UnityEngine.UI.InputField.LineType.MultiLineSubmit;
                 }
             },
@@ -22618,13 +20301,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#multiLine#get", this ); }
              */
             asteriskChar: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#asteriskChar#get", this ); }
-
                     return this.m_AsteriskChar;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#asteriskChar#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Char, Bridge.ref(this, "m_AsteriskChar"), value)) {
                         this.UpdateLabel();
                     }
@@ -22642,8 +20321,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#asteriskChar#set", this ); }
              */
             wasCanceled: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#wasCanceled#get", this ); }
-
                     return this.m_WasCanceled;
                 }
             },
@@ -22659,34 +20336,24 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#wasCanceled#get", this ); }
              */
             caretPositionInternal: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretPositionInternal#get", this ); }
-
                     return this.m_CaretPosition + this.compositionString.length;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretPositionInternal#set", this ); }
-
                     this.m_CaretPosition = value;
                     this.ClampPos(Bridge.ref(this, "m_CaretPosition"));
                 }
             },
             caretSelectPositionInternal: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretSelectPositionInternal#get", this ); }
-
                     return this.m_CaretSelectPosition + this.compositionString.length;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretSelectPositionInternal#set", this ); }
-
                     this.m_CaretSelectPosition = value;
                     this.ClampPos(Bridge.ref(this, "m_CaretSelectPosition"));
                 }
             },
             hasSelection$1: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#hasSelection$1#get", this ); }
-
                     return this.caretPositionInternal !== this.caretSelectPositionInternal;
                 }
             },
@@ -22702,13 +20369,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#hasSelection$1#get", this ); }
              */
             caretPosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretPosition#get", this ); }
-
                     return this.m_CaretSelectPosition + this.compositionString.length;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretPosition#set", this ); }
-
                     this.selectionAnchorPosition = value;
                     this.selectionFocusPosition = value;
                 }
@@ -22724,13 +20387,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#caretPosition#set", this ); }
              */
             selectionAnchorPosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionAnchorPosition#get", this ); }
-
                     return this.m_CaretPosition + this.compositionString.length;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionAnchorPosition#set", this ); }
-
                     if (this.compositionString.length !== 0) {
                         return;
                     }
@@ -22750,13 +20409,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionAnchorPosition#set", t
              */
             selectionFocusPosition: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionFocusPosition#get", this ); }
-
                     return this.m_CaretSelectPosition + this.compositionString.length;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionFocusPosition#set", this ); }
-
                     if (this.compositionString.length !== 0) {
                         return;
                     }
@@ -22777,8 +20432,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#selectionFocusPosition#set", th
              */
             minWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#minWidth#get", this ); }
-
                     return 0;
                 }
             },
@@ -22794,8 +20447,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#minWidth#get", this ); }
              */
             preferredWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#preferredWidth#get", this ); }
-
                     return Bridge.getDefaultValue(System.Single);
                 }
             },
@@ -22811,8 +20462,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#preferredWidth#get", this ); }
              */
             flexibleWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#flexibleWidth#get", this ); }
-
                     return -1;
                 }
             },
@@ -22828,8 +20477,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#flexibleWidth#get", this ); }
              */
             minHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#minHeight#get", this ); }
-
                     return 0;
                 }
             },
@@ -22845,8 +20492,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#minHeight#get", this ); }
              */
             preferredHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#preferredHeight#get", this ); }
-
                     return Bridge.getDefaultValue(System.Single);
                 }
             },
@@ -22862,8 +20507,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#preferredHeight#get", this ); }
              */
             flexibleHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#flexibleHeight#get", this ); }
-
                     return -1;
                 }
             },
@@ -22879,8 +20522,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#flexibleHeight#get", this ); }
              */
             layoutPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#layoutPriority#get", this ); }
-
                     return 1;
                 }
             }
@@ -22912,8 +20553,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#layoutPriority#get", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#init", this ); }
-
                 this.m_CaretColor = new UnityEngine.Color();
                 this.m_SelectionColor = new UnityEngine.Color();
                 this.m_ContentType = UnityEngine.UI.InputField.ContentType.Standard;
@@ -22955,8 +20594,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#init", this ); }
                 }, UnityEngine.Vector3);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.ctor.call(this);
                 this.EnforceTextHOverflow();
@@ -22975,8 +20612,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ctor", this ); }
              * @return  {void}
              */
             ClampPos: function (pos) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ClampPos", this ); }
-
                 if (pos.v < 0) {
                     pos.v = 0;
                 } else if (pos.v > this.text.length) {
@@ -22987,8 +20622,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ClampPos", this ); }
 
             /*UnityEngine.UI.InputField.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnEnable", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnEnable.call(this);
                 if (this.m_Text == null) {
                     this.m_Text = "";
@@ -23015,8 +20648,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnEnable", this ); }
 
             /*UnityEngine.UI.InputField.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDisable", this ); }
-
                 // the coroutine will be terminated, so this will ensure it restarts when we are next activated
                 this.m_BlinkCoroutine = null;
 
@@ -23047,8 +20678,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDisable", this ); }
 
             /*UnityEngine.UI.InputField.CaretBlink start.*/
             CaretBlink: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CaretBlink", this ); }
-
                 var $step = 0,
                     $jumpFromFinally,
                     $returnValue,
@@ -23118,8 +20747,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CaretBlink", this ); }
 
             /*UnityEngine.UI.InputField.SetCaretVisible start.*/
             SetCaretVisible: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetCaretVisible", this ); }
-
                 if (!this.m_AllowInput) {
                     return;
                 }
@@ -23132,8 +20759,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetCaretVisible", this ); }
 
             /*UnityEngine.UI.InputField.SetCaretActive start.*/
             SetCaretActive: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetCaretActive", this ); }
-
                 if (!this.m_AllowInput) {
                     return;
                 }
@@ -23150,8 +20775,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetCaretActive", this ); }
 
             /*UnityEngine.UI.InputField.UpdateCaretMaterial start.*/
             UpdateCaretMaterial: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateCaretMaterial", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.m_TextComponent, null) && UnityEngine.Component.op_Inequality(this.m_CachedInputRenderer, null)) {
                     this.m_CachedInputRenderer.SetMaterial$1(this.m_TextComponent.GetModifiedMaterial(UnityEngine.UI.Graphic.defaultGraphicMaterial), UnityEngine.Texture2D.whiteTexture);
                 }
@@ -23169,8 +20792,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateCaretMaterial", this ); }
              * @return  {void}
              */
             OnFocus: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnFocus", this ); }
-
                 this.SelectAll();
             },
             /*UnityEngine.UI.InputField.OnFocus end.*/
@@ -23186,8 +20807,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnFocus", this ); }
              * @return  {void}
              */
             SelectAll: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SelectAll", this ); }
-
                 this.caretPositionInternal = this.text.length;
                 this.caretSelectPositionInternal = 0;
             },
@@ -23205,8 +20824,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SelectAll", this ); }
              * @return  {void}
              */
             MoveTextEnd: function (shift) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveTextEnd", this ); }
-
                 var position = this.text.length;
 
                 if (shift) {
@@ -23232,8 +20849,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveTextEnd", this ); }
              * @return  {void}
              */
             MoveTextStart: function (shift) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveTextStart", this ); }
-
                 var position = 0;
 
                 if (shift) {
@@ -23249,16 +20864,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveTextStart", this ); }
 
             /*UnityEngine.UI.InputField.InPlaceEditing start.*/
             InPlaceEditing: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#InPlaceEditing", this ); }
-
                 return !UnityEngine.TouchScreenKeyboard.isSupported;
             },
             /*UnityEngine.UI.InputField.InPlaceEditing end.*/
 
             /*UnityEngine.UI.InputField.UpdateCaretFromKeyboard start.*/
             UpdateCaretFromKeyboard: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateCaretFromKeyboard", this ); }
-
                 var selectionRange = this.m_Keyboard.selection.$clone();
 
                 var selectionStart = selectionRange.start;
@@ -23295,8 +20906,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateCaretFromKeyboard", this 
              * @return  {void}
              */
             LateUpdate: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LateUpdate", this ); }
-
                 var $t;
                 // Only activate if we are not already activated.
                 if (this.m_ShouldActivateNextUpdate) {
@@ -23403,8 +21012,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LateUpdate", this ); }
 
             /*UnityEngine.UI.InputField.GetUnclampedCharacterLineFromPosition start.*/
             GetUnclampedCharacterLineFromPosition: function (pos, generator) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetUnclampedCharacterLineFromPosition", this ); }
-
                 if (!this.multiLine) {
                     return 0;
                 }
@@ -23452,8 +21059,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetUnclampedCharacterLineFromPo
              * @return  {number}                        Character index with in value.
              */
             GetCharacterIndexFromPosition: function (pos) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetCharacterIndexFromPosition", this ); }
-
                 var gen = this.m_TextComponent.cachedTextGenerator;
 
                 if (gen.lineCount === 0) {
@@ -23493,8 +21098,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetCharacterIndexFromPosition",
 
             /*UnityEngine.UI.InputField.MayDrag start.*/
             MayDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MayDrag", this ); }
-
                 return this.IsActive() && this.IsInteractable() && eventData.button === UnityEngine.EventSystems.PointerEventData.InputButton.Left && UnityEngine.MonoBehaviour.op_Inequality(this.m_TextComponent, null) && (this.m_Keyboard == null || this.m_HideMobileInput);
             },
             /*UnityEngine.UI.InputField.MayDrag end.*/
@@ -23511,8 +21114,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MayDrag", this ); }
              * @return  {void}
              */
             OnBeginDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnBeginDrag", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -23533,8 +21134,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnBeginDrag", this ); }
              * @return  {void}
              */
             OnDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDrag", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -23556,8 +21155,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDrag", this ); }
 
             /*UnityEngine.UI.InputField.MouseDragOutsideRect start.*/
             MouseDragOutsideRect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MouseDragOutsideRect", this ); }
-
                 var $step = 0,
                     $jumpFromFinally,
                     $returnValue,
@@ -23645,8 +21242,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MouseDragOutsideRect", this ); 
              * @return  {void}
              */
             OnEndDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnEndDrag", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -23657,8 +21252,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnEndDrag", this ); }
 
             /*UnityEngine.UI.InputField.OnPointerDown start.*/
             OnPointerDown: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnPointerDown", this ); }
-
                 var $t;
                 if (!this.MayDrag(eventData)) {
                     return;
@@ -23701,8 +21294,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnPointerDown", this ); }
              * @return  {number}                                                                   If we should continue processing events or we have hit an end condition.
              */
             KeyPressed: function (evt) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#KeyPressed", this ); }
-
                 var currentEventModifiers = evt.reportProperty( 'UnityEngine.Event.modifiers', 0 );
                 UnityEngine.Debug.LogWarning$1("Not Implemented In Luna");
                 var ctrl = false; //SystemInfo.operatingSystemFamily == OperatingSystemFamily.MacOSX ? (currentEventModifiers & EventModifiers.Command) != 0 : (currentEventModifiers & EventModifiers.Control) != 0;
@@ -23842,8 +21433,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#KeyPressed", this ); }
 
             /*UnityEngine.UI.InputField.IsValidChar start.*/
             IsValidChar: function (c) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#IsValidChar", this ); }
-
                 // Delete key on mac
                 if (c === 127) {
                     return false;
@@ -23871,8 +21460,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#IsValidChar", this ); }
              * @return  {void}
              */
             ProcessEvent: function (e) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ProcessEvent", this ); }
-
                 this.KeyPressed(e);
             },
             /*UnityEngine.UI.InputField.ProcessEvent end.*/
@@ -23889,8 +21476,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ProcessEvent", this ); }
              * @return  {void}
              */
             OnUpdateSelected: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnUpdateSelected", this ); }
-
                 if (!this.isFocused) {
                     return;
                 }
@@ -23929,8 +21514,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnUpdateSelected", this ); }
 
             /*UnityEngine.UI.InputField.GetSelectedString start.*/
             GetSelectedString: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetSelectedString", this ); }
-
                 if (!this.hasSelection$1) {
                     return "";
                 }
@@ -23951,8 +21534,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GetSelectedString", this ); }
 
             /*UnityEngine.UI.InputField.FindtNextWordBegin start.*/
             FindtNextWordBegin: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#FindtNextWordBegin", this ); }
-
                 if (this.caretSelectPositionInternal + 1 >= this.text.length) {
                     return this.text.length;
                 }
@@ -23971,8 +21552,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#FindtNextWordBegin", this ); }
 
             /*UnityEngine.UI.InputField.MoveRight start.*/
             MoveRight: function (shift, ctrl) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveRight", this ); }
-
                 var $t;
                 if (this.hasSelection$1 && !shift) {
                     // By convention, if we have a selection and move right without holding shift,
@@ -23998,8 +21577,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveRight", this ); }
 
             /*UnityEngine.UI.InputField.FindtPrevWordBegin start.*/
             FindtPrevWordBegin: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#FindtPrevWordBegin", this ); }
-
                 if (this.caretSelectPositionInternal - 2 < 0) {
                     return 0;
                 }
@@ -24018,8 +21595,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#FindtPrevWordBegin", this ); }
 
             /*UnityEngine.UI.InputField.MoveLeft start.*/
             MoveLeft: function (shift, ctrl) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveLeft", this ); }
-
                 var $t;
                 if (this.hasSelection$1 && !shift) {
                     // By convention, if we have a selection and move left without holding shift,
@@ -24045,8 +21620,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveLeft", this ); }
 
             /*UnityEngine.UI.InputField.DetermineCharacterLine start.*/
             DetermineCharacterLine: function (charPos, generator) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#DetermineCharacterLine", this ); }
-
                 for (var i = 0; i < generator.lineCount - 1; ++i) {
                     if (generator.lines.getItem(i + 1).startCharIdx > charPos) {
                         return i;
@@ -24070,8 +21643,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#DetermineCharacterLine", this )
              * @return  {number}
              */
             LineUpCharacterPosition: function (originalPos, goToFirstChar) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LineUpCharacterPosition", this ); }
-
                 if (originalPos >= this.cachedInputTextGenerator.characters.Count) {
                     return 0;
                 }
@@ -24109,8 +21680,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LineUpCharacterPosition", this 
              * @return  {number}
              */
             LineDownCharacterPosition: function (originalPos, goToLastChar) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LineDownCharacterPosition", this ); }
-
                 if (originalPos >= this.cachedInputTextGenerator.characterCountVisible) {
                     return this.text.length;
                 }
@@ -24138,16 +21707,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LineDownCharacterPosition", thi
 
             /*UnityEngine.UI.InputField.MoveDown start.*/
             MoveDown: function (shift) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveDown", this ); }
-
                 this.MoveDown$1(shift, true);
             },
             /*UnityEngine.UI.InputField.MoveDown end.*/
 
             /*UnityEngine.UI.InputField.MoveDown$1 start.*/
             MoveDown$1: function (shift, goToLastChar) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveDown$1", this ); }
-
                 var $t;
                 if (this.hasSelection$1 && !shift) {
                     // If we have a selection and press down without shift,
@@ -24167,16 +21732,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveDown$1", this ); }
 
             /*UnityEngine.UI.InputField.MoveUp start.*/
             MoveUp: function (shift) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveUp", this ); }
-
                 this.MoveUp$1(shift, true);
             },
             /*UnityEngine.UI.InputField.MoveUp end.*/
 
             /*UnityEngine.UI.InputField.MoveUp$1 start.*/
             MoveUp$1: function (shift, goToFirstChar) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveUp$1", this ); }
-
                 var $t;
                 if (this.hasSelection$1 && !shift) {
                     // If we have a selection and press up without shift,
@@ -24196,8 +21757,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MoveUp$1", this ); }
 
             /*UnityEngine.UI.InputField.Delete start.*/
             Delete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Delete", this ); }
-
                 if (this.m_ReadOnly) {
                     return;
                 }
@@ -24218,8 +21777,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Delete", this ); }
 
             /*UnityEngine.UI.InputField.ForwardSpace start.*/
             ForwardSpace: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ForwardSpace", this ); }
-
                 if (this.m_ReadOnly) {
                     return;
                 }
@@ -24238,8 +21795,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ForwardSpace", this ); }
 
             /*UnityEngine.UI.InputField.Backspace start.*/
             Backspace: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Backspace", this ); }
-
                 var $t;
                 if (this.m_ReadOnly) {
                     return;
@@ -24260,8 +21815,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Backspace", this ); }
 
             /*UnityEngine.UI.InputField.Insert start.*/
             Insert: function (c) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Insert", this ); }
-
                 var $t;
                 if (this.m_ReadOnly) {
                     return;
@@ -24284,8 +21837,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Insert", this ); }
 
             /*UnityEngine.UI.InputField.SendOnValueChangedAndUpdateLabel start.*/
             SendOnValueChangedAndUpdateLabel: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SendOnValueChangedAndUpdateLabel", this ); }
-
                 this.SendOnValueChanged();
                 this.UpdateLabel();
             },
@@ -24293,8 +21844,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SendOnValueChangedAndUpdateLabe
 
             /*UnityEngine.UI.InputField.SendOnValueChanged start.*/
             SendOnValueChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SendOnValueChanged", this ); }
-
                 // UISystemProfilerApi.AddMarker("InputField.value", this);
                 if (this.onValueChanged != null) {
                     this.onValueChanged.Invoke(this.text);
@@ -24313,8 +21862,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SendOnValueChanged", this ); }
              * @return  {void}
              */
             SendOnSubmit: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SendOnSubmit", this ); }
-
                 // UISystemProfilerApi.AddMarker("InputField.onSubmit", this);
                 if (this.onEndEdit != null) {
                     this.onEndEdit.Invoke(this.m_Text);
@@ -24334,8 +21881,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SendOnSubmit", this ); }
              * @return  {void}
              */
             Append$1: function (input) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Append$1", this ); }
-
                 if (this.m_ReadOnly) {
                     return;
                 }
@@ -24366,8 +21911,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Append$1", this ); }
              * @return  {void}
              */
             Append: function (input) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Append", this ); }
-
                 // We do not currently support surrogate pairs
                 if (System.Char.isSurrogate(input)) {
                     return;
@@ -24410,8 +21953,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Append", this ); }
              * @return  {void}
              */
             UpdateLabel: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateLabel", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.m_TextComponent, null) && this.m_TextComponent.font != null && !this.m_PreventFontCallback) {
                     // TextGenerator.Populate invokes a callback that's called for anything
                     // that needs to be updated when the data for that font has changed.
@@ -24481,8 +22022,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateLabel", this ); }
 
             /*UnityEngine.UI.InputField.IsSelectionVisible start.*/
             IsSelectionVisible: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#IsSelectionVisible", this ); }
-
                 if (this.m_DrawStart > this.caretPositionInternal || this.m_DrawStart > this.caretSelectPositionInternal) {
                     return false;
                 }
@@ -24497,8 +22036,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#IsSelectionVisible", this ); }
 
             /*UnityEngine.UI.InputField.SetDrawRangeToContainCaretPosition start.*/
             SetDrawRangeToContainCaretPosition: function (caretPos) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetDrawRangeToContainCaretPosition", this ); }
-
                 // We don't have any generated lines generation is not valid.
                 if (this.cachedInputTextGenerator.lineCount <= 0) {
                     return;
@@ -24626,16 +22163,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetDrawRangeToContainCaretPosit
              * @return  {void}
              */
             ForceLabelUpdate: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ForceLabelUpdate", this ); }
-
                 this.UpdateLabel();
             },
             /*UnityEngine.UI.InputField.ForceLabelUpdate end.*/
 
             /*UnityEngine.UI.InputField.MarkGeometryAsDirty start.*/
             MarkGeometryAsDirty: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MarkGeometryAsDirty", this ); }
-
 
                 UnityEngine.UI.CanvasUpdateRegistry.RegisterCanvasElementForGraphicRebuild(this);
             },
@@ -24653,8 +22186,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#MarkGeometryAsDirty", this ); }
              * @return  {void}
              */
             Rebuild: function (update) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Rebuild", this ); }
-
                 switch (update) {
                     case UnityEngine.UI.CanvasUpdate.LatePreRender: 
                         this.UpdateGeometry();
@@ -24673,9 +22204,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Rebuild", this ); }
              * @memberof UnityEngine.UI.InputField
              * @return  {void}
              */
-            LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LayoutComplete", this ); }
- },
+            LayoutComplete: function () { },
             /*UnityEngine.UI.InputField.LayoutComplete end.*/
 
             /*UnityEngine.UI.InputField.GraphicUpdateComplete start.*/
@@ -24688,15 +22217,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#LayoutComplete", this ); }
              * @memberof UnityEngine.UI.InputField
              * @return  {void}
              */
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.InputField.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.InputField.UpdateGeometry start.*/
             UpdateGeometry: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateGeometry", this ); }
-
                 // No need to draw a cursor on mobile as its handled by the devices keyboard.
                 if (!this.shouldHideMobileInput) {
                     return;
@@ -24730,8 +22255,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#UpdateGeometry", this ); }
 
             /*UnityEngine.UI.InputField.AssignPositioningIfNeeded start.*/
             AssignPositioningIfNeeded: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#AssignPositioningIfNeeded", this ); }
-
                 var $t, $t1;
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.m_TextComponent, null) && UnityEngine.Component.op_Inequality(this.caretRectTrans, null) && (!pc.Vec3.equals( this.caretRectTrans.localPosition, this.m_TextComponent.rectTransform.localPosition ) || ($t = this.caretRectTrans.localRotation, $t1 = this.m_TextComponent.rectTransform.localRotation, ( $t == null && $t1 != null ) || ( $t != null && $t1 == null ) || ( $t != null && !$t.equals( $t1 ) )) || !pc.Vec3.equals( this.caretRectTrans.localScale, this.m_TextComponent.rectTransform.localScale ) || !pc.Vec2.equals( this.caretRectTrans.anchorMin, this.m_TextComponent.rectTransform.anchorMin ) || !pc.Vec2.equals( this.caretRectTrans.anchorMax, this.m_TextComponent.rectTransform.anchorMax ) || !pc.Vec2.equals( this.caretRectTrans.anchoredPosition, this.m_TextComponent.rectTransform.anchoredPosition ) || !pc.Vec2.equals( this.caretRectTrans.sizeDelta, this.m_TextComponent.rectTransform.sizeDelta ) || !pc.Vec2.equals( this.caretRectTrans.pivot, this.m_TextComponent.rectTransform.pivot ))) {
                     this.caretRectTrans.localPosition = this.m_TextComponent.rectTransform.localPosition.$clone();
@@ -24748,8 +22271,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#AssignPositioningIfNeeded", thi
 
             /*UnityEngine.UI.InputField.OnFillVBO start.*/
             OnFillVBO: function (vbo) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnFillVBO", this ); }
-
                 var helper = new UnityEngine.UI.VertexHelper.ctor();
                 try {
                     if (!this.isFocused) {
@@ -24776,8 +22297,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnFillVBO", this ); }
 
             /*UnityEngine.UI.InputField.GenerateCaret start.*/
             GenerateCaret: function (vbo, roundingOffset) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GenerateCaret", this ); }
-
                 if (!this.m_CaretVisible) {
                     return;
                 }
@@ -24863,8 +22382,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GenerateCaret", this ); }
 
             /*UnityEngine.UI.InputField.CreateCursorVerts start.*/
             CreateCursorVerts: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CreateCursorVerts", this ); }
-
                 this.m_CursorVerts = System.Array.init(4, function (){
                     return new UnityEngine.UIVertex();
                 }, UnityEngine.UIVertex);
@@ -24878,8 +22395,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CreateCursorVerts", this ); }
 
             /*UnityEngine.UI.InputField.GenerateHightlight start.*/
             GenerateHightlight: function (vbo, roundingOffset) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GenerateHightlight", this ); }
-
                 var startChar = UnityEngine.Mathf.Max(0, this.caretPositionInternal - this.m_DrawStart);
                 var endChar = UnityEngine.Mathf.Max(0, this.caretSelectPositionInternal - this.m_DrawStart);
 
@@ -24959,8 +22474,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#GenerateHightlight", this ); }
              * @return  {number}            The character that should be inserted.
              */
             Validate: function (text, pos, ch) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Validate", this ); }
-
                 // Validation is disabled
                 if (this.characterValidation === UnityEngine.UI.InputField.CharacterValidation.None || !this.enabled) {
                     return ch;
@@ -25109,8 +22622,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Validate", this ); }
              * @return  {void}
              */
             ActivateInputField: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ActivateInputField", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.m_TextComponent, null) || this.m_TextComponent.font == null || !this.IsActive() || !this.IsInteractable()) {
                     return;
                 }
@@ -25128,8 +22639,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ActivateInputField", this ); }
 
             /*UnityEngine.UI.InputField.ActivateInputFieldInternal start.*/
             ActivateInputFieldInternal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ActivateInputFieldInternal", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(UnityEngine.EventSystems.EventSystem.current, null)) {
                     return;
                 }
@@ -25180,8 +22689,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ActivateInputFieldInternal", th
              * @return  {void}
              */
             OnSelect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnSelect", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnSelect.call(this, eventData);
 
                 if (this.shouldActivateOnSelect) {
@@ -25202,8 +22709,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnSelect", this ); }
              * @return  {void}
              */
             OnPointerClick: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnPointerClick", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -25240,8 +22745,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnPointerClick", this ); }
              * @return  {void}
              */
             DeactivateInputField: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#DeactivateInputField", this ); }
-
                 // Not activated do nothing.
                 if (!this.m_AllowInput) {
                     return;
@@ -25289,8 +22792,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#DeactivateInputField", this ); 
              * @return  {void}
              */
             OnDeselect: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDeselect", this ); }
-
                 // DeactivateInputField();
                 // base.OnDeselect(eventData);
             },
@@ -25298,8 +22799,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDeselect", this ); }
 
             /*UnityEngine.UI.InputField.OnSubmit start.*/
             OnSubmit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnSubmit", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     return;
                 }
@@ -25312,8 +22811,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnSubmit", this ); }
 
             /*UnityEngine.UI.InputField.EnforceContentType start.*/
             EnforceContentType: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#EnforceContentType", this ); }
-
                 switch (this.contentType) {
                     case UnityEngine.UI.InputField.ContentType.Standard: 
                         {
@@ -25400,8 +22897,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#EnforceContentType", this ); }
 
             /*UnityEngine.UI.InputField.EnforceTextHOverflow start.*/
             EnforceTextHOverflow: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#EnforceTextHOverflow", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.m_TextComponent, null)) {
                     if (this.multiLine) {
                         this.m_TextComponent.horizontalOverflow = UnityEngine.HorizontalWrapMode.Wrap;
@@ -25414,8 +22909,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#EnforceTextHOverflow", this ); 
 
             /*UnityEngine.UI.InputField.SetToCustomIfContentTypeIsNot start.*/
             SetToCustomIfContentTypeIsNot: function (allowedContentTypes) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetToCustomIfContentTypeIsNot", this ); }
-
                 if (allowedContentTypes === void 0) { allowedContentTypes = []; }
                 if (this.contentType === UnityEngine.UI.InputField.ContentType.Custom) {
                     return;
@@ -25433,8 +22926,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetToCustomIfContentTypeIsNot",
 
             /*UnityEngine.UI.InputField.SetToCustom start.*/
             SetToCustom: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetToCustom", this ); }
-
                 if (this.contentType === UnityEngine.UI.InputField.ContentType.Custom) {
                     return;
                 }
@@ -25445,8 +22936,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#SetToCustom", this ); }
 
             /*UnityEngine.UI.InputField.DoStateTransition start.*/
             DoStateTransition: function (state, instant) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#DoStateTransition", this ); }
-
                 if (this.m_HasDoneFocusTransition) {
                     state = UnityEngine.UI.Selectable.SelectionState.Highlighted;
                 } else if (state === UnityEngine.UI.Selectable.SelectionState.Pressed) {
@@ -25467,9 +22956,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#DoStateTransition", this ); }
              * @memberof UnityEngine.UI.InputField
              * @return  {void}
              */
-            CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CalculateLayoutInputHorizontal", this ); }
- },
+            CalculateLayoutInputHorizontal: function () { },
             /*UnityEngine.UI.InputField.CalculateLayoutInputHorizontal end.*/
 
             /*UnityEngine.UI.InputField.CalculateLayoutInputVertical start.*/
@@ -25482,15 +22969,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CalculateLayoutInputHorizontal"
              * @memberof UnityEngine.UI.InputField
              * @return  {void}
              */
-            CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#CalculateLayoutInputVertical", this ); }
- },
+            CalculateLayoutInputVertical: function () { },
             /*UnityEngine.UI.InputField.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.InputField.Awake start.*/
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Awake", this ); }
-
                 UnityEngine.UI.Selectable.prototype.Awake.call(this);
                 this.rt = Bridge.as(this.m_TextComponent.transform, UnityEngine.RectTransform); // we want our
 
@@ -25619,8 +23102,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Awake", this ); }
 
             /*UnityEngine.UI.InputField.OnCanvasHierarchyChanged start.*/
             OnCanvasHierarchyChanged: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnCanvasHierarchyChanged", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnCanvasHierarchyChanged.call(this);
                 var allEnable = this.AllCanvasedEnabled();
                 this.webInput.style.display = allEnable ? UnityEngine.UI.InputField.StyleDisplayBlock : UnityEngine.UI.InputField.StyleDisplayNone;
@@ -25629,8 +23110,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnCanvasHierarchyChanged", this
 
             /*UnityEngine.UI.InputField.OnEnableWebInput start.*/
             OnEnableWebInput: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnEnableWebInput", this ); }
-
                 this.canvases = this.GetComponentsInParent$1(UnityEngine.Canvas, true);
                 var allEnable = this.AllCanvasedEnabled();
                 this.shouldBeShown = allEnable;
@@ -25642,16 +23121,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnEnableWebInput", this ); }
 
             /*UnityEngine.UI.InputField.OnRectTransformDimensionsChange start.*/
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnRectTransformDimensionsChange", this ); }
-
                 this.ResizeWebInput();
             },
             /*UnityEngine.UI.InputField.OnRectTransformDimensionsChange end.*/
 
             /*UnityEngine.UI.InputField.AllCanvasedEnabled start.*/
             AllCanvasedEnabled: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#AllCanvasedEnabled", this ); }
-
                 var allEnable = this.canvases.length !== 0;
                 for (var i = 0; i < this.canvases.length; i++) {
                     if (!this.canvases[i].enabled) {
@@ -25666,8 +23141,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#AllCanvasedEnabled", this ); }
 
             /*UnityEngine.UI.InputField.Update start.*/
             Update: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Update", this ); }
-
                 var allEnable = this.AllCanvasedEnabled();
 
                 if (this.shouldBeShown !== allEnable) {
@@ -25683,16 +23156,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#Update", this ); }
 
             /*UnityEngine.UI.InputField.OnDisableWebInput start.*/
             OnDisableWebInput: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#OnDisableWebInput", this ); }
-
                 this.webInput.style.display = UnityEngine.UI.InputField.StyleDisplayNone;
             },
             /*UnityEngine.UI.InputField.OnDisableWebInput end.*/
 
             /*UnityEngine.UI.InputField.ResizeWebInput start.*/
             ResizeWebInput: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ResizeWebInput", this ); }
-
                 if (UnityEngine.Component.op_Equality(this.rt, null) || this.webInput == null) {
                     return;
                 }
@@ -25733,8 +23202,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.InputField#ResizeWebInput", this ); }
         alias: ["ModifyMesh$1", "UnityEngine$UI$IMeshModifier$ModifyMesh$1"],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Outline#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Shadow.ctor.call(this);
             }
@@ -25742,8 +23209,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Outline#ctor", this ); }
         methods: {
             /*UnityEngine.UI.Outline.ModifyMesh$1 start.*/
             ModifyMesh$1: function (vh) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Outline#ModifyMesh$1", this ); }
-
                 return;
                 // if (!IsActive())
                 //     return;
@@ -25820,21 +23285,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Outline#ModifyMesh$1", this ); }
              */
             texture: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#texture#get", this ); }
-
                     return this.m_Texture;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#texture#set", this ); }
-
                     this.m_Texture = value;
                     this.handle.entity.element.texture = (value != null ? value.handle : null) != null ? value.handle : null;
                 }
             },
             mainTexture: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#mainTexture#get", this ); }
-
                     return this.m_Texture;
                 }
             },
@@ -25849,13 +23308,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#mainTexture#get", this ); }
              */
             uvRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#uvRect#get", this ); }
-
                     return this.m_UVRect.$clone();
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#uvRect#set", this ); }
-
                     this.m_UVRect = value.$clone();
                     this.handle.entity.element._image.rect = new pc.Vec4( value.x, value.y, value.width, value.height );
                 }
@@ -25872,13 +23327,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#uvRect#set", this ); }
              */
             enabled: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#enabled#get", this ); }
-
                     return this.handle.entity.element._image.enabled;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#enabled#set", this ); }
-
                     this.handle.entity.element._image.enabled = value;
                     this.handle.enabled = value;
                 }
@@ -25886,8 +23337,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#enabled#set", this ); }
         },
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#init", this ); }
-
                 this.m_UVRect = new UnityEngine.Rect();
                 this.m_UVRect = new UnityEngine.Rect.$ctor1(0, 0, 1, 1);
             },
@@ -25902,14 +23351,10 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#init", this ); }
              * @return  {void}
              */
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.MaskableGraphic.$ctor1.call(this, handle);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.MaskableGraphic.$ctor1.call(this, null);
             }
@@ -25927,8 +23372,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#ctor", this ); }
              * @return  {void}
              */
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#Awake", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.Awake.call(this);
 
                 this.handle.entity.element["UnityEngine.UI.RawImage"] = this;
@@ -25954,8 +23397,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#Awake", this ); }
              * @return  {void}
              */
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#OnDidApplyAnimationProperties", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnDidApplyAnimationProperties.call(this);
                 this.handle.entity.element._image.synchornizeProperties( this, true );
             },
@@ -25974,8 +23415,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#OnDidApplyAnimationProperties", t
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#ConfigureForEntity", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.ConfigureForEntity.call(this, entity);
                 entity.element.type = "image";
             },
@@ -26035,13 +23474,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.RawImage#ConfigureForEntity", this ); }
              */
             handleRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#handleRect#get", this ); }
-
                     return this.m_HandleRect;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#handleRect#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.RectTransform, Bridge.ref(this, "m_HandleRect"), value)) {
                         this.UpdateCachedReferences();
                         this.UpdateVisuals();
@@ -26059,13 +23494,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#handleRect#set", this ); }
              */
             direction: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#direction#get", this ); }
-
                     return this.m_Direction;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#direction#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.Scrollbar.Direction, Bridge.ref(this, "m_Direction"), value)) {
                         this.UpdateVisuals();
                     }
@@ -26082,8 +23513,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#direction#set", this ); }
              */
             value: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#value#get", this ); }
-
                     var val = this.m_Value;
                     if (this.m_NumberOfSteps > 1) {
                         val = Math.round(val * (this.m_NumberOfSteps - 1)) / (this.m_NumberOfSteps - 1);
@@ -26092,8 +23521,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#value#get", this ); }
                     return val;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#value#set", this ); }
-
                     this.Set(value);
                 }
             },
@@ -26108,13 +23535,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#value#set", this ); }
              */
             size: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#size#get", this ); }
-
                     return this.m_Size;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#size#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_Size"), Math.max(0, Math.min(1, value)))) {
                         this.UpdateVisuals();
                     }
@@ -26131,13 +23554,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#size#set", this ); }
              */
             numberOfSteps: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#numberOfSteps#get", this ); }
-
                     return this.m_NumberOfSteps;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#numberOfSteps#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Int32, Bridge.ref(this, "m_NumberOfSteps"), value)) {
                         this.Set(this.m_Value);
                         this.UpdateVisuals();
@@ -26146,22 +23565,16 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#numberOfSteps#set", this ); }
             },
             stepSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#stepSize#get", this ); }
-
                     return this.m_NumberOfSteps > 1 ? 1.0 / (this.m_NumberOfSteps - 1) : 0.1;
                 }
             },
             axis: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#axis#get", this ); }
-
                     return this.m_Direction === UnityEngine.UI.Scrollbar.Direction.LeftToRight || this.m_Direction === UnityEngine.UI.Scrollbar.Direction.RightToLeft ? UnityEngine.UI.Scrollbar.Axis.Horizontal : UnityEngine.UI.Scrollbar.Axis.Vertical;
                 }
             },
             reverseValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#reverseValue#get", this ); }
-
                     return this.m_Direction === UnityEngine.UI.Scrollbar.Direction.RightToLeft || this.m_Direction === UnityEngine.UI.Scrollbar.Direction.TopToBottom;
                 }
             }
@@ -26181,8 +23594,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#reverseValue#get", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#init", this ); }
-
                 this._offset = new UnityEngine.Vector2();
                 this._tracker = new ( pc.stubProxy.generateConstructorFor( 'UnityEngine.DrivenRectTransformTracker' ) )();
                 this._offset = pc.Vec2.ZERO.clone();
@@ -26191,8 +23602,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#init", this ); }
                 this.onValueChanged = new UnityEngine.UI.Scrollbar.ScrollEvent();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.ctor.call(this);
             }
@@ -26210,8 +23619,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#ctor", this ); }
              * @return  {void}
              */
             Update: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#Update", this ); }
-
                 if (this._delayedUpdateVisuals) {
                     this._delayedUpdateVisuals = false;
                     this.UpdateVisuals();
@@ -26221,8 +23628,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#Update", this ); }
 
             /*UnityEngine.UI.Scrollbar.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnEnable", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnEnable.call(this);
                 this.UpdateCachedReferences();
                 this.Set(this.m_Value, false);
@@ -26233,8 +23638,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnEnable", this ); }
 
             /*UnityEngine.UI.Scrollbar.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnDisable", this ); }
-
                 this._tracker.reportMethod( 'UnityEngine.DrivenRectTransformTracker.Clear', null );
                 UnityEngine.UI.Selectable.prototype.OnDisable.call(this);
             },
@@ -26242,8 +23645,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnDisable", this ); }
 
             /*UnityEngine.UI.Scrollbar.OnRectTransformDimensionsChange start.*/
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnRectTransformDimensionsChange", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnRectTransformDimensionsChange.call(this);
 
                 //This can be invoked before OnEnabled is called. So we shouldn't be accessing other objects, before OnEnable is called.
@@ -26267,8 +23668,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnRectTransformDimensionsChange"
              * @return  {void}
              */
             OnBeginDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnBeginDrag", this ); }
-
                 this._isPointerDownAndNotDragging = false;
 
                 if (!this.MayDrag(eventData)) {
@@ -26290,9 +23689,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnBeginDrag", this ); }
             /*UnityEngine.UI.Scrollbar.OnBeginDrag end.*/
 
             /*UnityEngine.UI.Scrollbar.Rebuild start.*/
-            Rebuild: function (executing) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#Rebuild", this ); }
- },
+            Rebuild: function (executing) { },
             /*UnityEngine.UI.Scrollbar.Rebuild end.*/
 
             /*UnityEngine.UI.Scrollbar.LayoutComplete start.*/
@@ -26305,9 +23702,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#Rebuild", this ); }
              * @memberof UnityEngine.UI.Scrollbar
              * @return  {void}
              */
-            LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#LayoutComplete", this ); }
- },
+            LayoutComplete: function () { },
             /*UnityEngine.UI.Scrollbar.LayoutComplete end.*/
 
             /*UnityEngine.UI.Scrollbar.GraphicUpdateComplete start.*/
@@ -26320,9 +23715,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#LayoutComplete", this ); }
              * @memberof UnityEngine.UI.Scrollbar
              * @return  {void}
              */
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.Scrollbar.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.Scrollbar.OnDrag start.*/
@@ -26337,8 +23730,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#GraphicUpdateComplete", this ); 
              * @return  {void}
              */
             OnDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnDrag", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -26361,8 +23752,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnDrag", this ); }
              * @return  {void}
              */
             OnInitializePotentialDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnInitializePotentialDrag", this ); }
-
                 eventData.useDragThreshold = false;
             },
             /*UnityEngine.UI.Scrollbar.OnInitializePotentialDrag end.*/
@@ -26379,16 +23768,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnInitializePotentialDrag", this
              * @return  {void}
              */
             SetValueWithoutNotify: function (input) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#SetValueWithoutNotify", this ); }
-
                 this.Set(input, false);
             },
             /*UnityEngine.UI.Scrollbar.SetValueWithoutNotify end.*/
 
             /*UnityEngine.UI.Scrollbar.UpdateCachedReferences start.*/
             UpdateCachedReferences: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#UpdateCachedReferences", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.m_HandleRect) && UnityEngine.Component.op_Inequality(this.m_HandleRect.parent, null)) {
                     this._containerRect = this.m_HandleRect.parent.GetComponent(UnityEngine.RectTransform);
                 } else {
@@ -26399,8 +23784,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#UpdateCachedReferences", this );
 
             /*UnityEngine.UI.Scrollbar.Set start.*/
             Set: function (input, sendCallback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#Set", this ); }
-
                 if (sendCallback === void 0) { sendCallback = true; }
                 var currentValue = this.m_Value;
 
@@ -26421,8 +23804,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#Set", this ); }
 
             /*UnityEngine.UI.Scrollbar.UpdateVisuals start.*/
             UpdateVisuals: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#UpdateVisuals", this ); }
-
                 this._tracker.reportMethod( 'UnityEngine.DrivenRectTransformTracker.Clear', null );
 
                 if (UnityEngine.Component.op_Inequality(this._containerRect, null)) {
@@ -26447,8 +23828,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#UpdateVisuals", this ); }
 
             /*UnityEngine.UI.Scrollbar.UpdateDrag start.*/
             UpdateDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#UpdateDrag", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -26477,8 +23856,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#UpdateDrag", this ); }
 
             /*UnityEngine.UI.Scrollbar.DoUpdateDrag start.*/
             DoUpdateDrag: function (handleCorner, remainingSize) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#DoUpdateDrag", this ); }
-
                 switch (this.m_Direction) {
                     case UnityEngine.UI.Scrollbar.Direction.LeftToRight: 
                         this.Set(Math.max(0, Math.min(1, handleCorner.x / remainingSize)));
@@ -26498,8 +23875,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#DoUpdateDrag", this ); }
 
             /*UnityEngine.UI.Scrollbar.MayDrag start.*/
             MayDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#MayDrag", this ); }
-
                 return this.IsActive() && this.IsInteractable() && eventData.button === UnityEngine.EventSystems.PointerEventData.InputButton.Left;
             },
             /*UnityEngine.UI.Scrollbar.MayDrag end.*/
@@ -26517,8 +23892,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#MayDrag", this ); }
              * @return  {void}
              */
             OnPointerDown: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnPointerDown", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -26541,8 +23914,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnPointerDown", this ); }
              * @return  {System.Collections.IEnumerator}
              */
             ClickRepeat: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#ClickRepeat", this ); }
-
                 var $step = 0,
                     $jumpFromFinally,
                     $returnValue,
@@ -26616,8 +23987,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#ClickRepeat", this ); }
              * @return  {void}
              */
             OnPointerUp: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnPointerUp", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnPointerUp.call(this, eventData);
                 this._isPointerDownAndNotDragging = false;
             },
@@ -26636,8 +24005,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnPointerUp", this ); }
              * @return  {void}
              */
             OnMove: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnMove", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     UnityEngine.UI.Selectable.prototype.OnMove.call(this, eventData);
                     return;
@@ -26688,8 +24055,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#OnMove", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnLeft: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnLeft", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Scrollbar.Axis.Horizontal) {
                     return null;
                 }
@@ -26710,8 +24075,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnLeft", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnRight: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnRight", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Scrollbar.Axis.Horizontal) {
                     return null;
                 }
@@ -26732,8 +24095,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnRight", this ); 
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnUp: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnUp", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Scrollbar.Axis.Vertical) {
                     return null;
                 }
@@ -26754,8 +24115,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnUp", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnDown: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnDown", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Scrollbar.Axis.Vertical) {
                     return null;
                 }
@@ -26777,8 +24136,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#FindSelectableOnDown", this ); }
              * @return  {void}
              */
             SetDirection: function (direction, includeRectLayouts) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#SetDirection", this ); }
-
                 var oldAxis = this.axis;
                 var oldReverse = this.reverseValue;
                 this.direction = direction;
@@ -26845,13 +24202,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Scrollbar#SetDirection", this ); }
              */
             fillRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#fillRect#get", this ); }
-
                     return this.m_FillRect;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#fillRect#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.RectTransform, Bridge.ref(this, "m_FillRect"), value)) {
                         this.UpdateCachedReferences();
                         this.UpdateVisuals();
@@ -26869,13 +24222,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#fillRect#set", this ); }
              */
             handleRect: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#handleRect#get", this ); }
-
                     return this.m_HandleRect;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#handleRect#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetClass(UnityEngine.RectTransform, Bridge.ref(this, "m_HandleRect"), value)) {
                         this.UpdateCachedReferences();
                         this.UpdateVisuals();
@@ -26893,13 +24242,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#handleRect#set", this ); }
              */
             direction: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#direction#get", this ); }
-
                     return this.m_Direction;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#direction#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(UnityEngine.UI.Slider.Direction, Bridge.ref(this, "m_Direction"), value)) {
                         this.UpdateVisuals();
                     }
@@ -26916,13 +24261,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#direction#set", this ); }
              */
             minValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#minValue#get", this ); }
-
                     return this.m_MinValue;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#minValue#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_MinValue"), value)) {
                         this.Set(this.m_Value);
                         this.UpdateVisuals();
@@ -26940,13 +24281,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#minValue#set", this ); }
              */
             maxValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#maxValue#get", this ); }
-
                     return this.m_MaxValue;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#maxValue#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Single, Bridge.ref(this, "m_MaxValue"), value)) {
                         this.Set(this.m_Value);
                         this.UpdateVisuals();
@@ -26964,13 +24301,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#maxValue#set", this ); }
              */
             wholeNumbers: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#wholeNumbers#get", this ); }
-
                     return this.m_WholeNumbers;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#wholeNumbers#set", this ); }
-
                     if (UnityEngine.UI.SetPropertyUtility.SetStruct(System.Boolean, Bridge.ref(this, "m_WholeNumbers"), value)) {
                         this.Set(this.m_Value);
                         this.UpdateVisuals();
@@ -26988,8 +24321,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#wholeNumbers#set", this ); }
              */
             value: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#value#get", this ); }
-
                     if (this.wholeNumbers) {
                         return Math.round(this.m_Value);
                     }
@@ -26997,8 +24328,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#value#get", this ); }
                     return this.m_Value;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#value#set", this ); }
-
                     this.Set(value);
                 }
             },
@@ -27013,8 +24342,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#value#set", this ); }
              */
             normalizedValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#normalizedValue#get", this ); }
-
                     if (UnityEngine.Mathf.Approximately(this.minValue, this.maxValue)) {
                         return 0;
                     }
@@ -27022,8 +24349,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#normalizedValue#get", this ); }
                     return pc.math.inverseLerp(this.minValue, this.maxValue, this.value);
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#normalizedValue#set", this ); }
-
                     this.value = pc.math.lerp(this.minValue, this.maxValue, value);
                 }
             },
@@ -27038,34 +24363,24 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#normalizedValue#set", this ); }
              */
             onValueChanged: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#onValueChanged#get", this ); }
-
                     return this.m_OnValueChanged;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#onValueChanged#set", this ); }
-
                     this.m_OnValueChanged = value;
                 }
             },
             stepSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#stepSize#get", this ); }
-
                     return this.wholeNumbers ? 1 : (this.maxValue - this.minValue) * 0.1;
                 }
             },
             axis: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#axis#get", this ); }
-
                     return this.m_Direction === UnityEngine.UI.Slider.Direction.LeftToRight || this.m_Direction === UnityEngine.UI.Slider.Direction.RightToLeft ? UnityEngine.UI.Slider.Axis.Horizontal : UnityEngine.UI.Slider.Axis.Vertical;
                 }
             },
             reverseValue: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#reverseValue#get", this ); }
-
                     return this.m_Direction === UnityEngine.UI.Slider.Direction.RightToLeft || this.m_Direction === UnityEngine.UI.Slider.Direction.TopToBottom;
                 }
             }
@@ -27083,8 +24398,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#reverseValue#get", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#init", this ); }
-
                 this._offset = new UnityEngine.Vector2();
                 this._tracker = new ( pc.stubProxy.generateConstructorFor( 'UnityEngine.DrivenRectTransformTracker' ) )();
                 this.m_Direction = UnityEngine.UI.Slider.Direction.LeftToRight;
@@ -27096,14 +24409,10 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#init", this ); }
                 this._delayedUpdateVisuals = false;
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.ctor.call(this);
             },
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.$ctor1.call(this, handle);
             }
@@ -27121,16 +24430,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#$ctor1", this ); }
              * @return  {void}
              */
             SetValueWithoutNotify: function (input) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#SetValueWithoutNotify", this ); }
-
                 this.Set(input, false);
             },
             /*UnityEngine.UI.Slider.SetValueWithoutNotify end.*/
 
             /*UnityEngine.UI.Slider.Rebuild start.*/
-            Rebuild: function (executing) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#Rebuild", this ); }
- },
+            Rebuild: function (executing) { },
             /*UnityEngine.UI.Slider.Rebuild end.*/
 
             /*UnityEngine.UI.Slider.LayoutComplete start.*/
@@ -27143,9 +24448,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#Rebuild", this ); }
              * @memberof UnityEngine.UI.Slider
              * @return  {void}
              */
-            LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#LayoutComplete", this ); }
- },
+            LayoutComplete: function () { },
             /*UnityEngine.UI.Slider.LayoutComplete end.*/
 
             /*UnityEngine.UI.Slider.GraphicUpdateComplete start.*/
@@ -27158,15 +24461,11 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#LayoutComplete", this ); }
              * @memberof UnityEngine.UI.Slider
              * @return  {void}
              */
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.Slider.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.Slider.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnEnable", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnEnable.call(this);
                 this.UpdateCachedReferences();
                 this.Set(this.m_Value, false);
@@ -27177,8 +24476,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnEnable", this ); }
 
             /*UnityEngine.UI.Slider.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnDisable", this ); }
-
                 this._tracker.reportMethod( 'UnityEngine.DrivenRectTransformTracker.Clear', null );
                 UnityEngine.UI.Selectable.prototype.OnDisable.call(this);
             },
@@ -27196,8 +24493,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnDisable", this ); }
              * @return  {void}
              */
             Update: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#Update", this ); }
-
                 if (this._delayedUpdateVisuals) {
                     this._delayedUpdateVisuals = false;
                     this.UpdateVisuals();
@@ -27207,8 +24502,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#Update", this ); }
 
             /*UnityEngine.UI.Slider.OnDidApplyAnimationProperties start.*/
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnDidApplyAnimationProperties", this ); }
-
                 // Has value changed? Various elements of the slider have the old normalisedValue assigned, we can use this to perform a comparison.
                 // We also need to ensure the value stays within min/max.
                 this.m_Value = this.ClampValue(this.m_Value);
@@ -27233,8 +24526,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnDidApplyAnimationProperties", thi
 
             /*UnityEngine.UI.Slider.UpdateCachedReferences start.*/
             UpdateCachedReferences: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#UpdateCachedReferences", this ); }
-
                 if (UnityEngine.Object.op_Implicit(this.m_FillRect) && UnityEngine.Component.op_Inequality(this.m_FillRect, Bridge.cast(this.transform, UnityEngine.RectTransform))) {
                     this._fillTransform = this.m_FillRect.transform;
                     this._fillImage = this.m_FillRect.GetComponent(UnityEngine.UI.Image);
@@ -27261,8 +24552,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#UpdateCachedReferences", this ); }
 
             /*UnityEngine.UI.Slider.ClampValue start.*/
             ClampValue: function (input) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#ClampValue", this ); }
-
                 var newValue = Math.max(this.minValue, Math.min(input, this.maxValue));
                 if (this.wholeNumbers) {
                     newValue = Math.round(newValue);
@@ -27285,8 +24574,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#ClampValue", this ); }
              * @return  {void}
              */
             Set: function (input, sendCallback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#Set", this ); }
-
                 if (sendCallback === void 0) { sendCallback = true; }
                 // Clamp the input
                 var newValue = this.ClampValue(input);
@@ -27306,8 +24593,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#Set", this ); }
 
             /*UnityEngine.UI.Slider.OnRectTransformDimensionsChange start.*/
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnRectTransformDimensionsChange", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnRectTransformDimensionsChange.call(this);
 
                 //This can be invoked before OnEnabled is called. So we shouldn't be accessing other objects, before OnEnable is called.
@@ -27321,8 +24606,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnRectTransformDimensionsChange", t
 
             /*UnityEngine.UI.Slider.UpdateVisuals start.*/
             UpdateVisuals: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#UpdateVisuals", this ); }
-
                 var $t;
                 this._tracker.reportMethod( 'UnityEngine.DrivenRectTransformTracker.Clear', null );
 
@@ -27358,8 +24641,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#UpdateVisuals", this ); }
 
             /*UnityEngine.UI.Slider.UpdateDrag start.*/
             UpdateDrag: function (eventData, cam) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#UpdateDrag", this ); }
-
                 var clickRect = this._handleContainerRect || this._fillContainerRect;
                 if (UnityEngine.Component.op_Inequality(clickRect, null) && clickRect.rect.size.getitem(this.axis) > 0) {
                     var localCursor = { v : new UnityEngine.Vector2() };
@@ -27377,16 +24658,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#UpdateDrag", this ); }
 
             /*UnityEngine.UI.Slider.MayDrag start.*/
             MayDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#MayDrag", this ); }
-
                 return this.IsActive() && this.IsInteractable() && eventData.button === UnityEngine.EventSystems.PointerEventData.InputButton.Left;
             },
             /*UnityEngine.UI.Slider.MayDrag end.*/
 
             /*UnityEngine.UI.Slider.OnPointerDown start.*/
             OnPointerDown: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnPointerDown", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -27408,8 +24685,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnPointerDown", this ); }
 
             /*UnityEngine.UI.Slider.OnDrag start.*/
             OnDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnDrag", this ); }
-
                 if (!this.MayDrag(eventData)) {
                     return;
                 }
@@ -27420,8 +24695,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnDrag", this ); }
 
             /*UnityEngine.UI.Slider.OnMove start.*/
             OnMove: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnMove", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     UnityEngine.UI.Selectable.prototype.OnMove.call(this, eventData);
                     return;
@@ -27472,8 +24745,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnMove", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnLeft: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnLeft", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Slider.Axis.Horizontal) {
                     return null;
                 }
@@ -27494,8 +24765,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnLeft", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnRight: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnRight", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Slider.Axis.Horizontal) {
                     return null;
                 }
@@ -27516,8 +24785,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnRight", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnUp: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnUp", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Slider.Axis.Vertical) {
                     return null;
                 }
@@ -27538,8 +24805,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnUp", this ); }
              * @return  {UnityEngine.UI.Selectable}
              */
             FindSelectableOnDown: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnDown", this ); }
-
                 if (this.navigation.mode === UnityEngine.UI.Navigation.Mode.Automatic && this.axis === UnityEngine.UI.Slider.Axis.Vertical) {
                     return null;
                 }
@@ -27550,8 +24815,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#FindSelectableOnDown", this ); }
 
             /*UnityEngine.UI.Slider.OnInitializePotentialDrag start.*/
             OnInitializePotentialDrag: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnInitializePotentialDrag", this ); }
-
                 eventData.useDragThreshold = false;
             },
             /*UnityEngine.UI.Slider.OnInitializePotentialDrag end.*/
@@ -27569,8 +24832,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#OnInitializePotentialDrag", this );
              * @return  {void}
              */
             SetDirection: function (direction, includeRectLayouts) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#SetDirection", this ); }
-
                 var oldAxis = this.axis;
                 var oldReverse = this.reverseValue;
                 this.direction = direction;
@@ -27602,8 +24863,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#SetDirection", this ); }
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#ConfigureForEntity", this ); }
-
                 UnityEngine.UI.Selectable.prototype.ConfigureForEntity.call(this, entity);
                 entity.element["UnityEngine.UI.Slider"] = this;
             },
@@ -27651,8 +24910,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Slider#ConfigureForEntity", this ); }
              */
             material: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#material#get", this ); }
-
                     if (this.m_Material != null) {
                         return this.m_Material;
                     }
@@ -27660,8 +24917,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#material#get", this ); }
                     return this.defaultMaterial;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#material#set", this ); }
-
                     Bridge.ensureBaseProperty(this, "material").$UnityEngine$UI$Graphic$material = value;
                 }
             },
@@ -27676,13 +24931,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#material#set", this ); }
              */
             fontData: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontData#get", this ); }
-
                     return this.m_FontData;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontData#set", this ); }
-
                     this.m_FontData = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27700,8 +24951,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontData#set", this ); }
              */
             mainTexture: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#mainTexture#get", this ); }
-
                     if (this.fontData != null && this.fontData.font != null && this.fontData.font.handle != null) {
                         return UnityEngine.Object.FromHandle(UnityEngine.Texture, this.fontData.font.handle.texture);
                     }
@@ -27724,13 +24973,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#mainTexture#get", this ); }
              */
             alignment: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#alignment#get", this ); }
-
                     return this.m_FontData.alignment;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#alignment#set", this ); }
-
                     this.m_FontData.alignment = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27746,13 +24991,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#alignment#set", this ); }
              */
             text: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#text#get", this ); }
-
                     return this.m_Text;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#text#set", this ); }
-
                     if (System.String.isNullOrEmpty(value)) {
                         if (System.String.isNullOrEmpty(this.m_Text)) {
                             return;
@@ -27780,13 +25021,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#text#set", this ); }
              */
             font: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#font#get", this ); }
-
                     return this.m_FontData.font;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#font#set", this ); }
-
                     this.m_FontData.font = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27802,13 +25039,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#font#set", this ); }
              */
             fontSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontSize#get", this ); }
-
                     return this.m_FontData.fontSize;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontSize#set", this ); }
-
                     this.m_FontData.fontSize = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27824,13 +25057,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontSize#set", this ); }
              */
             fontStyle: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontStyle#get", this ); }
-
                     return this.m_FontData.fontStyle;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontStyle#set", this ); }
-
                     if (this.m_FontData.fontStyle === value) {
                         return;
                     }
@@ -27851,13 +25080,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#fontStyle#set", this ); }
              */
             resizeTextMaxSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextMaxSize#get", this ); }
-
                     return this.m_FontData.maxSize;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextMaxSize#set", this ); }
-
                     this.m_FontData.maxSize = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27873,13 +25098,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextMaxSize#set", this ); }
              */
             resizeTextMinSize: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextMinSize#get", this ); }
-
                     return this.m_FontData.minSize;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextMinSize#set", this ); }
-
                     this.m_FontData.minSize = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27896,8 +25117,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextMinSize#set", this ); }
              */
             textGenerator: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#textGenerator#get", this ); }
-
                     return this.entity.element._text._textGenerator;
                 }
             },
@@ -27913,8 +25132,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#textGenerator#get", this ); }
              */
             cachedTextGenerator: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#cachedTextGenerator#get", this ); }
-
                     return UnityEngine.Object.FromHandle(UnityEngine.TextGenerator, this.textGenerator);
                 }
             },
@@ -27929,13 +25146,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#cachedTextGenerator#get", this ); }
              */
             resizeTextForBestFit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextForBestFit#get", this ); }
-
                     return this.m_FontData.bestFit;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextForBestFit#set", this ); }
-
                     this.m_FontData.bestFit = value;
                     this.ApplyFontDataChanges();
                 }
@@ -27952,8 +25165,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#resizeTextForBestFit#set", this ); }
              */
             flexibleHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#flexibleHeight#get", this ); }
-
                     return -1.0;
                 }
             },
@@ -27969,8 +25180,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#flexibleHeight#get", this ); }
              */
             flexibleWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#flexibleWidth#get", this ); }
-
                     return -1.0;
                 }
             },
@@ -27986,8 +25195,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#flexibleWidth#get", this ); }
              */
             layoutPriority: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#layoutPriority#get", this ); }
-
                     return 0;
                 }
             },
@@ -28003,8 +25210,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#layoutPriority#get", this ); }
              */
             minHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#minHeight#get", this ); }
-
                     return 0;
                 }
             },
@@ -28020,8 +25225,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#minHeight#get", this ); }
              */
             minWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#minWidth#get", this ); }
-
                     return 0;
                 }
             },
@@ -28037,8 +25240,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#minWidth#get", this ); }
              */
             preferredWidth: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#preferredWidth#get", this ); }
-
                     return this.textGenerator.measureText(this.m_Text, 1E+15, this.entity.element._text).x;
                 }
             },
@@ -28054,8 +25255,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#preferredWidth#get", this ); }
              */
             preferredHeight: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#preferredHeight#get", this ); }
-
                     return this.textGenerator.measureText(this.m_Text, this.rectTransform.rect.width, this.entity.element._text).y;
                 }
             },
@@ -28070,13 +25269,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#preferredHeight#get", this ); }
              */
             horizontalOverflow: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#horizontalOverflow#get", this ); }
-
                     return this.m_FontData.horizontalOverflow;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#horizontalOverflow#set", this ); }
-
                     if (this.m_FontData.horizontalOverflow === value) {
                         return;
                     }
@@ -28097,13 +25292,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#horizontalOverflow#set", this ); }
              */
             verticalOverflow: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#verticalOverflow#get", this ); }
-
                     return this.m_FontData.verticalOverflow;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#verticalOverflow#set", this ); }
-
                     if (this.m_FontData.verticalOverflow === value) {
                         return;
                     }
@@ -28115,13 +25306,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#verticalOverflow#set", this ); }
             },
             supportRichText: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#supportRichText#get", this ); }
-
                     return this.m_FontData.richText;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#supportRichText#set", this ); }
-
                     if (this.m_FontData.richText === value) {
                         return;
                     }
@@ -28143,8 +25330,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#supportRichText#set", this ); }
              */
             pixelsPerUnit: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#pixelsPerUnit#get", this ); }
-
                     return 1;
                 }
             }
@@ -28162,20 +25347,14 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#pixelsPerUnit#get", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#init", this ); }
-
                 this.m_FontData = UnityEngine.UI.FontData.defaultFontData;
                 this.m_Text = "";
             },
             $ctor1: function (handle) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#$ctor1", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.MaskableGraphic.$ctor1.call(this, handle);
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.MaskableGraphic.$ctor1.call(this, null);
             }
@@ -28194,8 +25373,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#ctor", this ); }
              * @return  {void}
              */
             ConfigureForEntity: function (entity) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#ConfigureForEntity", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.ConfigureForEntity.call(this, entity);
                 entity.element.type = "text";
             },
@@ -28213,8 +25390,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#ConfigureForEntity", this ); }
              * @return  {void}
              */
             Awake: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#Awake", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.Awake.call(this);
 
                 this.handle.entity.element["UnityEngine.UI.Text"] = this;
@@ -28226,8 +25401,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#Awake", this ); }
 
             /*UnityEngine.UI.Text.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnEnable", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnEnable.call(this);
 
                 if (this.handle.entity.element != null) {
@@ -28239,8 +25412,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnEnable", this ); }
 
             /*UnityEngine.UI.Text.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnDisable", this ); }
-
                 if (this.handle.entity.element != null) {
                     this.handle.entity.element._text.enabled = false;
                     this.SetAllDirty();
@@ -28261,8 +25432,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnDisable", this ); }
              * @return  {void}
              */
             ApplyFontDataChanges: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#ApplyFontDataChanges", this ); }
-
                 var $t;
                 var element = this.handle.entity.element;
                 element._text.font = ($t = this.m_FontData.font) != null ? $t.handle : null;
@@ -28332,9 +25501,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#ApplyFontDataChanges", this ); }
              * @memberof UnityEngine.UI.Text
              * @return  {void}
              */
-            CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#CalculateLayoutInputHorizontal", this ); }
- },
+            CalculateLayoutInputHorizontal: function () { },
             /*UnityEngine.UI.Text.CalculateLayoutInputHorizontal end.*/
 
             /*UnityEngine.UI.Text.CalculateLayoutInputVertical start.*/
@@ -28347,9 +25514,7 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#CalculateLayoutInputHorizontal", this
              * @memberof UnityEngine.UI.Text
              * @return  {void}
              */
-            CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#CalculateLayoutInputVertical", this ); }
- },
+            CalculateLayoutInputVertical: function () { },
             /*UnityEngine.UI.Text.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.Text.OnDidApplyAnimationProperties start.*/
@@ -28364,8 +25529,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#CalculateLayoutInputVertical", this )
              * @return  {void}
              */
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnDidApplyAnimationProperties", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnDidApplyAnimationProperties.call(this);
                 this.handle.entity.element._text.synchornizeProperties( this );
             },
@@ -28383,8 +25546,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnDidApplyAnimationProperties", this 
              * @return  {void}
              */
             OnRectTransformDimensionsChange: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnRectTransformDimensionsChange", this ); }
-
                 UnityEngine.UI.MaskableGraphic.prototype.OnRectTransformDimensionsChange.call(this);
                 this.SetAllDirty();
             },
@@ -28402,8 +25563,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#OnRectTransformDimensionsChange", thi
              * @return  {UnityEngine.TextGenerationSettings}               Generated settings.
              */
             GetGenerationSettings: function (extents) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Text#GetGenerationSettings", this ); }
-
                 var settings = new UnityEngine.TextGenerationSettings();
 
                 settings.generationExtents = extents.$clone();
@@ -28493,13 +25652,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Text#GetGenerationSettings", this ); }
              */
             group: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#group#get", this ); }
-
                     return this.m_Group;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#group#set", this ); }
-
                     this.m_Group = value;
                     this.SetToggleGroup(this.m_Group, true);
                     this.PlayEffect(true);
@@ -28516,13 +25671,9 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#group#set", this ); }
              */
             isOn: {
                 get: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#isOn#get", this ); }
-
                     return this.m_IsOn;
                 },
                 set: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#isOn#set", this ); }
-
                     this.Set(value);
                 }
             }
@@ -28538,14 +25689,10 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#isOn#set", this ); }
         ],
         ctors: {
             init: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#init", this ); }
-
                 this.toggleTransition = UnityEngine.UI.Toggle.ToggleTransition.Fade;
                 this.onValueChanged = new UnityEngine.UI.Toggle.ToggleEvent();
             },
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.Selectable.ctor.call(this);
             }
@@ -28563,16 +25710,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#ctor", this ); }
              * @return  {void}
              */
             Start: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#Start", this ); }
-
                 this.PlayEffect(true);
             },
             /*UnityEngine.UI.Toggle.Start end.*/
 
             /*UnityEngine.UI.Toggle.OnEnable start.*/
             OnEnable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnEnable", this ); }
-
                 UnityEngine.UI.Selectable.prototype.OnEnable.call(this);
                 this.SetToggleGroup(this.m_Group, false);
                 this.PlayEffect(true);
@@ -28581,8 +25724,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnEnable", this ); }
 
             /*UnityEngine.UI.Toggle.OnDisable start.*/
             OnDisable: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnDisable", this ); }
-
                 this.SetToggleGroup(null, false);
                 UnityEngine.UI.Selectable.prototype.OnDisable.call(this);
             },
@@ -28590,8 +25731,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnDisable", this ); }
 
             /*UnityEngine.UI.Toggle.OnDidApplyAnimationProperties start.*/
             OnDidApplyAnimationProperties: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnDidApplyAnimationProperties", this ); }
-
                 // Check if isOn has been changed by the animation.
                 // Unfortunately there is no way to check if we don�t have a graphic.
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.graphic, null)) {
@@ -28607,21 +25746,15 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnDidApplyAnimationProperties", thi
             /*UnityEngine.UI.Toggle.OnDidApplyAnimationProperties end.*/
 
             /*UnityEngine.UI.Toggle.Rebuild start.*/
-            Rebuild: function (executing) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#Rebuild", this ); }
- },
+            Rebuild: function (executing) { },
             /*UnityEngine.UI.Toggle.Rebuild end.*/
 
             /*UnityEngine.UI.Toggle.LayoutComplete start.*/
-            LayoutComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#LayoutComplete", this ); }
- },
+            LayoutComplete: function () { },
             /*UnityEngine.UI.Toggle.LayoutComplete end.*/
 
             /*UnityEngine.UI.Toggle.GraphicUpdateComplete start.*/
-            GraphicUpdateComplete: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#GraphicUpdateComplete", this ); }
- },
+            GraphicUpdateComplete: function () { },
             /*UnityEngine.UI.Toggle.GraphicUpdateComplete end.*/
 
             /*UnityEngine.UI.Toggle.OnPointerClick start.*/
@@ -28636,8 +25769,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#GraphicUpdateComplete", this ); }
              * @return  {void}
              */
             OnPointerClick: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnPointerClick", this ); }
-
                 if (eventData.button !== UnityEngine.EventSystems.PointerEventData.InputButton.Left) {
                     return;
                 }
@@ -28648,16 +25779,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnPointerClick", this ); }
 
             /*UnityEngine.UI.Toggle.OnSubmit start.*/
             OnSubmit: function (eventData) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#OnSubmit", this ); }
-
                 this.InternalToggle();
             },
             /*UnityEngine.UI.Toggle.OnSubmit end.*/
 
             /*UnityEngine.UI.Toggle.SetToggleGroup start.*/
             SetToggleGroup: function (newGroup, setMemberValue) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#SetToggleGroup", this ); }
-
                 // Sometimes IsActive returns false in OnDisable so don't check for it.
                 // Rather remove the toggle too often than too little.
                 if (UnityEngine.MonoBehaviour.op_Inequality(this.m_Group, null)) {
@@ -28695,16 +25822,12 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#SetToggleGroup", this ); }
              * @return  {void}
              */
             SetIsOnWithoutNotify: function (value) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#SetIsOnWithoutNotify", this ); }
-
                 this.Set(value, false);
             },
             /*UnityEngine.UI.Toggle.SetIsOnWithoutNotify end.*/
 
             /*UnityEngine.UI.Toggle.Set start.*/
             Set: function (value, sendCallback) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#Set", this ); }
-
                 if (sendCallback === void 0) { sendCallback = true; }
                 if (this.m_IsOn === value) {
                     return;
@@ -28742,8 +25865,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#Set", this ); }
              * @return  {void}
              */
             PlayEffect: function (instant) {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#PlayEffect", this ); }
-
                 if (UnityEngine.MonoBehaviour.op_Equality(this.graphic, null)) {
                     return;
                 }
@@ -28754,8 +25875,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#PlayEffect", this ); }
 
             /*UnityEngine.UI.Toggle.InternalToggle start.*/
             InternalToggle: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#InternalToggle", this ); }
-
                 if (!this.IsActive() || !this.IsInteractable()) {
                     return;
                 }
@@ -28780,8 +25899,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.Toggle#InternalToggle", this ); }
         ],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.HorizontalOrVerticalLayoutGroup.ctor.call(this);
             }
@@ -28789,8 +25906,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#ctor", this ); }
         methods: {
             /*UnityEngine.UI.HorizontalLayoutGroup.CalculateLayoutInputHorizontal start.*/
             CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#CalculateLayoutInputHorizontal", this ); }
-
                 UnityEngine.UI.HorizontalOrVerticalLayoutGroup.prototype.CalculateLayoutInputHorizontal.call(this);
                 this.CalcAlongAxis(0, false);
             },
@@ -28798,24 +25913,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#CalculateLayoutInput
 
             /*UnityEngine.UI.HorizontalLayoutGroup.CalculateLayoutInputVertical start.*/
             CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#CalculateLayoutInputVertical", this ); }
-
                 this.CalcAlongAxis(1, false);
             },
             /*UnityEngine.UI.HorizontalLayoutGroup.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.HorizontalLayoutGroup.SetLayoutHorizontal start.*/
             SetLayoutHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#SetLayoutHorizontal", this ); }
-
                 this.SetChildrenAlongAxis(0, false);
             },
             /*UnityEngine.UI.HorizontalLayoutGroup.SetLayoutHorizontal end.*/
 
             /*UnityEngine.UI.HorizontalLayoutGroup.SetLayoutVertical start.*/
             SetLayoutVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#SetLayoutVertical", this ); }
-
                 this.SetChildrenAlongAxis(1, false);
             },
             /*UnityEngine.UI.HorizontalLayoutGroup.SetLayoutVertical end.*/
@@ -28836,8 +25945,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.HorizontalLayoutGroup#SetLayoutVertical", 
         ],
         ctors: {
             ctor: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#ctor", this ); }
-
                 this.$initialize();
                 UnityEngine.UI.HorizontalOrVerticalLayoutGroup.ctor.call(this);
             }
@@ -28845,8 +25952,6 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#ctor", this ); }
         methods: {
             /*UnityEngine.UI.VerticalLayoutGroup.CalculateLayoutInputHorizontal start.*/
             CalculateLayoutInputHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#CalculateLayoutInputHorizontal", this ); }
-
                 UnityEngine.UI.HorizontalOrVerticalLayoutGroup.prototype.CalculateLayoutInputHorizontal.call(this);
                 this.CalcAlongAxis(0, true);
             },
@@ -28854,24 +25959,18 @@ if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#CalculateLayoutInputHo
 
             /*UnityEngine.UI.VerticalLayoutGroup.CalculateLayoutInputVertical start.*/
             CalculateLayoutInputVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#CalculateLayoutInputVertical", this ); }
-
                 this.CalcAlongAxis(1, true);
             },
             /*UnityEngine.UI.VerticalLayoutGroup.CalculateLayoutInputVertical end.*/
 
             /*UnityEngine.UI.VerticalLayoutGroup.SetLayoutHorizontal start.*/
             SetLayoutHorizontal: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#SetLayoutHorizontal", this ); }
-
                 this.SetChildrenAlongAxis(0, true);
             },
             /*UnityEngine.UI.VerticalLayoutGroup.SetLayoutHorizontal end.*/
 
             /*UnityEngine.UI.VerticalLayoutGroup.SetLayoutVertical start.*/
             SetLayoutVertical: function () {
-if ( TRACE ) { TRACE( "UnityEngine.UI.VerticalLayoutGroup#SetLayoutVertical", this ); }
-
                 this.SetChildrenAlongAxis(1, true);
             },
             /*UnityEngine.UI.VerticalLayoutGroup.SetLayoutVertical end.*/

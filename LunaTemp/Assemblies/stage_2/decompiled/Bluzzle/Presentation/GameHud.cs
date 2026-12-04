@@ -83,6 +83,8 @@ namespace Bluzzle.Presentation
 
 		private TextMeshProUGUI coach;
 
+		private bool coachShowsHintBudget;
+
 		private Cell[] bloomCells;
 
 		private RectTransform levelPicker;
@@ -329,6 +331,7 @@ namespace Bluzzle.Presentation
 				Dispose(page.gameObject);
 			}
 			coach = null;
+			coachShowsHintBudget = false;
 			recoveryArt = (guide = (trayReturnArt = null));
 			flipBloom = null;
 			mosaicFlourish = null;
@@ -897,13 +900,30 @@ namespace Bluzzle.Presentation
 			}
 		}
 
-		public void UndoNotice(string message)
+		public void MoveNotice(string message)
 		{
 			ShowCoach(message, false);
 		}
 
+		public void HintBudgetNotice(int available, int required)
+		{
+			ShowCoach($"剩 {available} 步，过关还要 {required} 步", false);
+			coachShowsHintBudget = true;
+		}
+
+		public void ClearHintBudgetNotice()
+		{
+			if (coachShowsHintBudget && (bool)coach)
+			{
+				coachShowsHintBudget = false;
+				motion.Cancel(coach);
+				coach.gameObject.SetActive(false);
+			}
+		}
+
 		private void ShowCoach(string message, bool persistent)
 		{
+			coachShowsHintBudget = false;
 			if (!coach)
 			{
 				coach = Label(page, message, 450f, 248f, 32f, WarningInk, 690f, 51f);

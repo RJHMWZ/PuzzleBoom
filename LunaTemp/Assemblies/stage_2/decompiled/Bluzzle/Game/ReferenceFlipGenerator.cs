@@ -164,6 +164,12 @@ namespace Bluzzle.Game
 
 		public static bool Hint(FlipModel board, Piece[] pieces, out StampMove result)
 		{
+			int movesRequired;
+			return Hint(board, pieces, out result, out movesRequired);
+		}
+
+		public static bool Hint(FlipModel board, Piece[] pieces, out StampMove result, out int movesRequired)
+		{
 			List<Move> moves = Moves(board.Width, pieces);
 			ulong target = 0uL;
 			for (int y = 0; y < board.Height; y++)
@@ -177,10 +183,12 @@ namespace Bluzzle.Game
 				}
 			}
 			result = default(StampMove);
+			movesRequired = 0;
 			if (!TrySolve(moves, target, board.Width * board.Height, out var solution))
 			{
 				return false;
 			}
+			movesRequired = solution.Weight;
 			int best = int.MaxValue;
 			for (int i = 0; i < moves.Count; i++)
 			{

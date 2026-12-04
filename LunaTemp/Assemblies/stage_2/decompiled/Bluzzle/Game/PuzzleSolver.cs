@@ -23,16 +23,24 @@ namespace Bluzzle.Game
 
 		public static bool TryRecovery(PuzzleModel model, out int index)
 		{
+			int placementsRequired;
+			return TryRecovery(model, out index, out placementsRequired);
+		}
+
+		public static bool TryRecovery(PuzzleModel model, out int index, out int placementsRequired)
+		{
 			int[] placed = model.Placed.Keys.OrderBy((int slot) => slot).ToArray();
 			for (int count2 = 1; count2 <= placed.Length; count2++)
 			{
 				if (FindRelease(0, count2, 0, out var release))
 				{
 					index = placed.First((int slot) => (release & (1 << slot)) != 0);
+					placementsRequired = model.Pieces.Length - placed.Length + count2;
 					return true;
 				}
 			}
 			index = -1;
+			placementsRequired = 0;
 			return false;
 			bool FindRelease(int start, int count, int mask, out int result)
 			{

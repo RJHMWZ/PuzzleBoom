@@ -33,6 +33,7 @@ namespace Bluzzle.Presentation
         private FlipBloomGraphic flipBloom;
         private MosaicFlourishGraphic mosaicFlourish;
         private TextMeshProUGUI coach;
+        private bool coachShowsHintBudget;
         private Cell[] bloomCells;
         private RectTransform levelPicker;
         private Rect lastSafeArea;
@@ -157,6 +158,7 @@ namespace Bluzzle.Presentation
                 Dispose(page.gameObject);
             }
             coach=null;
+            coachShowsHintBudget=false;
             recoveryArt=guide=trayReturnArt=null;
             flipBloom=null;
             mosaicFlourish=null;
@@ -548,10 +550,25 @@ namespace Bluzzle.Presentation
             }
         }
 
-        public void UndoNotice(string message)=>ShowCoach(message,false);
+        public void MoveNotice(string message)=>ShowCoach(message,false);
+
+        public void HintBudgetNotice(int available,int required)
+        {
+            ShowCoach(string.Format(GameText.HintBudgetFormat,available,required),false);
+            coachShowsHintBudget=true;
+        }
+
+        public void ClearHintBudgetNotice()
+        {
+            if(!coachShowsHintBudget||!coach)return;
+            coachShowsHintBudget=false;
+            motion.Cancel(coach);
+            coach.gameObject.SetActive(false);
+        }
 
         private void ShowCoach(string message,bool persistent)
         {
+            coachShowsHintBudget=false;
             if(!coach)
             {
                 coach=Label(page,message,450,248,32,WarningInk,690,51);

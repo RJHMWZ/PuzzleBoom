@@ -73,5 +73,7 @@ namespace Bluzzle.Game
         }
         public static bool FlipHint(FlipModel board,Piece stamp,out StampMove result)=>ReferenceFlipGenerator.Hint(board,new[]{stamp},out result);
         public static bool FlipHint(FlipModel board,Piece[] stamps,out StampMove result)=>ReferenceFlipGenerator.Hint(board,stamps,out result);
+        public static bool FlipHint(FlipModel board,Piece[] stamps,out StampMove result,out int movesRequired)
+            =>ReferenceFlipGenerator.Hint(board,stamps,out result,out movesRequired);
     }
 }

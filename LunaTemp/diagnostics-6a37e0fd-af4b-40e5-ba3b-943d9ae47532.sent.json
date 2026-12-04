@@ -1,12 +1,12 @@
 {
-  "BuildID": "c01ed17c-a82a-42cd-bb03-90d46b013c96",
+  "BuildID": "6a37e0fd-af4b-40e5-ba3b-943d9ae47532",
   "Command": "project:build",
   "ProjectID": "371e689aff19b214997fb2b4b3a7625f",
-  "ProjectStateHash": "77fc7399b4b1bb52fc99e24f2eb8ee7874fff4f01e989d2579c7b883b2a6ab06",
+  "ProjectStateHash": "5346fbb025389596fb048889c81316c40611a34630076de2f0d9689ae8797df3",
   "StageCompletedAt": 3,
   "EarliestFatalError": 0,
-  "StartTime": 1796364060530,
-  "EndTime": 1796364095577,
+  "StartTime": 1796365347123,
+  "EndTime": 1796365380528,
   "PlaygroundUserID": 30877,
   "OperatingSystem": "win32",
   "UnityPackageID": null,
@@ -16,9 +16,9 @@
   "LogCount": 4,
   "Logs": [
     {
-      "LogID": "a8fc00ae-bcd2-4387-8a26-9e327bd6acf4",
+      "LogID": "c9fd3543-98e9-4c53-81ce-22c7530013cc",
       "Order": 2,
-      "Timestamp": 1796364096128,
+      "Timestamp": 1796365381311,
       "Stage": 3,
       "ErrorType": 0,
       "ErrorCode": "LP3005",
@@ -40,9 +40,9 @@
       "Severity": 0
     },
     {
-      "LogID": "9abedc7a-62bb-4aab-8da6-bf2d2e160c53",
+      "LogID": "1716e10d-0576-43c6-b7d6-4e4ca04b8f51",
       "Order": 2,
-      "Timestamp": 1796364096131,
+      "Timestamp": 1796365381315,
       "Stage": 3,
       "ErrorType": 3,
       "ErrorCode": "LP3007",
@@ -64,9 +64,9 @@
       "Severity": 0
     },
     {
-      "LogID": "ae0583d5-3e73-484c-b8fd-cf716c7e879e",
+      "LogID": "9d020038-ae31-4690-adaa-90217838b696",
       "Order": 2,
-      "Timestamp": 1796364096131,
+      "Timestamp": 1796365381316,
       "Stage": 3,
       "ErrorType": 3,
       "ErrorCode": "LP3011",
@@ -84,9 +84,9 @@
       "Severity": 0
     },
     {
-      "LogID": "71a2dc22-5df0-41f3-8199-0d4cf5b7d647",
+      "LogID": "5019ca8f-1d22-491e-81e1-10dacd718d95",
       "Order": 0,
-      "Timestamp": 1796364065141,
+      "Timestamp": 1796365351005,
       "Stage": 1,
       "ErrorType": 2,
       "ErrorCode": "LP1014",

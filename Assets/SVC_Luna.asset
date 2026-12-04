@@ -550,7 +550,7 @@ MonoBehaviour:
     - _SHADOWS_SOFT
   _includedShaderVariants: []
   _excludedShaderVariants: []
-  version: 89
+  version: 115
   _shaderParsedShaders:
   - ParsedSubShaders:
     - Index: 0

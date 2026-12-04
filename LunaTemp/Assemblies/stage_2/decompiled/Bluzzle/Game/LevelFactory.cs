@@ -140,5 +140,10 @@ namespace Bluzzle.Game
 		{
 			return ReferenceFlipGenerator.Hint(board, stamps, out result);
 		}
+
+		public static bool FlipHint(FlipModel board, Piece[] stamps, out StampMove result, out int movesRequired)
+		{
+			return ReferenceFlipGenerator.Hint(board, stamps, out result, out movesRequired);
+		}
 	}
 }

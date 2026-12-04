@@ -2,7 +2,7 @@
     "version": "7.1.0",
     "projectId": "371e689aff19b214997fb2b4b3a7625f",
     "applicationID": 35874,
-    "creativeName": "10086",
+    "creativeName": "10087",
     "pgServer": "EU",
     "window": {
         "‐⁙": true
@@ -7217,14 +7217,6 @@
                 "excluded": true
             },
             {
-                "name": "Bluzzle.Game.PuzzleSolver",
-                "excluded": true
-            },
-            {
-                "name": "Bluzzle.Game.PuzzleSolver.Option",
-                "excluded": true
-            },
-            {
                 "name": "Bluzzle.Game.Tile",
                 "excluded": true
             },
@@ -8195,6 +8187,10 @@
             {
                 "name": "TMPro.HorizontalAlignmentOptions",
                 "excluded": false
+            },
+            {
+                "name": "Url",
+                "excluded": true
             }
         ],
         "unusedMethods": [
@@ -8658,11 +8654,11 @@
                     },
                     {
                         "name": "customFormat",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "addGroup",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "parseFloat",
@@ -13376,7 +13372,7 @@
                     },
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "System$ITupleInternal$Size#get",
@@ -13384,11 +13380,11 @@
                     },
                     {
                         "name": "$ctor1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "ctor",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "equals",
@@ -16706,7 +16702,7 @@
                     },
                     {
                         "name": "TransformPoint$1",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "TransformPoint",
@@ -23004,7 +23000,7 @@
                     },
                     {
                         "name": "FloorToInt",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "CeilToInt",
@@ -31973,6 +31969,10 @@
                     {
                         "name": "LimitsFor",
                         "excluded": false
+                    },
+                    {
+                        "name": "PlateIndex",
+                        "excluded": false
                     }
                 ]
             },
@@ -32125,10 +32125,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "LessonKey#get",
-                        "excluded": false
-                    },
-                    {
                         "name": "PuzzleLevel#get",
                         "excluded": false
                     },
@@ -32249,14 +32245,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "ChooseLevel",
-                        "excluded": false
-                    },
-                    {
-                        "name": "OfferLesson",
-                        "excluded": false
-                    },
-                    {
                         "name": "Pause",
                         "excluded": false
                     },
@@ -32286,10 +32274,6 @@
                     },
                     {
                         "name": "NextLevel",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ContinueFromVictory",
                         "excluded": false
                     },
                     {
@@ -32331,6 +32315,18 @@
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "IsTeachingLevel#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "HasMoveLimit#get",
+                        "excluded": false
+                    },
+                    {
+                        "name": "RefreshGuide",
+                        "excluded": false
                     }
                 ]
             },
@@ -32416,7 +32412,7 @@
                     },
                     {
                         "name": "PieceCenter",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "PieceOrigin",
@@ -32452,10 +32448,6 @@
                     },
                     {
                         "name": "BloomFlip",
-                        "excluded": false
-                    },
-                    {
-                        "name": "ShowPrintedMosaic",
                         "excluded": false
                     },
                     {
@@ -32561,6 +32553,38 @@
                     {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "StartMosaicReveal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryMosaicAnchor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MosaicSurface",
+                        "excluded": false
+                    },
+                    {
+                        "name": "MosaicRoute",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SettleTraySlot",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrayCenter",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrayRestPosition",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TrayVisualOffset",
+                        "excluded": false
                     }
                 ]
             },
@@ -32657,10 +32681,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "StretchInset",
-                        "excluded": false
-                    },
-                    {
                         "name": "GardenArt",
                         "excluded": false
                     },
@@ -32675,10 +32695,6 @@
                     {
                         "name": "IsTransitioning#get",
                         "excluded": false
-                    },
-                    {
-                        "name": "HasMosaicPrint#get",
-                        "excluded": true
                     },
                     {
                         "name": "LateUpdate",
@@ -32793,14 +32809,6 @@
                         "excluded": false
                     },
                     {
-                        "name": "ShowMosaicPrint",
-                        "excluded": false
-                    },
-                    {
-                        "name": "LayoutPrint",
-                        "excluded": false
-                    },
-                    {
                         "name": "ShowHint",
                         "excluded": false
                     },
@@ -32845,24 +32853,44 @@
                         "excluded": true
                     },
                     {
-                        "name": "FirstSteps",
-                        "excluded": false
-                    },
-                    {
-                        "name": "FlipExample",
-                        "excluded": false
-                    },
-                    {
-                        "name": "TransferIcon",
-                        "excluded": false
-                    },
-                    {
-                        "name": "Tutorial",
-                        "excluded": false
-                    },
-                    {
                         "name": "OnDestroy",
                         "excluded": true
+                    },
+                    {
+                        "name": "ShowMosaicFlourish",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowPlacementGuide",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowReturnGuide",
+                        "excluded": true
+                    },
+                    {
+                        "name": "GuideArt",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetGuideVisible",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearGuide",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ShowTrayReturnCue",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LevelTile",
+                        "excluded": false
+                    },
+                    {
+                        "name": "LayoutLevelPicker",
+                        "excluded": false
                     }
                 ]
             },
@@ -32955,6 +32983,14 @@
                     {
                         "name": "OnPlane",
                         "excluded": false
+                    },
+                    {
+                        "name": "IsTrayReturn",
+                        "excluded": true
+                    },
+                    {
+                        "name": "TrayReturnHighlight",
+                        "excluded": true
                     }
                 ]
             },
@@ -33639,6 +33675,42 @@
                     {
                         "name": "OnPopulateMesh",
                         "excluded": false
+                    },
+                    {
+                        "name": "Disc",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Brackets$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SetReturnArea",
+                        "excluded": true
+                    },
+                    {
+                        "name": "SetReturnReady",
+                        "excluded": true
+                    },
+                    {
+                        "name": "ShowGesture",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ClearGesture",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Update",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawGesture",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawReturnArea",
+                        "excluded": true
                     }
                 ]
             },
@@ -33648,7 +33720,7 @@
                 "instanceMethods": [
                     {
                         "name": "getDefaultValue",
-                        "excluded": true
+                        "excluded": false
                     },
                     {
                         "name": "init",
@@ -33757,6 +33829,10 @@
                     {
                         "name": "Consider",
                         "excluded": false
+                    },
+                    {
+                        "name": "BuildTray",
+                        "excluded": false
                     }
                 ]
             },
@@ -33771,27 +33847,191 @@
                 ]
             },
             {
-                "className": "Bluzzle.Presentation.MosaicPrintGraphic",
+                "className": "Bluzzle.Presentation.FlipBloomGraphic",
                 "staticMethods": [],
                 "instanceMethods": [
                     {
-                        "name": "mainTexture#get",
+                        "name": "init",
                         "excluded": false
+                    },
+                    {
+                        "name": "DrawPetal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Alpha",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Arrange",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Reveal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnPopulateMesh",
+                        "excluded": false
+                    },
+                    {
+                        "name": "OnBoard",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawStem",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawLeaf",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawFlower",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Ease",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Bluzzle.Presentation.FlipBloomGraphic.Stem",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "getDefaultValue",
+                        "excluded": true
                     },
                     {
                         "name": "init",
                         "excluded": false
                     },
                     {
-                        "name": "SetPuzzle",
+                        "name": "$ctor1",
                         "excluded": false
                     },
                     {
-                        "name": "CompletePrint",
+                        "name": "ctor",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Point",
+                        "excluded": false
+                    },
+                    {
+                        "name": "getHashCode",
+                        "excluded": true
+                    },
+                    {
+                        "name": "equals",
+                        "excluded": true
+                    },
+                    {
+                        "name": "$clone",
+                        "excluded": true
+                    }
+                ]
+            },
+            {
+                "className": "Bluzzle.Game.PuzzleSolver",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "TryHint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryHint$1",
+                        "excluded": false
+                    },
+                    {
+                        "name": "TryRecovery",
+                        "excluded": true
+                    },
+                    {
+                        "name": "Consider",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Bluzzle.Game.PuzzleSolver.Option",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    }
+                ]
+            },
+            {
+                "className": "Bluzzle.Presentation.MosaicFlourishGraphic",
+                "staticMethods": [],
+                "instanceMethods": [
+                    {
+                        "name": "init",
+                        "excluded": false
+                    },
+                    {
+                        "name": "FlowerSpots",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Petal",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Spark",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Axis",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Theme",
+                        "excluded": false
+                    },
+                    {
+                        "name": "SmoothFade",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Tint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Arrange",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Reveal",
                         "excluded": false
                     },
                     {
                         "name": "OnPopulateMesh",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawThread",
+                        "excluded": false
+                    },
+                    {
+                        "name": "ThreadPoint",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawCrown",
+                        "excluded": false
+                    },
+                    {
+                        "name": "DrawDrift",
+                        "excluded": false
+                    },
+                    {
+                        "name": "Ease",
                         "excluded": false
                     }
                 ]
