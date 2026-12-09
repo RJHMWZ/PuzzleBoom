@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Bluzzle.Presentation
 {
-    public sealed class GameHud : MonoBehaviour
+    public sealed partial class GameHud : MonoBehaviour
     {
         public static readonly Color Gold=new Color32(249,204,110,255), White=new Color32(41,72,62,255), Muted=new Color32(83,104,92,255), Slate=new Color32(222,234,215,255), Ink=new Color32(41,72,62,255), Paper=new Color32(255,253,247,255);
         private BluzzleSession game;private Motion motion;private GameTuning tuning;private RectTransform root,page,overlay,modal;
@@ -23,6 +23,9 @@ namespace Bluzzle.Presentation
         private bool applyPage,applyOverlay;
         private void LateUpdate()
         {
+#if !UNITY_LUNA
+            FitMenu();
+#endif
             if(!game||!game.Presentation)return;
             if(applyPage){game.Presentation.Apply(pageTemplate,page);applyPage=false;}
             if(applyOverlay){game.Presentation.Apply(overlayTemplate,overlay);applyOverlay=false;}
@@ -170,11 +173,17 @@ namespace Bluzzle.Presentation
         }
         public void Menu()
         {
+#if !UNITY_LUNA
+            NewPage();
+            applyPage=false;
+            BuildGardenMenu();
+#else
             NewPage();pageTemplate="Menu UI";applyPage=true;
             Circle(page,Symbol.Settings,90,90,112,game.Settings);
             Label(page,"BLUZZLE",450,496,108,Ink,760,150);
             ModeCard(850,GameMode.Flip,new Color32(237,222,239,255));
             ModeCard(1152,GameMode.Puzzle,new Color32(221,235,208,255));
+#endif
         }
         private void TextButton(Transform parent,string title,float x,float y,float width,float height,float size,UnityAction action)
         {
