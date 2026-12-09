@@ -26,6 +26,7 @@ namespace Bluzzle.Presentation
 #if !UNITY_LUNA
             FitMenu();
 #endif
+            AnimateMenuTitle(Time.unscaledDeltaTime);
             if(!game||!game.Presentation)return;
             if(applyPage){game.Presentation.Apply(pageTemplate,page);applyPage=false;}
             if(applyOverlay){game.Presentation.Apply(overlayTemplate,overlay);applyOverlay=false;}
@@ -100,7 +101,8 @@ namespace Bluzzle.Presentation
             LayoutLevelPicker();
             lastSafeArea=Screen.safeArea;lastScreenSize=new Vector2Int(Screen.width,Screen.height);
         }
-        private void Update()
+        private void Update()=>UpdateSafeAreaIfChanged();
+        private void UpdateSafeAreaIfChanged()
         {if(lastScreenSize.x!=Screen.width||lastScreenSize.y!=Screen.height||lastSafeArea!=Screen.safeArea)ApplySafeArea();}
         private RectTransform Stretch(string title,Transform parent)
         {var node=new GameObject(title,typeof(RectTransform)).GetComponent<RectTransform>();node.SetParent(parent,false);node.anchorMin=Vector2.zero;node.anchorMax=Vector2.one;node.offsetMin=node.offsetMax=Vector2.zero;return node;}
@@ -150,6 +152,7 @@ namespace Bluzzle.Presentation
         {Button(parent,"",x,y,size,size,Slate,action,symbol,radius:size*.5f);}
         private void NewPage()
         {
+            menuWordmark=null;
             ClearHint();
             ClearRecovery();
             CloseOverlay(true);
@@ -179,8 +182,8 @@ namespace Bluzzle.Presentation
             BuildGardenMenu();
 #else
             NewPage();pageTemplate="Menu UI";applyPage=true;
-            Circle(page,Symbol.Settings,90,90,112,game.Settings);
-            Label(page,"BLUZZLE",450,496,108,Ink,760,150);
+            BuildMenuSettings();
+            BuildMenuTitle(page,496);
             ModeCard(850,GameMode.Flip,new Color32(237,222,239,255));
             ModeCard(1152,GameMode.Puzzle,new Color32(221,235,208,255));
 #endif
@@ -724,6 +727,7 @@ namespace Bluzzle.Presentation
         }
 
         private static void Dispose(UnityEngine.Object value){if(Application.isPlaying)Destroy(value);else DestroyImmediate(value);}
-        private void OnDestroy(){if(inkMaterial)Dispose(inkMaterial);if(outlinedMaterial)Dispose(outlinedMaterial);}
+        private void OnDestroy()=>ReleaseMaterials();
+        private void ReleaseMaterials(){if(inkMaterial)Dispose(inkMaterial);if(outlinedMaterial)Dispose(outlinedMaterial);}
     }
 }

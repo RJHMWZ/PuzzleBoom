@@ -14,7 +14,6 @@ namespace Bluzzle.Presentation
         // presentation can reuse the same layouts, saves, and editor checks.
         private static readonly Dictionary<string,string> SimplifiedChinese=new Dictionary<string,string>(StringComparer.Ordinal)
         {
-            ["BLUZZLE"]="Puzzle",
             ["FLIP"]="花朵翻转",
             ["MOSAIC"]="花纹拼图",
             ["FLIP LEVELS"]="花朵翻转 · 选关",

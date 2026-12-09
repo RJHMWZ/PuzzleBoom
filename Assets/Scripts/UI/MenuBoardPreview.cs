@@ -43,6 +43,11 @@ namespace Bluzzle.Presentation
                 antiAliasing = 2,
                 filterMode = FilterMode.Bilinear
             };
+            if (!Application.isPlaying)
+            {
+                stage.hideFlags = HideFlags.HideAndDontSave;
+                image.hideFlags = HideFlags.HideAndDontSave;
+            }
             var visual = GetComponent<RawImage>();
             visual.texture = image;
             visual.raycastTarget = false;
@@ -61,7 +66,13 @@ namespace Bluzzle.Presentation
             previewCamera.depth = game.Camera.depth - 1;
             previewCamera.targetTexture = image;
 
-            if (board.ReducedMotion) SetupFlip(out _, out _);
+            if (board.ReducedMotion)
+            {
+                var model = SetupFlip(out _, out var stamps);
+                if (!Application.isPlaying && LevelFactory.FlipHint(model, stamps, out var move) &&
+                    model.Stamp(stamps[move.Slot], move.Origin, record: false))
+                    board.Flip(model);
+            }
             else StartCoroutine(PlayDemos());
         }
 
@@ -193,20 +204,24 @@ namespace Bluzzle.Presentation
             if (stage) stage.SetActive(false);
         }
 
-        private void OnDestroy()
+        private void OnDestroy() => ReleasePreview();
+
+        internal void ReleasePreview()
         {
             if (previewCamera) previewCamera.targetTexture = null;
             if (image) image.Release();
-            if (Application.isPlaying)
-            {
-                Destroy(stage);
-                Destroy(image);
-            }
-            else
-            {
-                DestroyImmediate(stage);
-                DestroyImmediate(image);
-            }
+            Dispose(stage);
+            Dispose(image);
+            stage = null;
+            image = null;
+            previewCamera = null;
+        }
+
+        private static void Dispose(UnityEngine.Object value)
+        {
+            if (!value) return;
+            if (Application.isPlaying) Destroy(value);
+            else DestroyImmediate(value);
         }
     }
 }

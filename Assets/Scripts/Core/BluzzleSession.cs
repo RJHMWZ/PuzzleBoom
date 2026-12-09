@@ -92,6 +92,13 @@ namespace Bluzzle.Presentation
             Menu();
         }
         public void Configure(GameTuning config,Camera camera,Renderer backdrop){tuning=config;mainCamera=camera;floor=backdrop;}
+#if UNITY_EDITOR && !UNITY_LUNA
+        public GameHud CreateEditorMenuPreview()
+        {
+            if (!tuning || !tuning.visuals || !tuning.font || !tuning.backgroundMaterial || !mainCamera) return null;
+            return GameHud.CreateEditorMenuPreview(this, tuning);
+        }
+#endif
         private void Update()
         {
             if(!hud)return;
