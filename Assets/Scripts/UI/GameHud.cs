@@ -35,7 +35,7 @@ namespace Bluzzle.Presentation
         private TextMeshProUGUI coach;
         private bool coachShowsHintBudget;
         private Cell[] bloomCells;
-        private RectTransform levelPicker;
+        private RectTransform endCardContent;
         private Rect lastSafeArea;
         private Vector2Int lastScreenSize;
         public void Initialize(BluzzleSession session,GameTuning config,Motion animator,Camera camera)
@@ -94,7 +94,7 @@ namespace Bluzzle.Presentation
             root.anchorMin=new Vector2((safe.xMin-viewport.xMin)/viewport.width,(safe.yMin-viewport.yMin)/viewport.height);
             root.anchorMax=new Vector2((safe.xMax-viewport.xMin)/viewport.width,(safe.yMax-viewport.yMin)/viewport.height);root.offsetMin=root.offsetMax=Vector2.zero;
             LayoutBloom();
-            LayoutLevelPicker();
+            LayoutEndCard();
             lastSafeArea=Screen.safeArea;lastScreenSize=new Vector2Int(Screen.width,Screen.height);
         }
         private void Update()
@@ -168,51 +168,18 @@ namespace Bluzzle.Presentation
             clockFace=movesFace=null;
             displayedClock=displayedMoves=-1;
         }
-        public void Menu()
-        {
-            NewPage();pageTemplate="Menu UI";applyPage=true;
-            Circle(page,Symbol.Settings,90,90,112,game.Settings);
-            Label(page,"BLUZZLE",450,496,108,Ink,760,150);
-            ModeCard(850,GameMode.Flip,new Color32(237,222,239,255));
-            ModeCard(1152,GameMode.Puzzle,new Color32(221,235,208,255));
-        }
-        private void TextButton(Transform parent,string title,float x,float y,float width,float height,float size,UnityAction action)
-        {
-            var label=Label(parent,title,x,y,size,Muted,width,height);label.raycastTarget=true;
-            var button=label.gameObject.AddComponent<Button>();button.targetGraphic=label;button.transition=Selectable.Transition.None;
-            button.onClick.AddListener(()=>{game.Audio.Sfx("click_002");action();});
-            label.gameObject.AddComponent<ButtonFeel>().Motion=motion;
-        }
-        public static string ModeLabel(GameMode mode)=>mode==GameMode.Puzzle?"MOSAIC":mode.ToString().ToUpperInvariant();
-
-        private void ModeCard(float y,GameMode mode,Color color)
-        {
-            string title=ModeLabel(mode);
-            var card=Button(page,title+" card",450,y,760,246,Paper,()=>game.ShowLevels(mode),textSize:0,radius:42);
-            // The card owns the hit target; all decoration remains editable in the scene.
-            var hiddenTitle=card.GetComponentInChildren<TextMeshProUGUI>();if(hiddenTitle){hiddenTitle.text="";hiddenTitle.gameObject.name="Card label";}
-            Box(card,176,115,132,132,color,38);
-            if(mode==GameMode.Flip)
-            {
-                var mark=Rect("Flip porcelain motif",card,176,115,106,106);
-                var art=mark.gameObject.AddComponent<RawImage>();
-                art.texture=tuning.inlayAtlas;art.uvRect=GameTuning.SymbolRegion(2);art.raycastTarget=false;
-            }
-            else Icon(card,Symbol.PuzzleFit,176,115,92,Ink);
-            var heading=Label(card,title,500,115,58,Ink,420,80);heading.alignment=TextAlignmentOptions.Left;
-            Icon(card,Symbol.Forward,771,115,32,Ink);
-        }
-
         public void Play()
         {
             NewPage();pageTemplate=game.Mode+" UI";applyPage=true;
             Circle(page,Symbol.Pause,90,105,112,game.Pause);
             Label(page,"LEVEL "+game.Level,450,105,52,Ink,380,90);
             Circle(page,Symbol.Help,810,105,112,game.Tutorial);
-            Button(page,"UNDO",166,1500,252,112,Slate,game.Undo,Symbol.Undo,true,36);
-            Button(page,"HINT",450,1500,252,112,Slate,game.Hint,Symbol.Hint,true,36);
-            Button(page,"RESTART",734,1500,252,112,Slate,game.RequestRestart,Symbol.Restart,true,34);
+            float actionY=game.PlayableConfig.ShowBottomCta?1436:1500;
+            Button(page,"UNDO",166,actionY,252,112,Slate,game.Undo,Symbol.Undo,true,36);
+            Button(page,"HINT",450,actionY,252,112,Slate,game.Hint,Symbol.Hint,true,36);
+            Button(page,"RESTART",734,actionY,252,112,Slate,game.RequestRestart,Symbol.Restart,true,34);
 
+            if(game.PlayableConfig.ShowBottomCta)BottomCta(page);
             if(!game.HasMoveLimit)return;
             var limits=Stretch("Round limits",page);
             clockFace=Box(limits,328,187,208,66,ClockPaper,30);
@@ -259,7 +226,7 @@ namespace Bluzzle.Presentation
                 movesLabel.SetText(GameText.MovesFormat,moves);
             }
         }
-        private void Modal(string title,float height=900)
+        private void Modal(string title,float height=900,bool closable=true)
         {
             CloseOverlay();overlayTemplate=title;applyOverlay=true;overlay=Stretch("Modal overlay",root);Box(overlay,450,800,3000,5000,new Color(.22f,.32f,.25f,.28f),0).raycastTarget=true;
             float panelWidth=title=="SETTINGS"?756:710;
@@ -268,7 +235,7 @@ namespace Bluzzle.Presentation
             Box(modal,450,800-height*.5f+80,panelWidth-44,128,new Color32(235,242,225,255),40);
             var heading=Label(modal,title,430,800-height*.5f+80,70,Gold,panelWidth-138,110);
             heading.enableWordWrapping=false;heading.enableAutoSizing=true;heading.fontSizeMin=40;heading.fontSizeMax=70;
-            Button(modal,"",450+panelWidth*.5f-31,800-height*.5f+32,110,110,new Color32(249,221,203,255),game.ClosePanel,Symbol.Close,radius:55);
+            Button(modal,"",450+panelWidth*.5f-31,800-height*.5f+32,110,110,new Color32(249,221,203,255),game.ClosePanel,Symbol.Close,radius:55).gameObject.SetActive(closable);
             if(!game.ReducedMotion){var content=modal;var fade=content.gameObject.AddComponent<CanvasGroup>();fade.alpha=0;motion.Animate(content,.20f,t=>fade.alpha=t);}
         }
         public void RelayoutResult()
@@ -283,18 +250,18 @@ namespace Bluzzle.Presentation
         {
             if(overlay)
             {
-                var old=overlay;var content=modal?modal:levelPicker;if(content)motion.Cancel(content);
+                var old=overlay;var content=modal;if(content)motion.Cancel(content);
                 var group=old.gameObject.AddComponent<CanvasGroup>();group.blocksRaycasts=false;group.interactable=false;
                 if(immediate||!Application.isPlaying||game.ReducedMotion){old.gameObject.SetActive(false);Dispose(old.gameObject);}
                 else motion.Animate(old,.13f,t=>{group.alpha=1-t;},()=>Dispose(old.gameObject));
             }
-            overlay=modal=levelPicker=null;
+            overlay=modal=endCardContent=null;
         }
         public void Pause()
         {
             Modal("PAUSED");Button(modal,"RESUME",450,600,622,136,Gold,game.Resume,Symbol.Play);
             Button(modal,"RESTART",450,768,622,136,Slate,game.RequestRestart,Symbol.Restart);
-            Button(modal,"MENU",450,936,622,136,Slate,()=>Navigate(game.Menu),Symbol.Home);
+            Button(modal,"SETTINGS",450,936,622,136,Slate,game.Settings);
             Circle(modal,Symbol.Music,282,1135,124,()=>{game.Audio.SetMusic(!game.Audio.MusicEnabled);});
             Circle(modal,Symbol.Sound,450,1135,124,()=>{game.Audio.SetSound(!game.Audio.SoundEnabled);});
             Circle(modal,Symbol.Vibrate,618,1135,124,()=>{game.Audio.SetVibration(!game.Audio.Vibration);});
@@ -315,9 +282,8 @@ namespace Bluzzle.Presentation
         }
         public void Defeat(RoundFailure reason)
         {
-            Modal(reason==RoundFailure.TimeUp?"TIME UP":"OUT OF MOVES",590);
+            Modal(reason==RoundFailure.TimeUp?"TIME UP":"OUT OF MOVES",590,closable:false);
             Button(modal,"TRY AGAIN",450,805,622,126,Gold,game.Restart,Symbol.Restart,textSize:44);
-            Button(modal,"MENU",450,966,622,126,Slate,()=>Navigate(game.Menu),Symbol.Home,textSize:44);
             var flower=GardenArt(Rect("Resting blossom",modal,450,682,105,104),GardenArtGraphic.Artwork.Retry);
             if(Application.isPlaying&&!game.ReducedMotion)
             {
@@ -328,10 +294,9 @@ namespace Bluzzle.Presentation
 
         public void GardenFinish()
         {
-            NewPage();pageTemplate="Garden finish UI";applyPage=true;
+            NewPage();
             Label(page,"LEVEL "+game.Level,450,105,52,Ink,420,90);
-            Button(page,"MENU",224,1480,320,120,Slate,()=>Navigate(game.Menu),Symbol.Home,true,40);
-            Button(page,game.DemoComplete?"LEVELS":"NEXT",625,1480,390,120,Gold,()=>Navigate(game.NextLevel),game.DemoComplete?Symbol.Home:Symbol.Play,true,42);
+            Button(page,"NEXT",450,1480,390,120,Gold,()=>Navigate(game.NextLevel),Symbol.Play,true,42);
             var caption=Rect("Victory banner",page,450,190,708,84);
             Box(caption,450,42,542,84,new Color32(237,242,220,255),40);
             Label(caption,"LEVEL COMPLETE",450,42,44,Ink,510,82);
@@ -349,6 +314,73 @@ namespace Bluzzle.Presentation
                     ?tuning.flipTurnSeconds+tuning.flipBloomSeconds*.51f
                     :BoardView.MosaicSeatSeconds+tuning.mosaicBloomSeconds*.61f);
             }
+        }
+
+        public void EndCard()
+        {
+            NewPage();
+            applyPage=false;
+            overlay=Stretch("Playable end card",root);
+            var dim=Stretch("End card dimmer",overlay).gameObject.AddComponent<Image>();
+            dim.color=new Color(10/255f,7/255f,34/255f,.72f);
+
+            endCardContent=Rect("End card artwork",overlay,450,800,900,960);
+            endCardContent.anchorMin=endCardContent.anchorMax=new Vector2(.5f,.5f);
+            endCardContent.anchoredPosition=Vector2.zero;
+            var config=game.PlayableConfig;
+            PlayableImage(endCardContent,"Logo",config.LogPic,450,245,775,402);
+            var title=Label(endCardContent,config.EndCardTitle,450,520,64,Color.white,800,164);
+            title.enableAutoSizing=true;
+            title.fontSizeMin=30;
+            title.fontSizeMax=64;
+            if(config.DownloadHintPic)PlayableImage(endCardContent,"Download hint",config.DownloadHintPic,450,690,560,114);
+            BottomCta(overlay);
+
+            if(!game.ReducedMotion)
+                motion.Animate(endCardContent,.32f,t=>ScaleEndCard(Motion.Back(t)));
+            LayoutEndCard();
+        }
+
+        private void LayoutEndCard()=>ScaleEndCard(1);
+
+        private void ScaleEndCard(float scale)
+        {
+            if(!endCardContent)return;
+            float fit=Mathf.Min(1,root.rect.width/900,root.rect.height/1360);
+            endCardContent.localScale=Vector3.one*fit*scale;
+        }
+
+        private void BottomCta(Transform parent)
+        {
+            var config=game.PlayableConfig;
+            var bar=Rect("Bottom store CTA",parent,450,1540,540,110,true);
+            if(config.IconPic)
+                PlayableImage(bar,"Game icon",config.IconPic,292,55,102,102,game.OpenStore);
+            float buttonX=config.IconPic?502:450;
+            if(config.BGBUTTON)
+            {
+                var face=PlayableImage(bar,"Install",config.BGBUTTON,buttonX,55,270,110,game.OpenStore);
+                Label(face,config.InstallText,450,60,42,new Color(1,.98f,.6f),220,68);
+            }
+            else Button(bar,config.InstallText,buttonX,55,260,96,Gold,game.OpenStore,textSize:40);
+        }
+
+        private RectTransform PlayableImage(Transform parent,string name,Texture2D texture,float x,float y,float width,float height,UnityAction action=null)
+        {
+            var rect=Rect(name,parent,x,y,width,height);
+            if(!texture)return rect;
+            float scale=Mathf.Min(width/texture.width,height/texture.height);
+            rect.sizeDelta=new Vector2(texture.width,texture.height)*scale;
+            var image=rect.gameObject.AddComponent<RawImage>();
+            image.texture=texture;
+            image.raycastTarget=action!=null;
+            if(action!=null)
+            {
+                var button=rect.gameObject.AddComponent<Button>();
+                button.targetGraphic=image;
+                button.onClick.AddListener(action);
+            }
+            return rect;
         }
 
         public void ShowFlipBloom(Cell[] finalCells)
@@ -602,108 +634,6 @@ namespace Bluzzle.Presentation
             var min=Vector2.Min(a,b);
             var max=Vector2.Max(a,b);
             return UnityEngine.Rect.MinMaxRect(min.x,min.y,max.x,max.y);
-        }
-
-        public void Levels(GameMode mode)
-        {
-            CloseOverlay(true);
-            overlayTemplate=null;
-            applyOverlay=false;
-            overlay=Stretch("Level selection overlay",root);
-            Box(overlay,450,800,3000,5000,new Color(.12f,.20f,.17f,.45f),0).raycastTarget=true;
-            levelPicker=Rect("Level selection",overlay,450,800,900,1600);
-            levelPicker.anchorMin=levelPicker.anchorMax=new Vector2(.5f,.5f);
-            levelPicker.anchoredPosition=Vector2.zero;
-            LayoutLevelPicker();
-
-            var panel=levelPicker;
-            var header=new Color32(40,73,61,255);
-            var cream=new Color32(255,246,223,255);
-            Box(panel,450,813,788,1076,new Color32(76,104,83,255),54);
-            Box(panel,450,800,788,1076,Paper,54);
-            Box(panel,450,389,750,214,header,42);
-            Box(panel,153,356,102,102,new Color32(75,111,90,255),33);
-            if(mode==GameMode.Flip)
-            {
-                var mark=Rect("Flip porcelain motif",panel,153,356,81,81).gameObject.AddComponent<RawImage>();
-                mark.texture=tuning.inlayAtlas;
-                mark.uvRect=GameTuning.SymbolRegion(3);
-                mark.raycastTarget=false;
-            }
-            else Icon(panel,Symbol.PuzzleFit,153,356,66,cream);
-
-            var title=Label(panel,ModeLabel(mode),403,357,57,cream,360,80);
-            title.alignment=TextAlignmentOptions.Left;
-            title.enableWordWrapping=false;
-            Button(panel,"",752,354,70,70,Slate,game.ClosePanel,Symbol.Close,radius:35);
-
-            int completed=0;
-            for(int level=1;level<=DemoProgression.LevelCount;level++)
-                if(game.IsCompleted(mode,level))completed++;
-            const float railWidth=420;
-            Box(panel,336,442,railWidth,12,new Color32(83,117,97,255),6);
-            if(completed>0)
-            {
-                float filled=railWidth*completed/DemoProgression.LevelCount;
-                Box(panel,126+filled*.5f,442,filled,12,Gold,6);
-            }
-            Label(panel,$"{completed} / {DemoProgression.LevelCount}",655,442,34,cream,176,58);
-
-            LevelTile(panel,mode,1,450,596,674,132,0,new Color32(233,240,219,255));
-            for(int row=0;row<3;row++)
-            {
-                float y=777+row*196;
-                var tint=row==0?new Color32(232,241,226,255):row==1?new Color32(248,236,207,255):new Color32(244,229,233,255);
-                for(int column=0;column<3;column++)
-                    LevelTile(panel,mode,2+row*3+column,221+column*229,y,216,162,row+1,tint);
-            }
-
-            if(Application.isPlaying&&!game.ReducedMotion)
-            {
-                var fade=panel.gameObject.AddComponent<CanvasGroup>();
-                fade.alpha=0;
-                motion.Animate(panel,.22f,t=>fade.alpha=Mathf.SmoothStep(0,1,t));
-            }
-        }
-
-        private void LevelTile(Transform panel,GameMode mode,int level,float x,float y,float width,float height,int difficulty,Color tint)
-        {
-            bool selected=game.LevelFor(mode)==level;
-            bool completed=game.IsCompleted(mode,level);
-            var face=selected?(Color)new Color32(249,217,143,255):tint;
-            var card=Button(panel,"",x,y,width,height,face,
-                ()=>Navigate(()=>game.SelectLevel(mode,level)),radius:30);
-            card.gameObject.name="Level "+level;
-            if(level==1)
-            {
-                Box(card,181,66,78,78,Paper,26);
-                Icon(card,Symbol.Play,181,66,43,Ink);
-                var label=Label(card,"LEVEL 1",380,66,47,Ink,262,76);
-                label.alignment=TextAlignmentOptions.Left;
-            }
-            else
-            {
-                Label(card,level.ToString("00"),450,66,59,Ink,134,80);
-                for(int dot=0;dot<3;dot++)
-                {
-                    var color=dot<difficulty?Muted:Color.Lerp(face,Ink,.17f);
-                    Box(card,428+dot*22,126,9,9,color,5);
-                }
-            }
-            if(completed||selected)
-            {
-                float badgeX=450+width*.5f-28;
-                float badgeY=level==1?66:28;
-                Box(card,badgeX-(level==1?24:0),badgeY,level==1?44:34,level==1?44:34,completed?Ink:Paper,24);
-                Icon(card,completed?Symbol.Check:Symbol.Forward,badgeX-(level==1?24:0),badgeY,23,completed?Paper:Ink);
-            }
-        }
-
-        private void LayoutLevelPicker()
-        {
-            if(!levelPicker)return;
-            float fit=Mathf.Min(1,root.rect.width/850,root.rect.height/1140);
-            if(fit>0)levelPicker.localScale=Vector3.one*fit;
         }
 
         public void RestartConfirm(bool paused=false)

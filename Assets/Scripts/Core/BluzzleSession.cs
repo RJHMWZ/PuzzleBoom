@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Bluzzle.Game;
+using BlockPuzzle.Systems;
+using Manager;
 using UnityEngine;
 using UnityEngine.EventSystems;
 #if ENABLE_INPUT_SYSTEM && !UNITY_LUNA
@@ -12,9 +14,11 @@ namespace Bluzzle.Presentation
 {
     public enum GameMode { Puzzle=2,Flip=3 }
     public enum RoundFailure { None,TimeUp,OutOfMoves }
-    public enum GameScreen { Menu,Playing,Paused,Panel,Over,Won }
+    public enum GameScreen { Menu,Playing,Paused,Panel,Over,Won,EndCard }
+    [RequireComponent(typeof(ConfigManager))]
     public sealed class BluzzleSession : MonoBehaviour
     {
+        [SerializeField] private GameMode sceneMode=GameMode.Puzzle;
         [SerializeField] private GameTuning tuning;
         [SerializeField] private ScenePresentation scenePresentation;
         public ScenePresentation Presentation=>scenePresentation;
@@ -33,19 +37,15 @@ namespace Bluzzle.Presentation
         public int MovesRemaining {get;private set;}
         public RoundFailure Failure {get;private set;}
         public int HintsUsed {get;private set;}
-        public int Level=>LevelFor(Mode);
+        public int Level {get;private set;}=1;
         public bool IsTeachingLevel=>Level==1;
         public bool HasMoveLimit=>Mode==GameMode.Flip||!IsTeachingLevel;
-        public bool DemoComplete=>ScreenState==GameScreen.Won&&Level==DemoProgression.LevelCount;
-        public int LevelFor(GameMode mode)=>DemoProgression.Clamp(PlayerPrefs.GetInt(LevelKey(mode),1));
-        private static string LevelKey(GameMode mode)=>mode==GameMode.Puzzle?"Bluzzle.PuzzleLevel":"Bluzzle.FlipLevel";
-        private static string CompletionKey(GameMode mode)=>mode==GameMode.Puzzle?"Bluzzle.PuzzleCompleted":"Bluzzle.FlipCompleted";
-        public bool IsCompleted(GameMode mode,int level)
-            =>(PlayerPrefs.GetInt(CompletionKey(mode))&(1<<(DemoProgression.Clamp(level)-1)))!=0;
+        public ConfigManager PlayableConfig {get;private set;}
+        private readonly IvyPlayableAnalytics analytics=new IvyPlayableAnalytics();
         public const string UndoNoticeKey="Bluzzle.UndoNotice";
         public int Par {get;private set;}
-        public int PuzzleLevel=>LevelFor(GameMode.Puzzle);
-        public int FlipLevel=>LevelFor(GameMode.Flip);
+        public int PuzzleLevel=>Level;
+        public int FlipLevel=>Level;
         public int AvailablePieces=>pieces?.Count(p=>p!=null)??0;
         public bool ReducedMotion {get;private set;}
         public Piece[] TrayPieces=>pieces;
@@ -89,7 +89,18 @@ namespace Bluzzle.Presentation
             var ui=new GameObject("Bluzzle interface",typeof(RectTransform));ui.transform.SetParent(transform,false);
             hud=ui.AddComponent<GameHud>();hud.Initialize(this,tuning,motion,mainCamera);
             background=new Material(tuning.backgroundMaterial);floor.sharedMaterial=background;
-            Menu();
+            Mode=sceneMode;
+            PlayableConfig=GetComponent<ConfigManager>();
+            StartGame();
+        }
+        private void Start()
+        {
+            if(!hud)return;
+            analytics.DebugLog=PlayableConfig.UsePlatformConfig&&PlayableConfig.AnalyticsDebugLog;
+            var progress=PlayableConfig.UsePlatformConfig&&PlayableConfig.AnalyticsProgressType==AnalyticsProgressSelection.通关进度
+                ? IvyAnalyticsProgressMode.CollectionGoals : IvyAnalyticsProgressMode.None;
+            analytics.Configure(progress,DemoProgression.LevelCount);
+            analytics.SceneReady();
         }
         public void Configure(GameTuning config,Camera camera,Renderer backdrop){tuning=config;mainCamera=camera;floor=backdrop;}
         private void Update()
@@ -109,7 +120,7 @@ namespace Bluzzle.Presentation
             if(down||up)Debug.Log("Bluzzle pointer: down="+down+" up="+up+" position="+pointer+" start="+PointerReader.PressPosition+" screen="+ScreenState+" selected="+selected);
 #endif
             if(PointerReader.Canceled)CancelPointer();
-            if(back){if(ScreenState==GameScreen.Playing)Pause();else if(ScreenState==GameScreen.Paused)Resume();else if(ScreenState==GameScreen.Panel)ClosePanel();else if(ScreenState==GameScreen.Menu)Settings();else hud.Navigate(Menu);}
+            if(back){if(ScreenState==GameScreen.Playing)Pause();else if(ScreenState==GameScreen.Paused)Resume();else if(ScreenState==GameScreen.Panel)ClosePanel();}
             View.Paused=motion.GameplayPaused=ScreenState==GameScreen.Paused||ScreenState==GameScreen.Panel;
             if(ScreenState!=GameScreen.Playing)return;
             if(ClockStarted)
@@ -317,6 +328,7 @@ namespace Bluzzle.Presentation
         {
             if(ScreenState!=GameScreen.Playing||(HasMoveLimit&&MovesRemaining<=0)||(!IsTeachingLevel&&Remaining<=0)||!CanPlace(slot,at))return false;
             hud.ClearHintBudgetNotice();
+            analytics.IvyChallengeStarted();
             ClearHint();
             roundChanged=true;
             if(!IsTeachingLevel)ClockStarted=true;
@@ -360,14 +372,13 @@ namespace Bluzzle.Presentation
             if(Mode==GameMode.Puzzle)pieces=Puzzle.Pieces.Select((p,i)=>Puzzle.Placed.ContainsKey(i)&&!(liftingPuzzleTile&&i==selected)?null:p).ToArray();
             View.ShowTray(pieces,pop,Puzzle?.Pieces,liftingPuzzleTile?selected:-1);
         }
-        public void StartGame(GameMode mode)
+        private void StartGame()
         {
-            if(!Enum.IsDefined(typeof(GameMode),mode))throw new ArgumentOutOfRangeException(nameof(mode));
+            var mode=Mode;
             CancelPointer();
             ClearRecoveryHint();
             roundChanged=false;
             winningCells=null;
-            Mode=mode;
             guideRequested=IsTeachingLevel;
             ScreenState=GameScreen.Playing;
             Failure=RoundFailure.None;
@@ -399,7 +410,10 @@ namespace Bluzzle.Presentation
             RefreshTray();
             hud.Play();RefreshGuide();SetTheme();if(Application.isPlaying)Audio.Music("garden");
         }
-        public void Restart()=>StartGame(Mode);
+        public void Restart()
+        {
+            if(ScreenState!=GameScreen.EndCard)StartGame();
+        }
         public void RequestRestart()
         {
             if(ScreenState!=GameScreen.Playing&&ScreenState!=GameScreen.Paused)return;
@@ -409,28 +423,6 @@ namespace Bluzzle.Presentation
             ScreenState=GameScreen.Panel;
             Audio.SetPaused(true);
             hud.RestartConfirm(previousScreen==GameScreen.Paused);
-        }
-        public void Menu()
-        {
-            CancelPointer();
-            ClearRecoveryHint();
-            guideRequested=false;
-            ScreenState=GameScreen.Menu;
-            Audio.SetPaused(false);
-            Puzzle=null;
-            Flip=null;
-            pieces=new Piece[0];
-            View.ClearBlocks();View.ClearTray();View.BoardRoot.gameObject.SetActive(false);
-            hud.Menu();SetTheme();if(Application.isPlaying)Audio.Music("garden",true,.8f);
-        }
-
-        public void ShowLevels(GameMode mode)
-        {if(ScreenState!=GameScreen.Panel)previousScreen=ScreenState;ScreenState=GameScreen.Panel;hud.Levels(mode);}
-        public void SelectLevel(GameMode mode,int level)
-        {
-            if(!Enum.IsDefined(typeof(GameMode),mode))throw new ArgumentOutOfRangeException(nameof(mode));
-            PlayerPrefs.SetInt(LevelKey(mode),DemoProgression.Clamp(level));
-            StartGame(mode);
         }
         public void Pause()
         {
@@ -470,12 +462,11 @@ namespace Bluzzle.Presentation
         public void ClosePanel()
         {
             if(ScreenState==GameScreen.Paused){Resume();return;}
-            if(ScreenState==GameScreen.Over||ScreenState==GameScreen.Won){hud.Navigate(Menu);return;}
+            if(ScreenState!=GameScreen.Panel)return;
             ScreenState=previousScreen;
             Audio.SetPaused(ScreenState==GameScreen.Paused);
             hud.CloseOverlay();
-            if(ScreenState==GameScreen.Menu)hud.Menu();
-            else if(ScreenState==GameScreen.Paused)hud.Pause();
+            if(ScreenState==GameScreen.Paused)hud.Pause();
         }
         public void SetReducedMotion(bool value)
         {
@@ -490,11 +481,19 @@ namespace Bluzzle.Presentation
             Failure=reason;
             if(reason==RoundFailure.None)
             {
-                ScreenState=GameScreen.Won;
-                var key=CompletionKey(Mode);
-                PlayerPrefs.SetInt(key,PlayerPrefs.GetInt(key)|(1<<(Level-1)));
+                analytics.UpdateProgress(Level);
                 if(Mode==GameMode.Flip)Audio.Sfx("confirmation_004");
                 View.ClearTray();
+                if(Level==DemoProgression.LevelCount)
+                {
+                    ScreenState=GameScreen.EndCard;
+                    analytics.IvyChallengeSolved();
+                    hud.EndCard();
+                    analytics.IvyEndcardShown();
+                    Luna.Unity.LifeCycle.GameEnded();
+                    return;
+                }
+                ScreenState=GameScreen.Won;
                 hud.GardenFinish();
                 if(Mode==GameMode.Flip)
                 {
@@ -514,14 +513,26 @@ namespace Bluzzle.Presentation
         public void NextLevel()
         {
             if(ScreenState!=GameScreen.Won)return;
-            if(DemoComplete)
-            {
-                var mode=Mode;
-                Menu();
-                ShowLevels(mode);
-                return;
-            }
-            SelectLevel(Mode,Level+1);
+            Level++;
+            StartGame();
+        }
+        public void OpenStore()
+        {
+            analytics.IvyCtaClicked();
+            string ios=StoreLink(PlayableConfig.IosLink);
+            string android=StoreLink(PlayableConfig.AndroidLink);
+#if UNITY_LUNA
+            Luna.Unity.Playable.InstallFullGame(ios,android);
+#else
+            string link=Application.platform==RuntimePlatform.IPhonePlayer?ios:android;
+            if(!string.IsNullOrEmpty(link))Application.OpenURL(link);
+            else Debug.Log("在场景的 ConfigManager 或导出平台中配置跳转链接。");
+#endif
+        }
+        private static string StoreLink(string value)
+        {
+            return Uri.TryCreate(value,UriKind.Absolute,out var uri)&&
+                (uri.Scheme==Uri.UriSchemeHttps||uri.Scheme==Uri.UriSchemeHttp)?uri.AbsoluteUri:"";
         }
         public void Undo()
         {
@@ -643,7 +654,7 @@ namespace Bluzzle.Presentation
         }
         private void SetTheme()
         {
-            background.SetFloat("_ArtStrength",ScreenState==GameScreen.Menu?1:.22f);
+            background.SetFloat("_ArtStrength",.22f);
             background.SetColor("_Top",tuning.visuals.top);background.SetColor("_Bottom",tuning.visuals.bottom);background.SetColor("_Glow",tuning.visuals.glow);
         }
         private void OnApplicationFocus(bool focused)

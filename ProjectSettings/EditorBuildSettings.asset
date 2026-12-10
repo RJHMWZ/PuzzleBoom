@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Bluzzle.unity
+    path: Assets/Scenes/Mosaic.unity
     guid: e2d66674fce52b84b85b5b6883eb126a
+  - enabled: 1
+    path: Assets/Scenes/Flip.unity
+    guid: 884a872ad85448c4b0f5541ec213746d
   m_configObjects: {}

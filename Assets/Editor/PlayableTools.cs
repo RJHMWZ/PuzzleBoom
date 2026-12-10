@@ -40,13 +40,12 @@ namespace EditorTool
         private string gameName;
         private string version;
         private string applicationName;
-        private string iosLink = Url.DefaultIOSUrl;
-        private string androidLink = Url.DefaultAndroidUrl;
+        private string iosLink = "";
+        private string androidLink = "";
         private Producer selectedProducer;
         private Platform selectedPlatform;
         private List<MonoScript> scriptList = new List<MonoScript>();
         private string maxVersion;
-        private Texture2D draggedImage;
 
         [SerializeField] private Button storeButton;
         [SerializeField] private Url storeUrlOverride;
@@ -63,8 +62,7 @@ namespace EditorTool
             OpenStoreByDevice
         }
 
-        private string imagePath= "Assets/Resources/Screenshot/preview.jpg";          // 图片的文件路径
-        private string imgFolderPath;
+        private string imagePath;
        [MenuItem("ExportTools/Open Window %t")]
         private static void OpenWindow()
         {
@@ -77,17 +75,18 @@ namespace EditorTool
 
         private void OnEnable()
         {
-            gameName = EditorPrefs.GetString("PlayableTools_gameName", string.Empty);
-            version = EditorPrefs.GetString("PlayableTools_version", string.Empty);
-            applicationName = EditorPrefs.GetString("PlayableTools_ApplicationName", string.Empty);
-            maxVersion = EditorPrefs.GetString("PlayableTools_maxVersion", string.Empty);
-            selectedPlatform = (Platform)EditorPrefs.GetInt("PlayableTools_Platform", (int)Platform.Unity);
+            imagePath = EditorPrefs.GetString("PuzzleBoom_PlayableTools_Preview", "Assets/Resources/Screenshot/preview.jpg");
+            gameName = EditorPrefs.GetString("PuzzleBoom_PlayableTools_gameName", string.Empty);
+            version = EditorPrefs.GetString("PuzzleBoom_PlayableTools_version", string.Empty);
+            applicationName = EditorPrefs.GetString("PuzzleBoom_PlayableTools_ApplicationName", string.Empty);
+            maxVersion = EditorPrefs.GetString("PuzzleBoom_PlayableTools_maxVersion", string.Empty);
+            selectedPlatform = (Platform)EditorPrefs.GetInt("PuzzleBoom_PlayableTools_Platform", (int)Platform.Unity);
             if (selectedPlatform != Platform.Unity && selectedPlatform != Platform.Applovin && selectedPlatform != Platform.Adwords && selectedPlatform != Platform.FaceBook)
                 selectedPlatform = Platform.Unity;
             LoadPlatformLinks();
             // Deserialize script paths and load scripts
             scriptList.Clear();
-            string[] scriptPaths = EditorPrefs.GetString("PlayableTools_ScriptPaths", "").Split(';');
+            string[] scriptPaths = EditorPrefs.GetString("PuzzleBoom_PlayableTools_ScriptPaths", "").Split(';');
             foreach (var path in scriptPaths)
             {
                 if (!string.IsNullOrEmpty(path))
@@ -105,18 +104,18 @@ namespace EditorTool
             }
 
             ScanZipFiles();
-            EditorCoroutineUtility.StartCoroutineOwnerless(PostRequest(gameName));
         }
 
         private void SavePreferences()
         {
-            EditorPrefs.SetString("PlayableTools_gameName", gameName);
-            EditorPrefs.SetString("PlayableTools_version", version);
-            EditorPrefs.SetString("PlayableTools_maxVersion", maxVersion);
-            EditorPrefs.SetString("PlayableTools_ApplicationName", applicationName);
-            EditorPrefs.SetInt("PlayableTools_Platform", (int)selectedPlatform);
-            EditorPrefs.SetString("PlayableTools_" + selectedPlatform + "_IosLink", iosLink ?? "");
-            EditorPrefs.SetString("PlayableTools_" + selectedPlatform + "_AndroidLink", androidLink ?? "");
+            EditorPrefs.SetString("PuzzleBoom_PlayableTools_Preview", imagePath ?? "");
+            EditorPrefs.SetString("PuzzleBoom_PlayableTools_gameName", gameName);
+            EditorPrefs.SetString("PuzzleBoom_PlayableTools_version", version);
+            EditorPrefs.SetString("PuzzleBoom_PlayableTools_maxVersion", maxVersion);
+            EditorPrefs.SetString("PuzzleBoom_PlayableTools_ApplicationName", applicationName);
+            EditorPrefs.SetInt("PuzzleBoom_PlayableTools_Platform", (int)selectedPlatform);
+            EditorPrefs.SetString("PuzzleBoom_" + selectedPlatform + "_IosLink", iosLink ?? "");
+            EditorPrefs.SetString("PuzzleBoom_" + selectedPlatform + "_AndroidLink", androidLink ?? "");
 
             // Serialize script paths
             List<string> scriptGUIDs = new List<string>();
@@ -130,23 +129,13 @@ namespace EditorTool
                 }
             }
 
-            EditorPrefs.SetString("PlayableTools_ScriptPaths", string.Join(";", scriptGUIDs));
+            EditorPrefs.SetString("PuzzleBoom_PlayableTools_ScriptPaths", string.Join(";", scriptGUIDs));
         }
 
         private void LoadPlatformLinks()
         {
-            iosLink = LoadStoreLink("PlayableTools_" + selectedPlatform + "_IosLink", Url.DefaultIOSUrl);
-            androidLink = LoadStoreLink("PlayableTools_" + selectedPlatform + "_AndroidLink", Url.DefaultAndroidUrl);
-        }
-
-        private static string LoadStoreLink(string preferenceKey, string defaultLink)
-        {
-            string link = EditorPrefs.GetString(preferenceKey, defaultLink);
-            // Replace empty preferences and the obsolete hardcoded link from the old exporter.
-            if (string.IsNullOrWhiteSpace(link) ||
-                link == "https://apps.apple.com/us/app/colorblock-combo-blast/id6478063606?mt=8")
-                return defaultLink;
-            return link;
+            iosLink = EditorPrefs.GetString("PuzzleBoom_" + selectedPlatform + "_IosLink", "");
+            androidLink = EditorPrefs.GetString("PuzzleBoom_" + selectedPlatform + "_AndroidLink", "");
         }
 
         private void DrawStoreButtonBinding()
@@ -341,12 +330,6 @@ namespace EditorTool
             {
                 iosLink = EditorGUILayout.TextField("iOS Link", iosLink);
                 androidLink = EditorGUILayout.TextField("Android Link", androidLink);
-                if (GUILayout.Button("恢复 MM 默认链接"))
-                {
-                    iosLink = Url.DefaultIOSUrl;
-                    androidLink = Url.DefaultAndroidUrl;
-                    SavePreferences();
-                }
             }
             if (EditorGUI.EndChangeCheck())
             {
@@ -378,12 +361,28 @@ namespace EditorTool
             }
             //制作人名单
             selectedProducer = (Producer)EditorGUILayout.EnumPopup("producer", selectedProducer);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("预览图", File.Exists(imagePath) ? Path.GetFileName(imagePath) : "未选择");
+            if (GUILayout.Button("选择 JPG", GUILayout.Width(100)))
+            {
+                string chosen = EditorUtility.OpenFilePanel("选择中台预览图", Application.dataPath, "jpg");
+                if (!string.IsNullOrEmpty(chosen))
+                {
+                    imagePath = chosen;
+                    SavePreferences();
+                }
+            }
+            EditorGUILayout.EndHorizontal();
             GUILayout.Label("导出", EditorStyles.boldLabel);
             // 输入库
             GUI.enabled = !string.IsNullOrEmpty(zipPath) && zipFiles.Count > 0;
 
 
-            if (GUILayout.Button("导出"))
+            EditorGUILayout.BeginHorizontal();
+            bool export = GUILayout.Button("导出本地包");
+            bool upload = GUILayout.Button("导出并上传");
+            EditorGUILayout.EndHorizontal();
+            if (export || upload)
             {
                 foreach (string link in selectedPlatform == Platform.Adwords || selectedPlatform == Platform.FaceBook ? Array.Empty<string>() : new[] { iosLink, androidLink })
                 {
@@ -396,238 +395,18 @@ namespace EditorTool
                     }
                 }
                 SavePreferences();
-                extractPath = Path.Combine(Path.GetDirectoryName(zipPath), Path.GetFileNameWithoutExtension(zipPath));
-
-                var unzipResult = UnzipFile();
-                Debug.Log($"解压结果:{unzipResult}");
-                if (!unzipResult) return;
-
-                // 读取 extractPath路径下 index.html 进行处理
-                string htmlFilePath = Path.Combine(extractPath, "index.html");
-
-                string html = HtmlReader.ReadHtmlFromFile(htmlFilePath);
-
-                var parser = new HtmlParser(html);
-                HtmlNode rootNode = parser.Parse();
-
-                // var converter = new HtmlToDictionaryConverter();
-                // Dictionary<string, object> dictionary = converter.Convert(rootNode);
-                // PrintDictionary(dictionary, 0);
-
-                // 修改
-                // 1.lunaPlaygroundNode
-                var lunaPlaygroundNode = rootNode.FindNode(rootNode, "script", "window.LUNA_PLAYGROUND_CREATIVE_ID");
-                var lunaPlaygroundText = lunaPlaygroundNode.InnerText;
-                // var LUCID = "LPG-6F9L-58D";
-                // var playgroundOverrides = "";
-                //
-                // lunaPlaygroundText =
-                //     $"window.LUCID = \"{LUCID}\",window.playgroundOverrides = " +
-                //     $"{{\"Manager.ConfigManager\":{{\"endCardTime\":[\"float\",5],\"gameName\":[\"string\",\"Name\"],\"gameNameColor\":[\"color\",1,1,1,1]," +
-                //     $"\"gameDescription\":[\"string\",\"Description\"],\"gameDescriptionColor\":[\"color\",1,1,1,1],\"gameButtonName\":[\"string\",\"Play Now!\"]," +
-                //     $"\"gameButtonNameColor\":[\"color\",1,1,1,1]}}}}; window.playgroundAssetOverrides = {{}}," +
-                //     $"window.LUNA_PLAYGROUND_BUNDLES";
-
-                var playgroundOverrides = "{}";
-                if (scriptList.Count > 0)
-                {
-                    Debug.LogError(scriptList.Count);
-                    JObject jsonResult = new JObject();
-                    foreach (var script in scriptList)
-                    {
-                        Type configManagerType = script.GetClass();
-                        if (configManagerType == null)
-                        {
-                            Debug.LogError("Failed to get class from script: " + script.name);
-                            continue;
-                        }
-
-                        var classData = ProcessConfigManager(configManagerType);
-
-                        jsonResult.Add(configManagerType.FullName, classData);
-                    }
-
-                    playgroundOverrides = jsonResult.ToString(Formatting.None);
-                }
-
-                var playgroundAssetOverrides = "{}";
-                // 占位符替换
-                // "window.LUNA_PLAYGROUND_CREATIVE_ID" 替换 "window.LUCID = "LPG-6F9L-58D""
-                lunaPlaygroundText = lunaPlaygroundText.Replace("window.LUNA_PLAYGROUND_CREATIVE_ID", "window.LUCID = \"LPG-6F9L-58D\"");
-                // "window.LUNA_PLAYGROUND_OVERRIDES" 替换 为 "{"Manager.ConfigManager":{"endCardTime":["float",5],"gameName":["string","Name"],"gameNameColor":["color",1,1,1,1],"gameDescription":["string","Description"],"gameDescriptionColor":["color",1,1,1,1],"gameButtonName":["string","Play Now!"],"gameButtonNameColor":["color",1,1,1,1]}}; window.playgroundAssetOverrides = {}"
-                lunaPlaygroundText = lunaPlaygroundText.Replace("window.LUNA_PLAYGROUND_OVERRIDES",
-                    $"window.playgroundOverrides = {playgroundOverrides}; window.playgroundAssetOverrides = {playgroundAssetOverrides}");
-                // "window.LUNA_PLAYGROUND_BUNDLES" 暂不处理
-                lunaPlaygroundNode.InnerText = lunaPlaygroundText;
-
-                // 2.environment
-                var environmentNode = rootNode.FindNode(rootNode, "script", "window.$environmen");
-                // string applicationName = "";
-                // string iosLink = "";
-                // string androidLink = "https://play.google.com/store/apps/details?id=com.merge.Seatopia";
-                string targetPlatform = selectedPlatform switch
-                {
-                    Platform.Unity => "unityads",
-                    // Reuse the existing Luna startup; EventJs selects the click-through behaviour.
-                    Platform.Applovin => "unityads",
-                    Platform.Adwords => "unityads",
-                    // Reuse the source Luna startup; Meta click and lifecycle handlers are supplied below.
-                    Platform.FaceBook => "unityads",
-                    _ => throw new ArgumentOutOfRangeException()
-                };
-
-                var environmentText =
-                    $"window.$environment={{baseUrl:\"./\",resourceConfig:{{json:\"inline\",image:\"inline\",video:\"inline\",sound:\"compress\",blob:\"compress\"}}," +
-                    $"packageConfig:Object.assign({{inlineScripts:!0,inlineJsons:!0,inlineBlobs:!0,inlineImages:!0,inlineSounds:!0,inlineVideos:!0,applicationName:{JsString(applicationName)}," +
-                    $"iosLink:{JsString(selectedPlatform == Platform.Adwords || selectedPlatform == Platform.FaceBook ? "" : iosLink)},androidLink:{JsString(selectedPlatform == Platform.Adwords || selectedPlatform == Platform.FaceBook ? "" : androidLink)},orientation:\"unspecified\",languages:[\"en\",\"en\"]}}," +
-                    $"window.LUNA_PLAYGROUND_PACKAGE_CONFIG||{{}}),playerPrefs:!0,usingWebWorkers:\"off\",targetPlatform:\"{targetPlatform}\"," +
-                    $"runtimeAnalysisModules:[\"physics3d\",\"physics2d\",\"particle_system\",\"reflection\",\"prefabs\",\"mecanim-wasm\"]}}";
-                environmentNode.InnerText = environmentText;
-
-                if (selectedPlatform == Platform.Adwords)
-                {
-                    rootNode.InsertNode(rootNode, "head", HtmlNode.Create("script",
-                        new Dictionary<string, string> { ["type"] = "text/javascript", ["src"] = GoogleExitApiUrl }));
-                }
-
-                // 3.LUNA_PI_SETTINGS
-                var lunaPISettingsNode = rootNode.FindNode(rootNode, "script", "window.pi.apply");
-                var lunaPISettingsText =
-                    @"[""unityads"",160190,7450333,""8447b4c1f753abb8ed97b094e23d1fa64badd5df2ee64e65e9cb22a4d5413ada"","""",null,3000,500,null,""""]";
-                lunaPISettingsText = $"window.pi.apply(window,{lunaPISettingsText}||[])";
-                lunaPISettingsNode.InnerText = lunaPISettingsText;
-
-
-
-
-                // 补充
-                // 1.Brotli解压缩的算法
-                rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script",
-                    new Dictionary<string, string> { ["data-startup-only"] = null }, BrotliScriptsJs()));
-                // 2.Base64解压缩的算法
-                rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script",
-                    new Dictionary<string, string> { ["data-startup-only"] = null }, Base64ScriptsJs()));
-
-                // 3.集成js代码
-                List<HtmlNode> allJsNodes;
                 try
                 {
-                    allJsNodes = GetAllJsNodes();
+                    string archive = ExportPackage(upload);
+                    if (upload) UploadFileAsync(archive, selectedProducer.ToString(), selectedProducer.ToString());
+                    else EditorUtility.RevealInFinder(archive);
                 }
-                catch (InvalidDataException exception)
+                catch (Exception error)
                 {
-                    EditorUtility.DisplayDialog("导出失败", exception.Message, "确定");
-                    return;
+                    Debug.LogException(error);
+                    EditorUtility.DisplayDialog("Export failed", error.Message, "OK");
                 }
-                foreach (var htmlNode in allJsNodes)
-                {
-                    rootNode.InsertNode(rootNode, "body", htmlNode);
-                }
-
-                // 4.集成图片
-                var allImgNodes = GetAllImgNodes();
-                foreach (var htmlNode in allImgNodes)
-                {
-                    rootNode.InsertNode(rootNode, "body", htmlNode);
-                }
-
-                // 5.Event
-                rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script", null, selectedPlatform == Platform.FaceBook ? MetaLifeJs() : LifeJs()));
-
-                // 6.Base64解压缩的算法
-                rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script", null, EventJs()));
-
-                // 7.Debug
-                if (selectedPlatform != Platform.FaceBook)
-                    rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script", null, DebugJs()));
-
-                // 删除
-                var optResult = false;
-                optResult = rootNode.DeleteNode(rootNode, "style", ".preloader{display:none}");
-                Debug.Log($"DeleteNode optResult : {optResult}");
-                optResult = rootNode.DeleteNode(rootNode, "script", @"function replaceElementText(e,t)");
-                Debug.Log($"DeleteNode optResult : {optResult}");
-                optResult = rootNode.DeleteNode(rootNode, "script", @"window.addEventListener(""luna:ready""");
-                Debug.Log($"DeleteNode optResult : {optResult}");
-
-                optResult = rootNode.DeleteNodeWithAttribute(rootNode, "script", new Dictionary<string, string> { ["src"] = "engine/scripts.js" });
-                Debug.Log($"DeleteNode optResult : {optResult}");
-
-                // optResult = rootNode.DeleteNodeWithAttribute(rootNode, "canvas", new Dictionary<string, string> { ["id"] = "application-canvas" });
-                // Debug.Log($"DeleteNode optResult : {optResult}");
-                // optResult = rootNode.DeleteNode(rootNode, "script", @"(()=>{function e(){const e=navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./);");
-                // Debug.Log($"DeleteNode optResult : {optResult}");
-                optResult = rootNode.DeleteNode(rootNode, "script", @"window.addEventListener(""luna:ready"",(()=>{const e={GameStarted:""Game Started""");
-                Debug.Log($"DeleteNode optResult : {optResult}");
-                if (selectedPlatform == Platform.FaceBook)
-                    rootNode.DeleteNode(rootNode, "script", "document.location.search.toLowerCase().indexOf(\"spector\")");
-                // optResult = rootNode.DeleteNode(rootNode, "script", @"window._bridgeReady=!1,window._domReady=!1,window._readyEventEmitted=!1,window.addEventListener");
-                // Debug.Log($"DeleteNode optResult : {optResult}");
-                // optResult = rootNode.DeleteNode(rootNode, "script", @"function startGame(){return new Promise((function(n,e){pc.TextGenerator.fontRatio=2,");
-                // Debug.Log($"DeleteNode optResult : {optResult}");
-                // optResult = rootNode.DeleteNode(rootNode, "script", @"!function(){var n=!1,e=!1,i=[],t=function(){if(!n){n=!0;var e=function(){(window.app.app.events||window.app.app)");
-                // Debug.Log($"DeleteNode optResult : {optResult}");
-                // optResult = rootNode.DeleteNode(rootNode, "script", @"!function(){var n=!1;window.audioVolumeToggle=function(e){e!==n&&(n=e,e?(Luna.Unity.LifeCycle.OnMute(),");
-                // Debug.Log($"DeleteNode optResult : {optResult}");
-
-                // 导出
-                var generateHtmlWithDoctype = rootNode.GenerateHtmlWithDoctype();
-
-                var platformName = selectedPlatform == Platform.Adwords ? "Google" : selectedPlatform == Platform.FaceBook ? "Meta" : selectedPlatform.ToString();
-                var htmlFileExportPath = Path.Combine(folderPath, platformName);
-                HtmlReader.WriteHtmlToFile(htmlFileExportPath, generateHtmlWithDoctype);
-
-
-
-
-                //// 创建 ZIP 文件的完整路径
-                //string zipFilePath = Path.Combine(folderPath, gameName + "_" + version + ".zip");
-
-                //// 压缩文件夹
-                //ZipFile.CreateFromDirectory(folderPath, zipFilePath);
-
-
-
-                DirectoryInfo dir = new DirectoryInfo(selectedZipPath.Replace(".zip", ""));
-                DirectoryInfo[] dirs = dir.GetDirectories();
-                FileInfo[] files = dir.GetFiles();
-                foreach (FileInfo file in files)
-                {
-                    if (!file.Name.EndsWith(".meta") && file.Name == "playground.json")
-                    {
-                        string tempPath = Path.Combine(htmlFileExportPath, file.Name);
-                        file.CopyTo(tempPath, true);
-                    }
-                }
-                string zipFilePath = Path.Combine(folderPath, $"{gameName}_{version}_{platformName}.zip");
-
-                //string newTargetPath = Path.Combine(htmlFileExportPath, "gamePic");
-                ////Directory.Move(imgFolderPath, newTargetPath);
-                //if (!Directory.Exists(newTargetPath))
-                //{
-                //    Directory.CreateDirectory(newTargetPath);
-                //}
-                //CopyDirectory(imgFolderPath, newTargetPath);
-
-                WriteImage(Path.Combine(htmlFileExportPath));
-
-                // 压缩目标文件夹
-                if (Directory.Exists(htmlFileExportPath))
-                {
-                    // 删除现有的 ZIP 文件（如果存在）
-                    if (File.Exists(zipFilePath))
-                    {
-                        File.Delete(zipFilePath);
-                    }
-
-                    // 创建新的 ZIP 文件
-                    ZipFile.CreateFromDirectory(htmlFileExportPath, zipFilePath);
-                }
-                UploadFileAsync(zipFilePath, selectedProducer.ToString(), selectedProducer.ToString());
             }
-
-
-
 
             GUI.enabled = true;
 
@@ -643,26 +422,197 @@ namespace EditorTool
                 Application.OpenURL("http://10.80.1.5/footage/game_original/index");
             }
         }
-        private void WriteImage(string targetPath)
+        private string ExportPackage(bool upload)
         {
+            if (upload && !File.Exists(imagePath))
+                throw new FileNotFoundException("上传中台需要预览图。请在导出窗口选择预览图。", imagePath);
 
-            if(!Directory.Exists(targetPath))
+            extractPath = Path.Combine(Path.GetTempPath(), "PuzzleBoom-" + Guid.NewGuid().ToString("N"));
+            try
             {
-                Directory.CreateDirectory(targetPath);
+                ZipFile.ExtractToDirectory(zipPath, extractPath);
+                string html = GeneratePlayableHtml();
+                string platform = selectedPlatform == Platform.Adwords ? "Google" :
+                    selectedPlatform == Platform.FaceBook ? "Meta" : selectedPlatform.ToString();
+                string buildName = Path.GetFileNameWithoutExtension(zipPath);
+                string outputName = string.Join("_", new[] { buildName, gameName, version, platform }
+                    .Where(part => !string.IsNullOrWhiteSpace(part))
+                    .Select(part => string.Concat(part.Trim().Split(Path.GetInvalidFileNameChars()))));
+                string output = Path.GetFullPath(Path.Combine("Builds", "Playable", outputName));
+                HtmlReader.WriteHtmlToFile(output, html);
+
+                string metadata = Path.Combine(extractPath, "playground.json");
+                File.Copy(metadata, Path.Combine(output, "playground.json"), true);
+                string preview = Path.Combine(output, "preview.jpg");
+                if (File.Exists(imagePath)) File.Copy(imagePath, preview, true);
+                else if (File.Exists(preview)) File.Delete(preview);
+
+                string archive = output + ".zip";
+                string temporaryZip = archive + "." + Guid.NewGuid().ToString("N") + ".tmp";
+                try
+                {
+                    ZipFile.CreateFromDirectory(output, temporaryZip);
+                    if (File.Exists(archive)) File.Replace(temporaryZip, archive, null);
+                    else File.Move(temporaryZip, archive);
+                }
+                finally
+                {
+                    if (File.Exists(temporaryZip)) File.Delete(temporaryZip);
+                }
+                return archive;
             }
-            if(File.Exists(imagePath))
+            finally
             {
-                string selectedImagePath = Path.Combine(targetPath, "preview.jpg");
-                File.WriteAllBytes(selectedImagePath, File.ReadAllBytes(imagePath));
-                AssetDatabase.Refresh();
-            }
-            else
-            {
-                EditorUtility.DisplayDialog("失败成功", "未能找到preview图片，操作中止", "确定");
-                throw new System.Exception("未能找到preview图片，操作中止");
+                if (Directory.Exists(extractPath)) Directory.Delete(extractPath, true);
             }
         }
 
+        private string GeneratePlayableHtml()
+        {
+            string htmlFilePath = Path.Combine(extractPath, "index.html");
+
+            string html = HtmlReader.ReadHtmlFromFile(htmlFilePath);
+
+            var parser = new HtmlParser(html);
+            HtmlNode rootNode = parser.Parse();
+
+            var lunaPlaygroundNode = rootNode.FindNode(rootNode, "script", "window.LUNA_PLAYGROUND_CREATIVE_ID");
+            if (lunaPlaygroundNode == null)
+                throw new InvalidDataException("请选择 Playworks 生成的原始 Luna ZIP。");
+            var lunaPlaygroundText = lunaPlaygroundNode.InnerText;
+            var playgroundOverrides = "{}";
+            if (scriptList.Count > 0)
+            {
+                JObject jsonResult = new JObject();
+                foreach (var script in scriptList)
+                {
+                    Type configManagerType = script.GetClass();
+                    if (configManagerType == null)
+                    {
+                        Debug.LogError("Failed to get class from script: " + script.name);
+                        continue;
+                    }
+
+                    // The scene's serialized settings and Luna asset overrides are authoritative.
+                    if (configManagerType == typeof(Manager.ConfigManager)) continue;
+                    var classData = ProcessConfigManager(configManagerType);
+
+                    jsonResult.Add(configManagerType.FullName, classData);
+                }
+
+                playgroundOverrides = jsonResult.ToString(Formatting.None);
+            }
+
+            lunaPlaygroundText = lunaPlaygroundText.Replace("window.LUNA_PLAYGROUND_CREATIVE_ID",
+                "window.LUCID = window.LUCID || \"\"");
+            lunaPlaygroundText = lunaPlaygroundText.Replace("window.LUNA_PLAYGROUND_OVERRIDES",
+                $"window.playgroundOverrides = Object.assign({{}}, {playgroundOverrides}, window.playgroundOverrides || {{}}); " +
+                "window.playgroundAssetOverrides = window.playgroundAssetOverrides || {}");
+            lunaPlaygroundNode.InnerText = lunaPlaygroundText;
+
+            // 2.environment
+            var environmentNode = rootNode.FindNode(rootNode, "script", "window.$environmen");
+            // string applicationName = "";
+            // string iosLink = "";
+            // string androidLink = "https://play.google.com/store/apps/details?id=com.merge.Seatopia";
+            string targetPlatform = selectedPlatform switch
+            {
+                Platform.Unity => "unityads",
+                // Reuse the existing Luna startup; EventJs selects the click-through behaviour.
+                Platform.Applovin => "unityads",
+                Platform.Adwords => "unityads",
+                // Reuse the source Luna startup; Meta click and lifecycle handlers are supplied below.
+                Platform.FaceBook => "unityads",
+                _ => throw new ArgumentOutOfRangeException()
+            };
+
+            var environmentText =
+                $"window.$environment={{baseUrl:\"./\",resourceConfig:{{json:\"inline\",image:\"inline\",video:\"inline\",sound:\"compress\",blob:\"compress\"}}," +
+                $"packageConfig:Object.assign({{inlineScripts:!0,inlineJsons:!0,inlineBlobs:!0,inlineImages:!0,inlineSounds:!0,inlineVideos:!0,applicationName:{JsString(applicationName)}," +
+                $"iosLink:{JsString(selectedPlatform == Platform.Adwords || selectedPlatform == Platform.FaceBook ? "" : iosLink)},androidLink:{JsString(selectedPlatform == Platform.Adwords || selectedPlatform == Platform.FaceBook ? "" : androidLink)},orientation:\"unspecified\",languages:[\"en\",\"en\"]}}," +
+                $"window.LUNA_PLAYGROUND_PACKAGE_CONFIG||{{}}),playerPrefs:!0,usingWebWorkers:\"off\",targetPlatform:\"{targetPlatform}\"," +
+                $"runtimeAnalysisModules:[\"physics3d\",\"physics2d\",\"particle_system\",\"reflection\",\"prefabs\",\"mecanim-wasm\"]}}";
+            environmentNode.InnerText = environmentText;
+
+            if (selectedPlatform == Platform.Adwords)
+            {
+                rootNode.InsertNode(rootNode, "head", HtmlNode.Create("script",
+                    new Dictionary<string, string> { ["type"] = "text/javascript", ["src"] = GoogleExitApiUrl }));
+            }
+
+            // 3.LUNA_PI_SETTINGS
+            var lunaPISettingsNode = rootNode.FindNode(rootNode, "script", "window.pi.apply");
+            var lunaPISettingsText =
+                @"[""unityads"",160190,7450333,""8447b4c1f753abb8ed97b094e23d1fa64badd5df2ee64e65e9cb22a4d5413ada"","""",null,3000,500,null,""""]";
+            lunaPISettingsText = $"window.pi.apply(window,{lunaPISettingsText}||[])";
+            lunaPISettingsNode.InnerText = lunaPISettingsText;
+
+
+
+
+            // 补充
+            // 1.Brotli解压缩的算法
+            rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script",
+                new Dictionary<string, string> { ["data-startup-only"] = null }, BrotliScriptsJs()));
+            // 2.Base64解压缩的算法
+            rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script",
+                new Dictionary<string, string> { ["data-startup-only"] = null }, Base64ScriptsJs()));
+
+            // 3.集成js代码
+            foreach (var htmlNode in GetAllJsNodes())
+            {
+                rootNode.InsertNode(rootNode, "body", htmlNode);
+            }
+
+            // 4.集成图片
+            var allImgNodes = GetAllImgNodes();
+            foreach (var htmlNode in allImgNodes)
+            {
+                rootNode.InsertNode(rootNode, "body", htmlNode);
+            }
+
+            // 5.Event
+            rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script", null, selectedPlatform == Platform.FaceBook ? MetaLifeJs() : LifeJs()));
+
+            // 6.Base64解压缩的算法
+            rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script", null, EventJs()));
+
+            // 7.Debug
+            if (selectedPlatform != Platform.FaceBook)
+                rootNode.InsertNode(rootNode, "body", HtmlNode.Create("script", null, DebugJs()));
+
+            // 删除
+            var optResult = false;
+            optResult = rootNode.DeleteNode(rootNode, "style", ".preloader{display:none}");
+            Debug.Log($"DeleteNode optResult : {optResult}");
+            optResult = rootNode.DeleteNode(rootNode, "script", @"function replaceElementText(e,t)");
+            Debug.Log($"DeleteNode optResult : {optResult}");
+            optResult = rootNode.DeleteNode(rootNode, "script", @"window.addEventListener(""luna:ready""");
+            Debug.Log($"DeleteNode optResult : {optResult}");
+
+            optResult = rootNode.DeleteNodeWithAttribute(rootNode, "script", new Dictionary<string, string> { ["src"] = "engine/scripts.js" });
+            Debug.Log($"DeleteNode optResult : {optResult}");
+
+            // optResult = rootNode.DeleteNodeWithAttribute(rootNode, "canvas", new Dictionary<string, string> { ["id"] = "application-canvas" });
+            // Debug.Log($"DeleteNode optResult : {optResult}");
+            // optResult = rootNode.DeleteNode(rootNode, "script", @"(()=>{function e(){const e=navigator.userAgent.match(/Chrom(e|ium)\/([0-9]+)\./);");
+            // Debug.Log($"DeleteNode optResult : {optResult}");
+            optResult = rootNode.DeleteNode(rootNode, "script", @"window.addEventListener(""luna:ready"",(()=>{const e={GameStarted:""Game Started""");
+            Debug.Log($"DeleteNode optResult : {optResult}");
+            if (selectedPlatform == Platform.FaceBook)
+                rootNode.DeleteNode(rootNode, "script", "document.location.search.toLowerCase().indexOf(\"spector\")");
+            // optResult = rootNode.DeleteNode(rootNode, "script", @"window._bridgeReady=!1,window._domReady=!1,window._readyEventEmitted=!1,window.addEventListener");
+            // Debug.Log($"DeleteNode optResult : {optResult}");
+            // optResult = rootNode.DeleteNode(rootNode, "script", @"function startGame(){return new Promise((function(n,e){pc.TextGenerator.fontRatio=2,");
+            // Debug.Log($"DeleteNode optResult : {optResult}");
+            // optResult = rootNode.DeleteNode(rootNode, "script", @"!function(){var n=!1,e=!1,i=[],t=function(){if(!n){n=!0;var e=function(){(window.app.app.events||window.app.app)");
+            // Debug.Log($"DeleteNode optResult : {optResult}");
+            // optResult = rootNode.DeleteNode(rootNode, "script", @"!function(){var n=!1;window.audioVolumeToggle=function(e){e!==n&&(n=e,e?(Luna.Unity.LifeCycle.OnMute(),");
+            // Debug.Log($"DeleteNode optResult : {optResult}");
+
+            // 导出
+            return IvyAnalyticsExport.Inject(rootNode.GenerateHtmlWithDoctype());
+        }
 
         private void UploadFileAsync(string path, string developer, string uploader)
         {
@@ -1014,37 +964,6 @@ namespace EditorTool
             }
         }
 
-        private bool UnzipFile()
-        {
-            // 检查文件是否存在
-            if (File.Exists(zipPath))
-            {
-                // 如果解压目录存在则先删除
-                if (Directory.Exists(extractPath))
-                {
-                    Directory.Delete(extractPath, true);
-                }
-
-                // 创建解压目录（如果未删除成功则报错）
-                Directory.CreateDirectory(extractPath);
-
-                // 解压 .zip 文件
-                ZipFile.ExtractToDirectory(zipPath, extractPath);
-
-                // 刷新 Unity Asset 数据库，以便显示新解压的文件
-                AssetDatabase.Refresh();
-
-                Debug.Log("解压完成！");
-                return true;
-            }
-            else
-            {
-                Debug.LogWarning("指定的 .zip 文件不存在！");
-            }
-
-            return false;
-        }
-
         public List<HtmlNode> GetAllJsNodes()
         {
             string cachePath = Path.Combine(extractPath, "cache");
@@ -1215,9 +1134,22 @@ namespace EditorTool
             if (selectedPlatform == Platform.FaceBook)
                 return MetaStoreJumpScript();
 
-            return
-                @"window.addEventListener(""luna:build"",(function(){Bridge.ready((function(){Luna.Unity.Playable.InstallFullGame=function(n,i){window.pi.logCta(),n=n||window.$environment.packageConfig.iosLink,i=i||window.$environment.packageConfig.androidLink;const o=/iphone|ipad|ipod|macintosh/i.test(window.navigator.userAgent.toLowerCase())?n:i;""undefined""!=typeof mraid?mraid.open(o):(console.warn(""Mraid is not defined""),window.open(o,""_blank""))}}))}))";
-
+            return @"window.addEventListener('luna:build', function () {
+    function bind() {
+        if (!window.Luna || !window.Luna.Unity || !window.Luna.Unity.Playable) return;
+        window.Luna.Unity.Playable.InstallFullGame = function (ios, android) {
+            var config = window.$environment.packageConfig;
+            var apple = /iphone|ipad|ipod|macintosh/i.test(window.navigator.userAgent);
+            var url = apple ? config.iosLink || ios : config.androidLink || android;
+            if (!url) return;
+            if (window.pi && window.pi.logCta) window.pi.logCta();
+            if (window.mraid && typeof window.mraid.open === 'function') window.mraid.open(url);
+            else window.open(url, '_blank');
+        };
+    }
+    if (window.Bridge && window.Bridge.ready) window.Bridge.ready(bind);
+    else bind();
+});";
         }
 
         private static string JsString(string value)

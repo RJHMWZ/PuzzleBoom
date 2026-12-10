@@ -2,7 +2,7 @@
     "version": "7.1.0",
     "projectId": "371e689aff19b214997fb2b4b3a7625f",
     "applicationID": 35874,
-    "creativeName": "10088",
+    "creativeName": "PuzzleBoom-Mosaic",
     "pgServer": "EU",
     "window": {
         "‐⁙": true
@@ -131,7 +131,7 @@
             ]
         },
         "scenes": [
-            "Assets/Scenes/Bluzzle.unity"
+            "Assets/Scenes/Mosaic.unity"
         ],
         "disabledScenes": [],
         "startupScene": 0,
